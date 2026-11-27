@@ -296,3 +296,7 @@ pobre-raiz-studio/
 - Legendas palavra por palavra, 25 efeitos sonoros nos tempos das palavras e tela final aos 46,3 s.
 - Prévia em resolução reduzida (15.18): `renders/EP001/EP001_preview_v02.mp4` (540×960, 48,94 s; v02 com o tronco do Zé remodelado, arredondado no estilo do primeiro vídeo, a pedido do criador). **Aguardando revisão do criador.**
 - Após a aprovação: render final, masterização (−14 LUFS / −1 dBTP), controle de qualidade, `subtitles.srt` e registro de continuidade.
+- ✅ **Prévia v03 aprovada pelo criador** ("mudanças aprovadas"). Mudanças pedidas: tronco do Zé arredondado (v02) e logo da tela final só com o círculo (v03).
+- Entrega final: `renders/EP001/EP001_final_vertical.mp4`, com H.264 1080×1920 yuv420p bt709 30 fps, AAC 48 kHz estéreo e 1468 quadros (48,93 s).
+- Controle de qualidade: −13,8 LUFS integrado, true peak −1,45 dBTP (a masterização passou a mirar −1,5 dBTP como margem para o AAC), nenhum quadro preto, e a única imagem parada é a do logo nos últimos 1,6 s (esperado).
+- Legendas: `episodes/EP001/subtitles.srt` (27 blocos, ≤ 42 caracteres), gerado por `scripts/make_srt.py`. Registro de continuidade preenchido (anexo da Bíblia).

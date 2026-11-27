@@ -36,14 +36,14 @@
 |---|---|
 | Bíblia | **v1.0.0** consolidada |
 | Plano técnico | `docs/PLANO_TECNICO.md`: recomendações aprovadas; registro de execução por fase |
-| Código | Fases 01–05 ✅ aprovadas · **Fase 06 (EP001): prévia gerada, aguardando revisão do criador** |
+| Código | Fases 01–05 ✅ aprovadas · **Fase 06 (EP001) ✅ aprovada: vídeo final entregue** |
 | Recursos implementados | Configuração central (paleta, fontes, vídeo, áudio, áreas seguras), composições de teste. Ver `registry/asset_registry.json` |
 | EP001 | Roteiro v3 **aprovado**; narração v01 recebida (48,93 s, 1468 quadros), com marcações de tempo por palavra em `EP001_words.json` |
 | Logo | **Oficial:** `assets/logos/oficial/logo_pobre_raiz_v1.png` (enviado pelo criador) |
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-Criador: revisar a prévia do EP001 (`renders/EP001/EP001_preview_v03.mp4`). Depois da aprovação: render final, masterização e controle de qualidade. Pendentes: GitHub (P2, **lembrar**) e confirmação da configuração do ElevenLabs.
+EP001 entregue (`renders/EP001/EP001_final_vertical.mp4` + `episodes/EP001/subtitles.srt`). Próxima: **Fase 07 — EP002** (estreia do Sr. Juros), quando o criador autorizar e enviar o roteiro ou tema. Pendentes: GitHub (P2, **lembrar**), confirmação da configuração do ElevenLabs e, opcionalmente, versão horizontal do EP001.
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).

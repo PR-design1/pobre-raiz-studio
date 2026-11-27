@@ -7566,6 +7566,7 @@ O diagrama mostra as **8 relações centrais** (todas giram em torno de Zé ou d
 | Episódio | Personagens | Acontecimentos relevantes | Situação inicial | Decisões | Consequências | Soluções aplicadas | Situação final | Alterações permanentes |
 |---|---|---|---|---|---|---|---|---|
 | PILOTO-01 "Por que o cartão de crédito é o produto mais lucrativo dos bancos?" (produzido antes da Bíblia; **não canônico** até ser refeito) | Zé (versão pré-Bíblia), banqueiro (protótipo de Sr. Juros) | Zé ganha cartão, compra TV de R$ 2.000, paga o mínimo (R$ 300) | Sem dívida | Pagar o mínimo | R$ 1.700 no rotativo; dívida cresce | Mensagem final: pagar a fatura inteira | Não demonstrada | Nenhuma (aguardando decisão se o piloto entra no cânone) |
+| **EP001** "A dívida que crescia mesmo quando Zé pagava a fatura" (canônico; aprovado em 27/11/2026) | Zé Raiz, Jureco (estreia) | Zé compra uma TV de R$ 2.000,00 no cartão, paga só o mínimo (R$ 300,00) e R$ 1.700,00 vão para o rotativo; o **Jureco nasce** (estado 1) e cresce (estado 2) quando a dívida passa de R$ 1.900 em um mês | Sem dívida; Zé tem cartão de crédito | Pagar o mínimo; depois guardar o cartão (gaveta do rack), parcelar o saldo e não fazer novas compras | Rotativo a ~446% a.a. (média BCB out/2026); Jureco cresce | Parcelamento do saldo + parcelas pagas em dia | Dívida quitada; Jureco some; Zé faz joinha | **Primeira aparição do Jureco** (nasce do rotativo, encolhe a cada parcela paga). Cartão guardado na gaveta do rack da sala. TV nova na sala. Calendário da sala avançou de NOV para MAR |
 
 ---
 

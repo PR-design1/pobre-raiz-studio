@@ -1,9 +1,10 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
-### studio-0.6.0-preview — 27/11/2026 · Fase 06 — EP001 (prévia, aguardando revisão)
+### studio-0.6.0 — 27/11/2026 · Fase 06 — EP001 (✅ aprovado pelo criador; vídeo final entregue)
 - Composição EP001 completa (12 cenas), dados e validação financeira, storyboard e textos de publicação.
 - Prévia 540×960 gerada para revisão (15.18).
+- Vídeo final masterizado (−13,8 LUFS / −1,45 dBTP), legendas .srt e registro de continuidade.
 - Tela final: logo recortado em círculo com fundo transparente (`logo_pobre_raiz_v1_circulo.png`), sem o quadrado; pedido do criador. Prévia v03.
 - Zé Raiz: tronco remodelado (cápsula macia, ombros redondos, barra arredondada) e mangas curtas em tubo, a pedido do criador ("camisa muito quadrada"); base: primeiro vídeo. Prévia v02.
 
