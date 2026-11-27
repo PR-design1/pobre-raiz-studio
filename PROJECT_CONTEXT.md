@@ -38,7 +38,7 @@
 | Plano técnico | `docs/PLANO_TECNICO.md`: recomendações aprovadas; **Fase 01 aguarda autorização expressa** |
 | Código | **Nenhum.** Programação bloqueada até a autorização expressa do criador (15.41) |
 | Recursos implementados | Nenhum |
-| EP001 | Roteiro v3 (`episodes/EP001/script.md`): Zé + Jureco, ~47 s, conforme o 15.38. **Aguardando aprovação do roteiro e a narração** |
+| EP001 | Roteiro v3 (`episodes/EP001/script.md`): Zé + Jureco, ~50 s, conforme o 15.38. **Aguardando aprovação do roteiro e a narração** |
 | Logo | 4 propostas em `assets/logos/propostas/`; aguardando escolha |
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 

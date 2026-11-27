@@ -7693,7 +7693,7 @@ O roteiro atual está em `episodios/EP001_pagamento_minimo/ROTEIRO_EP001.md`. Qu
 | D7 | Licença do Remotion | **Permite** (confirmado pelo criador) | Remotion aprovado para uso. |
 | D8 | ElevenLabs com uso comercial | **Permite** (confirmado pelo criador) | Narração da voz clonada liberada para monetização. |
 | D9 | Fontes Fredoka / Baloo 2 / Nunito | **OK** | Licença SIL OFL 1.1 confirmada nos pacotes baixados (@fontsource 5.3.0). Uso: **Fredoka** em títulos, legendas e chamadas; **Nunito ExtraBold/Black** em valores, porcentagens e gráficos; Baloo 2 como reserva. |
-| C1 | Escopo do piloto | **Seguir o 15.38** | EP001 v3: Zé + Jureco, `casa_raiz_sala` + `ambiente_digital`, ~47 s. Sr. Juros no EP002. |
+| C1 | Escopo do piloto | **Seguir o 15.38** | EP001 v3: Zé + Jureco, `casa_raiz_sala` + `ambiente_digital`, ~50 s. Sr. Juros no EP002. |
 | C2 | Pasta de áudio | **Aprovada** | `assets/audio/` com as subpastas do 12.23. |
 | C3 | Narração do episódio | **Aprovada** | Só na pasta do episódio: `episodes/EPxxx/EPxxx_narracao_final.wav`. |
 | C4 | Balão de pensamento | **Aprovada** | Permitido só com imagens, sem texto e sem formato de balão de fala. |

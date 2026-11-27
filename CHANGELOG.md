@@ -7,7 +7,7 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 |---|---|
 | Capítulos alterados | Nenhum (texto oficial intacto). Só os ANEXOS (registro de decisões). |
 | Descrição | Criador aprovou as recomendações do plano técnico: C1 (EP001 segue o 15.38, substituindo a D4/Opção A), C2–C7, fontes (P7) e balão de pensamento (P8). Propostas de logotipo geradas (P6, pendente de escolha). |
-| Impactos | Fase 04-A cancelada; Sr. Juros na Fase 07 (EP002). Roteiro do EP001 reescrito (v3, ~47 s). |
+| Impactos | Fase 04-A cancelada; Sr. Juros na Fase 07 (EP002). Roteiro do EP001 reescrito (v3, ~50 s). |
 | Aprovação | Criador: "faça conforme sugestão" |
 
 ## v1.0.0 — 27/11/2026

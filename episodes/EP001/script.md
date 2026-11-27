@@ -13,7 +13,7 @@
 | Título | A dívida que crescia mesmo quando Zé pagava a fatura |
 | Categoria | Histórias de endividamento (11.8) · série "Jureco, o Monstro das Dívidas" (15.28) |
 | Formato | Vídeo curto vertical 9:16 · 1080 × 1920 · 30 fps |
-| Duração estimada | ~47 s (cerca de 128 palavras a 155–165 palavras por minuto; a duração real será a do áudio) |
+| Duração estimada | ~50 s (cerca de 135 palavras a 155–165 palavras por minuto; a duração real será a do áudio) |
 | Objetivo educativo | Mostrar, com uma simulação validada, que pagar só o mínimo leva o restante para o rotativo, cujos juros altos fazem a dívida crescer mesmo com pagamento, e que a saída é parar de aumentá-la, negociar e pagar o saldo de fato (15.38) |
 | Personagens | **Zé Raiz** e **Jureco** |
 | Cenários | `casa_raiz_sala`, `ambiente_digital` (fatura do cartão, compra aprovada, parcelamento) |
@@ -146,4 +146,4 @@ Pobre Raiz. Finanças sem frescura!
 ---
 
 ## CONTROLE DE QUALIDADE (11.22) — resumo
-O gancho é verdadeiro ("pagou uma parte") ✔ · um único conceito ✔ · Zé erra e aprende, sem ser humilhado ✔ · o Jureco segue as regras de tamanho ✔ · solução prática ✔ · cálculos validados ✔ · uma ação visual por frase ✔ · nenhum personagem fala ✔ · ~47 s ✔ · 2 personagens ✔ · só os cenários previstos para a primeira fase de construção ✔.
+O gancho é verdadeiro ("pagou uma parte") ✔ · um único conceito ✔ · Zé erra e aprende, sem ser humilhado ✔ · o Jureco segue as regras de tamanho ✔ · solução prática ✔ · cálculos validados ✔ · uma ação visual por frase ✔ · nenhum personagem fala ✔ · ~50 s ✔ · 2 personagens ✔ · só os cenários previstos para a primeira fase de construção ✔.
