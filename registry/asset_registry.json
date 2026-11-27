@@ -277,6 +277,125 @@
       "estado": "testing",
       "criado_em": "2026-11-27",
       "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "bg_casa_raiz_sala",
+      "nome": "Sala de Zé Raiz (casa_raiz_sala)",
+      "categoria": "cenários",
+      "arquivo": "src/backgrounds/casa_raiz_sala/CasaRaizSala.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27",
+      "descricao": "Mundo 3400×1920 em camadas (fundo/estrutura/mobiliário/objetos/luz); variações dia, tarde, noite e chuva; porta, janela com cortinas, relógio animado, fotos da família, tapete, rack com gaveta animável, TV com tela independente, calendário com virada de página, sofá, planta, mesa de centro",
+      "dependencias": [
+        "prop_Tv",
+        "prop_Calendar"
+      ]
+    },
+    {
+      "id": "bg_estudio_financeiro",
+      "nome": "Estúdio financeiro",
+      "categoria": "cenários",
+      "arquivo": "src/backgrounds/estudio_financeiro/EstudioFinanceiro.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27",
+      "descricao": "Fundo claro com grade suave, piso de palco, moedas flutuantes; humor neutro/alerta/progresso"
+    },
+    {
+      "id": "bg_ambiente_digital",
+      "nome": "App bancário fictício (ambiente_digital)",
+      "categoria": "cenários",
+      "arquivo": "src/backgrounds/ambiente_digital/BankApp.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27",
+      "descricao": "Telas: fatura (destaque/pressão no mínimo), pagamento realizado (revelação parcial), compra aprovada, parcelamento; notificação; celular em close. Todos os valores são parâmetros; sem marca real"
+    },
+    {
+      "id": "camera_SceneView",
+      "nome": "Câmera básica com parallax",
+      "categoria": "câmera",
+      "arquivo": "src/camera/Camera.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27",
+      "descricao": "Ponto central, zoom, rotação e parallax por camada; enquadramentos padrão 9:16 e 16:9 (ampliada na Fase 05)"
+    },
+    {
+      "id": "util_money",
+      "nome": "Formatação monetária pt-BR em centavos",
+      "categoria": "utilitários",
+      "arquivo": "src/utils/money.ts",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "prop_CreditCard",
+      "nome": "Cartão de crédito fictício (vira frente/verso)",
+      "categoria": "objetos",
+      "arquivo": "src/props/CreditCard.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "prop_Money",
+      "nome": "Nota estilizada e moeda giratória",
+      "categoria": "objetos",
+      "arquivo": "src/props/Money.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27",
+      "descricao": "Desenho genérico, propositalmente diferente das cédulas reais"
+    },
+    {
+      "id": "prop_Bill",
+      "nome": "Fatura/boleto com valor por parâmetro",
+      "categoria": "objetos",
+      "arquivo": "src/props/Bill.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "prop_Calendar",
+      "nome": "Calendário de parede com virada de página",
+      "categoria": "objetos",
+      "arquivo": "src/props/Calendar.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "prop_Tv",
+      "nome": "TV com tela independente",
+      "categoria": "objetos",
+      "arquivo": "src/props/Tv.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "comp_SetsTest",
+      "nome": "Teste da Fase 03 (vertical 20 s + horizontal 5 s)",
+      "categoria": "testes",
+      "arquivo": "src/compositions/tests/SetsTest.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
     }
   ]
 }

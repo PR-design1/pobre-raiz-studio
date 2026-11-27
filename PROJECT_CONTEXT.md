@@ -36,14 +36,14 @@
 |---|---|
 | Bíblia | **v1.0.0** consolidada |
 | Plano técnico | `docs/PLANO_TECNICO.md`: recomendações aprovadas; **Fase 01 aguarda autorização expressa** |
-| Código | Fase 01 ✅ aprovada · **Fase 02 (Zé Raiz) implementada, aguardando aprovação de fidelidade** |
+| Código | Fases 01 e 02 ✅ aprovadas · **Fase 03 (cenários iniciais) implementada, aguardando aprovação** |
 | Recursos implementados | Configuração central (paleta, fontes, vídeo, áudio, áreas seguras), composições de teste. Ver `registry/asset_registry.json` |
 | EP001 | Roteiro v3 **aprovado**; narração v01 recebida (48,93 s, 1468 quadros), com marcações de tempo por palavra em `EP001_words.json` |
 | Logo | **Oficial:** `assets/logos/oficial/logo_pobre_raiz_v1.png` (enviado pelo criador) |
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-Criador: testar a Fase 01 no Windows (`docs/SETUP_WINDOWS.md`) e enviar os tempos (dados do notebook já recebidos); GitHub (P2, **lembrar**); confirmar a configuração do ElevenLabs. Próxima: aprovação da Fase 02 → **Fase 03 — Cenários iniciais** (sala, ambiente digital, estúdio financeiro, objetos).
+Criador: testar a Fase 01 no Windows (`docs/SETUP_WINDOWS.md`) e enviar os tempos (dados do notebook já recebidos); GitHub (P2, **lembrar**); confirmar a configuração do ElevenLabs. Próxima: aprovação da Fase 03 → **Fase 04 — Jureco**.
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).

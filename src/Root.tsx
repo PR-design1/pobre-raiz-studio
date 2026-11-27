@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import './config/fonts';
 import {FORMATS, FPS, secondsToFrames} from './config/video';
 import {StructureTest} from './compositions/tests/StructureTest';
+import {SetsTest, SetsTestHorizontal, SETS_TEST_DURATION} from './compositions/tests/SetsTest';
 import {ZeRaizCharacterTest, ZeRaizExpressionSheet, ZeRaizPoseSheet, ZE_TEST_DURATION} from './compositions/tests/ZeRaizCharacterTest';
 
 export const RemotionRoot: React.FC = () => {
@@ -14,6 +15,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ZeRaizCharacterTest" component={ZeRaizCharacterTest} durationInFrames={ZE_TEST_DURATION} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="ZeRaizExpressionSheet" component={ZeRaizExpressionSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="ZeRaizPoseSheet" component={ZeRaizPoseSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="SetsTest" component={SetsTest} durationInFrames={SETS_TEST_DURATION} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="SetsTestHorizontal" component={SetsTestHorizontal} durationInFrames={150} fps={FPS} width={FORMATS.horizontal.width} height={FORMATS.horizontal.height} />
     </>
   );
 };

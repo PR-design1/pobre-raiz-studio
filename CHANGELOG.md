@@ -1,7 +1,12 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
-### studio-0.2.0 — 27/11/2026 · Fase 02 — Zé Raiz (em aprovação)
+### studio-0.3.0 — 27/11/2026 · Fase 03 — Cenários iniciais (em aprovação)
+- Sala de Zé Raiz em camadas com 4 variações; TV, gaveta, calendário e relógio interativos.
+- App bancário fictício (5 telas + notificação), estúdio financeiro, câmera com parallax.
+- Objetos: cartão, nota, moeda, fatura, calendário, TV; utilitário monetário em centavos.
+
+### studio-0.2.0 — 27/11/2026 · Fase 02 — Zé Raiz (✅ aprovada pelo criador)
 - Componente modular `ZeRaiz` com rig articulado, 15 expressões, 15 poses, idle/caminhada/pulo, óculos removíveis, âncoras.
 - Objetos `Phone` e `Wallet`; ciclos de animação reutilizáveis; utilidades geométricas.
 - Composições de teste e folhas de expressões/poses.

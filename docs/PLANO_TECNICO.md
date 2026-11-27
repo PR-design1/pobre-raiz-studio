@@ -53,8 +53,8 @@ Cada fase termina com uma **composição de teste** (13.31) e um **portão de ap
 | Fase | Entregas | Composição de teste | Portão de aprovação |
 |---|---|---|---|
 | **01 — Estrutura** ✅ aprovada | Projeto Remotion + TypeScript; `config/brand.ts` (paleta oficial, contornos, fontes); `config/video.ts` (1080×1920 e 1920×1080, 30 fps); guia de áreas seguras (só na edição); importação de áudio; script de render preview e final | `StructureTest`: fundo da paleta, texto nas 3 fontes, guia de área segura, áudio de teste, 5 s | Abre e renderiza **no notebook Windows** |
-| **02 — Zé Raiz** ⏳ aguardando aprovação | Componente modular `ZeRaiz` (partes do 3.15), articulações (13.6), boné e óculos removíveis, expressões (neutral, happy, laughing, sad/cry, angry, scared, surprised, worried, confused, confident, relieved, determined, disappointed), poses básicas, idle (respiração, piscar), caminhada, âncoras de mão com celular e carteira | `ZeRaizCharacterTest` | Fiel à folha oficial lado a lado; sem membros desconectados |
-| **03 — Cenários iniciais** | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
+| **02 — Zé Raiz** ✅ aprovada | Componente modular `ZeRaiz` (partes do 3.15), articulações (13.6), boné e óculos removíveis, expressões (neutral, happy, laughing, sad/cry, angry, scared, surprised, worried, confused, confident, relieved, determined, disappointed), poses básicas, idle (respiração, piscar), caminhada, âncoras de mão com celular e carteira | `ZeRaizCharacterTest` | Fiel à folha oficial lado a lado; sem membros desconectados |
+| **03 — Cenários iniciais** ⏳ aguardando aprovação | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
 | **04 — Jureco** | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
 | ~~04-A — Sr. Juros + banco~~ | Cancelada pela decisão C1; o Sr. Juros entra na Fase 07 (EP002) | — | — |
 | **05 — Recursos narrativos** | Câmera (13.17), transições (cut, whoosh/slide, calendar_transition), `AnimatedCounter`, `DebtMeter`, `ProgressBar`, `BarChart`, legendas palavra por palavra a partir de marcações de tempo, efeitos visuais (suor, brilho, moedas, %), biblioteca de efeitos sonoros sintetizados (inclui os `sfx_jureco_*`), assinatura sonora, tela final com logo e slogan | `NarrativeKitTest` | Números no formato brasileiro e corretos; legenda sincronizada |
@@ -224,7 +224,7 @@ pobre-raiz-studio/
 | Âncoras (13.15): mãos, cabeça, ombro, pés (`getZeRaizAnchors`) + objetos desenhados sob os dedos (`held`) | ✅ |
 | Objetos `Phone` e `Wallet` | ✅ |
 | Composições de teste `ZeRaizCharacterTest` (50,5 s), `ZeRaizExpressionSheet`, `ZeRaizPoseSheet` | ✅ renderizadas |
-| **Portão: fidelidade à folha oficial (aprovação do criador)** | ⏳ |
+| **Portão: fidelidade à folha oficial (aprovação do criador)** | ✅ **Aprovado (27/11/2026)** |
 
 **Limitações conhecidas (não implementadas nesta fase):**
 - Só a **vista frontal**. As vistas de perfil e de costas da folha oficial ficam para quando um episódio precisar.
@@ -232,3 +232,21 @@ pobre-raiz-studio/
 - A pose `arms_crossed` é uma aproximação (punhos na frente do peito).
 - Sem deformação elástica ("squash & stretch") no corpo do Zé; o recurso fica reservado para o Jureco (Fase 04).
 - Tempo de render do teste completo na nuvem: 73 s para 50,5 s de vídeo.
+
+### Fase 03 — Cenários iniciais (iniciada em 27/11/2026, após a aprovação da Fase 02)
+| Entrega | Situação |
+|---|---|
+| `casa_raiz_sala`: mundo 3400×1920 em camadas (10.20), variações dia/tarde/noite/chuva (10.22), elementos da 10.2 (sofá, TV, rack, mesa de centro, tapete, janela com cortinas, planta, relógio, porta, fotos da família) | ✅ |
+| Interativos independentes (13.16): tela da TV, gaveta do rack, calendário (virada de página), relógio (hora por parâmetro) | ✅ |
+| `ambiente_digital`: fatura do cartão, pagamento realizado, compra aprovada, parcelamento, notificação, celular em close; valores por parâmetro, sem marcas reais | ✅ |
+| `estudio_financeiro`: fundo claro, piso, moedas flutuantes, humores neutro/alerta/progresso | ✅ |
+| Objetos: cartão, nota, moeda, fatura/boleto, calendário, TV (+ celular e carteira da Fase 02) | ✅ |
+| Câmera básica com parallax por camada e enquadramentos 9:16 / 16:9 (10.21 / 10.23) | ✅ |
+| Valores em centavos e formatação `R$ 1.250,00` (13.20 / 14.20) | ✅ |
+| Testes `SetsTest` (vertical, 20 s) e `SetsTestHorizontal` (5 s) | ✅ renderizados |
+| **Portão: aprovação do criador** | ⏳ |
+
+**Decisões de implementação, para validar com o criador:**
+- Cores da sala: parede azul-claro clareado com creme, chão marrom clareado (variações da paleta, como permite o 2.2), sofá verde, tapete amarelo com borda laranja, cortinas amarelas.
+- Escala do personagem na sala: 1,05 (proporcional à porta). Os closes no vertical usam o zoom da câmera, sem aumentar o personagem (10.25: não alterar proporções para caber no cenário).
+- A nota de dinheiro é estilizada (verde com "R$"), propositalmente diferente das cédulas reais.
