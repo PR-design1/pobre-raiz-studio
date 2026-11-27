@@ -220,6 +220,24 @@
       "alterado_em": "2026-11-27"
     },
     {
+      "id": "logo_oficial_v1_circulo",
+      "nome": "Logotipo oficial — recorte circular (fundo transparente)",
+      "categoria": "elementos da marca",
+      "arquivo": "assets/logos/oficial/logo_pobre_raiz_v1_circulo.png",
+      "versao": "1",
+      "estado": "approved",
+      "origem": "derivado do logo do criador (recorte circular, sem alterar o desenho)",
+      "licenca": "propriedade do canal",
+      "formatos": [
+        "1254x1254 raster (PNG/WebP)"
+      ],
+      "uso": "foto de perfil, tela final dos episódios, materiais da marca (2.11)",
+      "observacao": "Imagem raster. Para animar o logo na tela final, pode ser criada uma versão vetorial fiel, mediante aprovação.",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27",
+      "observacoes": "Sem os cantos quadrados; usado na tela final. Pedido do criador."
+    },
+    {
       "id": "char_ZeRaiz",
       "nome": "Zé Raiz — componente modular",
       "categoria": "personagens",
