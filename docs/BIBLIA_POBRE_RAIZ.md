@@ -6649,7 +6649,7 @@ A frase "Depois vieram um tênis de 100 reais por mês, uma televisão de 200 **
 | Juninho × Jureco | Conflito simbólico associado ao consumo | — (não desenhado) |
 | Seu Real × Jureco | Oposição simbólica | — (não desenhado) |
 
-O diagrama mostra as **8 relações centrais** (todas giram em torno de Zé ou de Sr. Juros); o texto define as **15** combinações possíveis. Leitura adotada: o diagrama é uma visão simplificada; **o texto do capítulo é a referência completa** (nenhuma divergência de sentido entre os dois — só omissões no desenho).
+O diagrama mostra as **8 relações centrais** (todas giram em torno de Zé ou de Sr. Juros); o texto define as **15** combinações possíveis. ✅ Decisão do criador (D3): o diagrama é uma visão simplificada; **o texto do capítulo é a referência completa** (nenhuma divergência de sentido entre os dois — só omissões no desenho).
 
 ---
 
@@ -6677,7 +6677,7 @@ O diagrama mostra as **8 relações centrais** (todas giram em torno de Zé ou d
 - Sem trilha, efeitos ou assinatura; o piloto tinha só a voz.
 
 ### Ajuste à regra de "não processar a narração"
-A skill de produção de vídeo instalada proíbe normalizar ou processar a voz sem pedido explícito. O 12.20 **pede** loudness final de −14 LUFS. Leitura adotada: o conteúdo, o tempo e as pausas da voz nunca são alterados; ganho e normalização ficam permitidos **na mixagem final**, como manda o 12.20, e o arquivo original da narração é sempre preservado.
+A skill de produção de vídeo instalada proíbe normalizar ou processar a voz sem pedido explícito. O 12.20 **pede** loudness final de −14 LUFS. ✅ Decisão do criador (D2): o conteúdo, o tempo e as pausas da voz nunca são alterados; ganho e normalização ficam permitidos **na mixagem final**, como manda o 12.20, e o arquivo original da narração é sempre preservado.
 
 ### Fontes de som disponíveis neste ambiente
 - Não há biblioteca de músicas ou efeitos licenciados aqui.
@@ -6746,7 +6746,7 @@ O roteiro atual está em `episodios/EP001_pagamento_minimo/ROTEIRO_EP001.md`. Qu
 | 2 | Óculos de Zé | 3.2 "acessório característico, usado principalmente em confiança/comemoração… removível" · 14.5 lista como característica de identificação | Compatíveis: são marca dele, mas não ficam no rosto o tempo todo. |
 | 3 | Nome do azul da paleta | 2.2 "Azul: #69C5E8" · 14.13 "Azul-claro: #69C5E8" | Mesmo hex; só o nome muda. |
 | 4 | Cores dos personagens × paleta | 2.2/14.13 (paleta geral) × hex extraídos das imagens oficiais | ✅ **Resolvido pelo criador (D1): paleta oficial.** Ver mapeamento em "Decisões do criador". |
-| 5 | Arquivo de dados financeiros | 13.30 `financial_validation.json` · 14.20 `financial_data.json` | **Proposta pendente:** os dois arquivos existem. `financial_data.json` é a fonte única dos valores, usada pelos componentes; `financial_validation.json` guarda as contas de conferência e as fontes externas. |
+| 5 | Arquivo de dados financeiros | 13.30 `financial_validation.json` · 14.20 `financial_data.json` | ✅ **Resolvido pelo criador (D5):** os dois, com funções separadas. |
 | 6 | Nome do arquivo da Bíblia | 14.26 `BIBLIA_OFICIAL_POBRE_RAIZ.md` · arquivo atual `BIBLIA_POBRE_RAIZ.md` | Renomear quando a última etapa for concluída e a v1.0.0 for fechada. |
 | 7 | Ordem de construção × EP001 | 13.32 (Sr. Juros só na Fase 07) × roteiro do EP001 (usa Sr. Juros) | ✅ **Resolvido pelo criador (D4): Opção A**, com o Sr. Juros antecipado. |
 
@@ -6776,10 +6776,10 @@ O roteiro atual está em `episodios/EP001_pagamento_minimo/ROTEIRO_EP001.md`. Qu
 | # | Decisão | Resposta do criador (27/11/2026) | Aplicação |
 |---|---|---|---|
 | D1 | Cores dos personagens | **Paleta oficial** | Ver "Mapeamento de cores dos personagens para a paleta oficial" abaixo. |
-| D2 | Normalização de volume (voz preservada; ganho só na mixagem final a −14 LUFS) | ⏳ sem resposta | Proposta segue pendente. |
-| D3 | Diagrama × texto do Cap. 09 (texto = referência completa) | ⏳ sem resposta | Proposta segue pendente. |
+| D2 | Normalização de volume | **Aprovada** | Conteúdo, tempo e pausas da voz nunca são alterados; ganho e normalização apenas na mixagem final (≈ −14 LUFS, ≤ −1 dBTP); arquivo original sempre preservado. |
+| D3 | Diagrama × texto do Cap. 09 | **Aprovada** | O texto do Cap. 09 é a referência completa (15 relações); o diagrama é a visão resumida (8 relações centrais). |
 | D4 | EP001: Sr. Juros e banco | **Opção A — antecipar** | Sr. Juros e a área de atendimento de `banco_sr_juros` serão construídos antes da Fase 06 (piloto), além dos recursos das Fases 01–05. Ver "Ordem de implementação ajustada". |
-| D5 | `financial_data.json` × `financial_validation.json` (os dois, com funções separadas) | ⏳ sem resposta | Proposta segue pendente. |
+| D5 | Arquivos financeiros do episódio | **Aprovada** | `financial_data.json` = fonte única dos valores, consumida pelos componentes (14.20); `financial_validation.json` = contas de conferência e fontes externas com data (13.30 / 11.16). |
 | D6 | Repositório Git remoto | **Criar** | Repositório local `pobre-raiz-studio` preparado. Falta criar o repositório no GitHub e dar acesso a esta sessão. |
 | D7 | Licença do Remotion | **Permite** (confirmado pelo criador) | Remotion aprovado para uso. |
 | D8 | ElevenLabs com uso comercial | **Permite** (confirmado pelo criador) | Narração da voz clonada liberada para monetização. |
