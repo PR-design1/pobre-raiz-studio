@@ -38,7 +38,7 @@ Pontos que **não** são contradição (verificados): sapatos do Zé (3.2 × 14.
 |---|---|---|---|
 | P1 ✅ | Decisão da C1: EP001 segue o 15.38 | — | — |
 | P2 | Repositório GitHub privado `pobre-raiz-studio` + nome de usuário + acesso do app do Claude | Criador | Persistência (14.27). **Bloqueia o início da Fase 01** |
-| P3 | Dados do notebook: versão do Windows, processador, RAM, placa de vídeo, espaço livre em disco; se Node.js e Git já estão instalados | Criador | Fase 01 (validação no notebook) |
+| P3 ✅ | Dados do notebook (recebidos em 27/11/2026, ver seção 6): versão do Windows, processador, RAM, placa de vídeo, espaço livre em disco; se Node.js e Git já estão instalados | Criador | Fase 01 (validação no notebook) |
 | P4 | Aprovação do roteiro do EP001 (versão final após a P1) e depois a narração gravada | Criador | Fase 06 |
 | P5 | Registro da configuração do ElevenLabs (12.11): ID da voz, modelo, parâmetros, formato | Criador, após gravar | Fase 06 |
 | P6 | Logotipo oficial: 4 propostas geradas em `assets/logos/propostas/` (emblema, horizontal, moeda, avatar). O criador escolhe uma ou envia o próprio arquivo | Criador | Encerramento do EP001 |
@@ -103,6 +103,21 @@ Cada fase termina com uma **composição de teste** (13.31) e um **portão de ap
 | Outros | Permitir scripts no PowerShell para o `npx` funcionar (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`) | Desativar a suspensão do notebook durante renders longos |
 
 ---
+
+### Notebook do criador (P3, recebido em 27/11/2026)
+| Item | Valor | Avaliação |
+|---|---|---|
+| Modelo | Dell Inspiron 15 3530 | — |
+| Sistema | Windows 64-bit, x64 (interface do Windows 11) | ✅ |
+| Processador | Intel Core i5-1334U (13ª geração; 10 núcleos: 2 de desempenho + 8 de eficiência; 12 threads; perfil de 15 W) | ✅ acima do mínimo |
+| Memória | 16 GB (15,7 GB utilizáveis) | ✅ recomendado |
+| Placa de vídeo | Intel Iris Xe (integrada) | ✅ não é necessária: o render roda na CPU |
+| Disco | 477 GB, ~216 GB livres | ✅ |
+
+**Observações:**
+- Processador de notebook de baixo consumo: em renders longos ele pode reduzir a velocidade por aquecimento. Se o tempo de render oscilar muito ou o notebook esquentar, usar `REMOTION_CONCURRENCY=4` (ou 2).
+- Deixar o notebook **na tomada** e no modo de energia "Melhor desempenho" durante os renders.
+- Os tempos reais serão medidos no teste da Fase 01 (`docs/SETUP_WINDOWS.md`).
 
 ## 7. Critérios de validação do episódio piloto (15.41, item 11)
 O piloto só é aprovado se **todos os itens críticos** passarem. As metas numéricas são propostas para aprovação.

@@ -27,7 +27,7 @@
 
 ## Arquitetura técnica (Cap. 13)
 - React + Remotion + TypeScript + SVG + JSON; FFmpeg embutido no Remotion.
-- Alvo: notebook Windows. O desenvolvimento do Claude é feito na nuvem (Linux).
+- Alvo: notebook Windows (Dell Inspiron 15 3530 · i5-1334U · 16 GB · Iris Xe · ~216 GB livres). O desenvolvimento do Claude é feito na nuvem (Linux).
 - 30 fps; 1080×1920 (Shorts) e 1920×1080; MP4 H.264 + AAC 48 kHz estéreo; mix ≈ −14 LUFS.
 - A animação é sempre uma função do número do quadro. Valores financeiros entram como dados (`financial_data.json`, em centavos).
 
@@ -43,7 +43,7 @@
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-Criador: testar a Fase 01 no Windows (`docs/SETUP_WINDOWS.md`) e enviar os tempos e os dados do notebook (P3); GitHub (P2, **lembrar**); escolher o logo (P6); confirmar a configuração do ElevenLabs. Depois da aprovação do portão: **Fase 02 — Zé Raiz**.
+Criador: testar a Fase 01 no Windows (`docs/SETUP_WINDOWS.md`) e enviar os tempos (dados do notebook já recebidos); GitHub (P2, **lembrar**); escolher o logo (P6); confirmar a configuração do ElevenLabs. Depois da aprovação do portão: **Fase 02 — Zé Raiz**.
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).
