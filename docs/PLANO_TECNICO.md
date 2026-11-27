@@ -55,9 +55,9 @@ Cada fase termina com uma **composição de teste** (13.31) e um **portão de ap
 | **01 — Estrutura** ✅ aprovada | Projeto Remotion + TypeScript; `config/brand.ts` (paleta oficial, contornos, fontes); `config/video.ts` (1080×1920 e 1920×1080, 30 fps); guia de áreas seguras (só na edição); importação de áudio; script de render preview e final | `StructureTest`: fundo da paleta, texto nas 3 fontes, guia de área segura, áudio de teste, 5 s | Abre e renderiza **no notebook Windows** |
 | **02 — Zé Raiz** ✅ aprovada | Componente modular `ZeRaiz` (partes do 3.15), articulações (13.6), boné e óculos removíveis, expressões (neutral, happy, laughing, sad/cry, angry, scared, surprised, worried, confused, confident, relieved, determined, disappointed), poses básicas, idle (respiração, piscar), caminhada, âncoras de mão com celular e carteira | `ZeRaizCharacterTest` | Fiel à folha oficial lado a lado; sem membros desconectados |
 | **03 — Cenários iniciais** ✅ aprovada | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
-| **04 — Jureco** ⏳ aguardando aprovação | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
+| **04 — Jureco** ✅ aprovada | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
 | ~~04-A — Sr. Juros + banco~~ | Cancelada pela decisão C1; o Sr. Juros entra na Fase 07 (EP002) | — | — |
-| **05 — Recursos narrativos** | Câmera (13.17), transições (cut, whoosh/slide, calendar_transition), `AnimatedCounter`, `DebtMeter`, `ProgressBar`, `BarChart`, legendas palavra por palavra a partir de marcações de tempo, efeitos visuais (suor, brilho, moedas, %), biblioteca de efeitos sonoros sintetizados (inclui os `sfx_jureco_*`), assinatura sonora, tela final com logo e slogan | `NarrativeKitTest` | Números no formato brasileiro e corretos; legenda sincronizada |
+| **05 — Recursos narrativos** ⏳ aguardando aprovação | Câmera (13.17), transições (cut, whoosh/slide, calendar_transition), `AnimatedCounter`, `DebtMeter`, `ProgressBar`, `BarChart`, legendas palavra por palavra a partir de marcações de tempo, efeitos visuais (suor, brilho, moedas, %), biblioteca de efeitos sonoros sintetizados (inclui os `sfx_jureco_*`), assinatura sonora, tela final com logo e slogan | `NarrativeKitTest` | Números no formato brasileiro e corretos; legenda sincronizada |
 | **06 — Piloto EP001** | `episode.json`, `financial_data.json`, `financial_validation.json`, `narration.txt`, `subtitles.srt`, `publication.md`; preview → revisão tripla (15.19) → final | EP001 completo | Critérios da seção 7 |
 | 07 — Expansão | Dona Raiz, Sr. Juros, Juninho, Seu Real, novos cenários e objetos, sempre puxados por um episódio (15.39) | — | — |
 
@@ -263,9 +263,29 @@ pobre-raiz-studio/
 | Animações (8.18): spawn, idle (respiração, piscar, cauda), eat, grow, shrink, walk, run, jump, happy, scared, sleep (Zzz), defeat, disappear (nuvem) | ✅ |
 | Âncoras: boca (alimentação simbólica), cabeça, pés (`getJurecoAnchors`) | ✅ |
 | Teste `JurecoCharacterTest` (39,7 s) e folha `JurecoSheet` | ✅ renderizados |
-| **Portão: aprovação do criador** | ⏳ |
+| **Portão: aprovação do criador** | ✅ **Aprovado (27/11/2026)** |
 
 **Notas:**
 - O desaparecimento usa só a nuvem, **sem texto "puf"**, para não haver palavras ligadas ao personagem (8.12 / 12.16).
 - Língua num vermelho claro (variação) para contrastar com o corpo vermelho; a palavra final fica com o criador.
 - Vista só frontal, como no Zé; o perfil fica para quando um episódio precisar.
+
+### Fase 05 — Recursos narrativos (iniciada em 27/11/2026, após a aprovação da Fase 04)
+| Entrega | Situação |
+|---|---|
+| Câmera por quadros-chave (zoom/pan/close/wide) com easing + tremor controlado (13.17) | ✅ |
+| Transições: SlideIn, ZoomIn, Flash, Wipe, FadeIn; corte seco como padrão (13.19) | ✅ |
+| Gráficos (13.20): contador monetário, medidor de saldo devedor, barra de progresso, gráfico de barras, selos com símbolo, rodapé de fonte/premissa | ✅ |
+| Efeitos visuais (13.21): símbolos flutuantes (%), chuva de moedas, brilhos, anel de impacto | ✅ |
+| Legendas palavra por palavra a partir das marcações de tempo (13.22/13.23): junta números ("1.700", "400%", "2 mil"), aplica grafia oficial ("Jureco", "Pobre Raiz", "frescura!") e destaca valores e palavras-chave em amarelo | ✅ |
+| Biblioteca sonora original: 11 efeitos gerais, 9 do Jureco (12.16) e assinatura da marca (12.17), em WAV 48 kHz estéreo | ✅ |
+| `SoundCue` (efeito no quadro exato, volume em dB) | ✅ |
+| Tela final: logo oficial + "Finanças sem frescura!" + assinatura sonora (~2 s) | ✅ |
+| `npm run sync:episodes` (narração de `episodes/` → pasta pública) e `npm run master` (mix final a −14 LUFS / ≤ −1 dBTP, imagem sem reencode, decisão D2) | ✅ |
+| Teste `NarrativeKitTest` com os primeiros 15 s da narração real do EP001: mix medido em **−13,5 LUFS / −1,0 dBTP**, H.264 yuv420p, AAC 48 kHz estéreo | ✅ |
+| **Portão: aprovação do criador** | ⏳ |
+
+**Problemas encontrados e corrigidos:**
+- O contador mostrava "R$ 1.700,00" antes da hora (violaria o 15.17). Agora nenhum contador aparece antes do quadro de início.
+- Textos presos ao cenário eram cortados pelo zoom; foram movidos para a camada de tela (camada 08).
+- O FFmpeg embutido no Remotion não tem o codificador de vídeo nulo; a medição de loudness passou a usar só o áudio (`-vn`).

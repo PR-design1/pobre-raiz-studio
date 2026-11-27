@@ -1,7 +1,13 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
-### studio-0.4.0 — 27/11/2026 · Fase 04 — Jureco (em aprovação)
+### studio-0.5.0 — 27/11/2026 · Fase 05 — Recursos narrativos (em aprovação)
+- Câmera por quadros-chave e tremor; transições; gráficos financeiros; efeitos visuais.
+- Legendas palavra por palavra sincronizadas às marcações de tempo da narração.
+- Biblioteca sonora original (20 efeitos + assinatura da marca); disparo por quadro.
+- Tela final com logo e slogan; scripts de sincronização da narração e de masterização (−14 LUFS).
+
+### studio-0.4.0 — 27/11/2026 · Fase 04 — Jureco (✅ aprovada pelo criador)
 - Componente modular `Jureco` com 5 estados proporcionais ao Zé, crescimento elástico a partir da base e contorno constante.
 - 12 expressões e as 13 animações especiais do 8.18; âncora de boca para alimentação simbólica.
 

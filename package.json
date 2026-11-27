@@ -4,12 +4,16 @@
   "private": true,
   "description": "Biblioteca central de produção de animações do Universo Pobre Raiz",
   "scripts": {
-    "studio": "remotion studio",
+    "studio": "node scripts/sync-episodes.mjs && remotion studio",
     "typecheck": "tsc --noEmit",
     "render:test": "remotion render StructureTest renders/tests/StructureTest_final.mp4",
     "render:test:preview": "remotion render StructureTest renders/tests/StructureTest_preview.mp4 --scale=0.5",
     "render:test:horizontal": "remotion render StructureTestHorizontal renders/tests/StructureTestHorizontal_final.mp4",
-    "render:test:guides": "remotion still StructureTestSafeArea renders/tests/StructureTestSafeArea.png --frame=75"
+    "render:test:guides": "remotion still StructureTestSafeArea renders/tests/StructureTestSafeArea.png --frame=75",
+    "sync:episodes": "node scripts/sync-episodes.mjs",
+    "master": "node scripts/master-audio.mjs",
+    "render:kit": "remotion render NarrativeKitTest renders/tests/NarrativeKitTest_raw.mp4",
+    "synth:sfx": "python scripts/synth_sfx.py"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",
