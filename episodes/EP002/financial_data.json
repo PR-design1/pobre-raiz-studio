@@ -1,0 +1,25 @@
+{
+  "episodeId": "EP002",
+  "moeda": "BRL",
+  "unidade": "centavos",
+  "observacao": "Fonte única dos valores do episódio (14.20). Oferta FICTÍCIA. Componentes gráficos leem daqui; não digitar valores à mão.",
+  "valores": {
+    "valorEmprestimo": 300000,
+    "parcela": 39900,
+    "numParcelas": 12,
+    "totalPago": 478800,
+    "custoEmprestimo": 178800,
+    "economiaMensal": 39900,
+    "mesesEconomia": 8,
+    "totalGuardado": 319200,
+    "jurosPagosGuardando": 0
+  },
+  "taxas": {
+    "cetMensalOfertaFicticia": 8.04,
+    "cetAnualOfertaFicticia": 153.1
+  },
+  "textos": {
+    "premissaOferta": "Oferta fictícia: R$ 3.000 em 12× de R$ 399 (CET ≈ 8,0% a.m.)",
+    "premissaEconomia": "Sem rendimento: estimativa conservadora"
+  }
+}

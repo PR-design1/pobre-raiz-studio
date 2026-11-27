@@ -21,6 +21,9 @@ export const SFX = {
   jurecoBounce: 'audio/character_sounds/jureco/sfx_jureco_bounce_01.wav',
   jurecoSurprise: 'audio/character_sounds/jureco/sfx_jureco_surprise_01.wav',
   jurecoDefeat: 'audio/character_sounds/jureco/sfx_jureco_defeat_01.wav',
+  calcKeys: 'audio/sound_effects/sfx_calc_keys_01.wav',
+  srJurosTada: 'audio/character_sounds/sr_juros/sfx_srjuros_tada_01.wav',
+  srJurosSad: 'audio/character_sounds/sr_juros/sfx_srjuros_sad_01.wav',
   brandSignature: 'audio/brand/brand_signature_01.wav',
 } as const;
 

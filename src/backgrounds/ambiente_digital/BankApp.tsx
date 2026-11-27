@@ -90,6 +90,32 @@ export const InstallmentScreen: React.FC<{balance: Cents; accepted?: number}> = 
   </Base>
 );
 
+// Oferta de empréstimo pré-aprovado (EP002). declined > 0,5 mostra a oferta recusada.
+export const LoanOfferScreen: React.FC<{amount: Cents; installments: number; installment: Cents; highlightAccept?: number; pressAccept?: number; declined?: number}> = ({amount, installments, installment, highlightAccept = 0, pressAccept = 0, declined = 0}) => (
+  <Base title="Oferta especial">
+    <rect x={-170} y={-420} width={340} height={64} rx={32} fill={PALETTE.verde} stroke={PALETTE.branco} strokeWidth={4} />
+    <text y={-376} textAnchor="middle" fontFamily={T} fontWeight={700} fontSize={34} fill={PALETTE.branco}>PRÉ-APROVADO</text>
+    <text y={-290} textAnchor="middle" fontFamily={T} fontWeight={600} fontSize={34} fill="#8FA4C2">Empréstimo na hora</text>
+    <text y={-200} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={96} fill={PALETTE.branco}>{formatBRL(amount, {decimals: false})}</text>
+    <rect x={-250} y={-150} width={500} height={130} rx={26} fill={CARD} />
+    <text y={-100} textAnchor="middle" fontFamily={T} fontWeight={600} fontSize={30} fill="#8FA4C2">em apenas</text>
+    <text y={-46} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={50} fill={PALETTE.amarelo}>{installments}× de {formatBRL(installment)}</text>
+    {declined > 0.5 ? (
+      <g>
+        <circle cy={170} r={80} fill={PALETTE.verde} stroke={PALETTE.branco} strokeWidth={6} />
+        <path d="M-36,170 L-8,198 L40,142" fill="none" stroke={PALETTE.branco} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
+        <text y={310} textAnchor="middle" fontFamily={T} fontWeight={700} fontSize={42} fill={PALETTE.branco}>Oferta recusada</text>
+      </g>
+    ) : (
+      <g>
+        <Button y={130} label="QUERO AGORA" variant="primary" scale={(1 + 0.08 * highlightAccept) * (1 - 0.06 * pressAccept)} glow={highlightAccept} />
+        <Button y={310} label="Agora não" variant="ghost" />
+      </g>
+    )}
+    <text y={480} textAnchor="middle" fontFamily={T} fontWeight={600} fontSize={24} fill="#5C7090">Oferta fictícia · confira o CET</text>
+  </Base>
+);
+
 // Notificação de celular (banner), para cenas na sala
 export const Notification: React.FC<{title: string; body: string; width?: number}> = ({title, body, width = 560}) => (
   <g>

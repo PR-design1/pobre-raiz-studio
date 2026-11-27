@@ -1,0 +1,18 @@
+{
+  "episodeId": "EP002",
+  "validado_em": "2026-11-27",
+  "contas": [
+    {"item": "Total pago no empréstimo", "calculo": "12 * 39900", "resultado": 478800, "narracao": "quatro mil, setecentos e oitenta e oito reais", "ok": true},
+    {"item": "Custo do empréstimo", "calculo": "478800 - 300000", "resultado": 178800, "narracao": "quase mil e oitocentos a mais", "ok": true},
+    {"item": "CET implícito da oferta", "calculo": "resolve 3000 = 399 * (1 - (1+i)^-12) / i", "resultado": "i ≈ 8,04% a.m. ≈ 153,1% a.a.", "narrado": false, "ok": true},
+    {"item": "Meses para juntar R$ 3.000", "calculo": "7 * 39900 = 279300 (< 300000); 8 * 39900 = 319200 (>= 300000)", "resultado": 8, "narracao": "Em oito meses, já tinha os três mil", "ok": true},
+    {"item": "Juros pagos guardando", "calculo": "sem crédito", "resultado": 0, "narracao": "sem pagar um centavo de juros", "ok": true}
+  ],
+  "fontes_externas": [
+    {"dado": "Obrigação de informar o Custo Efetivo Total (CET) antes da contratação", "fonte": "Res. CMN 3.517/2007", "status": "a conferir na fonte oficial (bcb.gov.br) antes da publicação; norma não citada na narração"}
+  ],
+  "nao_utilizado": [
+    {"dado": "Taxa média do crédito pessoal não consignado (BCB, out/2026)", "motivo": "não confirmada em fonte oficial nesta sessão (BCB bloqueado; notícias divergentes: 113,8% × 99,1% a.a.); o episódio não cita taxa média"}
+  ],
+  "premissas": ["Oferta fictícia com o CET já incluído na parcela", "Economia sem rendimento (estimativa conservadora)", "Compra adiada é não essencial (videogame)"]
+}

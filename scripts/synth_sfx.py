@@ -66,3 +66,17 @@ d = .7; save(J + 'sfx_jureco_defeat_01.wav', sweep(420, 140, d, 'lin') * (1 - t(
 notes = [(0, 783.99), (.14, 1046.5), (.28, 1318.5), (.42, 1568.0)]
 sig = mix(*[(s, bell(f, .9, 4, ((1, 1), (2, .25), (4, .08)))) for s, f in notes], (.75, bell(2400, .8, 4, ((1, .7), (1.5, .35)))))
 save('brand/brand_signature_01.wav', sig, -2.0)
+
+# Sr. Juros (EP002) — fanfarra curta de entrada, "uóóó" descendente e teclas de calculadora
+S = 'character_sounds/sr_juros/'
+def brass(freq, d, vib=0.0):
+    tt = t(d); f = freq * (1 + vib * np.sin(2*np.pi*6*tt))
+    ph = 2*np.pi*np.cumsum(f)/SR
+    y = sum((1/k) * np.sin(k*ph) for k in range(1, 8))  # timbre de metal (harmônicos)
+    a = np.minimum(1, tt/0.02) * np.exp(-1.2*tt)
+    return lowpass(y * a, 3500)
+save(S + 'sfx_srjuros_tada_01.wav', mix((0, brass(523.25, .14)), (.13, brass(783.99, .5, .01))), -3.0)
+wah = [(0, 392.0, .32), (.34, 369.99, .32), (.68, 349.23, .32), (1.02, 329.63, .8)]
+save(S + 'sfx_srjuros_sad_01.wav', mix(*[(s, brass(f, d, .025 if i == 3 else .0)) for i, (s, f, d) in enumerate(wah)]), -4.0)
+d = .05; key = np.sin(2*np.pi*1500*t(d)) * np.exp(-70*t(d)) + lowpass(noise(d), 4000) * .3 * np.exp(-90*t(d))
+save('sound_effects/sfx_calc_keys_01.wav', mix(*[(i * .11, key) for i in range(5)]), -6.0)
