@@ -1,4 +1,6 @@
-renders/
 node_modules/
+renders/
 *.mp4
 .env
+.remotion/
+out/

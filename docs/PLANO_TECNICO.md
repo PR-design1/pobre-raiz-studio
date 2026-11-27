@@ -52,7 +52,7 @@ Cada fase termina com uma **composição de teste** (13.31) e um **portão de ap
 
 | Fase | Entregas | Composição de teste | Portão de aprovação |
 |---|---|---|---|
-| **01 — Estrutura** | Projeto Remotion + TypeScript; `config/brand.ts` (paleta oficial, contornos, fontes); `config/video.ts` (1080×1920 e 1920×1080, 30 fps); guia de áreas seguras (só na edição); importação de áudio; script de render preview e final | `StructureTest`: fundo da paleta, texto nas 3 fontes, guia de área segura, áudio de teste, 5 s | Abre e renderiza **no notebook Windows** |
+| **01 — Estrutura** ✅ nuvem · ⏳ Windows | Projeto Remotion + TypeScript; `config/brand.ts` (paleta oficial, contornos, fontes); `config/video.ts` (1080×1920 e 1920×1080, 30 fps); guia de áreas seguras (só na edição); importação de áudio; script de render preview e final | `StructureTest`: fundo da paleta, texto nas 3 fontes, guia de área segura, áudio de teste, 5 s | Abre e renderiza **no notebook Windows** |
 | **02 — Zé Raiz** | Componente modular `ZeRaiz` (partes do 3.15), articulações (13.6), boné e óculos removíveis, expressões (neutral, happy, laughing, sad/cry, angry, scared, surprised, worried, confused, confident, relieved, determined, disappointed), poses básicas, idle (respiração, piscar), caminhada, âncoras de mão com celular e carteira | `ZeRaizCharacterTest` | Fiel à folha oficial lado a lado; sem membros desconectados |
 | **03 — Cenários iniciais** | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
 | **04 — Jureco** | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
@@ -172,3 +172,27 @@ pobre-raiz-studio/
 1. **Aprovar este plano**, ou pedir ajustes.
 2. Responder às pendências **P1 a P8**, com prioridade para a **P1** (escopo do piloto), a **P2** (GitHub) e a **P3** (dados do notebook).
 3. **Autorizar expressamente** o início da Fase 01 (15.41).
+
+---
+
+## 10. Registro de execução
+### Fase 01 — Estrutura (iniciada em 27/11/2026, com autorização expressa do criador)
+| Entrega | Situação |
+|---|---|
+| Projeto Remotion 4.0.543 + React 19.1.10 + TypeScript 5.9.3 (versões fixas, todas com ≥ 2 semanas de publicação) | ✅ |
+| `remotion.config.ts`: pasta pública = `assets/`, H.264, yuv420p, Rec.709, navegador e concorrência opcionais por variável de ambiente | ✅ |
+| `src/config/brand.ts` (paleta, cores semânticas, contornos, fontes, cores dos personagens conforme a D1) | ✅ |
+| `src/config/video.ts`, `safeAreas.ts`, `audio.ts`, `fonts.ts` (fontes locais, licença OFL) | ✅ |
+| Guia de área segura (`src/utils/SafeAreaGuide.tsx`) | ✅ |
+| Composições de teste: `StructureTest`, `StructureTestHorizontal`, `StructureTestSafeArea` | ✅ |
+| Typecheck sem erros | ✅ |
+| Render final 1080×1920 e 1920×1080: H.264 · yuv420p · bt709 · 30 fps · AAC 48 kHz estéreo · 5 s | ✅ (nuvem) |
+| Render preview (540×960) | ✅ (nuvem) |
+| `registry/asset_registry.json` iniciado | ✅ |
+| Guia de instalação no Windows (`docs/SETUP_WINDOWS.md`) | ✅ |
+| **Portão: abrir e renderizar no notebook Windows** | ⏳ aguardando o criador |
+
+**Problemas encontrados e corrigidos:**
+- A saída inicial veio em `yuvj420p`; com Rec.709 passou a sair `yuv420p`, como pede o 13.27.
+- A fonte "Baloo 2" não carregava porque o nome precisa de aspas no CSS; foi criada a função `fontFamily()` em `brand.ts`.
+- O layout horizontal não cabia na altura; a escala foi ajustada.

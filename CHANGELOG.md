@@ -1,4 +1,17 @@
-# CHANGELOG — Bíblia Oficial do Universo Pobre Raiz
+# CHANGELOG — Universo Pobre Raiz
+
+## Pobre Raiz Studio (código)
+### studio-0.1.0 — 27/11/2026 · Fase 01 — Estrutura
+- Projeto Remotion/React/TypeScript criado com versões fixas.
+- Configuração central: `src/config/brand.ts`, `video.ts`, `safeAreas.ts`, `audio.ts`, `fonts.ts`.
+- Composições de teste da Fase 01 e guia de área segura.
+- Fontes oficiais locais (OFL) e catálogo de recursos `registry/asset_registry.json`.
+- EP001: narração v01 registrada (`narration_record.json`, `EP001_words.json`, `narration.txt`).
+- Aprovação: Fase 01 autorizada pelo criador. Portão do Windows pendente.
+
+---
+
+# Bíblia Oficial
 
 Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 

@@ -2,7 +2,13 @@
 
 Biblioteca central de produção do canal **Pobre Raiz — Finanças sem frescura!**
 
-> Estado: documentação e referências oficiais. **Nenhum código implementado ainda** (aguardando a aprovação da arquitetura, Cap. 13).
+> Estado: **Fase 01 (Estrutura) concluída na nuvem**; validação no Windows pendente. Como instalar e testar: `docs/SETUP_WINDOWS.md`.
+
+```
+npm ci
+npm run studio
+npm run render:test
+```
 
 ## Conteúdo atual
 | Caminho | Conteúdo |

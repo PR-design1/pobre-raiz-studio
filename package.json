@@ -1,0 +1,25 @@
+{
+  "name": "pobre-raiz-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Biblioteca central de produção de animações do Universo Pobre Raiz",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "render:test": "remotion render StructureTest renders/tests/StructureTest_final.mp4",
+    "render:test:preview": "remotion render StructureTest renders/tests/StructureTest_preview.mp4 --scale=0.5",
+    "render:test:horizontal": "remotion render StructureTestHorizontal renders/tests/StructureTestHorizontal_final.mp4",
+    "render:test:guides": "remotion still StructureTestSafeArea renders/tests/StructureTestSafeArea.png --frame=75"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "@remotion/fonts": "4.0.543",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.17",
+    "typescript": "5.9.3"
+  }
+}

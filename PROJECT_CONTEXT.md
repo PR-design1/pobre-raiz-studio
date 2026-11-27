@@ -36,14 +36,14 @@
 |---|---|
 | Bíblia | **v1.0.0** consolidada |
 | Plano técnico | `docs/PLANO_TECNICO.md`: recomendações aprovadas; **Fase 01 aguarda autorização expressa** |
-| Código | **Nenhum.** Programação bloqueada até a autorização expressa do criador (15.41) |
-| Recursos implementados | Nenhum |
-| EP001 | Roteiro v3 (`episodes/EP001/script.md`): Zé + Jureco, ~50 s, conforme o 15.38. **Aguardando aprovação do roteiro e a narração** |
+| Código | **Fase 01 (Estrutura) implementada e testada na nuvem**; portão no Windows pendente |
+| Recursos implementados | Configuração central (paleta, fontes, vídeo, áudio, áreas seguras), composições de teste. Ver `registry/asset_registry.json` |
+| EP001 | Roteiro v3 **aprovado**; narração v01 recebida (48,93 s, 1468 quadros), com marcações de tempo por palavra em `EP001_words.json` |
 | Logo | 4 propostas em `assets/logos/propostas/`; aguardando escolha |
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-Obter do criador: autorização expressa da Fase 01, GitHub (P2, **lembrar o criador**), dados do notebook (P3), escolha do logo (P6) e aprovação do roteiro do EP001. Com a autorização, começar a **Fase 01 — Estrutura**.
+Criador: testar a Fase 01 no Windows (`docs/SETUP_WINDOWS.md`) e enviar os tempos e os dados do notebook (P3); GitHub (P2, **lembrar**); escolher o logo (P6); confirmar a configuração do ElevenLabs. Depois da aprovação do portão: **Fase 02 — Zé Raiz**.
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).

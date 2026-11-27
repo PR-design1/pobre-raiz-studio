@@ -1,0 +1,25 @@
+{
+  "episodio": "EP001",
+  "arquivo": "episodes/EP001/EP001_narracao_v01.mp3",
+  "status": "aprovada pelo criador (roteiro aprovado em 27/11/2026; áudio enviado junto)",
+  "formato": "MP3 · 44,1 kHz · mono · ~131 kb/s (alternativa aceita pelo 12.24; WAV 48 kHz preferencial nos próximos)",
+  "duracao_s": 48.927,
+  "quadros_30fps": 1468,
+  "palavras": 135,
+  "velocidade_ppm": 166,
+  "loudness_original": {
+    "integrado_LUFS": -22.2,
+    "true_peak_dBTP": -2.5
+  },
+  "pausas_detectadas": 22,
+  "conferencia_texto": "transcrição bate com narration.txt (variação mínima: 'chamou a atenção' falado × 'chamou atenção' escrito)",
+  "marcacoes_de_tempo": "episodes/EP001/EP001_words.json (faster-whisper medium, por palavra)",
+  "elevenlabs_inferido_do_nome_do_arquivo": {
+    "voz": "EXCLUSIVA",
+    "tipo": "ivc (clone instantâneo)",
+    "stability": "50%",
+    "similarity": "75%",
+    "sufixo": "v4 (modelo/versão a confirmar)",
+    "observacao": "diferente do ponto de partida do 12.11 (45%/80%); confirmar com o criador e registrar como configuração aprovada"
+  }
+}
