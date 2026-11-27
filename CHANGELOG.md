@@ -1,7 +1,11 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
-### studio-0.3.0 — 27/11/2026 · Fase 03 — Cenários iniciais (em aprovação)
+### studio-0.4.0 — 27/11/2026 · Fase 04 — Jureco (em aprovação)
+- Componente modular `Jureco` com 5 estados proporcionais ao Zé, crescimento elástico a partir da base e contorno constante.
+- 12 expressões e as 13 animações especiais do 8.18; âncora de boca para alimentação simbólica.
+
+### studio-0.3.0 — 27/11/2026 · Fase 03 — Cenários iniciais (✅ aprovada pelo criador)
 - Sala de Zé Raiz em camadas com 4 variações; TV, gaveta, calendário e relógio interativos.
 - App bancário fictício (5 telas + notificação), estúdio financeiro, câmera com parallax.
 - Objetos: cartão, nota, moeda, fatura, calendário, TV; utilitário monetário em centavos.

@@ -54,8 +54,8 @@ Cada fase termina com uma **composição de teste** (13.31) e um **portão de ap
 |---|---|---|---|
 | **01 — Estrutura** ✅ aprovada | Projeto Remotion + TypeScript; `config/brand.ts` (paleta oficial, contornos, fontes); `config/video.ts` (1080×1920 e 1920×1080, 30 fps); guia de áreas seguras (só na edição); importação de áudio; script de render preview e final | `StructureTest`: fundo da paleta, texto nas 3 fontes, guia de área segura, áudio de teste, 5 s | Abre e renderiza **no notebook Windows** |
 | **02 — Zé Raiz** ✅ aprovada | Componente modular `ZeRaiz` (partes do 3.15), articulações (13.6), boné e óculos removíveis, expressões (neutral, happy, laughing, sad/cry, angry, scared, surprised, worried, confused, confident, relieved, determined, disappointed), poses básicas, idle (respiração, piscar), caminhada, âncoras de mão com celular e carteira | `ZeRaizCharacterTest` | Fiel à folha oficial lado a lado; sem membros desconectados |
-| **03 — Cenários iniciais** ⏳ aguardando aprovação | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
-| **04 — Jureco** | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
+| **03 — Cenários iniciais** ✅ aprovada | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
+| **04 — Jureco** ⏳ aguardando aprovação | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
 | ~~04-A — Sr. Juros + banco~~ | Cancelada pela decisão C1; o Sr. Juros entra na Fase 07 (EP002) | — | — |
 | **05 — Recursos narrativos** | Câmera (13.17), transições (cut, whoosh/slide, calendar_transition), `AnimatedCounter`, `DebtMeter`, `ProgressBar`, `BarChart`, legendas palavra por palavra a partir de marcações de tempo, efeitos visuais (suor, brilho, moedas, %), biblioteca de efeitos sonoros sintetizados (inclui os `sfx_jureco_*`), assinatura sonora, tela final com logo e slogan | `NarrativeKitTest` | Números no formato brasileiro e corretos; legenda sincronizada |
 | **06 — Piloto EP001** | `episode.json`, `financial_data.json`, `financial_validation.json`, `narration.txt`, `subtitles.srt`, `publication.md`; preview → revisão tripla (15.19) → final | EP001 completo | Critérios da seção 7 |
@@ -244,9 +244,28 @@ pobre-raiz-studio/
 | Câmera básica com parallax por camada e enquadramentos 9:16 / 16:9 (10.21 / 10.23) | ✅ |
 | Valores em centavos e formatação `R$ 1.250,00` (13.20 / 14.20) | ✅ |
 | Testes `SetsTest` (vertical, 20 s) e `SetsTestHorizontal` (5 s) | ✅ renderizados |
-| **Portão: aprovação do criador** | ⏳ |
+| **Portão: aprovação do criador** | ✅ **Aprovado (27/11/2026)**, incluindo cores da sala, escala 1,05 e nota estilizada |
 
-**Decisões de implementação, para validar com o criador:**
+**Decisões de implementação, aprovadas com o criador:**
 - Cores da sala: parede azul-claro clareado com creme, chão marrom clareado (variações da paleta, como permite o 2.2), sofá verde, tapete amarelo com borda laranja, cortinas amarelas.
 - Escala do personagem na sala: 1,05 (proporcional à porta). Os closes no vertical usam o zoom da câmera, sem aumentar o personagem (10.25: não alterar proporções para caber no cenário).
 - A nota de dinheiro é estilizada (verde com "R$"), propositalmente diferente das cédulas reais.
+
+### Fase 04 — Jureco (iniciada em 27/11/2026, após a aprovação da Fase 03)
+| Entrega | Situação |
+|---|---|
+| Componente `Jureco` modular (8.17): corpo, barriga, chifres, olhos, pupilas, sobrancelhas, boca, dentes, língua, bochechas, braços, mãos, pernas, pés, cauda com ponta de seta, sombra, efeitos | ✅ |
+| Estados oficiais (8.6): 0 ausente · 1 ≈20% · 2 ≈45% · 3 ≈80% · 4 ≈180–300% da altura do Zé (padrão 220%), calculados a partir da escala do personagem na cena | ✅ |
+| Cresce e encolhe **a partir dos pés**; contorno com espessura constante na tela em qualquer tamanho (8.17) | ✅ |
+| Transição elástica entre estados (`elasticStateTransition`), com deformação moderada (2.6) | ✅ |
+| Parâmetros (13.14): `debtState`, `debtAmount` (informativo), `bellyScale`, `tailRotation`, `hunger`, `squash`, `spawn`, `disappear` + universais | ✅ |
+| 12 expressões (8.9): happy, mischievous, greedy, hungry, satisfied, surprised, scared, sad, angry, confused, desperate, defeated | ✅ |
+| Animações (8.18): spawn, idle (respiração, piscar, cauda), eat, grow, shrink, walk, run, jump, happy, scared, sleep (Zzz), defeat, disappear (nuvem) | ✅ |
+| Âncoras: boca (alimentação simbólica), cabeça, pés (`getJurecoAnchors`) | ✅ |
+| Teste `JurecoCharacterTest` (39,7 s) e folha `JurecoSheet` | ✅ renderizados |
+| **Portão: aprovação do criador** | ⏳ |
+
+**Notas:**
+- O desaparecimento usa só a nuvem, **sem texto "puf"**, para não haver palavras ligadas ao personagem (8.12 / 12.16).
+- Língua num vermelho claro (variação) para contrastar com o corpo vermelho; a palavra final fica com o criador.
+- Vista só frontal, como no Zé; o perfil fica para quando um episódio precisar.
