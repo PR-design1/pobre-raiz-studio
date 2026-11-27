@@ -1,0 +1,208 @@
+// Cabeça de Zé Raiz: rosto, boné, óculos e efeitos emocionais (3.2, 3.15).
+// Coordenadas relativas ao centro da cabeça (raio 145).
+import React from 'react';
+import {CHARACTER_COLORS, OUTLINE, PALETTE, FONTS, fontFamily} from '../../config/brand';
+import {ZE_DIM} from './rig';
+import type {Effect, EyeType, FaceDef, MouthType} from './expressions';
+
+const C = CHARACTER_COLORS.ze_raiz;
+const K = PALETTE.preto;
+const W = OUTLINE.personagem;
+const R = ZE_DIM.headR;
+const MOUTH_IN = '#580101'; // variação (D1)
+const TEAR = PALETTE.azulClaro;
+const CAP_SEAM = '#0F6A41'; // variação escura do verde, só para as costuras
+
+const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: number; y: number}; blink: boolean}> = ({type, cx, s, look, blink}) => {
+  const cy = 12;
+  if (blink && type !== 'closed_happy' && type !== 'closed_relaxed') {
+    return <path d={`M${cx - 24},${cy} L${cx + 24},${cy}`} stroke={K} strokeWidth={7} strokeLinecap="round" />;
+  }
+  if (type === 'closed_happy') return <path d={`M${cx - 24},${cy + 8} Q${cx},${cy - 18} ${cx + 24},${cy + 8}`} fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />;
+  if (type === 'closed_relaxed') return <path d={`M${cx - 22},${cy} Q${cx},${cy + 14} ${cx + 22},${cy}`} fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />;
+  const r = type === 'wide' ? 32 : 26;
+  const pr = type === 'wide' ? 8 : 11;
+  const px = cx + look.x * (r - pr - 4);
+  const py = cy + look.y * (r - pr - 4);
+  let lid: React.ReactNode = null;
+  if (type === 'half') lid = <path d={`M${cx - r - 2},${cy} A${r + 2},${r + 2} 0 0 1 ${cx + r + 2},${cy} Z`} fill={C.pele} stroke={K} strokeWidth={5} strokeLinejoin="round" />;
+  // raiva: pálpebra inclinada descendo para o centro; tristeza: descendo para fora
+  if (type === 'angry') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - 2} L${cx - s * (r + 4)},${cy - r + 6} Z`} fill={C.pele} />;
+  if (type === 'sad') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r + 8} L${cx - s * (r + 4)},${cy - 4} Z`} fill={C.pele} />;
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r={r} fill={PALETTE.branco} stroke={K} strokeWidth={6} />
+      <circle cx={px} cy={py} r={pr} fill={K} />
+      <circle cx={px + pr * 0.35} cy={py - pr * 0.35} r={pr * 0.32} fill={PALETTE.branco} />
+      {type === 'sparkle' ? <path d={`M${px},${py - 9} L${px + 3},${py - 3} L${px + 9},${py} L${px + 3},${py + 3} L${px},${py + 9} L${px - 3},${py + 3} L${px - 9},${py} L${px - 3},${py - 3}Z`} fill={PALETTE.amarelo} /> : null}
+      {lid}
+      {type === 'angry' || type === 'sad' ? <circle cx={cx} cy={cy} r={r} fill="none" stroke={K} strokeWidth={6} /> : null}
+    </g>
+  );
+};
+
+const Brow: React.FC<{s: 1 | -1; inner: number; outer: number; wave?: boolean}> = ({s, inner, outer, wave}) => {
+  const y = -30;
+  const ox = s * 78, ix = s * 24;
+  const d = wave
+    ? `M${ox},${y + outer} q${-s * 14},${-10} ${-s * 27},0 q${-s * 13},${10} ${-s * 27},${inner - outer}`
+    : `M${ox},${y + outer} Q${(ox + ix) / 2},${y + (inner + outer) / 2 - 8} ${ix},${y + inner}`;
+  return <path d={d} fill="none" stroke={K} strokeWidth={10} strokeLinecap="round" />;
+};
+
+const Mouth: React.FC<{type: MouthType}> = ({type}) => {
+  const sw = 8;
+  switch (type) {
+    case 'grin':
+      return (
+        <g>
+          <path d="M-58,50 Q0,60 58,50 Q50,120 0,120 Q-50,120 -58,50 Z" fill={MOUTH_IN} stroke={K} strokeWidth={7} strokeLinejoin="round" />
+          <path d="M-52,54 Q0,63 52,54 L49,68 Q0,75 -49,68 Z" fill={PALETTE.branco} />
+          <path d="M-26,110 Q0,84 26,110 Q0,120 -26,110 Z" fill={PALETTE.vermelho} />
+        </g>
+      );
+    case 'smile':
+      return <path d="M-36,60 Q0,90 36,60" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />;
+    case 'frown':
+      return <path d="M-28,88 Q0,64 28,88" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />;
+    case 'o':
+      return (
+        <g>
+          <ellipse cx={0} cy={76} rx={15} ry={20} fill={MOUTH_IN} stroke={K} strokeWidth={6} />
+          <ellipse cx={0} cy={86} rx={8} ry={6} fill={PALETTE.vermelho} />
+        </g>
+      );
+    case 'clenched':
+      return (
+        <g>
+          <rect x={-46} y={56} width={92} height={38} rx={12} fill={PALETTE.branco} stroke={K} strokeWidth={6} />
+          <path d="M-46,75 L46,75 M-23,56 L-23,94 M0,56 L0,94 M23,56 L23,94" stroke={K} strokeWidth={4} />
+        </g>
+      );
+    case 'scream':
+      return (
+        <g>
+          <path d="M-48,62 q12,-10 24,0 q12,10 24,0 q12,-10 24,0 q12,10 24,0 L42,112 Q0,124 -42,112 Z" fill={MOUTH_IN} stroke={K} strokeWidth={7} strokeLinejoin="round" />
+          <path d="M-22,112 Q0,94 22,112 Q0,120 -22,112 Z" fill={PALETTE.vermelho} />
+        </g>
+      );
+    case 'wobble':
+      return <path d="M-34,74 q8.5,-10 17,0 q8.5,10 17,0 q8.5,-10 17,0 q8.5,10 17,0" fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />;
+    case 'smirk':
+      return <path d="M-30,72 Q10,88 44,58" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />;
+    case 'flat':
+      return <path d="M-26,74 L26,74" stroke={K} strokeWidth={sw} strokeLinecap="round" />;
+    case 'flat_down':
+      return <path d="M-28,80 Q0,70 28,80" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />;
+  }
+};
+
+const Glasses: React.FC = () => (
+  <g>
+    <path d="M-12,4 L12,4" stroke={K} strokeWidth={9} />
+    <rect x={-96} y={-14} width={84} height={54} rx={13} fill={C.oculos} stroke={K} strokeWidth={6} />
+    <rect x={12} y={-14} width={84} height={54} rx={13} fill={C.oculos} stroke={K} strokeWidth={6} />
+    <path d="M-82,0 L-58,0 M26,0 L50,0" stroke={PALETTE.branco} strokeWidth={7} strokeLinecap="round" opacity={0.6} />
+  </g>
+);
+
+const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) => (
+  <g>
+    {effects.map((e) => {
+      switch (e) {
+        case 'tears': {
+          const k = (t * 1.4) % 1;
+          return (
+            <g key={e} fill={TEAR} stroke={K} strokeWidth={4}>
+              {[-1, 1].map((s) => (
+                <g key={s}>
+                  <path d={`M${s * 50 - 12},38 Q${s * 50 - 16},70 ${s * 50 - 8},96 Q${s * 50 + 2},70 ${s * 50 + 2},38 Z`} />
+                  <path d={`M${s * 50 - 6},${100 + k * 50} q-9,14 0,20 q9,-6 0,-20Z`} opacity={1 - k} />
+                </g>
+              ))}
+            </g>
+          );
+        }
+        case 'sweat':
+        case 'sweat_both': {
+          const k = (t * 0.8) % 1;
+          const sides = e === 'sweat' ? [1] : [-1, 1];
+          return (
+            <g key={e}>
+              {sides.map((s) => (
+                <path key={s} transform={`translate(${s * 128},${-20 + k * 24})`} d="M0,-22 Q12,-2 0,10 Q-12,-2 0,-22Z" fill={TEAR} stroke={K} strokeWidth={4} opacity={1 - k * 0.6} />
+              ))}
+            </g>
+          );
+        }
+        case 'anger':
+          return (
+            <g key={e} transform="translate(92,-118)" stroke={PALETTE.vermelho} strokeWidth={8} strokeLinecap="round" fill="none">
+              <path d="M-18,-6 Q-6,-6 -6,-18 M6,-18 Q6,-6 18,-6 M18,6 Q6,6 6,18 M-6,18 Q-6,6 -18,6" />
+            </g>
+          );
+        case 'surprise_lines':
+          return (
+            <g key={e} stroke={K} strokeWidth={5} fill={PALETTE.amarelo} strokeLinejoin="round">
+              <path d="M128,-150 l14,-44 l14,6 l-20,42Z" />
+              <path d="M150,-120 l38,-28 l9,12 l-38,24Z" />
+              <path d="M158,-86 l44,-4 l1,14 l-44,2Z" />
+            </g>
+          );
+        case 'question':
+          return (
+            <text key={e} x={150} y={-150} fontFamily={fontFamily(FONTS.titulo)} fontWeight={700} fontSize={90} fill={PALETTE.amarelo} stroke={K} strokeWidth={8} paintOrder="stroke">?</text>
+          );
+        case 'sparkles':
+          return (
+            <g key={e} fill={PALETTE.amarelo} stroke={K} strokeWidth={3}>
+              {[[-170, -90, 0], [175, -40, 1.7], [150, -190, 3.1]].map(([x, y, ph]) => {
+                const k = 0.6 + 0.4 * Math.sin(t * 6 + ph);
+                return <path key={`${x}`} transform={`translate(${x},${y}) scale(${k})`} d="M0,-20 Q4,-4 20,0 Q4,4 0,20 Q-4,4 -20,0 Q-4,-4 0,-20Z" />;
+              })}
+            </g>
+          );
+        default:
+          return null;
+      }
+    })}
+  </g>
+);
+
+export type HeadProps = {face: FaceDef; blink: boolean; glasses: number; cap: boolean; t: number; lookOverride?: {x: number; y: number}};
+
+export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookOverride}) => {
+  const look = lookOverride ?? face.look;
+  const fx = look.x * 10, fy = look.y * 6; // o rosto acompanha levemente o olhar
+  const asym = face.brows.asym ?? 0;
+  return (
+    <g>
+      <circle r={R} fill={C.pele} stroke={K} strokeWidth={W + 2} />
+      <g transform={`translate(${fx},${fy})`}>
+        <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} wave={face.brows.wave} />
+        <Brow s={1} inner={face.brows.inner + asym} outer={face.brows.outer + asym} wave={face.brows.wave} />
+        {glasses < 0.98 ? (
+          <g opacity={1 - glasses}>
+            <Eye type={face.eyes} cx={-50} s={-1} look={look} blink={blink} />
+            <Eye type={face.eyes} cx={50} s={1} look={look} blink={blink} />
+          </g>
+        ) : null}
+        <Mouth type={face.mouth} />
+        {glasses > 0.02 ? (
+          <g transform={`translate(0,${(1 - glasses) * -70})`} opacity={Math.min(1, glasses * 1.5)}>
+            <Glasses />
+          </g>
+        ) : null}
+      </g>
+      {cap ? (
+        <g>
+          <path d="M-146,-30 C-150,-122 -92,-174 0,-174 C92,-174 150,-122 146,-30 Q0,-52 -146,-30 Z" fill={C.bone} stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
+          <path d="M-48,-170 Q-66,-100 -58,-42 M48,-170 Q66,-100 58,-42" fill="none" stroke={CAP_SEAM} strokeWidth={4} />
+          <circle cx={0} cy={-178} r={14} fill={C.bone} stroke={K} strokeWidth={W} />
+          <path d="M44,-44 Q150,-84 232,-38 Q160,-18 56,-28 Z" fill={C.bone} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+        </g>
+      ) : null}
+      <Effects effects={face.effects} t={t} />
+    </g>
+  );
+};

@@ -52,8 +52,8 @@ Cada fase termina com uma **composição de teste** (13.31) e um **portão de ap
 
 | Fase | Entregas | Composição de teste | Portão de aprovação |
 |---|---|---|---|
-| **01 — Estrutura** ✅ nuvem · ⏳ Windows | Projeto Remotion + TypeScript; `config/brand.ts` (paleta oficial, contornos, fontes); `config/video.ts` (1080×1920 e 1920×1080, 30 fps); guia de áreas seguras (só na edição); importação de áudio; script de render preview e final | `StructureTest`: fundo da paleta, texto nas 3 fontes, guia de área segura, áudio de teste, 5 s | Abre e renderiza **no notebook Windows** |
-| **02 — Zé Raiz** | Componente modular `ZeRaiz` (partes do 3.15), articulações (13.6), boné e óculos removíveis, expressões (neutral, happy, laughing, sad/cry, angry, scared, surprised, worried, confused, confident, relieved, determined, disappointed), poses básicas, idle (respiração, piscar), caminhada, âncoras de mão com celular e carteira | `ZeRaizCharacterTest` | Fiel à folha oficial lado a lado; sem membros desconectados |
+| **01 — Estrutura** ✅ aprovada | Projeto Remotion + TypeScript; `config/brand.ts` (paleta oficial, contornos, fontes); `config/video.ts` (1080×1920 e 1920×1080, 30 fps); guia de áreas seguras (só na edição); importação de áudio; script de render preview e final | `StructureTest`: fundo da paleta, texto nas 3 fontes, guia de área segura, áudio de teste, 5 s | Abre e renderiza **no notebook Windows** |
+| **02 — Zé Raiz** ⏳ aguardando aprovação | Componente modular `ZeRaiz` (partes do 3.15), articulações (13.6), boné e óculos removíveis, expressões (neutral, happy, laughing, sad/cry, angry, scared, surprised, worried, confused, confident, relieved, determined, disappointed), poses básicas, idle (respiração, piscar), caminhada, âncoras de mão com celular e carteira | `ZeRaizCharacterTest` | Fiel à folha oficial lado a lado; sem membros desconectados |
 | **03 — Cenários iniciais** | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
 | **04 — Jureco** | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
 | ~~04-A — Sr. Juros + banco~~ | Cancelada pela decisão C1; o Sr. Juros entra na Fase 07 (EP002) | — | — |
@@ -135,7 +135,7 @@ O piloto só é aprovado se **todos os itens críticos** passarem. As metas num�
 | Legibilidade | Texto e legenda vistos num celular real | Tudo legível e fora das áreas de interface das plataformas | Crítico |
 | Renderização | Render final sem erros; checagem de streams (H.264, AAC 48 kHz estéreo, yuv420p, 1080×1920, 30 fps) | 0 erros; quadros pretos ou congelados não intencionais = 0 | Crítico |
 | Áudio | Medição de loudness | ≈ −14 LUFS, true peak ≤ −1 dBTP; narração original preservada (D2) | Importante |
-| Desempenho no notebook | Tempo de render medido no notebook do criador | Preview ≤ 5 min · final ≤ 15 min para ~45 s (**metas a confirmar após a Fase 01**) | Importante |
+| Desempenho no notebook | Tempo de render medido no notebook do criador | Preview ≤ 5 min · final ≤ 15 min para ~50 s. Base da Fase 01: preview 14,0 s para 5 s de teste (~2,8× o tempo real) | Importante |
 | Reutilização | Lista de componentes do EP001 que servem ao EP002 sem alteração | ≥ 80% dos componentes reaproveitáveis só por parâmetros | Importante |
 | Tempo de produção | Horas por etapa (15.35) | Registrado (serve de base, sem meta no piloto) | Registro |
 | Identidade | Checklists 14.35 e 14.36 da Bíblia | 100% | Crítico |
@@ -205,9 +205,30 @@ pobre-raiz-studio/
 | Render preview (540×960) | ✅ (nuvem) |
 | `registry/asset_registry.json` iniciado | ✅ |
 | Guia de instalação no Windows (`docs/SETUP_WINDOWS.md`) | ✅ |
-| **Portão: abrir e renderizar no notebook Windows** | ⏳ aguardando o criador |
+| **Portão: abrir e renderizar no notebook Windows** | ✅ **Aprovado pelo criador (27/11/2026)**: fontes corretas, som tocou. Tempos no notebook: **render final 5 s = 62,4 s** (inclui o download único do navegador interno) · **preview = 14,0 s**. |
 
 **Problemas encontrados e corrigidos:**
 - A saída inicial veio em `yuvj420p`; com Rec.709 passou a sair `yuv420p`, como pede o 13.27.
 - A fonte "Baloo 2" não carregava porque o nome precisa de aspas no CSS; foi criada a função `fontFamily()` em `brand.ts`.
 - O layout horizontal não cabia na altura; a escala foi ajustada.
+
+### Fase 02 — Zé Raiz (iniciada em 27/11/2026, após a aprovação da Fase 01)
+| Entrega | Situação |
+|---|---|
+| Componente `ZeRaiz` modular: cabeça, boné, olhos, pupilas, sobrancelhas, boca, óculos, tronco, braços (braço e antebraço), mãos, pernas, pés, efeitos (3.15) | ✅ |
+| Articulações (13.6): pescoço (inclinação da cabeça), ombros, cotovelos, punhos, quadril, joelhos, tornozelos | ✅ |
+| Parâmetros universais (13.7): `positionX/Y`, `scale`, `rotation`, `opacity`, `facing`, `expression`, `pose`, `animation`, `animationSpeed`, `animationIntensity`, `visible`, `accessoryState` (óculos 0–1, boné), `startFrame`, `endFrame` + transição de pose (`previousPose`/`poseTransition`) | ✅ |
+| 15 expressões: neutral, happy, laughing, excited, sad (choro), angry, scared, surprised, worried, confused, thinking, confident, relieved, determined, disappointed | ✅ |
+| 15 poses: standing, hands_on_hips, arms_crossed, hands_on_head, pointing, thumbs_up, holding_phone, holding_wallet, holding_phone_and_wallet, celebrating, thinking, worried, defeated, presenting, checking_pockets | ✅ |
+| Movimentos: idle (respiração + piscadas naturais), caminhada, pulo com antecipação, tremor | ✅ |
+| Âncoras (13.15): mãos, cabeça, ombro, pés (`getZeRaizAnchors`) + objetos desenhados sob os dedos (`held`) | ✅ |
+| Objetos `Phone` e `Wallet` | ✅ |
+| Composições de teste `ZeRaizCharacterTest` (50,5 s), `ZeRaizExpressionSheet`, `ZeRaizPoseSheet` | ✅ renderizadas |
+| **Portão: fidelidade à folha oficial (aprovação do criador)** | ⏳ |
+
+**Limitações conhecidas (não implementadas nesta fase):**
+- Só a **vista frontal**. As vistas de perfil e de costas da folha oficial ficam para quando um episódio precisar.
+- A caminhada é frontal, com balanço; uma caminhada de perfil depende da vista lateral.
+- A pose `arms_crossed` é uma aproximação (punhos na frente do peito).
+- Sem deformação elástica ("squash & stretch") no corpo do Zé; o recurso fica reservado para o Jureco (Fase 04).
+- Tempo de render do teste completo na nuvem: 73 s para 50,5 s de vídeo.

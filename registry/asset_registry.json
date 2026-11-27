@@ -218,6 +218,65 @@
       "observacao": "Imagem raster. Para animar o logo na tela final, pode ser criada uma versão vetorial fiel, mediante aprovação.",
       "criado_em": "2026-11-27",
       "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "char_ZeRaiz",
+      "nome": "Zé Raiz — componente modular",
+      "categoria": "personagens",
+      "arquivo": "src/characters/ZeRaiz/",
+      "versao": "0.1",
+      "estado": "testing",
+      "dependencias": [
+        "config_brand",
+        "ref_ze_raiz"
+      ],
+      "descricao": "Rig com pescoço, ombros, cotovelos, punhos, quadril, joelhos e tornozelos; boné e óculos removíveis; 15 expressões; 15 poses; idle (respiração, piscar), caminhada, pulo, tremor; âncoras de mão, cabeça, ombro e pés; vista frontal",
+      "formatos": [
+        "1080x1920",
+        "1920x1080"
+      ],
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "anim_cycles",
+      "nome": "Ciclos de animação (piscar, respirar, caminhar)",
+      "categoria": "animações",
+      "arquivo": "src/animations/cycles.ts",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "prop_Phone",
+      "nome": "Celular (tela independente)",
+      "categoria": "objetos",
+      "arquivo": "src/props/Phone.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "prop_Wallet",
+      "nome": "Carteira (abre/fecha)",
+      "categoria": "objetos",
+      "arquivo": "src/props/Wallet.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
+    },
+    {
+      "id": "comp_ZeRaizCharacterTest",
+      "nome": "Teste do Zé Raiz (referência, expressões, poses, óculos, caminhada, pulo) + folhas de expressões e poses",
+      "categoria": "testes",
+      "arquivo": "src/compositions/tests/ZeRaizCharacterTest.tsx",
+      "versao": "0.1",
+      "estado": "testing",
+      "criado_em": "2026-11-27",
+      "alterado_em": "2026-11-27"
     }
   ]
 }

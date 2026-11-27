@@ -1,13 +1,18 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
+### studio-0.2.0 — 27/11/2026 · Fase 02 — Zé Raiz (em aprovação)
+- Componente modular `ZeRaiz` com rig articulado, 15 expressões, 15 poses, idle/caminhada/pulo, óculos removíveis, âncoras.
+- Objetos `Phone` e `Wallet`; ciclos de animação reutilizáveis; utilidades geométricas.
+- Composições de teste e folhas de expressões/poses.
+
 ### studio-0.1.0 — 27/11/2026 · Fase 01 — Estrutura
 - Projeto Remotion/React/TypeScript criado com versões fixas.
 - Configuração central: `src/config/brand.ts`, `video.ts`, `safeAreas.ts`, `audio.ts`, `fonts.ts`.
 - Composições de teste da Fase 01 e guia de área segura.
 - Fontes oficiais locais (OFL) e catálogo de recursos `registry/asset_registry.json`.
 - EP001: narração v01 registrada (`narration_record.json`, `EP001_words.json`, `narration.txt`).
-- Aprovação: Fase 01 autorizada pelo criador. Portão do Windows pendente.
+- Aprovação: **Fase 01 aprovada pelo criador** após teste no notebook Windows (fontes e som OK).
 
 ---
 
