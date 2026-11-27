@@ -9,7 +9,7 @@
   >
   > Pobre Raiz — Finanças sem frescura!
 - **Comentário fixado:** "Você já pagou só o mínimo alguma vez? Conta aqui 👇"
-- **Thumbnail:** Zé em close (surpreso) com o celular mostrando "MÍNIMO R$ 300"; Jureco (Estado 2) sorrindo por cima do ombro; texto "SÓ O MÍNIMO?" (Fredoka amarela, contorno preto).
+- **Thumbnail:** `renders/EP001/EP001_thumbnail.png` (1280×720) e `EP001_thumbnail_vertical.png` (1080×1920). Zé assustado segurando o celular com a fatura (total R$ 2.000,00, mínimo R$ 300,00, valores de financial_data.json); Jureco (estado 2) com cara de malandro; texto "SÓ O MÍNIMO?" (Fredoka, branco e amarelo, contorno preto). Composições `EP001Thumbnail` e `EP001ThumbnailVertical`.
 - **Playlist:** Jureco, o Monstro das Dívidas
 - **Hashtags:** #PobreRaiz #EducaçãoFinanceira #CartãoDeCrédito #Shorts
 - **Fontes:** Banco Central do Brasil — estatísticas de crédito, out/2026.

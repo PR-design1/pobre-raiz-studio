@@ -44,6 +44,7 @@ export type JurecoProps = {
   startFrame?: number;
   endFrame?: number;
   seed?: number;
+  shadow?: boolean; // sombra no chão (padrão: sim)
 };
 
 const ARM = {shoulderX: 168, shoulderY: -220, upper: 66, fore: 60, width: 46};
@@ -261,7 +262,7 @@ export const Jureco: React.FC<JurecoProps> = (p) => {
 
   return (
     <g transform={`translate(${p.positionX + shakeX * k},${p.positionY}) rotate(${p.rotation ?? 0}) scale(${(p.facing ?? 1) * k},${k})`} opacity={p.opacity ?? 1}>
-      <ellipse cx={0} cy={4} rx={200} ry={26} fill={K} opacity={0.18 * Math.min(1, appear)} />
+      {p.shadow !== false ? <ellipse cx={0} cy={4} rx={200} ry={26} fill={K} opacity={0.18 * Math.min(1, appear)} /> : null}
       <g transform={`translate(0,${bounceY}) rotate(${rot + face.tilt},0,0) scale(${sx * appear},${sy * appear})`}>
         {/* cauda (atrás do corpo), com movimento independente */}
         <g transform={`rotate(${-tail},110,-90)`}>
