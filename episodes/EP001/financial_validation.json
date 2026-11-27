@@ -1,0 +1,17 @@
+{
+  "episodeId": "EP001",
+  "validado_em": "2026-11-27",
+  "contas": [
+    {"item": "Saldo para o rotativo", "calculo": "200000 - 30000", "resultado": 170000, "ok": true},
+    {"item": "Taxa mensal equivalente", "calculo": "(1 + 4.46)^(1/12) - 1", "resultado": 0.15195, "ok": true},
+    {"item": "Saldo após 1 mês (simulação)", "calculo": "170000 * 1.15195", "resultado": 195831, "narracao": "passado de mil e novecentos reais", "ok": true},
+    {"item": "Teto legal (contexto)", "calculo": "170000 * 2 (juros+encargos <= 100% da dívida)", "resultado": 340000, "ok": true}
+  ],
+  "fontes_externas": [
+    {"dado": "Taxa média do rotativo PF out/2026 = 446,0% a.a.; parcelado = 194,7% a.a.", "fonte": "Banco Central do Brasil (série SGS 25477), divulgado em 27/11/2026", "data_referencia": "2026-10"},
+    {"dado": "Teto de juros e encargos = 100% da dívida original", "fonte": "Lei 14.690/2023 art. 28 §1º; Res. CMN 5.112/2023; vigência 03/01/2024"},
+    {"dado": "Rotativo só até a fatura seguinte; depois, parcelamento", "fonte": "Res. CMN 4.549/2017"}
+  ],
+  "premissas": ["Valores de compra e mínimo fictícios (exemplo)", "Simulação de 1 mês com a taxa média, sem IOF (tributo fora do teto)", "Parcelamento sem valores de parcela na tela: só a redução do saldo é mostrada"],
+  "atualizar_se_publicado_apos": "2026-12-31"
+}

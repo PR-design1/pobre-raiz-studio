@@ -35,15 +35,15 @@
 | Item | Estado |
 |---|---|
 | Bíblia | **v1.0.0** consolidada |
-| Plano técnico | `docs/PLANO_TECNICO.md`: recomendações aprovadas; **Fase 01 aguarda autorização expressa** |
-| Código | Fases 01–04 ✅ aprovadas · **Fase 05 (recursos narrativos) implementada, aguardando aprovação** |
+| Plano técnico | `docs/PLANO_TECNICO.md`: recomendações aprovadas; registro de execução por fase |
+| Código | Fases 01–05 ✅ aprovadas · **Fase 06 (EP001): prévia gerada, aguardando revisão do criador** |
 | Recursos implementados | Configuração central (paleta, fontes, vídeo, áudio, áreas seguras), composições de teste. Ver `registry/asset_registry.json` |
 | EP001 | Roteiro v3 **aprovado**; narração v01 recebida (48,93 s, 1468 quadros), com marcações de tempo por palavra em `EP001_words.json` |
 | Logo | **Oficial:** `assets/logos/oficial/logo_pobre_raiz_v1.png` (enviado pelo criador) |
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-Criador: testar a Fase 01 no Windows (`docs/SETUP_WINDOWS.md`) e enviar os tempos (dados do notebook já recebidos); GitHub (P2, **lembrar**); confirmar a configuração do ElevenLabs. Próxima: aprovação da Fase 05 → **Fase 06 — Episódio piloto EP001** (montagem completa sobre a narração aprovada).
+Criador: revisar a prévia do EP001 (`renders/EP001/EP001_preview_v01.mp4`). Depois da aprovação: render final, masterização e controle de qualidade. Pendentes: GitHub (P2, **lembrar**) e confirmação da configuração do ElevenLabs.
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).

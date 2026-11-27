@@ -57,7 +57,7 @@ Cada fase termina com uma **composição de teste** (13.31) e um **portão de ap
 | **03 — Cenários iniciais** ✅ aprovada | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
 | **04 — Jureco** ✅ aprovada | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
 | ~~04-A — Sr. Juros + banco~~ | Cancelada pela decisão C1; o Sr. Juros entra na Fase 07 (EP002) | — | — |
-| **05 — Recursos narrativos** ⏳ aguardando aprovação | Câmera (13.17), transições (cut, whoosh/slide, calendar_transition), `AnimatedCounter`, `DebtMeter`, `ProgressBar`, `BarChart`, legendas palavra por palavra a partir de marcações de tempo, efeitos visuais (suor, brilho, moedas, %), biblioteca de efeitos sonoros sintetizados (inclui os `sfx_jureco_*`), assinatura sonora, tela final com logo e slogan | `NarrativeKitTest` | Números no formato brasileiro e corretos; legenda sincronizada |
+| **05 — Recursos narrativos** ✅ aprovada | Câmera (13.17), transições (cut, whoosh/slide, calendar_transition), `AnimatedCounter`, `DebtMeter`, `ProgressBar`, `BarChart`, legendas palavra por palavra a partir de marcações de tempo, efeitos visuais (suor, brilho, moedas, %), biblioteca de efeitos sonoros sintetizados (inclui os `sfx_jureco_*`), assinatura sonora, tela final com logo e slogan | `NarrativeKitTest` | Números no formato brasileiro e corretos; legenda sincronizada |
 | **06 — Piloto EP001** | `episode.json`, `financial_data.json`, `financial_validation.json`, `narration.txt`, `subtitles.srt`, `publication.md`; preview → revisão tripla (15.19) → final | EP001 completo | Critérios da seção 7 |
 | 07 — Expansão | Dona Raiz, Sr. Juros, Juninho, Seu Real, novos cenários e objetos, sempre puxados por um episódio (15.39) | — | — |
 
@@ -283,9 +283,16 @@ pobre-raiz-studio/
 | Tela final: logo oficial + "Finanças sem frescura!" + assinatura sonora (~2 s) | ✅ |
 | `npm run sync:episodes` (narração de `episodes/` → pasta pública) e `npm run master` (mix final a −14 LUFS / ≤ −1 dBTP, imagem sem reencode, decisão D2) | ✅ |
 | Teste `NarrativeKitTest` com os primeiros 15 s da narração real do EP001: mix medido em **−13,5 LUFS / −1,0 dBTP**, H.264 yuv420p, AAC 48 kHz estéreo | ✅ |
-| **Portão: aprovação do criador** | ⏳ |
+| **Portão: aprovação do criador** | ✅ **Aprovado (27/11/2026)** |
 
 **Problemas encontrados e corrigidos:**
 - O contador mostrava "R$ 1.700,00" antes da hora (violaria o 15.17). Agora nenhum contador aparece antes do quadro de início.
 - Textos presos ao cenário eram cortados pelo zoom; foram movidos para a camada de tela (camada 08).
 - O FFmpeg embutido no Remotion não tem o codificador de vídeo nulo; a medição de loudness passou a usar só o áudio (`-vn`).
+
+### Fase 06 — Episódio piloto EP001 (iniciada em 27/11/2026, após a aprovação da Fase 05)
+- Composição `EP001` (`src/compositions/episodes/EP001.tsx`), com 1468 quadros sobre a narração v01 (48,93 s). Há 12 cenas sincronizadas às palavras da narração (`episodes/EP001/episode.json`).
+- Dados financeiros em `financial_data.json` e validação em `financial_validation.json`: taxa média do rotativo do BCB em out/2026 (446,0% a.a.) e teto legal de 100% (Lei 14.690/2023, Res. CMN 5.112/2023).
+- Legendas palavra por palavra, 25 efeitos sonoros nos tempos das palavras e tela final aos 46,3 s.
+- Prévia em resolução reduzida (15.18): `renders/EP001/EP001_preview_v01.mp4` (540×960, 48,94 s). **Aguardando revisão do criador.**
+- Após a aprovação: render final, masterização (−14 LUFS / −1 dBTP), controle de qualidade, `subtitles.srt` e registro de continuidade.

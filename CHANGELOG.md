@@ -1,7 +1,11 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
-### studio-0.5.0 — 27/11/2026 · Fase 05 — Recursos narrativos (em aprovação)
+### studio-0.6.0-preview — 27/11/2026 · Fase 06 — EP001 (prévia, aguardando revisão)
+- Composição EP001 completa (12 cenas), dados e validação financeira, storyboard e textos de publicação.
+- Prévia 540×960 gerada para revisão (15.18).
+
+### studio-0.5.0 — 27/11/2026 · Fase 05 — Recursos narrativos (✅ aprovada pelo criador)
 - Câmera por quadros-chave e tremor; transições; gráficos financeiros; efeitos visuais.
 - Legendas palavra por palavra sincronizadas às marcações de tempo da narração.
 - Biblioteca sonora original (20 efeitos + assinatura da marca); disparo por quadro.

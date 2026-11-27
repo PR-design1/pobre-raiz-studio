@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import './config/fonts';
 import {FORMATS, FPS, secondsToFrames} from './config/video';
 import {StructureTest} from './compositions/tests/StructureTest';
+import {EP001, EP001_FRAMES} from './compositions/episodes/EP001';
 import {NarrativeKitTest, KIT_DURATION} from './compositions/tests/NarrativeKitTest';
 import {JurecoCharacterTest, JurecoSheet, JURECO_TEST_DURATION} from './compositions/tests/JurecoCharacterTest';
 import {SetsTest, SetsTestHorizontal, SETS_TEST_DURATION} from './compositions/tests/SetsTest';
@@ -11,6 +12,7 @@ import {ZeRaizCharacterTest, ZeRaizExpressionSheet, ZeRaizPoseSheet, ZE_TEST_DUR
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="EP001" component={EP001} durationInFrames={EP001_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="StructureTest" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{showGuides: false}} />
       <Composition id="StructureTestHorizontal" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.horizontal.width} height={FORMATS.horizontal.height} defaultProps={{showGuides: false}} />
       <Composition id="StructureTestSafeArea" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{showGuides: true}} />

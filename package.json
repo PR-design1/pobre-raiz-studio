@@ -13,7 +13,9 @@
     "sync:episodes": "node scripts/sync-episodes.mjs",
     "master": "node scripts/master-audio.mjs",
     "render:kit": "remotion render NarrativeKitTest renders/tests/NarrativeKitTest_raw.mp4",
-    "synth:sfx": "python scripts/synth_sfx.py"
+    "synth:sfx": "python scripts/synth_sfx.py",
+    "render:ep001:preview": "remotion render EP001 renders/EP001/EP001_preview_v01.mp4 --scale=0.5",
+    "render:ep001:raw": "remotion render EP001 renders/EP001/EP001_raw.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",

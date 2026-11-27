@@ -1,0 +1,22 @@
+{
+  "episodeId": "EP001",
+  "moeda": "BRL",
+  "unidade": "centavos",
+  "observacao": "Fonte única dos valores do episódio (14.20). Componentes gráficos leem daqui; não digitar valores à mão.",
+  "valores": {
+    "precoTv": 200000,
+    "pagamentoMinimo": 30000,
+    "saldoRotativo": 170000,
+    "saldoApos1Mes": 195831,
+    "tetoLegalSaldo": 340000
+  },
+  "taxas": {
+    "rotativoAnualBcbOut2026": 446.0,
+    "rotativoMensalEquivalente": 15.195,
+    "parceladoAnualBcbOut2026": 194.7
+  },
+  "textos": {
+    "fonteTaxa": "Banco Central — taxa média do rotativo (PF), out/2026: 446% a.a.",
+    "premissaSimulacao": "Simulação: 15,2% ao mês, sem IOF"
+  }
+}
