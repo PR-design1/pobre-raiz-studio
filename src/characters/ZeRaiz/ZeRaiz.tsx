@@ -66,7 +66,7 @@ export const getZeRaizAnchors = (p: ZeRaizProps, frame: number, fps: number) => 
   return {leftHandAnchor: w('leftHandAnchor'), rightHandAnchor: w('rightHandAnchor'), headAnchor: w('headAnchor'), shoulderAnchor: w('shoulderAnchor'), feetAnchor: w('feetAnchor')};
 };
 
-const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
+export const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
   const d = `M${leg.hip.x},${leg.hip.y} L${leg.knee.x},${leg.knee.y} L${leg.ankle.x},${leg.ankle.y + 6}`;
   return (
     <g>
@@ -80,7 +80,7 @@ const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
   );
 };
 
-const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode}> = ({shape, angle, held}) => {
+export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode}> = ({shape, angle, held}) => {
   const fist = <circle r={27} fill={C.pele} stroke={K} strokeWidth={W - 1} />;
   const thumb = (rot: number) => <path d="M-12,-6 Q-2,-14 10,-8" transform={`rotate(${rot})`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />;
   switch (shape) {

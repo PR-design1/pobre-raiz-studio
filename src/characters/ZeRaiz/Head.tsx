@@ -13,7 +13,7 @@ const MOUTH_IN = '#580101'; // variação (D1)
 const TEAR = PALETTE.azulClaro;
 const CAP_SEAM = '#0F6A41'; // variação escura do verde, só para as costuras
 
-const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: number; y: number}; blink: boolean}> = ({type, cx, s, look, blink}) => {
+export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: number; y: number}; blink: boolean}> = ({type, cx, s, look, blink}) => {
   const cy = 12;
   if (blink && type !== 'closed_happy' && type !== 'closed_relaxed') {
     return <path d={`M${cx - 24},${cy} L${cx + 24},${cy}`} stroke={K} strokeWidth={7} strokeLinecap="round" />;
@@ -41,16 +41,16 @@ const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: number; y: 
   );
 };
 
-const Brow: React.FC<{s: 1 | -1; inner: number; outer: number; wave?: boolean}> = ({s, inner, outer, wave}) => {
+export const Brow: React.FC<{s: 1 | -1; inner: number; outer: number; wave?: boolean; width?: number}> = ({s, inner, outer, wave, width = 10}) => {
   const y = -30;
   const ox = s * 78, ix = s * 24;
   const d = wave
     ? `M${ox},${y + outer} q${-s * 14},${-10} ${-s * 27},0 q${-s * 13},${10} ${-s * 27},${inner - outer}`
     : `M${ox},${y + outer} Q${(ox + ix) / 2},${y + (inner + outer) / 2 - 8} ${ix},${y + inner}`;
-  return <path d={d} fill="none" stroke={K} strokeWidth={10} strokeLinecap="round" />;
+  return <path d={d} fill="none" stroke={K} strokeWidth={width} strokeLinecap="round" />;
 };
 
-const Mouth: React.FC<{type: MouthType}> = ({type}) => {
+export const Mouth: React.FC<{type: MouthType}> = ({type}) => {
   const sw = 8;
   switch (type) {
     case 'grin':
@@ -106,7 +106,7 @@ const Glasses: React.FC = () => (
   </g>
 );
 
-const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) => (
+export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) => (
   <g>
     {effects.map((e) => {
       switch (e) {

@@ -5,6 +5,7 @@ import {FORMATS, FPS, secondsToFrames} from './config/video';
 import {StructureTest} from './compositions/tests/StructureTest';
 import {EP001, EP001_FRAMES} from './compositions/episodes/EP001';
 import {EP001Thumbnail} from './compositions/thumbnails/EP001Thumbnail';
+import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJurosTest';
 import {NarrativeKitTest, KIT_DURATION} from './compositions/tests/NarrativeKitTest';
 import {JurecoCharacterTest, JurecoSheet, JURECO_TEST_DURATION} from './compositions/tests/JurecoCharacterTest';
 import {SetsTest, SetsTestHorizontal, SETS_TEST_DURATION} from './compositions/tests/SetsTest';
@@ -26,6 +27,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SetsTestHorizontal" component={SetsTestHorizontal} durationInFrames={150} fps={FPS} width={FORMATS.horizontal.width} height={FORMATS.horizontal.height} />
       <Composition id="JurecoCharacterTest" component={JurecoCharacterTest} durationInFrames={JURECO_TEST_DURATION} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="JurecoSheet" component={JurecoSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="SrJurosExpressionSheet" component={SrJurosExpressionSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="SrJurosPoseSheet" component={SrJurosPoseSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="NarrativeKitTest" component={NarrativeKitTest} durationInFrames={KIT_DURATION} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
     </>
   );

@@ -3,7 +3,7 @@
 // entre os pés; y negativo para cima. Altura total ≈ 650 unidades.
 import {breath, walkPhase} from '../../animations/cycles';
 import {add, dir, lerp, type Vec} from '../../utils/geometry';
-import {ZE_POSES, type ArmPose, type HandShape, type ZePose} from './poses';
+import {ZE_POSES, type ArmPose, type HandShape, type PoseDef, type ZePose} from './poses';
 
 export const ZE_DIM = {
   headCenter: {x: 0, y: -470},
@@ -22,8 +22,9 @@ export const ZE_DIM = {
 export type ZeAnimation = 'none' | 'idle' | 'walk' | 'jump' | 'shake';
 
 export type RigInput = {
-  pose: ZePose;
-  previousPose?: ZePose;
+  pose: ZePose | string;
+  previousPose?: ZePose | string;
+  poseTable?: Record<string, PoseDef>; // poses de outro personagem que usa o mesmo esqueleto
   poseTransition?: number; // 0 = previousPose, 1 = pose
   animation: ZeAnimation;
   frame: number; // quadro local da animação
@@ -55,8 +56,9 @@ const blendArm = (a: ArmPose, b: ArmPose, t: number): ArmPose => ({
 
 export const computeZeRig = (inp: RigInput): ZeRig => {
   const t = Math.max(0, Math.min(1, inp.poseTransition ?? 1));
-  const to = ZE_POSES[inp.pose];
-  const from = ZE_POSES[inp.previousPose ?? inp.pose];
+  const table: Record<string, PoseDef> = {...ZE_POSES, ...(inp.poseTable ?? {})};
+  const to = table[inp.pose] ?? ZE_POSES.standing;
+  const from = table[inp.previousPose ?? inp.pose] ?? to;
   const pose = {
     left: blendArm(from.left, to.left, t),
     right: blendArm(from.right, to.right, t),
