@@ -41,7 +41,7 @@ Pontos que **não** são contradição (verificados): sapatos do Zé (3.2 × 14.
 | P3 ✅ | Dados do notebook (recebidos em 27/11/2026, ver seção 6): versão do Windows, processador, RAM, placa de vídeo, espaço livre em disco; se Node.js e Git já estão instalados | Criador | Fase 01 (validação no notebook) |
 | P4 | Aprovação do roteiro do EP001 (versão final após a P1) e depois a narração gravada | Criador | Fase 06 |
 | P5 | Registro da configuração do ElevenLabs (12.11): ID da voz, modelo, parâmetros, formato | Criador, após gravar | Fase 06 |
-| P6 | Logotipo oficial: 4 propostas geradas em `assets/logos/propostas/` (emblema, horizontal, moeda, avatar). O criador escolhe uma ou envia o próprio arquivo | Criador | Encerramento do EP001 |
+| P6 ✅ | Logotipo oficial enviado pelo criador → `assets/logos/oficial/logo_pobre_raiz_v1.png` (as propostas da IA ficam como `deprecated`) | — | — |
 | P7 ✅ | Distribuição das fontes (aprovada). Proposta: **Fredoka** em títulos, legendas e chamadas; **Nunito ExtraBold** em valores, porcentagens e gráficos; Baloo 2 como reserva | Criador aprova | Fase 01 |
 | P8 ✅ | C4 aprovada (balão de pensamento só com imagens). O EP001 v3 não usa balão. | — | — |
 

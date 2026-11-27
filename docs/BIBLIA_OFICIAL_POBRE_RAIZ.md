@@ -7699,6 +7699,7 @@ O roteiro atual está em `episodios/EP001_pagamento_minimo/ROTEIRO_EP001.md`. Qu
 | C4 | Balão de pensamento | **Aprovada** | Permitido só com imagens, sem texto e sem formato de balão de fala. |
 | C5 | Studio × CapCut | **Aprovada** | O Studio entrega o final; o CapCut só para ajustes pontuais, sem usar músicas e efeitos internos do CapCut sem licença registrada. |
 | C6 | Autoria de roteiros | **Aprovada** | Roteiros do Claude são propostas; o criador aprova (pode revisar no ChatGPT). |
+| P6 | Logotipo oficial | **Arquivo próprio do criador** (27/11/2026) | `assets/logos/oficial/logo_pobre_raiz_v1.png`: emblema circular com o Zé fazendo joinha, cidade, moedas e gráfico subindo; "POBRE" branco e "RAIZ" verde-limão; faixa amarela com o slogan. Observações para o criador (não alteradas): o slogan no logo está **sem o ponto de exclamação** (oficial: "Finanças sem frescura!", 14.3); o verde-limão (#C6FA02) e o verde do anel (#30B102) não estão na paleta 14.13. |
 | C7 | Trilha no piloto | **Aprovada** | EP001 sem trilha: narração, efeitos sintetizados (originais) e assinatura sonora. |
 
 ### Mapeamento de cores dos personagens para a paleta oficial (D1)

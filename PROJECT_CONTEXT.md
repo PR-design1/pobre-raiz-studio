@@ -39,11 +39,11 @@
 | Código | **Fase 01 (Estrutura) implementada e testada na nuvem**; portão no Windows pendente |
 | Recursos implementados | Configuração central (paleta, fontes, vídeo, áudio, áreas seguras), composições de teste. Ver `registry/asset_registry.json` |
 | EP001 | Roteiro v3 **aprovado**; narração v01 recebida (48,93 s, 1468 quadros), com marcações de tempo por palavra em `EP001_words.json` |
-| Logo | 4 propostas em `assets/logos/propostas/`; aguardando escolha |
+| Logo | **Oficial:** `assets/logos/oficial/logo_pobre_raiz_v1.png` (enviado pelo criador) |
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-Criador: testar a Fase 01 no Windows (`docs/SETUP_WINDOWS.md`) e enviar os tempos (dados do notebook já recebidos); GitHub (P2, **lembrar**); escolher o logo (P6); confirmar a configuração do ElevenLabs. Depois da aprovação do portão: **Fase 02 — Zé Raiz**.
+Criador: testar a Fase 01 no Windows (`docs/SETUP_WINDOWS.md`) e enviar os tempos (dados do notebook já recebidos); GitHub (P2, **lembrar**); confirmar a configuração do ElevenLabs. Depois da aprovação do portão: **Fase 02 — Zé Raiz**.
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).
