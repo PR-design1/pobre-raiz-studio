@@ -1,0 +1,11 @@
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#FFF4DF"></rect>
+  <path d="M540,640 q-10,50 -40,80 M540,640 q5,60 -5,110 M540,640 q20,45 55,70 M500,650 q-40,30 -90,35 M585,650 q40,25 85,25" fill="none" stroke="#8B5E3C" stroke-width="12" stroke-linecap="round"></path>
+  <path d="M330,650 Q540,560 750,650 Z" fill="#8B5E3C" stroke="#161616" stroke-width="10" stroke-linejoin="round"></path>
+  <path d="M540,250 Q470,170 420,200 Q470,250 540,250Z M540,250 Q610,150 680,180 Q610,250 540,250Z" fill="#168A55" stroke="#161616" stroke-width="10" stroke-linejoin="round"></path>
+  <path d="M540,250 L540,300" stroke="#161616" stroke-width="12"></path>
+  <circle cx="540" cy="440" r="170" fill="#FFD447" stroke="#161616" stroke-width="12"></circle>
+  <circle cx="540" cy="440" r="130" fill="none" stroke="#c99a18" stroke-width="10"></circle>
+  <text x="540" y="495" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="150" fill="#FF902F" stroke="#161616" stroke-width="10" paint-order="stroke">R$</text>
+  <text x="540" y="860" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="140" fill="#168A55" stroke="#161616" stroke-width="19.6" stroke-linejoin="round" paint-order="stroke">POBRE RAIZ</text>
+  <text x="540" y="960" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="48" fill="#243B53">FINANÇAS SEM FRESCURA!</text></svg>

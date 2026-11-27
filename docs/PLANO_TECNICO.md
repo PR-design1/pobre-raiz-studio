@@ -1,7 +1,7 @@
 # Plano Técnico de Implementação — Pobre Raiz Studio
 
 > Versão 1 · 27/11/2026 · atende ao item 15.41 da Bíblia Oficial v1.0.0
-> **Status: AGUARDANDO APROVAÇÃO DO CRIADOR. Nenhum código foi escrito e nenhuma dependência foi instalada.**
+> **Status: recomendações aprovadas pelo criador em 27/11/2026 ("faça conforme sugestão"). A Fase 01 aguarda a autorização expressa de início (15.41), o GitHub (P2) e os dados do notebook (P3). Nenhum código foi escrito.**
 
 ---
 
@@ -21,13 +21,13 @@
 ## 2. Contradições identificadas (15.41, item 3)
 | # | Contradição | Referências | Proposta |
 |---|---|---|---|
-| **C1** | **Escopo do piloto.** O 15.38 sugere piloto com **Zé + Jureco**, sala + ambiente digital, ~45 s, tema "A dívida que crescia mesmo quando Zé pagava a fatura". A decisão **D4 (Opção A)** antecipou Sr. Juros + banco para o EP001 atual (~57 s). | 15.38 × D4 × 13.32 × 15.39 | **Decisão do criador.** Recomendo **alinhar o EP001 ao 15.38**. O tema do EP001 (pagar o mínimo e a dívida crescer) já é o mesmo do 15.38. Basta tirar o Sr. Juros e o banco (o cartão chega por notificação no app) e enxugar para ~45 s. Assim o piloto valida a arquitetura com menos componentes, como pede o 15.39, e o Sr. Juros entra no EP002. |
-| C2 | Pastas de áudio: o 12.23 define `audio/` na raiz; o 13.3 define `assets/audio/`. | 12.23 × 13.3 | Usar `assets/audio/` com as subpastas do 12.23. |
-| C3 | Narração: o 13.30 a coloca em `episodes/EP001/narration.wav`; o 12.23 em `audio/narration/EP001_narracao_final.wav`. | 13.30 × 12.23 | A narração fica **só na pasta do episódio** (não é reutilizável). A biblioteca de áudio guarda trilhas, efeitos e marca. Nomes seguem o 12.23 (`EP001_narracao_final.wav`). |
-| C4 | Balão de pensamento. O 2.12, o 3.11 e o 14.11 proíbem balões de **fala**; o 10.17 permite representar **pensamentos**. O roteiro do EP001 usa um "balão de pensamento" com o Jureco gigante imaginado. | 2.12 × 10.17 | Permitir balão de pensamento **só com imagens, sem texto e sem formato de fala**. Confirmar. |
-| C5 | Mixagem e legendas: o 15.2 atribui ao CapCut "mixagem, legendas, exportação"; os Caps. 12 e 13 colocam isso no Studio. | 15.2 × 12/13 | O Studio gera o vídeo final completo (legendas, mix, exportação). O CapCut fica para **ajustes pontuais**. Atenção: músicas e efeitos da biblioteca interna do CapCut não podem ser presumidos como liberados para uso comercial (14.34). |
-| C6 | Autoria dos roteiros: o 15.2 atribui roteiros ao ChatGPT; o roteiro do EP001 foi escrito pelo Claude. | 15.2 | Não é conflito de regra. O roteiro do EP001 é uma **proposta**: o criador aprova ou pede revisão (pode ser no ChatGPT). |
-| C7 | Trilha sonora no piloto: o 12.13 prevê trilhas; o 15.38 lista só "efeitos sonoros"; não há trilha licenciada disponível. | 12.13 × 15.38 | Piloto **sem trilha**, com narração, efeitos sintetizados (obra original) e assinatura sonora. A trilha entra quando houver fonte licenciada registrada (12.25). |
+| **C1** ✅ | **Escopo do piloto.** O 15.38 sugere piloto com **Zé + Jureco**, sala + ambiente digital, ~45 s, tema "A dívida que crescia mesmo quando Zé pagava a fatura". A decisão **D4 (Opção A)** antecipou Sr. Juros + banco para o EP001 atual (~57 s). | 15.38 × D4 × 13.32 × 15.39 | ✅ **Aprovado pelo criador: EP001 alinhado ao 15.38** (substitui a D4/Opção A). Roteiro v3 em `episodes/EP001/script.md`. Motivo original: O tema do EP001 (pagar o mínimo e a dívida crescer) já é o mesmo do 15.38. Basta tirar o Sr. Juros e o banco (o cartão chega por notificação no app) e enxugar para ~45 s. Assim o piloto valida a arquitetura com menos componentes, como pede o 15.39, e o Sr. Juros entra no EP002. |
+| C2 ✅ | Pastas de áudio: o 12.23 define `audio/` na raiz; o 13.3 define `assets/audio/`. | 12.23 × 13.3 | Usar `assets/audio/` com as subpastas do 12.23. |
+| C3 ✅ | Narração: o 13.30 a coloca em `episodes/EP001/narration.wav`; o 12.23 em `audio/narration/EP001_narracao_final.wav`. | 13.30 × 12.23 | A narração fica **só na pasta do episódio** (não é reutilizável). A biblioteca de áudio guarda trilhas, efeitos e marca. Nomes seguem o 12.23 (`EP001_narracao_final.wav`). |
+| C4 ✅ | Balão de pensamento. O 2.12, o 3.11 e o 14.11 proíbem balões de **fala**; o 10.17 permite representar **pensamentos**. O roteiro do EP001 usa um "balão de pensamento" com o Jureco gigante imaginado. | 2.12 × 10.17 | Permitir balão de pensamento **só com imagens, sem texto e sem formato de fala**. Confirmar. |
+| C5 ✅ | Mixagem e legendas: o 15.2 atribui ao CapCut "mixagem, legendas, exportação"; os Caps. 12 e 13 colocam isso no Studio. | 15.2 × 12/13 | O Studio gera o vídeo final completo (legendas, mix, exportação). O CapCut fica para **ajustes pontuais**. Atenção: músicas e efeitos da biblioteca interna do CapCut não podem ser presumidos como liberados para uso comercial (14.34). |
+| C6 ✅ | Autoria dos roteiros: o 15.2 atribui roteiros ao ChatGPT; o roteiro do EP001 foi escrito pelo Claude. | 15.2 | Não é conflito de regra. O roteiro do EP001 é uma **proposta**: o criador aprova ou pede revisão (pode ser no ChatGPT). |
+| C7 ✅ | Trilha sonora no piloto: o 12.13 prevê trilhas; o 15.38 lista só "efeitos sonoros"; não há trilha licenciada disponível. | 12.13 × 15.38 | Piloto **sem trilha**, com narração, efeitos sintetizados (obra original) e assinatura sonora. A trilha entra quando houver fonte licenciada registrada (12.25). |
 
 Pontos que **não** são contradição (verificados): sapatos do Zé (3.2 × 14.5), nome do azul (2.2 × 14.13), arquivos financeiros (D5), estados do Jureco (8.6 × 13.14), formato e FPS (13.25 × 15.21).
 
@@ -36,14 +36,14 @@ Pontos que **não** são contradição (verificados): sapatos do Zé (3.2 × 14.
 ## 3. Dúvidas e informações pendentes (15.41, item 4)
 | # | Pendência | Quem resolve | Bloqueia |
 |---|---|---|---|
-| P1 | Decisão da C1 (escopo do EP001) | Criador | Fases 04-A e 06 |
+| P1 ✅ | Decisão da C1: EP001 segue o 15.38 | — | — |
 | P2 | Repositório GitHub privado `pobre-raiz-studio` + nome de usuário + acesso do app do Claude | Criador | Persistência (14.27). **Bloqueia o início da Fase 01** |
 | P3 | Dados do notebook: versão do Windows, processador, RAM, placa de vídeo, espaço livre em disco; se Node.js e Git já estão instalados | Criador | Fase 01 (validação no notebook) |
 | P4 | Aprovação do roteiro do EP001 (versão final após a P1) e depois a narração gravada | Criador | Fase 06 |
 | P5 | Registro da configuração do ElevenLabs (12.11): ID da voz, modelo, parâmetros, formato | Criador, após gravar | Fase 06 |
-| P6 | Logotipo oficial "POBRE RAIZ" em arquivo (vi um avatar com o nome no print do YouTube, mas não tenho o arquivo) | Criador | Encerramento do EP001 |
-| P7 | Distribuição das fontes. Proposta: **Fredoka** em títulos, legendas e chamadas; **Nunito ExtraBold** em valores, porcentagens e gráficos; Baloo 2 como reserva | Criador aprova | Fase 01 |
-| P8 | Confirmar a C4 (balão de pensamento sem texto) | Criador | Fase 06 |
+| P6 | Logotipo oficial: 4 propostas geradas em `assets/logos/propostas/` (emblema, horizontal, moeda, avatar). O criador escolhe uma ou envia o próprio arquivo | Criador | Encerramento do EP001 |
+| P7 ✅ | Distribuição das fontes (aprovada). Proposta: **Fredoka** em títulos, legendas e chamadas; **Nunito ExtraBold** em valores, porcentagens e gráficos; Baloo 2 como reserva | Criador aprova | Fase 01 |
+| P8 ✅ | C4 aprovada (balão de pensamento só com imagens). O EP001 v3 não usa balão. | — | — |
 
 ---
 
@@ -56,7 +56,7 @@ Cada fase termina com uma **composição de teste** (13.31) e um **portão de ap
 | **02 — Zé Raiz** | Componente modular `ZeRaiz` (partes do 3.15), articulações (13.6), boné e óculos removíveis, expressões (neutral, happy, laughing, sad/cry, angry, scared, surprised, worried, confused, confident, relieved, determined, disappointed), poses básicas, idle (respiração, piscar), caminhada, âncoras de mão com celular e carteira | `ZeRaizCharacterTest` | Fiel à folha oficial lado a lado; sem membros desconectados |
 | **03 — Cenários iniciais** | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
 | **04 — Jureco** | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
-| *04-A — Sr. Juros + atendimento do banco* | *Só se a C1 mantiver a D4 (Opção A)* | `SrJurosCharacterTest` | — |
+| ~~04-A — Sr. Juros + banco~~ | Cancelada pela decisão C1; o Sr. Juros entra na Fase 07 (EP002) | — | — |
 | **05 — Recursos narrativos** | Câmera (13.17), transições (cut, whoosh/slide, calendar_transition), `AnimatedCounter`, `DebtMeter`, `ProgressBar`, `BarChart`, legendas palavra por palavra a partir de marcações de tempo, efeitos visuais (suor, brilho, moedas, %), biblioteca de efeitos sonoros sintetizados (inclui os `sfx_jureco_*`), assinatura sonora, tela final com logo e slogan | `NarrativeKitTest` | Números no formato brasileiro e corretos; legenda sincronizada |
 | **06 — Piloto EP001** | `episode.json`, `financial_data.json`, `financial_validation.json`, `narration.txt`, `subtitles.srt`, `publication.md`; preview → revisão tripla (15.19) → final | EP001 completo | Critérios da seção 7 |
 | 07 — Expansão | Dona Raiz, Sr. Juros, Juninho, Seu Real, novos cenários e objetos, sempre puxados por um episódio (15.39) | — | — |

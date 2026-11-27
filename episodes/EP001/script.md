@@ -1,7 +1,8 @@
-# EP001 — Roteiro oficial (refação do piloto)
+# EP001 — Roteiro oficial (episódio piloto do Pobre Raiz Studio)
 
-> Versão 2 · 27/11/2026 · segue o modelo do Capítulo 11.20 e as regras de som do Capítulo 12
-> Status: **aguardando aprovação do roteiro → gravação da narração no ElevenLabs**
+> Versão 3 · 27/11/2026 · alinhada ao **15.38** (decisão C1 do criador) · modelo 11.20 · regras de som do Cap. 12
+> Status: **roteiro proposto → aguardando aprovação do criador → gravação no ElevenLabs**
+> Histórico: v1/v2 tinham Sr. Juros e o banco (Opção A). Foram substituídas pela decisão C1 (15.38: Zé + Jureco, sala + ambiente digital, ~45 s).
 
 ---
 
@@ -9,27 +10,28 @@
 | Campo | Definição |
 |---|---|
 | Código do episódio | EP001 |
-| Título | Zé pagou o mínimo do cartão. Foi aí que o Jureco nasceu. |
-| Categoria | Histórias de endividamento (11.8) |
-| Formato | Vídeo curto vertical 9:16 · 1080 × 1920 |
-| Duração estimada | 55 a 60 s (a duração real será a do áudio) |
-| Objetivo educativo | Mostrar que pagar só o mínimo leva o saldo para o rotativo, um dos créditos mais caros do país, e que a saída é parar de aumentar a dívida, negociar e quitar. |
-| Personagens participantes | Zé Raiz, Sr. Juros, Jureco (3 — dentro do limite do 9.18) |
-| Combinação narrativa | Zé Raiz + Sr. Juros + Jureco (prioritária, 9.17) |
-| Cenários necessários | `banco_sr_juros` (atendimento), `casa_raiz_sala`, `ambiente_digital` (fatura do cartão), `estudio_financeiro`, `ambiente_metaforico` (Jureco gigante imaginado) |
-| Fase dos personagens | Zé: Fase 1 → início da Fase 3 (3.13). Sr. Juros: endividamento básico (5.16). Jureco: estreia. |
+| Título | A dívida que crescia mesmo quando Zé pagava a fatura |
+| Categoria | Histórias de endividamento (11.8) · série "Jureco, o Monstro das Dívidas" (15.28) |
+| Formato | Vídeo curto vertical 9:16 · 1080 × 1920 · 30 fps |
+| Duração estimada | ~47 s (cerca de 128 palavras a 155–165 palavras por minuto; a duração real será a do áudio) |
+| Objetivo educativo | Mostrar, com uma simulação validada, que pagar só o mínimo leva o restante para o rotativo, cujos juros altos fazem a dívida crescer mesmo com pagamento, e que a saída é parar de aumentá-la, negociar e pagar o saldo de fato (15.38) |
+| Personagens | **Zé Raiz** e **Jureco** |
+| Cenários | `casa_raiz_sala`, `ambiente_digital` (fatura do cartão, compra aprovada, parcelamento) |
+| Objetos | celular, cartão, TV (tela independente, 13.16), calendário de parede, gaveta do rack |
+| Gráficos | `AnimatedCounter`, `DebtMeter`, selo de taxa com fonte |
+| Fases | Zé: Fase 1 → início da Fase 3 (3.13) · Jureco: estreia (Estados 0 → 1 → 2 → 1 → 0) |
 
 ---
 
 ## RESUMO DA HISTÓRIA
-O Sr. Juros oferece ao Zé um cartão sem anuidade. O Zé compra uma TV de R$ 2.000 e, quando a fatura chega, paga só o mínimo de R$ 300. Os R$ 1.700 restantes entram no rotativo e o Jureco nasce. Em um mês a dívida passa de R$ 1.900. O Zé imagina o pior cenário (a dívida dobrando) e decide agir: guarda o cartão, negocia o saldo e paga as parcelas sem novas compras. O Jureco encolhe a cada parcela até desaparecer. Hoje o Zé paga a fatura inteira.
+Zé compra uma TV de R$ 2.000 no cartão. Na fatura, paga só o mínimo de R$ 300 achando que resolveu. Os R$ 1.700 restantes vão para o rotativo e o Jureco nasce. Com os juros do rotativo, em um mês a dívida passa de R$ 1.900. Zé decide mudar: guarda o cartão, parcela o saldo pelo app e paga as parcelas sem novas compras. A cada parcela o saldo cai e o Jureco encolhe, até sumir.
 
 ---
 
 ## GANCHO
 | Narração | Ação visual |
 |---|---|
-| "Uma TV de dois mil reais poderia virar uma dívida de até três mil e quatrocentos." | Abre já em close na TV nova na sala do Zé; a etiqueta "R$ 2.000" gira e vira um contador vermelho que sobe até "R$ 3.400"; o Zé, ao lado, deixa cair o queixo (expressão Surpresa). |
+| "Zé pagou a fatura do cartão. Ou melhor: pagou uma parte. E a dívida cresceu mesmo assim." | Primeiro quadro: Zé sorrindo com o celular mostrando "Pagamento realizado ✔". Em "uma parte", o ✔ encolhe e mostra "R$ 300 de R$ 2.000". Em "cresceu", um contador vermelho sobe ao lado e o Zé faz expressão de surpresa. |
 
 ---
 
@@ -37,37 +39,33 @@ O Sr. Juros oferece ao Zé um cartão sem anuidade. O Zé compra uma TV de R$ 2.
 *(texto limpo para colar no ElevenLabs, com a voz oficial do canal)*
 
 ```
-Uma TV de dois mil reais poderia virar uma dívida de até três mil e quatrocentos.
+Zé pagou a fatura do cartão.
 
-Tudo começou quando o Sr. Juros ofereceu ao Zé um cartão sem anuidade.
+Ou melhor: pagou uma parte.
 
-O Zé comprou a TV no crédito.
+E a dívida cresceu mesmo assim.
 
-Quando a fatura chegou, ele viu um botão tentador: pagar o mínimo. Só trezentos reais.
+Tudo começou com uma TV de dois mil reais no cartão.
 
-Ele pagou.
+Na fatura, um botão chamou atenção: pagar só o mínimo. Trezentos reais.
 
-E os mil e setecentos que faltavam entraram no rotativo.
+Zé pagou.
+
+E os outros mil e setecentos foram para o rotativo.
 
 Foi aí que o Jureco nasceu.
 
-Segundo o Banco Central, em outubro de 2026, os juros médios do rotativo passaram de quatrocentos por cento ao ano.
+Os juros do rotativo passavam de quatrocentos por cento ao ano, segundo o Banco Central.
 
-Em um único mês, a dívida do Zé já tinha passado de mil e novecentos reais.
+Em um mês, a dívida já tinha passado de mil e novecentos reais.
 
-A lei limita os juros e encargos ao valor da dívida.
+Dessa vez, Zé resolveu fazer diferente.
 
-Mesmo assim, ela poderia dobrar.
+Guardou o cartão, parcelou o saldo e pagou as parcelas, sem fazer novas compras.
 
-O Zé percebeu o tamanho do problema.
+A cada parcela paga, o Jureco encolhia.
 
-Dessa vez, ele resolveu fazer diferente.
-
-Guardou o cartão, negociou o saldo e passou a pagar as parcelas sem fazer novas compras.
-
-A cada parcela paga, o Jureco ficava menor. Até sumir.
-
-Hoje, o Zé paga a fatura inteira.
+Até sumir.
 
 O problema nunca foi o cartão. Era o pagamento mínimo.
 
@@ -75,134 +73,77 @@ E você, já caiu nessa?
 
 Pobre Raiz. Finanças sem frescura!
 ```
-Contagem: ~155 palavras → ~57–60 s a 155–165 palavras por minuto (faixa de vídeos curtos do 12.7). Se passar de 60 s, ajustar a velocidade da voz, sem acelerar artificialmente.
 
-**Configuração no ElevenLabs (12.11, ponto de partida):** voz clonada oficial · Stability 45% · Similarity 80% · Style Exaggeration 15% · Speed 1,05 · Speaker Boost ativado · exportar **WAV 48 kHz** (se não houver, MP3 de alta qualidade) · nome do arquivo `EP001_narracao_v01.wav`.
-
-**Estados emocionais por trecho (12.9):** gancho = Curiosidade/Surpresa · cartão e compra = Humor · fatura e rotativo = Preocupação · dado do Banco Central = Explicação · "dobrar" = Surpresa · "resolveu fazer diferente" = Determinação · Jureco sumindo = Satisfação · encerramento = Reflexão.
+**ElevenLabs (12.11, ponto de partida):** voz clonada oficial · Stability 45% · Similarity 80% · Style 15% · Speed 1,05 · Speaker Boost ativado · exportar WAV 48 kHz (ou MP3 de alta qualidade) · arquivo `EP001_narracao_v01.wav`.
+**Emoção por trecho (12.9):** gancho = Curiosidade/Humor · compra = Humor · fatura/rotativo = Preocupação · taxa = Explicação · "mil e novecentos" = Surpresa · "fazer diferente" = Determinação · Jureco sumindo = Satisfação · fecho = Reflexão.
 
 ---
 
 ## ROTEIRO TÉCNICO
-*Tempos estimados. Depois da gravação, serão recalculados pelas marcações de cada palavra no áudio, e o áudio manda.*
+*Tempos estimados. Serão recalculados pelas marcações de tempo das palavras no áudio final (12.21 / 15.11).*
 
-| # | Tempo | Narração | Cenário | Personagens / expressões | Ação principal | Câmera | Texto / valores na tela | Gráficos e efeitos | Som (não verbal) | Transição |
+| # | Tempo | Narração | Cenário | Personagens / expressões | Ação | Câmera | Texto / valores | Gráficos / efeitos | Som | Transição |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 0,0–3,5 | Uma TV de dois mil reais poderia virar… três mil e quatrocentos. | `casa_raiz_sala` (dia) | Zé: Alegria → Surpresa | Etiqueta da TV vira contador vermelho subindo | Close na TV → abre para plano médio com o Zé | R$ 2.000 → **R$ 3.400** (com "até") | Contador monetário; brilho vermelho de alerta | "tic-tic" do contador; "boing" de susto | Corte |
-| 2 | 3,5–7,5 | Tudo começou quando o Sr. Juros ofereceu… sem anuidade. | `banco_sr_juros` (atendimento, claro) | Sr. Juros: Simpatia → Persuasão; Zé: Entusiasmo | Sr. Juros entrega cartão embrulhado com laço de presente (5.11); confete | Plano médio dos dois no balcão; leve aproximação | Placa no balcão: "ANUIDADE R$ 0" | Confete, brilho no cartão | Fanfarra curta | Corte com "whoosh" |
-| 3 | 7,5–9,5 | O Zé comprou a TV no crédito. | `casa_raiz_sala` | Zé: Comemoração (óculos escuros entram) | Caixa da TV desliza; Zé passa o cartão na maquininha e coloca os óculos | Plano geral da sala | — | Brilhos | "bip" da maquininha | Corte |
-| 4 | 9,5–14,5 | Quando a fatura chegou… pagar o mínimo. Só trezentos reais. | `ambiente_digital` (app fictício de fatura) | Zé: Surpresa (óculos caem) → Alegria aliviada | Celular: fatura R$ 2.000; botão dourado "PAGAR MÍNIMO" pulsa; mão do Zé aproxima | Close no celular; push-in no botão | Fatura R$ 2.000,00 · Mínimo **R$ 300,00** · Total R$ 2.000,00 | Pulso e brilho no botão | "plim" | Aperto do botão vira transição |
-| 5 | 14,5–18,5 | Ele pagou. E os mil e setecentos… rotativo. | `estudio_financeiro` (fundo claro) | Zé: Alegria → Confusão | Nota de R$ 2.000 se divide: R$ 300 sai verde ✔; R$ 1.700 escorrega para uma placa "ROTATIVO" | Plano médio | R$ 2.000 − R$ 300 = **R$ 1.700** | Setas; R$ 1.700 em vermelho com ícone ⚠ | "whoosh" | Corte |
-| 6 | 18,5–20,0 | Foi aí que o Jureco nasceu. | `estudio_financeiro` | Jureco: Travessura (Estado 1, ≈20% da altura do Zé); Zé: Medo | `jureco_spawn` saindo da fatura em uma nuvenzinha | Close no Jureco | — | Nuvem de surgimento | "pop" | Corte |
-| 7 | 20,0–25,5 | Segundo o Banco Central… quatrocentos por cento ao ano. | `estudio_financeiro` + Sr. Juros | Sr. Juros: Ganância (esfrega as mãos); Jureco: Fome | Barra vermelha sobe até "400%+"; Jureco come símbolos de % | Leve tilt para cima acompanhando a barra | **+400% ao ano** · rodapé: "Fonte: Banco Central — taxa média do rotativo, out/2026: 446% a.a." | Barra de juros; % flutuando | Mastigação caricata | Corte |
-| 8 | 25,5–29,0 | Em um único mês, a dívida… mil e novecentos reais. | `casa_raiz_sala` | Jureco cresce para Estado 2 (≈45%); Zé: Preocupação (mãos na cabeça) | Calendário vira 1 página; contador R$ 1.700 → R$ 1.958; `jureco_grow` | Plano médio | R$ 1.700 → **R$ 1.958** · rodapé: "simulação: 15,2% ao mês, sem IOF" | Calendário animado; contador | Som de crescimento | Corte |
-| 9 | 29,0–34,0 | A lei limita… Mesmo assim, ela poderia dobrar. | `ambiente_metaforico` (imaginação do Zé) | Jureco imaginado gigante (Estado 4), contorno tracejado/translúcido; Zé: Medo | Balão de pensamento abre; Jureco gigante enche a sala; régua "teto da lei" para no dobro | Afastamento rápido | R$ 1.700 → **até R$ 3.400** · "Teto legal: juros + encargos ≤ 100% da dívida" | Linha do teto; contorno tracejado = "pode acontecer" | Passos exagerados; "estalo" | Balão estoura, volta à realidade |
-| 10 | 34,0–37,5 | O Zé percebeu o tamanho do problema. Dessa vez, ele resolveu fazer diferente. | `casa_raiz_sala` | Zé: Arrependimento → Determinação; Jureco real (Estado 2) | Zé tira os óculos, respira, postura firme | Close no Zé | — | — | — | Corte |
-| 11 | 36,0–41,5 | Guardou o cartão, negociou o saldo… sem novas compras. | `casa_raiz_sala` → `banco_sr_juros` | Zé: Determinação; Sr. Juros: Frustração (sorriso some) | Zé guarda o cartão numa gaveta; no banco, assina parcelamento; Sr. Juros ajeita a gravata, sem graça | Movimento lateral entre ambientes | "Cartão guardado" ✔ · "Saldo parcelado" ✔ · "Novas compras: 0" | Selos verdes | "clique" da gaveta; carimbo | Corte |
-| 12 | 41,5–46,0 | A cada parcela paga… Até sumir. | `casa_raiz_sala` | Jureco: Medo → Derrota; Zé: Alegria crescente | Calendário avança; a cada boleto pago, `jureco_shrink` (2 → 1 → 0); no fim, `jureco_disappear` em nuvenzinha | Plano médio fixo | Barra de saldo devedor caindo até **R$ 0** | Barra verde de progresso; nuvem | "esvaziar de balão"; "puf" | Corte |
-| 13 | 46,0–48,5 | Hoje, o Zé paga a fatura inteira. | `ambiente_digital` | Zé: Confiança (óculos de volta, mãos na cintura) | Botão "PAGAR TOTAL" verde pressionado; ✔ | Close no celular → plano médio | "Fatura paga: total ✔" · "Juros: R$ 0" | Check verde | "plim" | Corte |
-| 14 | 48,5–52,5 | O problema nunca foi o cartão. Era o pagamento mínimo. | `estudio_financeiro` | Zé aponta | Cartão com ✔ verde; botão "MÍNIMO" com ⚠ vermelho (sem chifres — o vilão simbólico agora é o Jureco) | Plano médio | ✔ CARTÃO · ⚠ SÓ O MÍNIMO | — | — | Corte |
-| 15 | 52,5–57,0 | E você, já caiu nessa? Pobre Raiz. Finanças sem frescura! | `casa_raiz_sala` | Zé: Alegria, aponta para a câmera; tchau | Logo POBRE RAIZ + slogan entram (elemento de encerramento) | Close no Zé → logo | **POBRE RAIZ — FINANÇAS SEM FRESCURA!** · ícone de comentário (sem balão de fala) | Brilho no logo | Vinheta curta (≤ 1 s) | Fim |
+| 1 | 0,0–4,5 | Zé pagou… cresceu mesmo assim. | `casa_raiz_sala` | Zé: happy → confused → surprised | Celular: "Pagamento realizado ✔" → "R$ 300 de R$ 2.000"; contador vermelho sobe | Plano médio → aproximação leve | ✔ Pago · **R$ 300 de R$ 2.000** | `AnimatedCounter` vermelho | notificação · "boing" | cut |
+| 2 | 4,5–7,5 | Tudo começou com uma TV… no cartão. | `casa_raiz_sala` (flashback, luz mais quente) | Zé: excited | Zé aproxima o cartão do celular; TV no rack liga com brilho | Plano geral | Etiqueta **R$ 2.000** na TV | Brilhos | "compra aprovada" | slide_left (volta no tempo) |
+| 3 | 7,5–12,0 | Na fatura, um botão… Trezentos reais. | `ambiente_digital` (fatura) | — (mão do Zé) | Fatura R$ 2.000,00; botão "PAGAR MÍNIMO" pulsa; polegar aperta | Close no celular; zoom no botão | Total **R$ 2.000,00** · Mínimo **R$ 300,00** | Pulso e brilho do botão | "plim" | cut |
+| 4 | 12,0–16,0 | Zé pagou. E os outros… rotativo. | `ambiente_digital` → `casa_raiz_sala` | Zé: relieved → confused | O valor se divide: R$ 300 sai verde ✔; R$ 1.700 escorrega para a etiqueta "ROTATIVO" | Plano médio | R$ 2.000 − R$ 300 = **R$ 1.700** | Setas; ícone ⚠ | **silêncio de ~0,5 s** antes de "Zé pagou" (12.18) · "whoosh" | cut |
+| 5 | 16,0–18,0 | Foi aí que o Jureco nasceu. | `casa_raiz_sala` | Jureco: Estado 1 (≈20% da altura do Zé), travessura; Zé: scared | `jureco_spawn` saindo da tela do celular numa nuvenzinha e pousando na mesa de centro | Close no Jureco | — | Nuvem de surgimento | `sfx_jureco_spawn` | cut |
+| 6 | 18,0–23,5 | Os juros do rotativo… Banco Central. | `casa_raiz_sala` | Jureco: fome (`jureco_eat`, come símbolos de %); Zé: worried | Símbolos de % flutuam e o Jureco os come | Plano médio | **+400% ao ano** · rodapé: *"Banco Central — taxa média do rotativo, out/2026: 446% a.a."* | % flutuantes | `sfx_jureco_eat` | cut |
+| 7 | 23,5–27,5 | Em um mês, a dívida… mil e novecentos reais. | `casa_raiz_sala` | Jureco cresce para o Estado 2 (≈45%); Zé: hands_on_head | Calendário de parede vira 1 página; `DebtMeter` R$ 1.700 → R$ 1.958 | Leve afastamento para caber o Jureco | **R$ 1.958** · rodapé: *"simulação: 15,2% ao mês, sem IOF"* | `calendar_transition` curto | `sfx_jureco_grow` | cut |
+| 8 | 27,5–29,5 | Dessa vez, Zé resolveu fazer diferente. | `casa_raiz_sala` | Zé: determined (postura firme); Jureco: surprised | Zé encara o Jureco e respira fundo | Close no Zé | — | — | (trilha: nenhuma no piloto, C7) | cut |
+| 9 | 29,5–35,0 | Guardou o cartão, parcelou… novas compras. | `casa_raiz_sala` + inserto `ambiente_digital` | Zé: determined | Cartão entra na gaveta do rack (fecha); inserto no app: "Parcelar saldo" → ✔; selo "Novas compras: 0" | Plano médio + inserto | ✔ Cartão guardado · ✔ Saldo parcelado · **Novas compras: 0** | Selos verdes | gaveta "clic" · "aprovado" | cut |
+| 10 | 35,0–39,0 | A cada parcela paga… Até sumir. | `casa_raiz_sala` | Jureco: scared → defeat → some; Zé: relieved → laughing | Calendário avança; a cada parcela o `DebtMeter` cai; `jureco_shrink` 2 → 1 → 0; `jureco_disappear` | Plano médio fixo | Saldo caindo até **R$ 0** | Barra verde; nuvenzinha "puf" | `sfx_jureco_shrink` ×2 · `sfx_jureco_disappear` | cut |
+| 11 | 39,0–42,0 | O problema nunca foi o cartão. Era o pagamento mínimo. | `ambiente_digital` | — | Cartão com selo verde ✔; botão "MÍNIMO" com ⚠ vermelho | Plano médio | ✔ CARTÃO · ⚠ SÓ O MÍNIMO | — | "estalo" | cut |
+| 12 | 42,0–47,0 | E você, já caiu nessa? Pobre Raiz. Finanças sem frescura! | `casa_raiz_sala` → tela final | Zé: happy, aponta para a câmera e acena | Logo oficial e slogan entram | Close no Zé → logo | **POBRE RAIZ — FINANÇAS SEM FRESCURA!** | Brilho no logo | `brand_signature_01` (1–2 s) | fim |
 
-**Legendas:** palavra por palavra (como no piloto) em Fredoka ou Baloo 2, branco com contorno #161616; valores e palavras-chave em amarelo #FFD447 (2.2/2.10). Fica fora das áreas de interface do Shorts.
-
----
-
-## PLANO DE SOM (Capítulo 12)
-| Tempo aprox. | Camada | Elemento | Observação |
-|---|---|---|---|
-| 0,0 | — | **Sem vinheta**: a narração começa no primeiro quadro | 12.17 |
-| 0,0–9,5 | Trilha | `music_shopping` (leve, ukulele/marimba) | 15–25 dB abaixo da voz, com ducking |
-| 3,5 | Personagem | Motivo curto e elegante do Sr. Juros | só aqui, com moderação |
-| 7,5–9,5 | Efeito | Cartão na maquininha + caixa registradora | sincronizado com a compra |
-| 9,5–14,5 | Trilha | entra `music_financial_tension` | — |
-| 14,5 | **Silêncio** | A trilha para por ~0,5 s antes de "Ele pagou" | 12.18 |
-| 18,5 | Jureco | `sfx_jureco_spawn` | — |
-| 20–25 | Jureco | `sfx_jureco_eat` (mastigação) | — |
-| 25,5–29 | Jureco | `sfx_jureco_grow` (ascendente, elástico) | — |
-| 29–34 | Jureco | `sfx_jureco_step` (passos exagerados do Jureco imaginado) | — |
-| 34–37,5 | Trilha | entra `music_discovery` → `music_planning` | — |
-| 37,5–41,5 | Efeito | Gaveta fechando, carimbo do parcelamento | — |
-| 41,5–46 | Jureco + trilha | `sfx_jureco_shrink` a cada parcela; `sfx_jureco_disappear` no fim; `music_progress` | som descendente quando o saldo cai |
-| 46–48,5 | Efeito | "Pagamento aprovado" | — |
-| 52,5–57 | Marca | `brand_signature_01` (1–2 s, com moeda) junto do logo e slogan | 12.17 |
-
-**Mix final (12.20):** ≈ −14 LUFS integrado · true peak ≤ −1 dBTP · 48 kHz estéreo · exportação AAC. A narração original é preservada; o ajuste de ganho acontece só na mixagem.
-**Origem dos sons:** efeitos e assinatura sintetizados do zero (originais). Trilhas dependem de uma fonte licenciada a definir, registrada conforme o 12.25.
+**Legendas:** palavra por palavra, em **Fredoka** branca com contorno preto #161616. Valores e palavras-chave em amarelo #FFD447. Números nos gráficos em **Nunito ExtraBold**. Tudo dentro das áreas seguras (13.26).
+**Sem balão de pensamento** neste episódio: a cena da dívida "imaginada" foi retirada para caber em ~45 s.
 
 ---
 
 ## VALIDAÇÃO FINANCEIRA
+*(vai para `financial_validation.json`; os valores-fonte vão para `financial_data.json` em centavos, D5)*
+
 | Item | Cálculo / fonte | Resultado |
 |---|---|---|
-| Saldo após pagar o mínimo | R$ 2.000 − R$ 300 | **R$ 1.700** ✔ |
-| Taxa média do rotativo (real) | Banco Central — pessoas físicas, rotativo total, **outubro/2026: 446,0% a.a.** (divulgado em 27/11/2026; série SGS 25477) | narração: "passaram de 400% ao ano" ✔ |
-| Taxa mensal equivalente | (1 + 4,46)^(1/12) − 1 | **≈ 15,2% a.m.** |
-| Saldo após 1 mês (simulação) | R$ 1.700 × 1,152 | **≈ R$ 1.958** → "passou de mil e novecentos" ✔ |
-| Teto legal | Lei 14.690/2023, art. 28 §1º + Res. CMN 5.112/2023, em vigor desde 03/01/2024: juros e encargos do rotativo e do parcelamento da fatura ≤ 100% da dívida original | R$ 1.700 + até R$ 1.700 = **até R$ 3.400** → "poderia dobrar" ✔ (o piloto dizia "mais que dobrar", o que **é incorreto** pelas regras atuais) |
-| Gancho | dívida máxima permitida em juros e encargos sobre o saldo | "até R$ 3.400" ✔ |
-| Regra dos 30 dias | Res. CMN 4.549/2017: o saldo só pode ficar no rotativo até o vencimento da fatura seguinte; depois, parcelamento | coerente com "negociou o saldo" ✔ |
+| Compra | TV | R$ 2.000,00 |
+| Pagamento mínimo | dado da história | R$ 300,00 |
+| Saldo para o rotativo | 2.000 − 300 | **R$ 1.700,00** ✔ |
+| Taxa real citada | Banco Central, rotativo pessoa física, **out/2026: 446,0% a.a.** (divulgado em 27/11/2026) | narração: "passavam de quatrocentos por cento ao ano" ✔ |
+| Taxa mensal equivalente | (1 + 4,46)^(1/12) − 1 | ≈ 15,2% a.m. |
+| Saldo após 1 mês (simulação) | 1.700 × 1,152 | ≈ **R$ 1.958** → "passado de mil e novecentos" ✔ |
+| Teto legal (contexto, não narrado) | Lei 14.690/2023 + Res. CMN 5.112/2023: juros e encargos ≤ 100% da dívida original | máximo de R$ 3.400 (sem IOF) |
+| Regra do rotativo | Res. CMN 4.549/2017: só até o vencimento da fatura seguinte, depois parcelamento | coerente com "parcelou o saldo" ✔ |
+| Encolhimento do Jureco | Parcelas fixas pagas reduzem o saldo devedor (amortização) | Jureco encolhe a cada parcela paga, **não** no momento do parcelamento ✔ (8.7, 14.9) |
 
-**Premissas e ressalvas (Cap. 11.16)**
-- A conta de R$ 1.958 é uma **simulação** com a taxa média de out/2026, sem IOF. O IOF é tributo e não entra no teto de 100%, então o valor real pode ser um pouco maior. A frase "passou de mil e novecentos" continua verdadeira.
-- A taxa média muda todo mês. Se o vídeo for publicado depois de dezembro de 2026, conferir a série do Banco Central e atualizar o rodapé.
-- Pelas regras do 8.7 e do 9.10, o Jureco **não encolhe** na hora da negociação, porque renegociar não é quitar. Ele só encolhe quando as parcelas são pagas.
-- Não se cita nenhum banco real. O "banco" é o `banco_sr_juros`, fictício.
+**Premissas:** valores de compra e de mínimo são fictícios (exemplo). O cálculo de 1 mês é uma simulação com a taxa média de out/2026, sem IOF. O parcelamento também cobra juros (média de 194,7% a.a. em out/2026, segundo o Banco Central), e por isso o episódio **não mostra valores de parcela**: diz só que pagá-las reduz o saldo. Se o vídeo for publicado depois de dez/2026, atualizar o rodapé com a taxa mais recente.
 
 ---
 
 ## ENCERRAMENTO
-- **Aprendizado principal:** "O problema nunca foi o cartão. Era o pagamento mínimo." O crédito não aparece como vilão (5.6), o comportamento sim.
-- **Chamada para ação (única, 11.19):** "E você, já caiu nessa?"
-- **Slogan:** "Pobre Raiz. Finanças sem frescura!"
+- **Aprendizado:** "O problema nunca foi o cartão. Era o pagamento mínimo." (crédito não é vilão, 5.6 / 9.16)
+- **Chamada para ação única (11.19):** "E você, já caiu nessa?"
+- **Slogan + assinatura sonora** (11.18 / 12.17)
 
 ---
 
 ## MATERIAL DE PUBLICAÇÃO
-- **Título sugerido:** Zé pagou o mínimo do cartão. Foi aí que o Jureco nasceu.
-- **Alternativas:** "A TV que quase custou o dobro" · "O botão do cartão que ninguém deveria apertar"
+- **Título:** A dívida que crescia mesmo quando Zé pagava a fatura
+- **Alternativos:** "Zé pagou o mínimo e o Jureco nasceu" · "O botão da fatura que ninguém deveria apertar"
 - **Descrição:**
-  > O Zé ganhou um cartão sem anuidade, comprou uma TV e pagou só o mínimo da fatura. Os R$ 1.700 que sobraram foram para o rotativo, um dos créditos mais caros do Brasil (446% ao ano em média em outubro de 2026, segundo o Banco Central). Veja como o Jureco nasceu e como o Zé fez ele sumir.
+  > O Zé comprou uma TV de R$ 2.000 no cartão e pagou só o mínimo da fatura. Os R$ 1.700 restantes foram para o rotativo, que em outubro de 2026 cobrava em média 446% ao ano, segundo o Banco Central. Veja como o Jureco nasceu e como o Zé fez ele sumir.
   >
   > Conteúdo educativo. Valores ilustrativos, sem IOF. Não é recomendação financeira.
   >
   > Pobre Raiz — Finanças sem frescura!
-- **Conceito de thumbnail:** Zé em close com expressão de Surpresa, olhando para o celular com o botão "MÍNIMO"; o Jureco (Estado 2) aparece por cima do ombro dele, sorrindo travesso. Fundo claro da sala, texto grande "SÓ O MÍNIMO?" em amarelo com contorno preto. No máximo 3 palavras.
-- **Palavras-chave:** cartão de crédito, pagamento mínimo, rotativo, juros do cartão, dívida, educação financeira, finanças pessoais, como sair das dívidas
+- **Comentário fixado:** "Você já pagou só o mínimo alguma vez? Conta aqui 👇"
+- **Thumbnail:** Zé em close (surpreso) com o celular mostrando "MÍNIMO R$ 300"; Jureco (Estado 2) sorrindo por cima do ombro; texto "SÓ O MÍNIMO?" (Fredoka amarela, contorno preto).
+- **Playlist:** Jureco, o Monstro das Dívidas
 - **Hashtags:** #PobreRaiz #EducaçãoFinanceira #CartãoDeCrédito #Shorts
+- **Fontes:** Banco Central do Brasil — estatísticas de crédito, out/2026.
 
 ---
 
-## CONTROLE DE QUALIDADE (11.22)
-| Pergunta | Resposta |
-|---|---|
-| O gancho desperta curiosidade? | Sim. Valor concreto e surpreendente no primeiro segundo. |
-| É fácil de entender? | Sim. Um conceito só (mínimo → rotativo). |
-| O conflito é relevante? | Sim. A inadimplência do rotativo foi de 65,9% em out/2026, segundo o Banco Central. |
-| Os personagens mantêm a personalidade? | Zé impulsivo e capaz de aprender. Sr. Juros simpático e persuasivo, nunca assustador. Jureco travesso. |
-| As consequências são coerentes? | Sim, e o Jureco segue a regra de crescer e encolher com o saldo. |
-| Há solução prática? | Sim: parar de usar o cartão, negociar, pagar as parcelas e depois pagar sempre a fatura total. |
-| Os cálculos estão corretos? | Sim, ver a validação. Corrige o erro do piloto ("mais que dobrar"). |
-| A animação corresponde à narração? | Sim, uma ação por frase. |
-| O humor ajuda a história? | Cartão embrulhado de presente, Jureco comendo %, Sr. Juros perdendo o sorriso. |
-| Há trechos desnecessários? | Não. |
-| O encerramento entrega o aprendizado? | Sim. |
-| O título bate com o conteúdo? | Sim. |
-| Respeita a identidade do canal? | Sim. Não humilha o Zé e não demoniza o crédito. |
-| A duração é compatível? | Sim, cerca de 57 s. |
-| Dá para entender sem falas dos personagens? | Sim. |
-
----
-
-## DIFERENÇAS EM RELAÇÃO AO PILOTO
-| Piloto | EP01 |
-|---|---|
-| "Pode mais que dobrar" (incorreto) | "Poderia dobrar", com o teto legal citado |
-| "Juros mais altos do mundo" sem fonte | Taxa do Banco Central com data |
-| Sem fase de Transformação | Zé negocia, paga, Jureco some e ele passa a pagar o total |
-| Banqueiro de bigode | Sr. Juros oficial |
-| Bola "DÍVIDA" e botão com chifres | Jureco oficial |
-| 4 cenas em fundo escuro | Estúdio financeiro claro; escuro só no balão de imaginação, se houver |
-| Balão "…" no final | Ícone de comentário + logo e slogan |
-| Inter Black | Fredoka / Baloo 2 |
-| Sem slogan | Com slogan |
+## CONTROLE DE QUALIDADE (11.22) — resumo
+O gancho é verdadeiro ("pagou uma parte") ✔ · um único conceito ✔ · Zé erra e aprende, sem ser humilhado ✔ · o Jureco segue as regras de tamanho ✔ · solução prática ✔ · cálculos validados ✔ · uma ação visual por frase ✔ · nenhum personagem fala ✔ · ~47 s ✔ · 2 personagens ✔ · só os cenários previstos para a primeira fase de construção ✔.

@@ -1,0 +1,20 @@
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+  <rect x="10" y="10" width="1580" height="620" rx="80" fill="#FFF4DF" stroke="#161616" stroke-width="12"></rect>
+  <g transform="translate(300,330) scale(2.1)">
+<g>
+ <circle r="100" fill="#FFF4DF" stroke="#161616" stroke-width="9"></circle>
+ <path d="M-98,-18 Q-104,-112 0,-114 Q104,-112 98,-18 Q0,-40 -98,-18Z" fill="#168A55" stroke="#161616" stroke-width="9" stroke-linejoin="round"></path>
+ <path d="M-40,-108 Q-30,-60 -34,-28 M40,-108 Q30,-60 34,-28 M0,-114 L0,-34" fill="none" stroke="#0f6a41" stroke-width="5"></path>
+ <circle cx="0" cy="-116" r="12" fill="#168A55" stroke="#161616" stroke-width="7"></circle>
+ <path d="M30,-34 Q110,-56 160,-24 Q112,-8 30,-22Z" fill="#168A55" stroke="#161616" stroke-width="9" stroke-linejoin="round"></path>
+ <rect x="-78" y="-14" width="70" height="44" rx="10" fill="#111" stroke="#161616" stroke-width="6"></rect>
+ <rect x="8" y="-14" width="70" height="44" rx="10" fill="#111" stroke="#161616" stroke-width="6"></rect>
+ <path d="M-8,-4 L8,-4" stroke="#161616" stroke-width="8"></path>
+ <path d="M-66,-4 L-46,-4 M20,-4 L40,-4" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"></path>
+ <path d="M-44,44 Q0,52 44,44 Q38,92 0,92 Q-38,92 -44,44Z" fill="#6b1010" stroke="#161616" stroke-width="7" stroke-linejoin="round"></path>
+ <path d="M-38,48 Q0,54 38,48 L35,60 Q0,64 -35,60Z" fill="#fff"></path>
+ <ellipse cx="0" cy="80" rx="20" ry="9" fill="#EF3434"></ellipse>
+</g></g>
+  <text x="1010" y="250" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="190" fill="#168A55" stroke="#161616" stroke-width="26.6" stroke-linejoin="round" paint-order="stroke">POBRE</text>
+  <text x="1010" y="410" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="190" fill="#FF902F" stroke="#161616" stroke-width="26.6" stroke-linejoin="round" paint-order="stroke">RAIZ</text>
+  <text x="1010" y="560" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="52" fill="#243B53">FINANÇAS SEM FRESCURA!</text></svg>

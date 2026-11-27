@@ -7687,12 +7687,19 @@ O roteiro atual está em `episodios/EP001_pagamento_minimo/ROTEIRO_EP001.md`. Qu
 | D1 | Cores dos personagens | **Paleta oficial** | Ver "Mapeamento de cores dos personagens para a paleta oficial" abaixo. |
 | D2 | Normalização de volume | **Aprovada** | Conteúdo, tempo e pausas da voz nunca são alterados; ganho e normalização apenas na mixagem final (≈ −14 LUFS, ≤ −1 dBTP); arquivo original sempre preservado. |
 | D3 | Diagrama × texto do Cap. 09 | **Aprovada** | O texto do Cap. 09 é a referência completa (15 relações); o diagrama é a visão resumida (8 relações centrais). |
-| D4 | EP001: Sr. Juros e banco | **Opção A — antecipar** | Sr. Juros e a área de atendimento de `banco_sr_juros` serão construídos antes da Fase 06 (piloto), além dos recursos das Fases 01–05. Ver "Ordem de implementação ajustada". |
+| D4 | EP001: Sr. Juros e banco | ~~Opção A — antecipar~~ → **substituída pela decisão C1 (27/11/2026): EP001 segue o 15.38 (Zé + Jureco, sala + ambiente digital, ~45 s)** | Sr. Juros e a área de atendimento de `banco_sr_juros` serão construídos antes da Fase 06 (piloto), além dos recursos das Fases 01–05. Ver "Ordem de implementação ajustada". |
 | D5 | Arquivos financeiros do episódio | **Aprovada** | `financial_data.json` = fonte única dos valores, consumida pelos componentes (14.20); `financial_validation.json` = contas de conferência e fontes externas com data (13.30 / 11.16). |
 | D6 | Repositório Git remoto | **Criar** | Repositório local `pobre-raiz-studio` preparado. Falta criar o repositório no GitHub e dar acesso a esta sessão. |
 | D7 | Licença do Remotion | **Permite** (confirmado pelo criador) | Remotion aprovado para uso. |
 | D8 | ElevenLabs com uso comercial | **Permite** (confirmado pelo criador) | Narração da voz clonada liberada para monetização. |
-| D9 | Fontes Fredoka / Baloo 2 / Nunito | **OK** | Usar; licença (SIL OFL) registrada no `asset_registry` ao baixar. |
+| D9 | Fontes Fredoka / Baloo 2 / Nunito | **OK** | Licença SIL OFL 1.1 confirmada nos pacotes baixados (@fontsource 5.3.0). Uso: **Fredoka** em títulos, legendas e chamadas; **Nunito ExtraBold/Black** em valores, porcentagens e gráficos; Baloo 2 como reserva. |
+| C1 | Escopo do piloto | **Seguir o 15.38** | EP001 v3: Zé + Jureco, `casa_raiz_sala` + `ambiente_digital`, ~47 s. Sr. Juros no EP002. |
+| C2 | Pasta de áudio | **Aprovada** | `assets/audio/` com as subpastas do 12.23. |
+| C3 | Narração do episódio | **Aprovada** | Só na pasta do episódio: `episodes/EPxxx/EPxxx_narracao_final.wav`. |
+| C4 | Balão de pensamento | **Aprovada** | Permitido só com imagens, sem texto e sem formato de balão de fala. |
+| C5 | Studio × CapCut | **Aprovada** | O Studio entrega o final; o CapCut só para ajustes pontuais, sem usar músicas e efeitos internos do CapCut sem licença registrada. |
+| C6 | Autoria de roteiros | **Aprovada** | Roteiros do Claude são propostas; o criador aprova (pode revisar no ChatGPT). |
+| C7 | Trilha no piloto | **Aprovada** | EP001 sem trilha: narração, efeitos sintetizados (originais) e assinatura sonora. |
 
 ### Mapeamento de cores dos personagens para a paleta oficial (D1)
 Regra: cada cor de personagem usa a **cor oficial equivalente** (2.2 / 14.13). Onde a paleta **não tem equivalente**, usa-se uma **variação de tonalidade** da imagem oficial, como o 2.2 permite ("variações de tonalidade conforme os personagens"). Essas variações estão marcadas com ◐.
@@ -7741,7 +7748,7 @@ Regra: cada cor de personagem usa a **cor oficial equivalente** (2.2 / 14.13). O
 | 02 | Zé Raiz |
 | 03 | Cenários iniciais: sala, ambiente digital, estúdio financeiro, objetos financeiros básicos |
 | 04 | Jureco |
-| **04-A (antecipada)** | **Sr. Juros + área de atendimento do `banco_sr_juros`** (D4) |
+| ~~04-A~~ | ~~Sr. Juros + atendimento do banco~~: cancelada pela C1; o Sr. Juros entra na Fase 07 |
 | 05 | Recursos narrativos |
 | 06 | Episódio piloto = **EP001** |
 | 07 | Expansão: Dona Raiz, Juninho, Seu Real, novos cenários… (o escritório completo do Sr. Juros fica aqui) |
