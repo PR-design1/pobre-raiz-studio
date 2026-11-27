@@ -128,23 +128,18 @@ const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode}> 
 
 const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode}> = ({arm, s, held}) => {
   const d = `M${arm.shoulder.x},${arm.shoulder.y} L${arm.elbow.x},${arm.elbow.y} L${arm.wrist.x},${arm.wrist.y}`;
-  // manga curta acompanha o braço (movimento secundário)
+  // manga curta em "tubo" arredondado (estilo do primeiro vídeo), acompanha o braço
   const upperAngle = Math.atan2(arm.elbow.x - arm.shoulder.x, arm.elbow.y - arm.shoulder.y);
   const ux = Math.sin(upperAngle), uy = Math.cos(upperAngle);
-  const px = uy, py = -ux; // perpendicular
-  // a manga nasce dentro da camiseta (sem contorno do lado de dentro) e abre até o punho
-  const at = (k: number, w: number) => ({x: arm.shoulder.x + ux * k + px * w, y: arm.shoulder.y + uy * k + py * w});
-  const A = at(-26, 28), B = at(46, 36), Cc = at(46, -36), D = at(-26, -28);
-  const sleeveFill = `M${A.x},${A.y} L${B.x},${B.y} L${Cc.x},${Cc.y} L${D.x},${D.y} Z`;
-  const a2 = at(2, 30), d2 = at(2, -30);
-  const sleeveLine = `M${a2.x},${a2.y} L${B.x},${B.y} L${Cc.x},${Cc.y} L${d2.x},${d2.y}`;
+  const sEnd = {x: arm.shoulder.x + ux * 40, y: arm.shoulder.y + uy * 40};
+  const sleeve = `M${arm.shoulder.x + ux * 8},${arm.shoulder.y + uy * 8} L${sEnd.x},${sEnd.y}`;
   const handPos = add(arm.wrist, dir(arm.foreAngle, 12));
   return (
     <g>
       <path d={d} fill="none" stroke={K} strokeWidth={40 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
       <path d={d} fill="none" stroke={C.pele} strokeWidth={40} strokeLinejoin="round" strokeLinecap="round" />
-      <path d={sleeveFill} fill={C.camiseta} />
-      <path d={sleeveLine} fill="none" stroke={K} strokeWidth={W} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={sleeve} fill="none" stroke={K} strokeWidth={54 + W * 2} strokeLinecap="round" />
+      <path d={sleeve} fill="none" stroke={C.camiseta} strokeWidth={54} strokeLinecap="round" />
       <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
         <Hand shape={arm.hand} angle={arm.foreAngle * s} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
       </g>
@@ -158,8 +153,9 @@ const Body: React.FC<{rig: ZeRig}> = ({rig}) => {
   const sy = 1 + rig.breath * 0.012;
   return (
     <g transform={`translate(${rig.shakeX},${hem}) scale(${sx},${sy}) translate(0,${-ZE_DIM.hemY})`}>
-      <path d="M-104,-324 Q0,-338 104,-324 L112,-168 Q0,-152 -112,-168 Z" fill={C.camiseta} stroke={K} strokeWidth={W} strokeLinejoin="round" />
-      <path d="M-38,-328 Q0,-292 38,-328 Z" fill={C.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+      {/* tronco macio em cápsula: ombros redondos, barriguinha leve e barra arredondada */}
+      <path d="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" fill={C.camiseta} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+      <path d="M-34,-337 Q0,-300 34,-337 Z" fill={C.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
     </g>
   );
 };

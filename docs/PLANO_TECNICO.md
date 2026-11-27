@@ -294,5 +294,5 @@ pobre-raiz-studio/
 - Composição `EP001` (`src/compositions/episodes/EP001.tsx`), com 1468 quadros sobre a narração v01 (48,93 s). Há 12 cenas sincronizadas às palavras da narração (`episodes/EP001/episode.json`).
 - Dados financeiros em `financial_data.json` e validação em `financial_validation.json`: taxa média do rotativo do BCB em out/2026 (446,0% a.a.) e teto legal de 100% (Lei 14.690/2023, Res. CMN 5.112/2023).
 - Legendas palavra por palavra, 25 efeitos sonoros nos tempos das palavras e tela final aos 46,3 s.
-- Prévia em resolução reduzida (15.18): `renders/EP001/EP001_preview_v01.mp4` (540×960, 48,94 s). **Aguardando revisão do criador.**
+- Prévia em resolução reduzida (15.18): `renders/EP001/EP001_preview_v02.mp4` (540×960, 48,94 s; v02 com o tronco do Zé remodelado, arredondado no estilo do primeiro vídeo, a pedido do criador). **Aguardando revisão do criador.**
 - Após a aprovação: render final, masterização (−14 LUFS / −1 dBTP), controle de qualidade, `subtitles.srt` e registro de continuidade.

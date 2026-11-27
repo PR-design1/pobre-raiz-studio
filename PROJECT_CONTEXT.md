@@ -43,7 +43,7 @@
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-Criador: revisar a prévia do EP001 (`renders/EP001/EP001_preview_v01.mp4`). Depois da aprovação: render final, masterização e controle de qualidade. Pendentes: GitHub (P2, **lembrar**) e confirmação da configuração do ElevenLabs.
+Criador: revisar a prévia do EP001 (`renders/EP001/EP001_preview_v02.mp4`). Depois da aprovação: render final, masterização e controle de qualidade. Pendentes: GitHub (P2, **lembrar**) e confirmação da configuração do ElevenLabs.
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).
