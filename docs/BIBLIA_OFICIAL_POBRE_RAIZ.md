@@ -7574,12 +7574,12 @@ O diagrama mostra as **8 relações centrais** (todas giram em torno de Zé ou d
 ### Pendências de configuração (registro 12.11) — a preencher pelo criador
 | Campo | Valor |
 |---|---|
-| Identificador da voz | ⏳ |
-| Modelo utilizado | ⏳ |
-| Configurações aprovadas (Stability / Similarity / Style / Speed / Speaker Boost) | ⏳ (partida: 45% / 80% / 15% / 1,05 / ativado) |
+| Identificador da voz | EXCLUSIVA (clone instantâneo, "ivc") |
+| Modelo utilizado | v4 (sufixo do arquivo exportado) |
+| Configurações aprovadas (Stability / Similarity / Style / Speed / Speaker Boost) | **50% / 75%** (usadas no EP001 e no EP002, lidas do nome dos arquivos); Style, Speed e Speaker Boost não informados |
 | Formato de exportação | ⏳ (preferencial: WAV PCM 48 kHz) |
 | Plano do ElevenLabs permite uso comercial? | ⏳ **verificar** — o nome do arquivo do piloto indica clone instantâneo ("ivc"); planos gratuitos não costumam permitir uso comercial |
-| Data da última alteração | ⏳ |
+| Data da última alteração | 27/11/2026 (EP002) |
 
 ### Áudio do piloto × Capítulo 12
 - Arquivo: MP3 44,1 kHz **mono**, −23,6 LUFS, true peak −2,7 dBTP. O padrão agora é WAV 48 kHz na produção e mix final estéreo a ≈ −14 LUFS / ≤ −1 dBTP.

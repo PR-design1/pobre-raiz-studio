@@ -1,0 +1,24 @@
+{
+  "episodio": "EP002",
+  "arquivo": "episodes/EP002/EP002_narracao_v01.mp3",
+  "status": "enviada pelo criador em 27/11/2026 (envio do áudio = aprovação do roteiro v1)",
+  "formato": "MP3 · 44,1 kHz · mono",
+  "duracao_s": 56.686,
+  "quadros_30fps": 1701,
+  "palavras": 158,
+  "velocidade_ppm": 168,
+  "loudness_original": {
+    "integrado_LUFS": -25.45,
+    "true_peak_dBTP": -3.52
+  },
+  "conferencia_texto": "transcrição bate com o roteiro v1 (o Whisper escreve 'R$' e algarismos onde a voz diz 'reais' e os números por extenso; 'Sr.' lido como 'senhor', correto)",
+  "marcacoes_de_tempo": "episodes/EP002/EP002_words.json (faster-whisper medium, por palavra)",
+  "elevenlabs": {
+    "voz": "EXCLUSIVA",
+    "tipo": "ivc (clone instantâneo)",
+    "stability": "50%",
+    "similarity": "75%",
+    "modelo": "v4",
+    "fonte": "nome do arquivo exportado; igual ao EP001 → registrado como configuração em uso (12.11)"
+  }
+}
