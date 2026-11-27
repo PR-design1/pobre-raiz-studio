@@ -1,5 +1,7 @@
 # BÍBLIA OFICIAL DO UNIVERSO POBRE RAIZ
 
+> **Versão 1.0.0** (versão conceitual inicial, conforme o Encerramento) · consolidada em 27/11/2026 · 15 capítulos · arquivo `BIBLIA_OFICIAL_POBRE_RAIZ.md` (14.26) · histórico em `CHANGELOG.md`
+
 > Documento central do projeto. Todas as produções devem respeitar estas diretrizes.
 > As definições abaixo são transcritas fielmente, sem modificação.
 
@@ -20,7 +22,7 @@
 | 12 | Narração e Identidade Sonora | ✅ Recebido |
 | 13 | Padrão Técnico das Animações | ✅ Recebido |
 | 14 | Regras Permanentes de Consistência | ✅ Recebido |
-| — | Última etapa | ⏳ Aguardando |
+| 15 | Fluxo de Produção dos Episódios (+ Encerramento) | ✅ Recebido |
 
 ---
 
@@ -6301,10 +6303,917 @@ Priorize a preservação dos personagens, a reutilização dos componentes, a co
 Não dependa exclusivamente do histórico das conversas para preservar informações importantes.
 Prepare futuramente os mecanismos de documentação, versionamento, registro de recursos e controle de qualidade.
 
+## CAPÍTULO 15 — FLUXO DE PRODUÇÃO DOS EPISÓDIOS
+
+### 15.1 — Objetivo operacional
+Estabelecer um processo padronizado, organizado, sustentável e escalável para a produção de conteúdo do Universo Pobre Raiz.
+
+O processo deverá permitir:
+- Produção contínua de episódios.
+- Redução progressiva do tempo de produção.
+- Reutilização de recursos.
+- Preservação da identidade visual.
+- Preservação da identidade sonora.
+- Desenvolvimento de histórias originais.
+- Controle de qualidade.
+- Validação financeira.
+- Publicação em diferentes plataformas.
+- Análise de desempenho.
+- Crescimento de audiência.
+- Desenvolvimento de uma fonte de receita.
+
+A velocidade de produção não deverá comprometer a qualidade do conteúdo.
+
+### 15.2 — Divisão de responsabilidades
+**Criador do canal** — Responsável por:
+- Aprovação dos temas.
+- Aprovação dos roteiros.
+- Direção criativa.
+- Aprovação dos personagens.
+- Aprovação das animações.
+- Gestão do canal.
+- Publicação.
+- Análise dos resultados.
+- Decisões estratégicas.
+
+**ChatGPT** — Responsável por auxiliar em:
+- Planejamento estratégico.
+- Pesquisa de temas.
+- Desenvolvimento de histórias.
+- Criação de roteiros.
+- Validação de conceitos financeiros.
+- Desenvolvimento de referências visuais.
+- Criação de títulos.
+- Desenvolvimento de thumbnails.
+- Estratégias de crescimento.
+- Análise de desempenho.
+- Planejamento de monetização.
+
+**Claude** — Responsável por auxiliar em:
+- Desenvolvimento do Pobre Raiz Studio.
+- Programação dos personagens.
+- Construção dos cenários.
+- Desenvolvimento das animações.
+- Organização dos componentes.
+- Implementação dos roteiros técnicos.
+- Sincronização audiovisual.
+- Renderização, quando o ambiente permitir.
+- Manutenção do código.
+- Documentação técnica.
+- Expansão da biblioteca.
+
+**ElevenLabs** — Responsável pela geração da narração oficial utilizando a voz clonada do criador.
+
+**Canva Pro** — Ferramenta complementar para:
+- Thumbnails.
+- Materiais gráficos.
+- Identidade visual.
+- Artes promocionais.
+- Recursos visuais complementares.
+
+**CapCut** — Ferramenta complementar para:
+- Ajustes finais.
+- Edição audiovisual.
+- Mixagem.
+- Legendas.
+- Correções pontuais.
+- Exportação, quando necessária.
+
+**Dreamina e outras ferramentas generativas** — Utilização complementar para referências artísticas, conceitos visuais e recursos específicos.
+
+A produção principal deverá priorizar a biblioteca própria de animações.
+
+### 15.3 — Fluxo geral de produção
+Cada episódio deverá seguir preferencialmente as seguintes etapas:
+1. Pesquisa de temas.
+2. Seleção do assunto.
+3. Definição do objetivo educativo.
+4. Desenvolvimento da história.
+5. Validação financeira.
+6. Elaboração do roteiro de narração.
+7. Aprovação do roteiro.
+8. Geração da narração.
+9. Mapeamento temporal.
+10. Desenvolvimento do storyboard.
+11. Elaboração do roteiro técnico.
+12. Seleção dos recursos existentes.
+13. Desenvolvimento de recursos adicionais.
+14. Construção das animações.
+15. Sincronização audiovisual.
+16. Renderização preliminar.
+17. Revisão.
+18. Correções.
+19. Renderização final.
+20. Preparação dos materiais de publicação.
+21. Publicação.
+22. Análise de desempenho.
+23. Registro dos aprendizados.
+24. Atualização da biblioteca.
+
+### 15.4 — Banco de ideias
+Criar futuramente um banco permanente de ideias.
+
+Nome sugerido: `ideas_database.json`
+
+Cada ideia deverá possuir:
+- Identificador.
+- Tema.
+- Título provisório.
+- Categoria.
+- Problema financeiro abordado.
+- Personagens sugeridos.
+- Possível conflito.
+- Consequências.
+- Solução.
+- Formato recomendado.
+- Potencial de identificação.
+- Potencial de compartilhamento.
+- Complexidade de produção.
+- Recursos necessários.
+- Estado de desenvolvimento.
+
+Estados possíveis:
+- `idea`
+- `researching`
+- `approved`
+- `scripting`
+- `production`
+- `published`
+- `archived`
+
+O banco deverá ser alimentado continuamente.
+
+### 15.5 — Seleção de temas
+Priorizar temas que apresentem:
+- Identificação com a realidade brasileira.
+- Relevância financeira.
+- Curiosidade.
+- Potencial de entretenimento.
+- Possibilidade de representação visual.
+- Consequências facilmente compreendidas.
+- Soluções práticas.
+- Potencial de compartilhamento.
+- Possibilidade de gerar comentários.
+- Compatibilidade com os personagens.
+
+Fontes de inspiração:
+- Dificuldades financeiras comuns.
+- Notícias econômicas.
+- Tendências de consumo.
+- Dúvidas frequentes.
+- Comentários do público.
+- Pesquisas de interesse.
+- Experiências cotidianas.
+- Situações familiares.
+- Mudanças econômicas.
+- Comportamentos financeiros.
+- Histórias fictícias inspiradas em situações reais.
+
+Não copiar roteiros de outros criadores.
+
+### 15.6 — Sistema de avaliação das ideias
+Avaliar cada tema utilizando notas de zero a dez.
+
+Critérios:
+- Identificação com o público.
+- Força do gancho.
+- Potencial narrativo.
+- Potencial de compartilhamento.
+- Valor educativo.
+- Potencial de humor visual.
+- Facilidade de produção.
+- Originalidade.
+
+Uma ideia com grande potencial narrativo e baixa complexidade técnica deverá receber prioridade durante a fase inicial do canal.
+
+As notas representam avaliações editoriais, não garantias de viralização.
+
+### 15.7 — Desenvolvimento da história
+Após selecionar o tema, definir:
+- Personagem principal.
+- Personagens secundários.
+- Situação inicial.
+- Motivação.
+- Problema financeiro.
+- Decisão ou acontecimento principal.
+- Consequências.
+- Descoberta.
+- Estratégia de solução.
+- Transformação.
+- Aprendizado.
+
+A história deverá ser interessante mesmo para uma pessoa que não esteja procurando uma aula de educação financeira.
+
+O conteúdo educativo deverá surgir naturalmente dos acontecimentos.
+
+### 15.8 — Validação financeira
+Antes de produzir a narração, conferir:
+- Receitas.
+- Despesas.
+- Valores de compras.
+- Parcelamentos.
+- Taxas de juros.
+- Saldos.
+- Prazos.
+- Impostos.
+- Rendimentos.
+- Resultados.
+- Consequências apresentadas.
+
+Registrar as premissas utilizadas.
+
+Quando houver informações econômicas reais, verificar fontes confiáveis e atualizadas.
+
+Quando os valores forem fictícios, garantir coerência matemática e identificar a situação como exemplo ou simulação.
+
+Não iniciar a produção definitiva com cálculos pendentes de validação.
+
+### 15.9 — Produção do roteiro de narração
+Criar um texto completo destinado exclusivamente ao narrador.
+
+O roteiro deverá possuir:
+- Gancho forte.
+- Linguagem natural.
+- Desenvolvimento progressivo.
+- Humor moderado.
+- Consequências financeiras.
+- Solução prática.
+- Encerramento marcante.
+
+Não incluir falas dos personagens.
+
+Não incluir instruções técnicas no texto destinado ao ElevenLabs.
+
+Aprovar o roteiro antes da geração definitiva da narração.
+
+### 15.10 — Geração da narração
+Utilizar a voz oficial clonada no ElevenLabs.
+
+Procedimentos:
+1. Inserir o roteiro aprovado.
+2. Aplicar as configurações vocais aprovadas.
+3. Gerar a narração.
+4. Conferir a pronúncia.
+5. Conferir os valores financeiros.
+6. Avaliar o ritmo.
+7. Avaliar as pausas.
+8. Corrigir eventuais problemas.
+9. Exportar o arquivo.
+10. Registrar sua duração real.
+
+Evitar gerar novamente a narração completa por causa de pequenas alterações, quando for possível corrigir trechos sem comprometer a continuidade vocal.
+
+Preservar a versão final aprovada.
+
+### 15.11 — Mapeamento temporal
+A partir da narração final, identificar:
+- Duração total.
+- Início de cada frase.
+- Final de cada frase.
+- Pausas.
+- Palavras importantes.
+- Mudanças emocionais.
+- Momentos de revelação.
+- Apresentação de valores.
+- Pontos de humor.
+- Encerramento.
+
+Utilizar marcações temporais precisas sempre que disponíveis.
+
+A linha do tempo das animações deverá ser construída com base no áudio real.
+
+### 15.12 — Desenvolvimento do storyboard
+Criar uma representação visual organizada das cenas.
+
+Cada cena deverá apresentar:
+- Número.
+- Duração.
+- Trecho da narração.
+- Cenário.
+- Personagens.
+- Acontecimento principal.
+- Expressão facial.
+- Movimento corporal.
+- Objetos.
+- Enquadramento.
+- Informação financeira.
+- Transição.
+
+O storyboard poderá ser desenvolvido inicialmente em formato textual, acompanhado de referências visuais quando necessário.
+
+Não será obrigatório gerar imagens individuais para todas as cenas.
+
+### 15.13 — Desenvolvimento do roteiro técnico
+Transformar o storyboard em instruções de produção.
+
+Exemplo:
+
+| Campo | Valor |
+|---|---|
+| Cena | 01 |
+| Tempo | 0 a 3 segundos. |
+| Cenário | casa_raiz_sala. |
+| Personagem | Zé Raiz. |
+| Expressão | happy. |
+| Ação | observar a notificação de salário no celular. |
+| Câmera | aproximação suave. |
+| Elemento gráfico | saldo de R$ 2.500,00. |
+| Efeito sonoro | notificação bancária. |
+| Transição | corte direto. |
+
+Cada instrução deverá ser suficientemente clara para permitir implementação sem necessidade de reinventar a história.
+
+### 15.14 — Inventário de recursos
+Antes de programar um episódio, consultar o catálogo de recursos existentes.
+
+Classificar os recursos necessários em:
+
+| Classe | Definição |
+|---|---|
+| Disponíveis | Componentes aprovados e prontos para reutilização. |
+| Adaptáveis | Componentes existentes que precisam apenas de novos parâmetros. |
+| Pendentes | Componentes que ainda precisam ser desenvolvidos. |
+
+Priorizar a utilização dos recursos disponíveis.
+
+Não reconstruir personagens, cenários ou animações já aprovados.
+
+### 15.15 — Desenvolvimento de novos recursos
+Quando um episódio exigir um recurso inexistente:
+- Desenvolver o componente de maneira independente.
+- Respeitar a identidade visual.
+- Testar seu funcionamento.
+- Verificar sua compatibilidade.
+- Registrar o recurso.
+- Documentar seus parâmetros.
+- Incorporá-lo à biblioteca.
+
+Exemplo: se um episódio exigir uma máquina de cartão, desenvolver esse objeto como componente reutilizável.
+
+Nos episódios seguintes, a máquina poderá ser utilizada novamente sem necessidade de reconstrução.
+
+Cada episódio deverá contribuir, quando necessário, para a expansão da biblioteca.
+
+### 15.16 — Construção das animações
+O Claude deverá utilizar os componentes oficiais para montar as cenas.
+
+A produção deverá considerar:
+- Personagens.
+- Cenários.
+- Objetos.
+- Expressões.
+- Poses.
+- Movimentos.
+- Interações.
+- Câmera.
+- Gráficos.
+- Efeitos.
+- Transições.
+- Legendas.
+- Áudio.
+
+Priorizar movimentos com finalidade narrativa.
+
+Não transformar a produção em uma sequência de imagens estáticas.
+
+Não utilizar movimentos excessivos apenas para preencher o tempo.
+
+### 15.17 — Sincronização audiovisual
+Sincronizar:
+- Narração.
+- Movimentos.
+- Expressões.
+- Aparecimento de objetos.
+- Valores financeiros.
+- Gráficos.
+- Legendas.
+- Efeitos sonoros.
+- Trilhas.
+- Transições.
+
+Exemplo: quando a narração informar que o saldo de Zé caiu para cem reais, o contador deverá apresentar esse resultado no momento correspondente.
+
+Não revelar visualmente uma informação importante antes do momento narrativo planejado.
+
+### 15.18 — Renderização preliminar
+Produzir uma versão de revisão antes da renderização definitiva.
+
+Configurações sugeridas:
+- Resolução reduzida.
+- Taxa de quadros compatível.
+- Áudio completo.
+- Legendas.
+- Gráficos.
+- Animações.
+- Transições.
+
+A versão preliminar deverá permitir avaliar:
+- Ritmo.
+- Clareza.
+- Fluidez.
+- Sincronização.
+- Enquadramento.
+- Legibilidade.
+- Consistência visual.
+- Humor.
+- Compreensão da história.
+
+Renderizar cenas isoladas quando necessário para economizar tempo.
+
+### 15.19 — Processo de revisão
+Realizar três revisões principais.
+
+| Revisão | Verificar |
+|---|---|
+| Revisão narrativa | Qualidade do gancho. Desenvolvimento da história. Clareza do conflito. Coerência das consequências. Qualidade da solução. Impacto do encerramento. |
+| Revisão financeira | Valores. Cálculos. Percentuais. Prazos. Coerência entre narração e elementos gráficos. Responsabilidade das orientações. |
+| Revisão audiovisual | Fidelidade dos personagens. Qualidade dos movimentos. Sincronização. Legibilidade. Enquadramento. Áudio. Transições. Efeitos. Ausência de erros técnicos. |
+
+### 15.20 — Correções
+As correções deverão ser realizadas de maneira localizada.
+
+Não reconstruir todo o episódio quando o problema estiver restrito a uma cena.
+
+Classificar os problemas em:
+
+| Classe | Definição |
+|---|---|
+| Crítico | impede a publicação. |
+| Importante | compromete a qualidade. |
+| Menor | ajuste estético ou complementar. |
+
+Resolver todos os problemas críticos antes da aprovação.
+
+Priorizar a correção dos problemas importantes.
+
+Avaliar os ajustes menores conforme o impacto e o tempo disponível.
+
+### 15.21 — Renderização definitiva
+Após aprovação, produzir a versão final.
+
+| Formato | Especificação |
+|---|---|
+| Vertical | 1080 × 1920 · Proporção 9:16 · 30 FPS · MP4 · H.264 · AAC. |
+| Horizontal | 1920 × 1080 · Proporção 16:9 · 30 FPS · MP4 · H.264 · AAC. |
+
+Preservar o arquivo final aprovado.
+
+Não substituir arquivos publicados sem manter uma cópia anterior.
+
+### 15.22 — Estratégia de conteúdo multiplataforma
+Utilizar preferencialmente três plataformas principais:
+- YouTube.
+- TikTok.
+- Instagram.
+
+| Plataforma | Uso |
+|---|---|
+| YouTube | Plataforma central do projeto. Utilizar: vídeos tradicionais, Shorts, playlists, séries, arcos narrativos, conteúdos educativos. |
+| TikTok | Utilizar principalmente para: descoberta de novos públicos, histórias curtas, testes de ganchos, conteúdos compartilháveis. |
+| Instagram | Utilizar principalmente para: Reels, fortalecimento da marca, relacionamento com o público, divulgação de episódios, conteúdos complementares. |
+
+Exportar versões sem marcas-d'água de outras plataformas.
+
+Adaptar títulos, descrições, enquadramentos e chamadas para ação conforme cada plataforma.
+
+### 15.23 — Reaproveitamento inteligente de conteúdo
+Um vídeo longo poderá originar:
+- Shorts.
+- Reels.
+- Vídeos para TikTok.
+- Trechos educativos.
+- Comparações financeiras.
+- Cenas engraçadas.
+- Materiais gráficos.
+- Publicações complementares.
+
+Cada conteúdo derivado deverá possuir contexto suficiente para ser compreendido individualmente.
+
+Não publicar cortes aleatórios sem desenvolvimento ou aprendizado.
+
+O reaproveitamento deverá ampliar o alcance de uma história, e não gerar conteúdo repetitivo artificialmente.
+
+### 15.24 — Criação de thumbnails
+As thumbnails dos vídeos tradicionais deverão preservar a identidade do canal.
+
+Elementos recomendados:
+- Personagem reconhecível.
+- Expressão marcante.
+- Problema financeiro visual.
+- Contraste de cores.
+- Objeto principal.
+- Valor monetário relevante.
+- Texto curto.
+- Composição simples.
+
+Exemplos:
+- Zé assustado diante de uma fatura.
+- Jureco gigante atrás de Zé.
+- Juninho ao lado de um carro luxuoso.
+- Carteira vazia.
+- Montanha de boletos.
+- Dois personagens com resultados financeiros diferentes.
+
+Evitar:
+- Excesso de textos.
+- Elementos pequenos.
+- Informações contraditórias.
+- Promessas enganosas.
+- Poluição visual.
+- Valores financeiros inventados apenas para atrair cliques.
+
+A thumbnail deverá complementar o título.
+
+### 15.25 — Preparação da publicação
+Cada episódio deverá possuir um pacote de publicação.
+
+Conteúdo:
+- Título principal.
+- Títulos alternativos.
+- Descrição.
+- Thumbnail.
+- Hashtags relevantes.
+- Palavras-chave pertinentes.
+- Comentário fixado sugerido.
+- Chamada para ação.
+- Categoria.
+- Playlist correspondente.
+- Informações sobre fontes, quando necessárias.
+
+Não utilizar hashtags irrelevantes.
+
+Não preencher a descrição com repetições artificiais de palavras-chave.
+
+Priorizar clareza e relevância.
+
+### 15.26 — Frequência inicial de publicação
+Durante a fase inicial, priorizar uma frequência sustentável.
+
+Proposta inicial:
+- Três vídeos curtos por semana.
+- Um vídeo tradicional a cada quinze dias.
+
+A frequência poderá aumentar conforme:
+- Expansão da biblioteca.
+- Redução do tempo de produção.
+- Disponibilidade do criador.
+- Desempenho dos conteúdos.
+- Capacidade de renderização.
+- Qualidade dos episódios.
+
+Não estabelecer metas de publicação incompatíveis com a capacidade real de produção.
+
+### 15.27 — Planejamento editorial
+Organizar os conteúdos por categorias.
+
+Exemplo de distribuição mensal:
+- Endividamento.
+- Consumo.
+- Organização financeira.
+- Renda extra.
+- Planejamento familiar.
+- Investimentos.
+- Comparações financeiras.
+- Prevenção de golpes.
+
+Alternar histórias negativas e positivas.
+
+Não produzir exclusivamente episódios sobre dívidas e dificuldades.
+
+Demonstrar também conquistas, evolução, estabilidade e qualidade de vida.
+
+### 15.28 — Séries oficiais
+Desenvolver futuramente séries recorrentes.
+
+| Série | Conteúdo |
+|---|---|
+| As Aventuras de Zé Raiz | Histórias cotidianas e decisões financeiras. |
+| Jureco, o Monstro das Dívidas | Endividamento, juros, parcelamentos e recuperação financeira. |
+| As Escolhas de Juninho | Ostentação, consumo e comparação social. |
+| As Lições de Seu Real | Planejamento, experiência e construção patrimonial através de histórias. |
+| Dona Raiz em Ação | Organização familiar, consumo consciente e decisões financeiras. |
+| Dois Caminhos | Comparação entre decisões financeiras diferentes. |
+| As Armadilhas de Sr. Juros | Crédito, contratos, financiamentos e custos financeiros. |
+
+As séries deverão manter o formato narrativo sem falas dos personagens.
+
+Os nomes poderão ser ajustados mediante aprovação.
+
+### 15.29 — Análise de desempenho
+Registrar os resultados de cada episódio.
+
+Indicadores principais:
+- Visualizações.
+- Impressões.
+- Taxa de cliques, quando disponível.
+- Tempo de exibição.
+- Duração média assistida.
+- Percentual médio assistido.
+- Retenção inicial.
+- Retenção ao longo do vídeo.
+- Curtidas.
+- Comentários.
+- Compartilhamentos.
+- Inscritos conquistados.
+- Seguidores conquistados.
+- Receita, quando disponível.
+
+Nos vídeos curtos, observar também os indicadores disponíveis relacionados à escolha de assistir ou deslizar para o próximo conteúdo.
+
+Considerar que cada plataforma possui critérios próprios de contabilização.
+
+Não comparar diretamente métricas diferentes como se fossem equivalentes.
+
+### 15.30 — Diagnóstico de desempenho
+| Sintoma | Avaliar |
+|---|---|
+| Poucas pessoas clicam | Título. Thumbnail. Tema. Clareza da proposta. Origem das impressões. |
+| Muitas pessoas abandonam nos primeiros segundos | Gancho. Introdução. Primeira cena. Ritmo inicial. Clareza da história. |
+| Queda de retenção durante o desenvolvimento | Trechos repetitivos. Explicações longas. Falta de progressão. Animações pouco relevantes. Excesso de informações. |
+| Poucos compartilhamentos | Identificação com o público. Utilidade. Humor. Originalidade. Impacto emocional. |
+| Poucos inscritos conquistados | Identidade do canal. Valor entregue. Potencial de continuidade. Reconhecimento dos personagens. Interesse em novas histórias. |
+
+Esses diagnósticos representam hipóteses a serem verificadas através dos dados.
+
+### 15.31 — Ciclo de melhoria contínua
+Após cada publicação:
+1. Registrar os resultados.
+2. Identificar os pontos fortes.
+3. Identificar possíveis problemas.
+4. Formular hipóteses.
+5. Planejar melhorias.
+6. Aplicar alterações nos próximos episódios.
+7. Comparar os resultados.
+8. Registrar os aprendizados.
+
+Evitar modificar simultaneamente todos os elementos do formato.
+
+Sempre que possível, testar mudanças específicas para compreender seus efeitos.
+
+Não abandonar a identidade do canal por causa do desempenho isolado de um vídeo.
+
+### 15.32 — Estratégia de crescimento
+O crescimento deverá ser construído através de:
+- Consistência.
+- Originalidade.
+- Histórias envolventes.
+- Personagens reconhecíveis.
+- Qualidade audiovisual.
+- Identificação com o público.
+- Conteúdo educativo.
+- Compartilhamento.
+- Desenvolvimento de séries.
+- Análise de resultados.
+
+Não depender exclusivamente de tendências passageiras.
+
+Utilizar tendências quando forem compatíveis com o Universo Pobre Raiz.
+
+Construir uma audiência interessada nos personagens e nas histórias, e não apenas em assuntos financeiros isolados.
+
+### 15.33 — Estratégia de monetização
+Desenvolver progressivamente diferentes possibilidades de receita.
+
+**Fase 01 — Construção de audiência.** Prioridades:
+- Desenvolver a identidade.
+- Publicar regularmente.
+- Melhorar a retenção.
+- Construir uma biblioteca de episódios.
+- Desenvolver personagens reconhecíveis.
+
+**Fase 02 — Monetização das plataformas.** Buscar participação nos programas de monetização disponíveis, respeitando os critérios vigentes. Verificar periodicamente:
+- Requisitos de elegibilidade.
+- Políticas de originalidade.
+- Regras de conteúdo gerado por inteligência artificial.
+- Direitos autorais.
+- Requisitos regionais.
+- Políticas de publicidade.
+
+**Fase 03 — Receitas complementares.** Avaliar futuramente:
+- Publicidade.
+- Patrocínios.
+- Marketing de afiliados.
+- Planilhas financeiras.
+- Materiais educativos.
+- Produtos digitais.
+- Licenciamento de personagens.
+- Produtos personalizados.
+- Parcerias comerciais.
+
+Não promover produtos financeiros inadequados apenas pela possibilidade de comissão.
+
+Informar claramente a existência de publicidade e relações comerciais.
+
+### 15.34 — Controle financeiro do próprio canal
+O Pobre Raiz também deverá ser administrado como um projeto financeiro.
+
+Registrar mensalmente:
+- Assinaturas de ferramentas.
+- Custos de produção.
+- Custos de armazenamento.
+- Custos de renderização.
+- Investimentos em equipamentos.
+- Receitas das plataformas.
+- Receitas comerciais.
+- Resultado líquido.
+- Horas dedicadas à produção.
+
+Avaliar:
+- Custo por episódio.
+- Tempo médio de produção.
+- Receita por episódio.
+- Retorno sobre os investimentos.
+- Evolução da rentabilidade.
+- Necessidade de novas ferramentas.
+
+Não contratar ferramentas adicionais sem avaliar sua contribuição real para o projeto.
+
+### 15.35 — Indicadores operacionais
+Além dos resultados das plataformas, acompanhar:
+- Tempo de desenvolvimento do roteiro.
+- Tempo de geração da narração.
+- Tempo de programação.
+- Tempo de revisão.
+- Tempo de renderização.
+- Tempo total por episódio.
+- Quantidade de recursos reutilizados.
+- Quantidade de novos recursos.
+- Quantidade de correções.
+- Custo total de produção.
+
+O objetivo será reduzir progressivamente o esforço necessário para produzir episódios de qualidade.
+
+### 15.36 — Gestão de episódios
+Criar um painel de acompanhamento.
+
+Estados possíveis:
+- Ideia.
+- Pesquisa.
+- Roteiro em desenvolvimento.
+- Roteiro aprovado.
+- Narração gerada.
+- Storyboard aprovado.
+- Em programação.
+- Em animação.
+- Em revisão.
+- Em correção.
+- Renderizado.
+- Aprovado.
+- Agendado.
+- Publicado.
+- Em análise.
+- Arquivado.
+
+Cada episódio deverá possuir um identificador único.
+
+Exemplos:
+- EP001.
+- EP002.
+- EP003.
+
+Conteúdos derivados poderão utilizar identificadores vinculados ao episódio principal.
+
+Exemplos:
+- EP003_SHORT01.
+- EP003_SHORT02.
+- EP003_REEL01.
+
+### 15.37 — Arquivamento dos episódios
+Após a publicação, preservar:
+- Roteiro.
+- Narração.
+- Storyboard.
+- Configuração do episódio.
+- Dados financeiros.
+- Código específico.
+- Recursos desenvolvidos.
+- Arquivo final.
+- Thumbnail.
+- Descrição.
+- Legendas.
+- Link da publicação.
+- Dados de desempenho.
+- Aprendizados.
+
+Manter cópias de segurança periódicas dos arquivos importantes.
+
+Evitar armazenar senhas, chaves de API e credenciais diretamente no código ou em arquivos públicos.
+
+### 15.38 — Primeiro episódio piloto do Pobre Raiz Studio
+Após a conclusão da Bíblia Oficial, desenvolver um episódio piloto para validar a estrutura técnica.
+
+Características sugeridas:
+- Formato vertical.
+- Duração aproximada de 45 segundos.
+- Zé Raiz como protagonista.
+- Jureco como personagem simbólico.
+- Sala da residência de Zé.
+- Ambiente digital.
+- Elementos financeiros animados.
+- Narração oficial.
+- Legendas.
+- Efeitos sonoros.
+- Movimentação de câmera.
+- Expressões faciais.
+- Movimentos corporais.
+- Transformação de Jureco.
+
+**Tema sugerido:** A dívida que crescia mesmo quando Zé pagava a fatura.
+
+**Objetivo educativo:** Demonstrar, através de uma simulação financeiramente validada, como juros elevados e pagamentos insuficientes podem dificultar a redução de uma dívida.
+
+O episódio deverá validar:
+- Fidelidade visual.
+- Articulação dos personagens.
+- Movimentos naturais.
+- Expressões.
+- Interação com objetos.
+- Sincronização.
+- Gráficos financeiros.
+- Crescimento de Jureco.
+- Renderização.
+- Desempenho no notebook.
+- Facilidade de reutilização dos componentes.
+
+Não desenvolver toda a biblioteca antes da validação do episódio piloto.
+
+### 15.39 — Critérios para expansão do projeto
+Somente após a validação da estrutura inicial, ampliar progressivamente:
+- Quantidade de personagens implementados.
+- Quantidade de cenários.
+- Biblioteca de movimentos.
+- Biblioteca de objetos.
+- Biblioteca sonora.
+- Complexidade das histórias.
+- Duração dos episódios.
+- Frequência de publicação.
+- Automação da produção.
+
+Cada expansão deverá possuir uma finalidade prática.
+
+Evitar desenvolver recursos que não serão utilizados nos próximos episódios.
+
+### 15.40 — Princípio operacional fundamental
+> **Construir uma vez.**
+> **Testar.**
+> **Aprovar.**
+> **Documentar.**
+> **Reutilizar.**
+> **Aprimorar.**
+
+Cada episódio deverá fortalecer a estrutura de produção do Universo Pobre Raiz.
+
+O objetivo não é apenas produzir vídeos individuais, mas desenvolver um universo original de entretenimento e educação financeira, sustentado por uma biblioteca própria de personagens, cenários, movimentos, histórias e recursos audiovisuais.
+
+### 15.41 — Instrução final ao Claude
+Incorpore este capítulo à Bíblia Oficial do Universo Pobre Raiz.
+
+Com a inclusão deste capítulo, considere concluída a etapa de definição conceitual do projeto.
+
+Antes de iniciar qualquer implementação:
+1. Consolide os quinze capítulos em um documento central.
+2. Preserve todas as definições aprovadas.
+3. Identifique possíveis contradições entre capítulos.
+4. Apresente eventuais dúvidas ou informações pendentes.
+5. Organize as referências oficiais dos seis personagens.
+6. Elabore um plano técnico de implementação.
+7. Defina as dependências necessárias.
+8. Identifique os requisitos do ambiente Windows.
+9. Avalie as condições de licenciamento comercial.
+10. Proponha a estrutura inicial do Pobre Raiz Studio.
+11. Defina os critérios de validação do episódio piloto.
+12. Apresente o plano ao criador para aprovação.
+
+Não modifique arbitrariamente as definições estabelecidas.
+
+Não implemente todos os personagens e cenários simultaneamente.
+
+Não inicie a programação antes da aprovação do plano técnico.
+
+Não considere recursos planejados como recursos implementados.
+
+Aguarde a autorização expressa do criador para iniciar a construção do Pobre Raiz Studio.
+
 ---
 
+## ENCERRAMENTO DA BÍBLIA OFICIAL
+| Campo | Definição |
+|---|---|
+| Projeto | Universo Pobre Raiz. |
+| Marca | Pobre Raiz. |
+| Slogan | Finanças sem frescura! |
+| Versão conceitual inicial | 1.0.0. |
+| Missão | transformar educação financeira em histórias animadas, divertidas, acessíveis e capazes de gerar identificação com a realidade brasileira. |
+
+**FIM DA BÍBLIA OFICIAL.**
+
+---
+
+# ANEXOS (não fazem parte do texto oficial)
+> Tudo abaixo é material de apoio: checklists operacionais, notas, mapas, registros e decisões. As **decisões do criador** (registro D1–D9) valem como nível 1 da hierarquia 14.2. O restante é sugestão da IA (nível 8).
+
 ## Regras operacionais derivadas (checklist de conformidade para cada produção)
-*Resumo de verificação baseado nos Capítulos 01 a 14. Os checklists **oficiais** são os do 14.35 (antes da produção) e do 14.36 (antes da publicação); os itens abaixo são apoio operacional, ou seja, sugestão da IA, nível 8 da hierarquia 14.2 — não altera as definições acima.*
+*Resumo de verificação baseado nos Capítulos 01 a 15. Os checklists **oficiais** são os do 14.35 (antes da produção) e do 14.36 (antes da publicação); os itens abaixo são apoio operacional, ou seja, sugestão da IA, nível 8 da hierarquia 14.2 — não altera as definições acima.*
 
 **Capítulo 01**
 - [ ] Narrador externo, 3ª pessoa, voz oficial única (ElevenLabs).

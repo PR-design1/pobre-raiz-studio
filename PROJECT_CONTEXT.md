@@ -1,0 +1,48 @@
+# PROJECT_CONTEXT — Pobre Raiz Studio
+> Resumo para iniciar sessões de desenvolvimento (14.28). **Não substitui a Bíblia Oficial** (`docs/BIBLIA_OFICIAL_POBRE_RAIZ.md`). Atualizado em 27/11/2026.
+
+## Identidade
+- **Pobre Raiz — Finanças sem frescura!** Canal do YouTube (também TikTok e Instagram) de comédia educativa em animação cartoon 2D, em português brasileiro.
+- Histórias fictícias do cotidiano brasileiro: problema → decisão → consequência → descoberta → solução → transformação.
+- Nunca humilhar quem é pobre ou está endividado. Nunca prometer enriquecimento. Todo número tem que estar correto, com fonte e data quando for dado real.
+
+## Regra absoluta
+**NENHUM PERSONAGEM FALA.** Sem diálogos, balões de fala, lip-sync ou vozes de personagem. Só um **narrador externo** em 3ª pessoa: a voz clonada do criador no ElevenLabs.
+
+## Personagens oficiais (referências em `assets/references/characters/`)
+| ID | Papel | Marca visual |
+|---|---|---|
+| ze_raiz | Protagonista / mascote | Boné verde de aba lateral, camiseta laranja, calça azul-escura, óculos escuros removíveis |
+| dona_raiz | Esposa, planejamento | Rabo de cavalo castanho, camiseta amarela, brincos amarelos, jeans |
+| sr_juros | Antagonista, crédito caro | Terno roxo, gravata amarela, cabelo preto para trás, sem bigode |
+| juninho_ostentacao | Melhor amigo, consumismo | Boné vermelho para trás, camiseta azul, corrente dourada |
+| seu_real | Mentor | Calvo com laterais grisalhas, bigode, óculos redondos, suéter verde, caderno |
+| jureco | A dívida (monstrinho) | Vermelho redondo, chifres e barriga amarelos, cauda de seta; 5 tamanhos (0 a 4) que seguem o saldo devedor |
+
+## Identidade visual
+- Paleta oficial (14.13): verde #168A55 · laranja #FF902F · amarelo #FFD447 · azul-claro #69C5E8 · creme #FFF4DF · vermelho #EF3434 · roxo #7952B3 · marrom #8B5E3C · azul-escuro #243B53 · branco #FFFFFF · preto #161616.
+- **D1:** personagens na paleta oficial (o mapeamento está na Bíblia).
+- Fontes: Fredoka, Baloo 2, Nunito ExtraBold.
+- Fundos claros como padrão; fundo escuro só de forma pontual.
+
+## Arquitetura técnica (Cap. 13)
+- React + Remotion + TypeScript + SVG + JSON; FFmpeg embutido no Remotion.
+- Alvo: notebook Windows. O desenvolvimento do Claude é feito na nuvem (Linux).
+- 30 fps; 1080×1920 (Shorts) e 1920×1080; MP4 H.264 + AAC 48 kHz estéreo; mix ≈ −14 LUFS.
+- A animação é sempre uma função do número do quadro. Valores financeiros entram como dados (`financial_data.json`, em centavos).
+
+## Estado atual
+| Item | Estado |
+|---|---|
+| Bíblia | **v1.0.0** consolidada |
+| Plano técnico | `docs/PLANO_TECNICO.md`, **aguardando aprovação** |
+| Código | **Nenhum.** Programação bloqueada até a autorização expressa do criador (15.41) |
+| Recursos implementados | Nenhum |
+| EP001 | Roteiro proposto (`episodes/EP001/script.md`); escopo depende da decisão C1; narração ainda não gravada |
+| Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
+
+## Próxima tarefa
+Obter do criador: aprovação do plano técnico, decisão C1 e pendências P2/P3. Com a autorização, começar a **Fase 01 — Estrutura**.
+
+## Ao iniciar uma sessão nova
+Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).

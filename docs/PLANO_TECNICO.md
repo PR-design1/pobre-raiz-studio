@@ -1,0 +1,174 @@
+# Plano Técnico de Implementação — Pobre Raiz Studio
+
+> Versão 1 · 27/11/2026 · atende ao item 15.41 da Bíblia Oficial v1.0.0
+> **Status: AGUARDANDO APROVAÇÃO DO CRIADOR. Nenhum código foi escrito e nenhuma dependência foi instalada.**
+
+---
+
+## 1. Consolidação (15.41, itens 1, 2 e 5)
+| Item | Situação |
+|---|---|
+| Documento central | `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md`: os 15 capítulos transcritos na íntegra e o Encerramento, seguidos de ANEXOS separados (checklists, mapas, decisões, notas). |
+| Definições preservadas | Nenhum texto oficial foi alterado. Tudo que a IA acrescentou fica nos ANEXOS, marcado como nível 8 da hierarquia 14.2. |
+| Decisões do criador | D1–D9 registradas como nível 1 (ver ANEXOS da Bíblia). |
+| Referências dos 6 personagens | `assets/references/characters/<id>/referencia.webp`: ze_raiz, dona_raiz, sr_juros, juninho_ostentacao, seu_real, jureco. Cada folha tem frente, perfil, costas e 5 expressões. Cores mapeadas para a paleta oficial (D1). |
+| Diagrama de relacionamentos | `assets/references/diagrams/relacionamentos.png` |
+| Histórico | `CHANGELOG.md` (v1.0.0) |
+| Contexto rápido | `PROJECT_CONTEXT.md` (14.28) |
+
+---
+
+## 2. Contradições identificadas (15.41, item 3)
+| # | Contradição | Referências | Proposta |
+|---|---|---|---|
+| **C1** | **Escopo do piloto.** O 15.38 sugere piloto com **Zé + Jureco**, sala + ambiente digital, ~45 s, tema "A dívida que crescia mesmo quando Zé pagava a fatura". A decisão **D4 (Opção A)** antecipou Sr. Juros + banco para o EP001 atual (~57 s). | 15.38 × D4 × 13.32 × 15.39 | **Decisão do criador.** Recomendo **alinhar o EP001 ao 15.38**. O tema do EP001 (pagar o mínimo e a dívida crescer) já é o mesmo do 15.38. Basta tirar o Sr. Juros e o banco (o cartão chega por notificação no app) e enxugar para ~45 s. Assim o piloto valida a arquitetura com menos componentes, como pede o 15.39, e o Sr. Juros entra no EP002. |
+| C2 | Pastas de áudio: o 12.23 define `audio/` na raiz; o 13.3 define `assets/audio/`. | 12.23 × 13.3 | Usar `assets/audio/` com as subpastas do 12.23. |
+| C3 | Narração: o 13.30 a coloca em `episodes/EP001/narration.wav`; o 12.23 em `audio/narration/EP001_narracao_final.wav`. | 13.30 × 12.23 | A narração fica **só na pasta do episódio** (não é reutilizável). A biblioteca de áudio guarda trilhas, efeitos e marca. Nomes seguem o 12.23 (`EP001_narracao_final.wav`). |
+| C4 | Balão de pensamento. O 2.12, o 3.11 e o 14.11 proíbem balões de **fala**; o 10.17 permite representar **pensamentos**. O roteiro do EP001 usa um "balão de pensamento" com o Jureco gigante imaginado. | 2.12 × 10.17 | Permitir balão de pensamento **só com imagens, sem texto e sem formato de fala**. Confirmar. |
+| C5 | Mixagem e legendas: o 15.2 atribui ao CapCut "mixagem, legendas, exportação"; os Caps. 12 e 13 colocam isso no Studio. | 15.2 × 12/13 | O Studio gera o vídeo final completo (legendas, mix, exportação). O CapCut fica para **ajustes pontuais**. Atenção: músicas e efeitos da biblioteca interna do CapCut não podem ser presumidos como liberados para uso comercial (14.34). |
+| C6 | Autoria dos roteiros: o 15.2 atribui roteiros ao ChatGPT; o roteiro do EP001 foi escrito pelo Claude. | 15.2 | Não é conflito de regra. O roteiro do EP001 é uma **proposta**: o criador aprova ou pede revisão (pode ser no ChatGPT). |
+| C7 | Trilha sonora no piloto: o 12.13 prevê trilhas; o 15.38 lista só "efeitos sonoros"; não há trilha licenciada disponível. | 12.13 × 15.38 | Piloto **sem trilha**, com narração, efeitos sintetizados (obra original) e assinatura sonora. A trilha entra quando houver fonte licenciada registrada (12.25). |
+
+Pontos que **não** são contradição (verificados): sapatos do Zé (3.2 × 14.5), nome do azul (2.2 × 14.13), arquivos financeiros (D5), estados do Jureco (8.6 × 13.14), formato e FPS (13.25 × 15.21).
+
+---
+
+## 3. Dúvidas e informações pendentes (15.41, item 4)
+| # | Pendência | Quem resolve | Bloqueia |
+|---|---|---|---|
+| P1 | Decisão da C1 (escopo do EP001) | Criador | Fases 04-A e 06 |
+| P2 | Repositório GitHub privado `pobre-raiz-studio` + nome de usuário + acesso do app do Claude | Criador | Persistência (14.27). **Bloqueia o início da Fase 01** |
+| P3 | Dados do notebook: versão do Windows, processador, RAM, placa de vídeo, espaço livre em disco; se Node.js e Git já estão instalados | Criador | Fase 01 (validação no notebook) |
+| P4 | Aprovação do roteiro do EP001 (versão final após a P1) e depois a narração gravada | Criador | Fase 06 |
+| P5 | Registro da configuração do ElevenLabs (12.11): ID da voz, modelo, parâmetros, formato | Criador, após gravar | Fase 06 |
+| P6 | Logotipo oficial "POBRE RAIZ" em arquivo (vi um avatar com o nome no print do YouTube, mas não tenho o arquivo) | Criador | Encerramento do EP001 |
+| P7 | Distribuição das fontes. Proposta: **Fredoka** em títulos, legendas e chamadas; **Nunito ExtraBold** em valores, porcentagens e gráficos; Baloo 2 como reserva | Criador aprova | Fase 01 |
+| P8 | Confirmar a C4 (balão de pensamento sem texto) | Criador | Fase 06 |
+
+---
+
+## 4. Plano de implementação por fases (13.32 + 15.38/15.39)
+Cada fase termina com uma **composição de teste** (13.31) e um **portão de aprovação** do criador. Nenhuma fase começa sem a anterior aprovada.
+
+| Fase | Entregas | Composição de teste | Portão de aprovação |
+|---|---|---|---|
+| **01 — Estrutura** | Projeto Remotion + TypeScript; `config/brand.ts` (paleta oficial, contornos, fontes); `config/video.ts` (1080×1920 e 1920×1080, 30 fps); guia de áreas seguras (só na edição); importação de áudio; script de render preview e final | `StructureTest`: fundo da paleta, texto nas 3 fontes, guia de área segura, áudio de teste, 5 s | Abre e renderiza **no notebook Windows** |
+| **02 — Zé Raiz** | Componente modular `ZeRaiz` (partes do 3.15), articulações (13.6), boné e óculos removíveis, expressões (neutral, happy, laughing, sad/cry, angry, scared, surprised, worried, confused, confident, relieved, determined, disappointed), poses básicas, idle (respiração, piscar), caminhada, âncoras de mão com celular e carteira | `ZeRaizCharacterTest` | Fiel à folha oficial lado a lado; sem membros desconectados |
+| **03 — Cenários iniciais** | `casa_raiz_sala` (camadas 10.20, TV com tela independente), `ambiente_digital` (fatura do cartão, botões, notificação), `estudio_financeiro` (fundo claro); objetos: cartão, nota, moeda, fatura/boleto, celular, carteira, calendário | `SetsTest` | Cenários não competem com o Zé; valores editáveis |
+| **04 — Jureco** | `Jureco` com estados absent → giant (8.6), crescimento a partir da base, cauda independente, `spawn`, `eat`, `grow`, `shrink`, `disappear`, expressões | `JurecoCharacterTest` | Escalas corretas relativas ao Zé; proporções mantidas |
+| *04-A — Sr. Juros + atendimento do banco* | *Só se a C1 mantiver a D4 (Opção A)* | `SrJurosCharacterTest` | — |
+| **05 — Recursos narrativos** | Câmera (13.17), transições (cut, whoosh/slide, calendar_transition), `AnimatedCounter`, `DebtMeter`, `ProgressBar`, `BarChart`, legendas palavra por palavra a partir de marcações de tempo, efeitos visuais (suor, brilho, moedas, %), biblioteca de efeitos sonoros sintetizados (inclui os `sfx_jureco_*`), assinatura sonora, tela final com logo e slogan | `NarrativeKitTest` | Números no formato brasileiro e corretos; legenda sincronizada |
+| **06 — Piloto EP001** | `episode.json`, `financial_data.json`, `financial_validation.json`, `narration.txt`, `subtitles.srt`, `publication.md`; preview → revisão tripla (15.19) → final | EP001 completo | Critérios da seção 7 |
+| 07 — Expansão | Dona Raiz, Sr. Juros, Juninho, Seu Real, novos cenários e objetos, sempre puxados por um episódio (15.39) | — | — |
+
+**Onde o trabalho acontece.** O Claude desenvolve neste ambiente na nuvem (Linux) e envia ao GitHub. O criador baixa e roda no notebook Windows. Alternativa: conectar o notebook a uma sessão via Remote Control, para o Claude rodar testes diretamente nele.
+
+---
+
+## 5. Dependências (15.41, itens 7 e 9)
+| Dependência | Uso | Licença | Custo |
+|---|---|---|---|
+| Node.js 22 LTS | Ambiente de execução | MIT (Node.js license) | Grátis |
+| Remotion 4 (`remotion`, `@remotion/cli`, `@remotion/renderer`, `@remotion/media-utils`) | Linha do tempo, composição e render | Remotion License: grátis para pessoa física e empresas de até 3 pessoas (**D7: confirmado pelo criador**). Reavaliar se a equipe crescer. | Grátis no cenário atual |
+| React 18 + react-dom | Componentes | MIT | Grátis |
+| TypeScript | Tipagem | Apache-2.0 | Grátis |
+| Zod | Validação dos dados dos episódios (usado pelo Remotion) | MIT | Grátis |
+| FFmpeg / FFprobe | Já vêm embutidos no Remotion 4 | LGPL (uso como ferramenta; não afeta os vídeos) | Grátis |
+| Chrome Headless Shell | Baixado automaticamente pelo Remotion para renderizar | BSD | Grátis |
+| `@remotion/install-whisper-cpp` (whisper.cpp + modelo Whisper) | Marcações de tempo das palavras para legenda e sincronização | MIT / MIT | Grátis. **Suporte no Windows a confirmar na Fase 01.** Alternativa já validada neste projeto: alinhamento com faster-whisper na nuvem. |
+| Fredoka, Nunito, Baloo 2 | Tipografia (arquivos locais em `assets/fonts/`, sem depender de internet no render) | SIL OFL 1.1 (uso comercial livre, **D9**) | Grátis |
+| Git for Windows | Controle de versões | GPLv2 (uso da ferramenta) | Grátis |
+| VS Code (opcional) | Editor | MIT (build da Microsoft com licença própria, gratuita) | Grátis |
+
+**Ferramentas externas já usadas pelo criador:**
+- ElevenLabs: uso comercial confirmado (D8).
+- Canva Pro: assinatura do criador.
+- CapCut: atenção às músicas e efeitos internos, que não devem ser presumidos como liberados para monetização (14.34).
+- Dreamina: só para referências, conferir os termos de uso das imagens geradas.
+
+**Nenhuma ferramenta paga nova é necessária.**
+
+---
+
+## 6. Requisitos do notebook Windows (15.41, item 8)
+| Item | Mínimo | Recomendado |
+|---|---|---|
+| Sistema | Windows 10 64-bit (versão 1809 ou superior) | Windows 11 64-bit |
+| Memória | 8 GB | 16 GB |
+| Processador | 4 núcleos | 6 ou mais núcleos (o render usa concorrência ajustável) |
+| Disco livre | 10 GB | 25 GB ou mais (dependências, cache do navegador, renders e áudios WAV) |
+| Placa de vídeo | Não obrigatória (o render roda na CPU) | — |
+| Software | Node.js 22 LTS, Git for Windows | VS Code |
+| Pasta do projeto | Caminho **curto, sem espaços e sem acentos** (ex.: `C:\pobre-raiz-studio`) | — |
+| Outros | Permitir scripts no PowerShell para o `npx` funcionar (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`) | Desativar a suspensão do notebook durante renders longos |
+
+---
+
+## 7. Critérios de validação do episódio piloto (15.41, item 11)
+O piloto só é aprovado se **todos os itens críticos** passarem. As metas numéricas são propostas para aprovação.
+
+| Critério (15.38) | Como medir | Meta | Classe |
+|---|---|---|---|
+| Fidelidade visual | Quadros do Zé e do Jureco lado a lado com as folhas oficiais | Silhueta, cores (paleta D1), boné, óculos, cauda e chifres corretos | Crítico |
+| Articulação | Composição de teste com as poses nos extremos | Nenhum membro desconectado ou deformado | Crítico |
+| Movimentos naturais | Revisão quadro a quadro dos movimentos principais | Easing em todos; ninguém parado mais de 2 s sem idle | Importante |
+| Expressões | O criador identifica cada expressão sem legenda | 100% reconhecidas | Importante |
+| Interação com objetos | Celular, cartão e carteira presos às âncoras durante o movimento | Sem objeto "flutuando" | Crítico |
+| Sincronização | Eventos-chave (valores, crescimento do Jureco, efeitos) comparados às marcações de tempo das palavras | Diferença de no máximo 2 quadros (~0,07 s); vídeo = áudio ± 1 quadro | Crítico |
+| Gráficos financeiros | Valores na tela × `financial_data.json` × narração | 100% idênticos; formato `R$ 1.700,00` | Crítico |
+| Crescimento do Jureco | Tamanho em cada momento × saldo da história × regras 8.6/8.7/14.9 | Cresce só quando o saldo sobe, encolhe só quando o saldo cai de fato | Crítico |
+| Legibilidade | Texto e legenda vistos num celular real | Tudo legível e fora das áreas de interface das plataformas | Crítico |
+| Renderização | Render final sem erros; checagem de streams (H.264, AAC 48 kHz estéreo, yuv420p, 1080×1920, 30 fps) | 0 erros; quadros pretos ou congelados não intencionais = 0 | Crítico |
+| Áudio | Medição de loudness | ≈ −14 LUFS, true peak ≤ −1 dBTP; narração original preservada (D2) | Importante |
+| Desempenho no notebook | Tempo de render medido no notebook do criador | Preview ≤ 5 min · final ≤ 15 min para ~45 s (**metas a confirmar após a Fase 01**) | Importante |
+| Reutilização | Lista de componentes do EP001 que servem ao EP002 sem alteração | ≥ 80% dos componentes reaproveitáveis só por parâmetros | Importante |
+| Tempo de produção | Horas por etapa (15.35) | Registrado (serve de base, sem meta no piloto) | Registro |
+| Identidade | Checklists 14.35 e 14.36 da Bíblia | 100% | Crítico |
+
+---
+
+## 8. Estrutura inicial proposta do repositório (15.41, item 10)
+*(Só o desenho. Nada além de `docs/`, `assets/references/` e `episodes/EP001/script.md` existe hoje.)*
+
+```
+pobre-raiz-studio/
+├── README.md
+├── PROJECT_CONTEXT.md            ← contexto rápido (14.28)
+├── CHANGELOG.md                  ← histórico (14.26)
+├── package.json · tsconfig.json · remotion.config.ts
+├── docs/
+│   ├── BIBLIA_OFICIAL_POBRE_RAIZ.md
+│   └── PLANO_TECNICO.md
+├── registry/
+│   ├── asset_registry.json       ← catálogo de recursos (14.23)
+│   ├── continuity.json           ← continuidade (14.18)
+│   └── ideas_database.json       ← banco de ideias (15.4)
+├── assets/
+│   ├── references/ characters/<id>/ · diagrams/
+│   ├── fonts/                    ← Fredoka, Nunito, Baloo 2 (OFL)
+│   ├── logos/
+│   └── audio/                    ← estrutura do 12.23 (music, sound_effects, character_sounds/<id>, ambience, transitions, brand, mixes)
+├── src/
+│   ├── config/        brand.ts · video.ts · safeAreas.ts · audio.ts
+│   ├── characters/    ZeRaiz/ · Jureco/ (cada um: partes, rig, expressions, poses, anchors)
+│   ├── expressions/ · animations/ · camera/ · transitions/
+│   ├── backgrounds/   casa_raiz_sala/ · ambiente_digital/ · estudio_financeiro/
+│   ├── props/         card · banknote · coin · bill · phone · wallet · calendar
+│   ├── graphics/      AnimatedCounter · DebtMeter · ProgressBar · BarChart
+│   ├── effects/ · subtitles/ · audio/ · scenes/
+│   ├── compositions/  testes (13.31) + episódios
+│   └── utils/         easing · money (centavos inteiros, formato pt-BR) · timing
+├── episodes/
+│   └── EP001/  episode.json · narration.txt · script.md · storyboard.md ·
+│               financial_data.json · financial_validation.json ·
+│               EP001_narracao_final.wav · subtitles.srt · publication.md · renders/
+├── renders/                      ← fora do Git (arquivos grandes)
+└── tests/
+```
+
+---
+
+## 9. O que é pedido ao criador agora
+1. **Aprovar este plano**, ou pedir ajustes.
+2. Responder às pendências **P1 a P8**, com prioridade para a **P1** (escopo do piloto), a **P2** (GitHub) e a **P3** (dados do notebook).
+3. **Autorizar expressamente** o início da Fase 01 (15.41).
