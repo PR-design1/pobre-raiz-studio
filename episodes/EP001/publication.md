@@ -19,3 +19,32 @@
 - **Categoria do YouTube:** Educação
 - **Chamada para ação:** "E você, já caiu nessa?" (única, 11.19)
 - **Atualizar** o rodapé e a descrição se o vídeo for publicado depois de dez/2026 (nova taxa do Banco Central).
+
+---
+
+## Publicação (15.37)
+| Campo | Registro |
+|---|---|
+| Data | 27/11/2026 |
+| Plataforma | YouTube (Shorts) |
+| Link | ⏳ (pedir ao criador) |
+| Arquivo final | `renders/EP001/EP001_final_vertical.mp4` (fora do Git por tamanho; cópia com o criador) |
+| Thumbnail | `episodes/EP001/EP001_thumbnail.png` / `EP001_thumbnail_vertical.png` |
+| Legendas | `episodes/EP001/subtitles.srt` |
+
+## Desempenho (15.29), a preencher
+| Indicador | 48 h | 7 dias | 28 dias |
+|---|---|---|---|
+| Visualizações | | | |
+| Impressões | | | |
+| Taxa de cliques (CTR) | | | |
+| % que escolheu assistir (Shorts: "assistiu × deslizou") | | | |
+| Duração média assistida / % médio assistido | | | |
+| Retenção nos primeiros 3 s | | | |
+| Curtidas | | | |
+| Comentários | | | |
+| Compartilhamentos | | | |
+| Inscritos conquistados | | | |
+
+## Aprendizados (15.31)
+- ⏳ após os dados de 7 dias.

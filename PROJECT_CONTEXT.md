@@ -43,7 +43,7 @@
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-EP001 entregue (`renders/EP001/EP001_final_vertical.mp4` + `episodes/EP001/subtitles.srt`). Próxima: **Fase 07 — EP002** (estreia do Sr. Juros), quando o criador autorizar e enviar o roteiro ou tema. Pendentes: GitHub (P2, **lembrar**), confirmação da configuração do ElevenLabs e, opcionalmente, versão horizontal do EP001.
+EP001 **publicado no YouTube em 27/11/2026**; registrar o link e os dados de 48 h / 7 dias em `episodes/EP001/publication.md` (15.29). Próxima: **Fase 07 — EP002** (estreia do Sr. Juros), quando o criador autorizar e enviar o roteiro ou tema. Pendentes: GitHub (P2, **lembrar**), confirmação da configuração do ElevenLabs e, opcionalmente, versão horizontal do EP001.
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).
