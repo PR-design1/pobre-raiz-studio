@@ -14,7 +14,7 @@ export const EndCard: React.FC<{background?: string; signature?: boolean}> = ({b
   return (
     <AbsoluteFill style={{backgroundColor: background, alignItems: 'center', justifyContent: 'center'}}>
       {signature ? <SoundCue sfx="brandSignature" at={0} db={-6} /> : null}
-      <Img src={staticFile('logos/oficial/logo_pobre_raiz_v1.png')} style={{width: size, height: size, transform: `scale(${s}) rotate(${(1 - s) * -8}deg)`}} />
+      <Img src={staticFile('logos/oficial/logo_pobre_raiz_v1_circulo.png')} style={{width: size, height: size, transform: `scale(${s}) rotate(${(1 - s) * -8}deg)`}} />
       <div style={{marginTop: size * 0.06, opacity: slogan, transform: `translateY(${(1 - slogan) * 30}px)`, fontFamily: fontFamily(FONTS.titulo), fontWeight: 700, fontSize: size * 0.11, color: PALETTE.verde, WebkitTextStroke: `${size * 0.012}px ${PALETTE.preto}`, paintOrder: 'stroke'}}>
         Finanças sem frescura!
       </div>

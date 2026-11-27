@@ -4,6 +4,7 @@
 ### studio-0.6.0-preview — 27/11/2026 · Fase 06 — EP001 (prévia, aguardando revisão)
 - Composição EP001 completa (12 cenas), dados e validação financeira, storyboard e textos de publicação.
 - Prévia 540×960 gerada para revisão (15.18).
+- Tela final: logo recortado em círculo com fundo transparente (`logo_pobre_raiz_v1_circulo.png`), sem o quadrado; pedido do criador. Prévia v03.
 - Zé Raiz: tronco remodelado (cápsula macia, ombros redondos, barra arredondada) e mangas curtas em tubo, a pedido do criador ("camisa muito quadrada"); base: primeiro vídeo. Prévia v02.
 
 ### studio-0.5.0 — 27/11/2026 · Fase 05 — Recursos narrativos (✅ aprovada pelo criador)
