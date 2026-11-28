@@ -30,7 +30,7 @@ export type ZeRaizProps = {
   animationSpeed?: number;
   animationIntensity?: number;
   visible?: boolean;
-  accessoryState?: {glasses?: number | boolean; cap?: boolean};
+  accessoryState?: {glasses?: number | boolean; cap?: boolean; hat?: 'natal'}; // hat 'natal' = touca de Natal no lugar do boné
   look?: {x: number; y: number};
   armOverride?: {left?: Partial<ArmPose>; right?: Partial<ArmPose>};
   held?: {left?: React.ReactNode; right?: React.ReactNode}; // objeto desenhado sob os dedos (13.15)
@@ -206,7 +206,7 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
         <Pelvis rig={rig} layer="fill" />
         <Body rig={rig} />
         <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
-          <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} t={t} turn={rig.faceTurn} lookOverride={p.look ?? (rig.faceTurn > 0 ? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn, y: face.look.y} : undefined)} />
+          <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} hat={p.accessoryState?.hat} t={t} turn={rig.faceTurn} lookOverride={p.look ?? (rig.faceTurn > 0 ? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn, y: face.look.y} : undefined)} />
         </g>
         {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} /> : null}
         {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} /> : null}

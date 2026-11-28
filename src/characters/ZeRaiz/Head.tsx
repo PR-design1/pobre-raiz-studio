@@ -169,9 +169,26 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
   </g>
 );
 
-export type HeadProps = {face: FaceDef; blink: boolean; glasses: number; cap: boolean; t: number; lookOverride?: {x: number; y: number}; turn?: number};
+// Touca de Natal (acessório sazonal, substitui o boné): faixa branca felpuda na testa, corpo vermelho
+// que cai para o lado de trás e pompom branco balançando de leve.
+const TocaNatal: React.FC<{t: number; turn?: number}> = ({t, turn = 0}) => {
+  const sway = Math.sin(t * 2.2) * 6;
+  const tip = {x: -200 - turn * 30 + sway, y: -150 + Math.abs(sway) * 0.5};
+  return (
+    <g>
+      <path d={`M-150,-46 C-150,-150 -80,-206 10,-206 C90,-206 140,-160 150,-46 Z`} fill="#D62828" stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
+      <path d={`M-40,-200 C-120,-215 ${tip.x + 40},${tip.y - 70} ${tip.x},${tip.y} C${tip.x + 40},${tip.y + 20} -110,-140 -60,-120 Z`} fill="#D62828" stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+      <path d="M40,-190 Q60,-130 50,-70" fill="none" stroke="#A81E1E" strokeWidth={8} strokeLinecap="round" opacity={0.6} />
+      <rect x={-166} y={-74} width={332} height={56} rx={28} fill={PALETTE.branco} stroke={K} strokeWidth={W + 1} />
+      {[-120, -70, -20, 30, 80, 130].map((x) => <circle key={x} cx={x} cy={-46} r={5} fill="#E6E6E6" />)}
+      <circle cx={tip.x} cy={tip.y} r={30} fill={PALETTE.branco} stroke={K} strokeWidth={W} />
+    </g>
+  );
+};
 
-export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookOverride, turn = 0}) => {
+export type HeadProps = {face: FaceDef; blink: boolean; glasses: number; cap: boolean; t: number; lookOverride?: {x: number; y: number}; turn?: number; hat?: 'natal'};
+
+export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookOverride, turn = 0, hat}) => {
   const look = lookOverride ?? face.look;
   const fx = look.x * 10, fy = look.y * 6; // o rosto acompanha levemente o olhar
   const asym = face.brows.asym ?? 0;
@@ -201,7 +218,7 @@ export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookO
           </g>
         ) : null}
       </g>
-      {cap ? (
+      {hat === 'natal' ? <TocaNatal t={t} turn={turn} /> : cap ? (
         <g>
           <path d="M-146,-30 C-150,-122 -92,-174 0,-174 C92,-174 150,-122 146,-30 Q0,-52 -146,-30 Z" fill={C.bone} stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
           <g transform={`translate(${turn * 40},0) scale(${1 - 0.25 * turn},1)`}><path d="M-48,-170 Q-66,-100 -58,-42 M48,-170 Q66,-100 58,-42" fill="none" stroke={CAP_SEAM} strokeWidth={4} /></g>
