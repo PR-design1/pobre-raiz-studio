@@ -12,8 +12,9 @@
 | Categoria | Consumo e endividamento (11.8) · série "Jureco, o Monstro das Dívidas" (15.28) |
 | Formato | Vertical 9:16 · ~68 s (195 palavras) |
 | Objetivo educativo | Mostrar que o parcelamento "sem juros" também compromete a renda futura (10 parcelas a partir de janeiro vão até outubro, somando-se às contas do começo do ano e a outras parcelas) e que a saída é fazer as compras de Natal caberem no dinheiro separado para isso, à vista |
-| Personagens | Zé Raiz · Jureco (**só no balão de imaginação**: o Zé não faz a dívida) |
-| Cenários | `casa_raiz_sala` (DEZ) · **loja de presentes** dentro do balão de imaginação (como a loja de tênis do EP004) · `ambiente_digital` (calendário de parcelas) · `casa_raiz_financas` (envelope das festas) |
+| Personagens | Zé Raiz · Jureco (**só na imaginação do Zé**: ele não faz a dívida) · **NOVOS figurantes de shopping** (elenco de apoio no esqueleto do Zé: casal com sacolas, vendedor genérico) |
+| Animações novas (D17) | **Caminhada do Zé pelo shopping** (travelling lateral de câmera), **passar o cartão na maquininha** (e parar a 1 cm), **parcelas como etiquetas que andam pelo corredor dos meses**, **enfeites de Natal piscando** |
+| Cenários | **NOVO: `shopping`** (Cap. 10, nº 15) decorado para o Natal: corredor de lojas genéricas, árvore gigante, enfeites e vitrine "10× SEM JUROS" · **NOVO: `calendario_metaforico`**, um corredor de meses JAN→OUT por onde as parcelas "andam" (ambiente metafórico) · `casa_raiz_financas` (envelope das festas, do EP003) |
 | Continuidade | Usa o **envelope "Festas" do EP003** (20% do 13º). Zé sem dívidas; calendário em DEZ e, no fim, JAN |
 
 ## ROTEIRO DE NARRAÇÃO
