@@ -83,3 +83,4 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 - Braço de perto (direito) na caminhada 3/4: sempre na frente do tronco, balançando frente/trás no plano da tela (o ombro não some mais).
 - Figurantes: cabelo longo redesenhado (cai atrás das costas, desenhado atrás do corpo; franja com risca; volume acompanha o giro 3/4).
 - Figurantes: topo do cabelo longo = contorno da cabeça (encaixe perfeito); volume de trás arredondado. D18: autorrevisão antes da prévia.
+- Braço de longe (esquerdo) na caminhada 3/4 refeito: ombro sempre visível na borda do peito; balança em oposição ao direito, aparece à frente do peito na ida e some atrás das costas na volta (antes ficava 100% escondido e parecia não ter braço).

@@ -120,21 +120,23 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     // balanço em PROFUNDIDADE (corpo de frente): o braço da frente dobra e a mão cruza diante da barriga;
     // o de trás encurta e passa por trás do tronco. Nada de abrir e fechar para os lados.
     const relaxed = Math.abs(raise) < 25 && Math.abs(bend) < 25;
-    // braço do lado de longe (s > 0, mão esquerda do personagem) no giro 3/4: fica atrás do tronco, sem aparecer
+    // giro 3/4: os dois braços balançam no plano da tela (frente = +x, trás = -x), em fases opostas.
+    // - de perto (s < 0, direito): sempre na frente do tronco;
+    // - de longe (s > 0, esquerdo): atrás do tronco; o ombro (manga) aparece na borda do peito, o braço e a mão
+    //   surgem à frente do peito quando ele vai para a frente e somem atrás das costas quando vai para trás.
     const far = s > 0 && turn > 0;
-    const w = swingOf(s) * (relaxed ? 1 : 0.25) * (far ? 1 - turn : 1);
-    // braço de perto no giro 3/4: balança no plano da tela (frente = +x, trás = -x), sempre na frente do tronco
     const near = s < 0 && turn > 0;
-    const depth = near ? 1 - turn : 1; // modelo de profundidade só quando de frente
+    const w = swingOf(s) * (relaxed ? 1 : 0.25);
+    const depth = 1 - turn; // modelo de profundidade só quando de frente
     const fw = Math.max(0, w) * depth, bw = Math.max(0, -w) * depth;
-    const planar = near ? w * WALK.armSwing * (w > 0 ? 1.2 : 0.85) * turn : 0;
-    const upperAngle = s * (raise - 10 * fw - 4 * bw - (far ? 6 * turn : 0)) + planar;
+    const planar = turn > 0 ? w * WALK.armSwing * (w > 0 ? 1.2 : 0.85) * turn * (far ? 1.1 : 1) : 0;
+    const upperAngle = s * (raise - 10 * fw - 4 * bw) + planar;
     const foreAngle = upperAngle + s * (bend - WALK.armSwing * 1.6 * fw) + Math.max(0, planar) * 0.7;
-    const farK = far ? 1 - 0.4 * turn : 1;
-    const shoulder = {x: s * D.shoulder.x * (s > 0 ? 1 - 0.38 * turn : 1 - 0.06 * turn) + turn * 14, y: D.shoulder.y - br * 2 + bodyY - (s > 0 ? 6 * turn : 0)};
+    const farK = far ? 1 - 0.08 * turn : 1;
+    const shoulder = {x: s * D.shoulder.x * (s > 0 ? 1 - 0.2 * turn : 1 - 0.06 * turn) + turn * 12, y: D.shoulder.y - br * 2 + bodyY - (s > 0 ? 4 * turn : 0)};
     const elbow = add(shoulder, dir(upperAngle, D.upperArm * (1 - 0.2 * bw) * farK));
     const wrist = add(elbow, dir(foreAngle, D.foreArm * (1 - 0.3 * bw) * farK));
-    return {shoulder, elbow, wrist, foreAngle, hand: ov?.hand ?? a.hand, behind: (w < -0.35 && !near) || (far && turn > 0.3)};
+    return {shoulder, elbow, wrist, foreAngle, hand: ov?.hand ?? a.hand, behind: (w < -0.35 && !near && !far) || (far && turn > 0.3)};
   };
 
   const mkLeg = (s: 1 | -1): LegRig => {
