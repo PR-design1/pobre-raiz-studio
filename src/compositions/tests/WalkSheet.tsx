@@ -11,9 +11,10 @@ export const WalkSheet: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: PALETTE.creme}}>
       <svg width={1920} height={1080}>
+        <Figurante look={ELENCO.clienteSacolas} positionX={1840} positionY={1000} scale={0.6} expression="happy" />
         <line x1={0} y1={470} x2={1920} y2={470} stroke="#BBA" strokeWidth={3} />
         <line x1={0} y1={1000} x2={1920} y2={1000} stroke="#BBA" strokeWidth={3} />
-        {Array.from({length: 8}).map((_, i) => (
+        {Array.from({length: 7}).map((_, i) => (
           <g key={i}>
             <ZeRaiz positionX={130 + i * 235} positionY={470} scale={0.6} animation="walk" expression="happy" walkDistance={(i / 8) * cycle * 0.6} />
             <Figurante look={ELENCO.clienteSacolas} positionX={130 + i * 235} positionY={1000} scale={0.6} animation="walk" expression="happy" walkDistance={(i / 8) * cycle * 0.6} />

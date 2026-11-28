@@ -81,3 +81,4 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
   frente, ombro e quadril do lado de longe recuam. Volta ao rosto de frente quando ele para (giro segue a intensidade).
 - Braço do lado de longe (mão esquerda do personagem) fica escondido atrás do tronco durante a caminhada em 3/4 (pedido do criador).
 - Braço de perto (direito) na caminhada 3/4: sempre na frente do tronco, balançando frente/trás no plano da tela (o ombro não some mais).
+- Figurantes: cabelo longo redesenhado (cai atrás das costas, desenhado atrás do corpo; franja com risca; volume acompanha o giro 3/4).

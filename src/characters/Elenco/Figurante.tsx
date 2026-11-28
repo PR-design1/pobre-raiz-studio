@@ -111,17 +111,38 @@ const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
   );
 };
 
-const Hair: React.FC<{look: FiguranteLook; back?: boolean}> = ({look, back}) => {
+// Cabelo em duas camadas: "back" (atrás do corpo inteiro, cai pelas costas) e frente (franja/topo).
+// turn 0..1 = giro 3/4: o volume de trás vai para o lado de trás da cabeça; a risca da franja vai para a frente.
+const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({look, back, turn = 0}) => {
   const c = look.cabelo ?? '#3B2A1E';
   const h = look.hair ?? 'curto';
   if (h === 'careca') return null;
+  const sh = -turn * 34; // desloca o volume para trás no giro
   if (back) {
-    if (h === 'longo') return <path d={`M${-R - 10},-20 Q${-R - 20},${R + 40} ${-R + 30},${R + 60} L${R - 30},${R + 60} Q${R + 20},${R + 40} ${R + 10},-20 Z`} fill={c} stroke={K} strokeWidth={W} />;
-    if (h === 'rabo') return <path d={`M${R - 20},-40 Q${R + 90},20 ${R + 40},${R + 20} Q${R + 10},40 ${R - 10},0 Z`} fill={c} stroke={K} strokeWidth={W} />;
-    if (h === 'coque') return <circle cx={0} cy={-R - 30} r={52} fill={c} stroke={K} strokeWidth={W} />;
+    if (h === 'longo') {
+      // mecha que cai atrás dos ombros e termina arredondada um pouco abaixo deles
+      return (
+        <g transform={`translate(${sh},0)`}>
+          <path d={`M${-R + 4},-40 C${-R - 26},60 ${-R - 6},${R + 70} ${-R + 40},${R + 120} Q0,${R + 150} ${R - 40},${R + 120} C${R + 6},${R + 70} ${R + 26},60 ${R - 4},-40 Z`} fill={c} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+          <path d={`M${-R + 50},${R + 40} Q${-R + 60},${R + 90} ${-R + 80},${R + 118} M${R - 50},${R + 40} Q${R - 60},${R + 90} ${R - 80},${R + 118}`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" opacity={0.35} />
+        </g>
+      );
+    }
+    if (h === 'rabo') return <path transform={`translate(${sh},0)`} d={`M${R - 20},-40 Q${R + 90},20 ${R + 40},${R + 20} Q${R + 10},40 ${R - 10},0 Z`} fill={c} stroke={K} strokeWidth={W} />;
+    if (h === 'coque') return <circle cx={sh * 0.8} cy={-R - 30} r={52} fill={c} stroke={K} strokeWidth={W} />;
     return null;
   }
-  if (h === 'cacheado') return <g>{Array.from({length: 11}).map((_, i) => { const a = Math.PI + (i / 10) * Math.PI; return <circle key={i} cx={Math.cos(a) * (R - 6)} cy={Math.sin(a) * (R - 6) - 10} r={40} fill={c} stroke={K} strokeWidth={W - 1} />; })}</g>;
+  if (h === 'cacheado') return <g transform={`translate(${sh * 0.4},0)`}>{Array.from({length: 11}).map((_, i) => { const a = Math.PI + (i / 10) * Math.PI; return <circle key={i} cx={Math.cos(a) * (R - 6)} cy={Math.sin(a) * (R - 6) - 10} r={40} fill={c} stroke={K} strokeWidth={W - 1} />; })}</g>;
+  if (h === 'longo') {
+    // topo arredondado com risca de lado; mechas laterais emolduram o rosto até a altura das bochechas
+    const part = -26 + turn * 40;
+    return (
+      <g>
+        <path d={`M${-R - 2},20 C${-R - 10},${-R - 64} ${R + 10},${-R - 64} ${R + 2},20 L${R - 18},28 C${R - 22},-30 ${part + 70},-78 ${part},-86 C${part - 60},-70 ${-R + 26},-36 ${-R + 18},28 Z`} fill={c} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+        <path d={`M${part},-${R + 4} Q${part + 6},-110 ${part},-86`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
+      </g>
+    );
+  }
   return <path d={`M${-R - 4},-10 C${-R - 10},${-R - 20} ${R + 10},${-R - 20} ${R + 4},-10 C${R - 10},-60 ${R - 60},-86 0,-90 C${-R + 60},-86 ${-R + 10},-60 ${-R - 4},-10 Z`} fill={c} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />;
 };
 
@@ -145,9 +166,9 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} /> : null}
       <Leg leg={rig.legs.left} s={-1} look={look} />
       <Leg leg={rig.legs.right} s={1} look={look} />
+      <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}><Hair look={look} back turn={rig.faceTurn} /></g>
       <Body rig={rig} look={look} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
-        <Hair look={look} back />
         <circle r={R} fill={look.pele} stroke={K} strokeWidth={W + 2} />
         <g transform={`translate(${lookX * 10 + rig.faceTurn * 52},${face.look.y * 6}) scale(${1 - 0.2 * rig.faceTurn},1)`}>
           <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} />
@@ -157,7 +178,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           {talk > 0.05 ? <ellipse cx={0} cy={76} rx={26} ry={6 + 22 * talk} fill="#580101" stroke={K} strokeWidth={6} /> : <Mouth type={face.mouth} />}
           {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
         </g>
-        <Hair look={look} />
+        <Hair look={look} turn={rig.faceTurn} />
         {look.gorro ? (
           <g>
             <path d={`M${-R + 6},-60 Q0,${-R - 120} ${R + 60},${-R + 10} L${R - 6},-60 Z`} fill={look.gorro} stroke={K} strokeWidth={W} strokeLinejoin="round" />
