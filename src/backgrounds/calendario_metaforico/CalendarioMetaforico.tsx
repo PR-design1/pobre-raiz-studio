@@ -81,7 +81,7 @@ export const ParcelaTag: React.FC<{label: string; sub?: string; color?: string; 
       <g transform={`translate(0,${-h / 2 - 4}) rotate(${Math.sin(ph) * 3 * walk})`}>
         <path d={`M${-width / 2 + 34},${-h / 2} L${width / 2},${-h / 2} L${width / 2},${h / 2} L${-width / 2 + 34},${h / 2} L${-width / 2},0 Z`} fill={color} stroke={K} strokeWidth={6} strokeLinejoin="round" />
         <circle cx={-width / 2 + 34} cy={0} r={11} fill={PALETTE.branco} stroke={K} strokeWidth={4} />
-        <text x={18} y={sub ? -2 : 16} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={Math.min(width * 0.2, (width * 0.95) / (label.length * 0.62))} fill={PALETTE.branco}>{label}</text>
+        <text x={18} y={sub ? -2 : 16} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={Math.min(width * 0.2, (width * 0.78) / (label.length * 0.62))} fill={PALETTE.branco}>{label}</text>
         {sub ? <text x={18} y={h * 0.34} textAnchor="middle" fontFamily={T} fontWeight={700} fontSize={width * 0.15} fill={PALETTE.branco}>{sub}</text> : null}
       </g>
     </g>
