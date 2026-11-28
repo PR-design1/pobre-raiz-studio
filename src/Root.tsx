@@ -8,6 +8,7 @@ import {EP002, EP002_FRAMES} from './compositions/episodes/EP002';
 import {EP003, EP003_FRAMES} from './compositions/episodes/EP003';
 import {EP004, EP004_FRAMES} from './compositions/episodes/EP004';
 import {EP005, EP005_FRAMES} from './compositions/episodes/EP005';
+import {BOASVINDAS, BOASVINDAS_FRAMES} from './compositions/episodes/BOASVINDAS';
 import {LONGO01, LONGO01_FRAMES} from './compositions/episodes/LONGO01';
 import {LONGO01Cut, cutFrames} from './compositions/episodes/LONGO01Cut';
 import {EP001Thumbnail} from './compositions/thumbnails/EP001Thumbnail';
@@ -35,6 +36,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LONGO01Corte1" component={LONGO01Cut} durationInFrames={cutFrames('corte1')} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{cut: 'corte1' as const}} />
       <Composition id="LONGO01Corte2" component={LONGO01Cut} durationInFrames={cutFrames('corte2')} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{cut: 'corte2' as const}} />
       <Composition id="EP004" component={EP004} durationInFrames={EP004_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="BOASVINDAS" component={BOASVINDAS} durationInFrames={BOASVINDAS_FRAMES} fps={FPS} width={1920} height={1080} />
       <Composition id="EP005" component={EP005} durationInFrames={EP005_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP003" component={EP003} durationInFrames={EP003_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP002" component={EP002} durationInFrames={EP002_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
