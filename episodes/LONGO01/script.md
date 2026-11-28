@@ -45,7 +45,7 @@
 **Parte 1 — arquivo `LONGO01_narracao_p1`** (204 palavras, 1091 caracteres)
 
 ```
-O Zé pagou a fatura do cartão em dia. Todo mês. E mesmo assim, a dívida dele cresceu.
+O Zé pagou a fatura do cartão em dia. E mesmo assim, a dívida dele cresceu.
 
 Parece mentira, mas acontece com muita gente. E tem nome: rotativo.
 
