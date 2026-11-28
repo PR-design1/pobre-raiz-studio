@@ -1,5 +1,6 @@
 # EP002 — Pacote de publicação (15.25)
 
+- **Publicado:** sábado, 28/11/2026, 12h · YouTube Shorts + TikTok
 - **Título:** A parcela que cabia no bolso
 - **Alternativos:** "O empréstimo pré-aprovado do Sr. Juros" · "Zé fez a conta e o Sr. Juros perdeu o sorriso"
 - **Descrição:**

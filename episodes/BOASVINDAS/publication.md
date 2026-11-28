@@ -1,6 +1,6 @@
 # BOAS-VINDAS — Pacote de publicação (15.25)
 
-- **Data:** domingo, 29/11/2026, 10h (antecipado a pedido do criador; o EP002 sai no mesmo dia, 11h, nos Shorts/TikTok) · YouTube (vídeo longo, 16:9)
+- **Data:** domingo, 29/11/2026, 10h (antecipado a pedido do criador; o EP002 saiu no sábado 28/11, 12h) · YouTube (vídeo longo, 16:9)
 - **Título:** Bem-vindo ao Pobre Raiz: finanças sem frescura (conheça a turma)
 - **Alternativos:** "O salário caiu e já foi embora? Então este canal é pra você" · "Conheça o Zé Raiz, o Jureco e o Sr. Juros"
 - **Descrição:**
