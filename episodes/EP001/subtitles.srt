@@ -1,14 +1,14 @@
 1
 00:00:00,000 --> 00:00:02,180
-Zé pagou a fatura do cartão,
+Zé pagou a fatura do cartão.
 
 2
 00:00:02,180 --> 00:00:04,150
-ou melhor, pagou uma parte,
+Ou melhor: pagou uma parte.
 
 3
 00:00:04,220 --> 00:00:06,330
-e a dívida cresceu mesmo assim.
+E a dívida cresceu mesmo assim.
 
 4
 00:00:06,460 --> 00:00:07,920
@@ -20,23 +20,23 @@ de 2 mil reais no cartão.
 
 6
 00:00:09,820 --> 00:00:12,340
-Na fatura, um botão chamou a atenção,
+Na fatura, um botão chamou a atenção:
 
 7
 00:00:12,340 --> 00:00:13,870
-pagar só o mínimo,
+pagar só o mínimo.
 
 8
 00:00:13,980 --> 00:00:15,250
 300 reais.
 
 9
-00:00:15,300 --> 00:00:17,420
-Zé pagou, e os outros 1.700
+00:00:15,300 --> 00:00:16,120
+Zé pagou.
 
 10
-00:00:17,420 --> 00:00:19,050
-foram para o rotativo.
+00:00:16,120 --> 00:00:19,050
+E os outros 1.700 foram para o rotativo.
 
 11
 00:00:19,120 --> 00:00:20,890
@@ -84,24 +84,28 @@ A cada parcela paga,
 
 22
 00:00:39,160 --> 00:00:40,520
-o Jureco encolhia,
+o Jureco encolhia.
 
 23
 00:00:40,520 --> 00:00:41,420
-até sumir.
+Até sumir.
 
 24
 00:00:41,420 --> 00:00:43,200
-O problema nunca foi o cartão,
+O problema nunca foi o cartão.
 
 25
 00:00:43,200 --> 00:00:44,570
-era o pagamento mínimo.
+Era o pagamento mínimo.
 
 26
 00:00:44,640 --> 00:00:46,270
 E você, já caiu nessa?
 
 27
-00:00:46,380 --> 00:00:48,740
-Pobre Raiz, finanças sem frescura!
+00:00:46,380 --> 00:00:47,410
+Pobre Raiz.
+
+28
+00:00:47,500 --> 00:00:48,740
+Finanças sem frescura!

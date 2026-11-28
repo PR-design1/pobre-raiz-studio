@@ -10,6 +10,7 @@ import {EP004, EP004_FRAMES} from './compositions/episodes/EP004';
 import {EP001Thumbnail} from './compositions/thumbnails/EP001Thumbnail';
 import {EP002Thumbnail} from './compositions/thumbnails/EP002Thumbnail';
 import {EP003Thumbnail} from './compositions/thumbnails/EP003Thumbnail';
+import {EP004Thumbnail} from './compositions/thumbnails/EP004Thumbnail';
 import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJurosTest';
 import {HandSheet} from './compositions/tests/HandSheet';
 import {NarrativeKitTest, KIT_DURATION} from './compositions/tests/NarrativeKitTest';
@@ -30,6 +31,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP002ThumbnailVertical" component={EP002Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP003Thumbnail" component={EP003Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP003ThumbnailVertical" component={EP003Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="EP004Thumbnail" component={EP004Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="EP004ThumbnailVertical" component={EP004Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="StructureTest" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{showGuides: false}} />
       <Composition id="StructureTestHorizontal" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.horizontal.width} height={FORMATS.horizontal.height} defaultProps={{showGuides: false}} />
       <Composition id="StructureTestSafeArea" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{showGuides: true}} />

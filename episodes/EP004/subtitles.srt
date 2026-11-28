@@ -1,0 +1,163 @@
+1
+00:00:00,000 --> 00:00:02,020
+O aplicativo do banco mostrava:
+
+2
+00:00:02,020 --> 00:00:04,510
+Saldo disponível, R$ 1.500.
+
+3
+00:00:04,960 --> 00:00:06,560
+O Zé arregalou os olhos.
+
+4
+00:00:06,560 --> 00:00:08,250
+De onde veio esse dinheiro?
+
+5
+00:00:08,400 --> 00:00:09,120
+Não veio.
+
+6
+00:00:09,120 --> 00:00:10,540
+Era o cheque especial.
+
+7
+00:00:10,540 --> 00:00:13,700
+Desses R$ 1.500, só R$ 300 eram do Zé.
+
+8
+00:00:13,700 --> 00:00:15,980
+O resto era um limite que o banco empresta
+
+9
+00:00:15,980 --> 00:00:17,340
+automaticamente quando a
+
+10
+00:00:17,340 --> 00:00:18,520
+conta fica no negativo.
+
+11
+00:00:18,520 --> 00:00:20,240
+Sem pedir, sem avisar.
+
+12
+00:00:20,240 --> 00:00:22,260
+E o Sr. Juros fez questão de
+
+13
+00:00:22,260 --> 00:00:23,940
+deixar tudo bem bonito na tela:
+
+14
+00:00:23,940 --> 00:00:25,580
+Saldo disponível.
+
+15
+00:00:25,580 --> 00:00:26,700
+Disponível para quem?
+
+16
+00:00:26,700 --> 00:00:28,500
+Esse empréstimo pode cobrar
+
+17
+00:00:28,500 --> 00:00:30,640
+até 8% de juros ao mês.
+
+18
+00:00:30,640 --> 00:00:32,320
+É o máximo que uma regra do
+
+19
+00:00:32,320 --> 00:00:34,160
+Conselho Monetário Nacional permite.
+
+20
+00:00:34,160 --> 00:00:35,180
+Parece pouco?
+
+21
+00:00:35,180 --> 00:00:38,320
+Em um ano, isso passa de 150%.
+
+22
+00:00:38,320 --> 00:00:40,440
+E o pior: ele é tão fácil de usar
+
+23
+00:00:40,440 --> 00:00:42,500
+que muita gente entra sem perceber.
+
+24
+00:00:42,500 --> 00:00:44,740
+O Zé quase comprou um tênis novo.
+
+25
+00:00:44,740 --> 00:00:46,140
+Mas olhou a tela de novo,
+
+26
+00:00:46,140 --> 00:00:47,320
+E achou o detalhe que
+
+27
+00:00:47,320 --> 00:00:48,640
+fazia toda a diferença:
+
+28
+00:00:48,640 --> 00:00:51,220
+O saldo dele, separado do limite.
+
+29
+00:00:51,220 --> 00:00:52,940
+Então ele fez duas coisas.
+
+30
+00:00:52,940 --> 00:00:55,360
+Passou a olhar só o saldo de verdade,
+
+31
+00:00:55,360 --> 00:00:55,960
+sem o limite.
+
+32
+00:00:55,960 --> 00:00:57,740
+E pediu para o banco diminuir
+
+33
+00:00:57,740 --> 00:00:59,040
+o limite do cheque especial.
+
+34
+00:00:59,040 --> 00:01:01,200
+O Sr. Juros não gostou nada.
+
+35
+00:01:01,200 --> 00:01:03,140
+Cheque especial não é dinheiro seu.
+
+36
+00:01:03,140 --> 00:01:04,460
+É dinheiro emprestado,
+
+37
+00:01:04,460 --> 00:01:05,300
+e caro.
+
+38
+00:01:05,300 --> 00:01:07,140
+E você, sabe quanto do seu
+
+39
+00:01:07,140 --> 00:01:08,650
+saldo é seu de verdade?
+
+40
+00:01:08,760 --> 00:01:09,790
+Pobre Raiz.
+
+41
+00:01:09,920 --> 00:01:11,100
+Finanças sem frescura!

@@ -11,6 +11,31 @@ words = json.loads(next(ep.glob('EP*_words.json')).read_text(encoding='utf-8'))
 cfg = json.loads((ep / 'episode.json').read_text(encoding='utf-8')).get('subtitles', {})
 corr = cfg.get('corrections', {})
 
+# pontuação: se a transcrição veio sem pontuação, copia a do roteiro aprovado (narration.txt),
+# alinhando as palavras (difflib). Só a pontuação final de cada palavra é transferida.
+narr = ep / 'narration.txt'
+if narr.exists():
+    import difflib, unicodedata
+    def norm(x):
+        x = unicodedata.normalize('NFD', x.lower())
+        return re.sub(r'[^a-z0-9]', '', ''.join(c for c in x if unicodedata.category(c) != 'Mn'))
+    script = [t for t in re.sub(r'\[PARTE \d\]', ' ', narr.read_text(encoding='utf-8')).split() if norm(t)]
+    a = [norm(w['w']) for w in words]; b = [norm(t) for t in script]
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            wi, si = blk.a + k, blk.b + k
+            punct = re.search(r'[.,;:?!]+$', script[si])
+            base = re.sub(r'[.,;:?!]+$', '', words[wi]['w'])
+            words[wi] = {**words[wi], 'w': base + (punct.group(0) if punct else '')}
+
+# número sem pontuação seguido de início de frase ("R$ 1.500 O Zé", "150% E o pior") → ponto final
+STARTERS = {'O', 'A', 'E', 'Os', 'As', 'Mas', 'Então', 'Em', 'Desses', 'Dessa', 'Na', 'No'}
+for i in range(len(words) - 1):
+    cur, nxt = words[i]['w'], words[i + 1]['w']
+    is_num = re.search(r'\d%?$', cur) or (cur == '%' and i > 0 and re.search(r'\d$', words[i - 1]['w']))
+    if is_num and nxt in STARTERS:
+        words[i] = {**words[i], 'w': cur + '.'}
+
 toks = []
 for i, w in enumerate(words):
     t = w['w'].strip()
@@ -25,7 +50,7 @@ for i, w in enumerate(words):
         toks[-1] = {**toks[-1], 'w': toks[-1]['w'].rstrip(',.') + t, 'end': w['end']}; continue
     if toks and re.match(r'^mil[,.!?]?$', t) and re.search(r'\d$', toks[-1]['w']):
         toks[-1] = {**toks[-1], 'w': toks[-1]['w'] + ' ' + t, 'end': w['end']}; continue
-    if toks and (re.match(r'^[.,]\d', t) or t in ('%',)):
+    if toks and (re.match(r'^[.,]\d', t) or t.rstrip('.,;:?!') == '%'):
         toks[-1] = {**toks[-1], 'w': toks[-1]['w'] + t, 'end': w['end']}
     else:
         toks.append({'w': t, 'start': w['start'], 'end': w['end']})
