@@ -1,0 +1,7 @@
+{
+  "episodeId": "EP003",
+  "observacao": "Episódio sem valores em reais. A divisão é um EXEMPLO da história, não uma regra.",
+  "divisaoExemplo": {"contasJaneiro": 50, "reserva": 30, "festas": 20},
+  "prazos": {"primeiraParcela": "até 30/11", "segundaParcela": "até 20/12 (em 2026, 20/12 é domingo; tende a ser pago em 18/12)"},
+  "textos": {"premissa": "Exemplo de divisão · prazos: Lei 4.749/1965"}
+}

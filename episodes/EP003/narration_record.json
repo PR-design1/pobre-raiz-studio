@@ -1,0 +1,18 @@
+{
+  "episodio": "EP003",
+  "arquivo": "episodes/EP003/EP003_narracao_v01.mp3",
+  "status": "enviada pelo criador em 28/11/2026 (envio = aprovação do roteiro v1)",
+  "formato": "MP3 · 44,1 kHz · mono",
+  "duracao_s": 61.153,
+  "quadros_video": 1863,
+  "nota": "vídeo com 62,1 s: a tela final segura ~1 s para passar de 1 min (TikTok)",
+  "palavras": 174,
+  "conferencia_texto": "bate com o roteiro (o Whisper escreveu 'elas vem'; a legenda corrige para 'ela')",
+  "marcacoes_de_tempo": "episodes/EP003/EP003_words.json",
+  "elevenlabs": {
+    "voz": "EXCLUSIVA",
+    "stability": "50%",
+    "similarity": "75%",
+    "modelo": "v4"
+  }
+}

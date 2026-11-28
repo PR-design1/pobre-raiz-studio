@@ -1,0 +1,32 @@
+{
+  "episodeId": "EP003",
+  "title": "O 13º do Zé",
+  "description": "O 13º cai na conta e o Zé não gasta na hora: lembra que a 2ª parcela vem menor, divide o dinheiro antes de gastar e chega a janeiro com tudo pago à vista.",
+  "series": "As Aventuras de Zé Raiz",
+  "format": "vertical",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 61.153,
+  "durationInFrames": 1863,
+  "notaDuracao": "1863 quadros = 62,1 s: a tela final segura ~1 s depois do fim da narração para o vídeo passar de 1 minuto com folga (TikTok)",
+  "narrationFile": "episodes/EP003/EP003_narracao_v01.mp3",
+  "wordTimestamps": "EP003_words.json",
+  "musicFile": null,
+  "characters": ["ze_raiz", "sr_juros"],
+  "backgrounds": ["casa_raiz_sala", "ambiente_digital"],
+  "financialData": "financial_data.json",
+  "scenes": [
+    {"sceneId": "S01_gancho", "start": 0.0, "end": 7.4, "background": "casa_raiz_sala"},
+    {"sceneId": "S02_ano_passado", "start": 7.4, "end": 16.9, "background": "casa_raiz_sala", "variant": "tarde", "transition": "flash"},
+    {"sceneId": "S03_lembrou", "start": 16.9, "end": 19.24, "background": "casa_raiz_sala"},
+    {"sceneId": "S04_duas_parcelas", "start": 19.24, "end": 30.94, "background": "ambiente_digital", "transition": "flash"},
+    {"sceneId": "S05_dividiu", "start": 30.94, "end": 41.56, "background": "casa_raiz_sala"},
+    {"sceneId": "S06_sr_juros", "start": 41.56, "end": 47.48, "background": "casa_raiz_sala"},
+    {"sceneId": "S07_janeiro", "start": 47.48, "end": 52.74, "background": "casa_raiz_sala"},
+    {"sceneId": "S08_destino", "start": 52.74, "end": 56.18, "background": "ambiente_digital", "transition": "flash"},
+    {"sceneId": "S09_encerramento", "start": 56.18, "end": 62.1, "background": "casa_raiz_sala", "endCardAt": 58.5}
+  ],
+  "subtitles": {"style": "palavra_por_palavra", "keywords": ["13º", "contas", "reserva", "destino", "descontos", "inss", "juros", "vista", "metade"], "corrections": {"senhor": "Sr.", "raiz": "Raiz", "frescura": "frescura!", "elas": "ela", "natal": "Natal"}},
+  "soundEffects": "definidos por cena em src/compositions/episodes/EP003.tsx (12.22)"
+}

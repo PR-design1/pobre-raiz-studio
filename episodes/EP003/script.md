@@ -1,7 +1,7 @@
 # EP003 — Roteiro oficial
 
 > Versão 1 · 28/11/2026 · modelo 11.20 · formato de monetização: **61–75 s** (TikTok só paga vídeos com mais de 1 minuto)
-> Status: **roteiro proposto → aguardando aprovação do criador → gravação no ElevenLabs** · Publicação: **terça 01/12, 12h** (YouTube Shorts + TikTok)
+> Status: **roteiro aprovado (narração v01 recebida, 61,15 s)** · prévia v01 aguardando revisão · Publicação: **terça 01/12, 12h** (YouTube Shorts + TikTok)
 
 ---
 

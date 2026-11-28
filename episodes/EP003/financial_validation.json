@@ -1,0 +1,10 @@
+{
+  "episodeId": "EP003",
+  "validado_em": "2026-11-28",
+  "itens": [
+    {"item": "1ª parcela até 30 de novembro; 2ª até 20 de dezembro", "fonte": "Lei 4.749/1965 (arts. 1º e 2º); confirmado em reportagens de 2026", "ok": true},
+    {"item": "2ª parcela menor por concentrar os descontos (INSS sempre; IR conforme a renda)", "fonte": "reportagens (Folha PE, Contábeis)", "narracao": "é nela que saem os descontos, como o INSS", "ok": true},
+    {"item": "Divisão 50/30/20", "fonte": "exemplo da história", "tela": "marcar como exemplo", "ok": true}
+  ],
+  "pendente": "Conferir o texto da Lei 4.749/1965 no Planalto (bloqueado nesta sessão)"
+}
