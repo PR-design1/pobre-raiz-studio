@@ -91,3 +91,4 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
   pacote de publicação (sáb 05/12, 11h) e registro de continuidade na bíblia. Prévias v01→v05 (caminhada v2, giro 3/4,
   braços, cabelo das figurantes, quadril da calça, legendas no topo no corredor).
 - EP005 thumbnails v2: fundo verde-natalino, Zé grande em choque com a NOVA touca de Natal (acessório `accessoryState.hat = 'natal'`), presente vermelho com fita de parcelas JAN→OUT, Jureco, selo '10× SEM JUROS'.
+- EP005 thumbnails v3: volta à composição da v1 (Zé com cartão + pilha no portal OUT) com fundo verde-natalino; touca de Natal redesenhada (silhueta única lisa, faixa curva com pontas arredondadas, ponta para dentro do quadro); Jureco em cima do portal deixando o OUT visível.

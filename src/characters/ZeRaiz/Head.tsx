@@ -169,18 +169,21 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
   </g>
 );
 
-// Touca de Natal (acessório sazonal, substitui o boné): faixa branca felpuda na testa, corpo vermelho
-// que cai para o lado de trás e pompom branco balançando de leve.
+// Touca de Natal (acessório sazonal, substitui o boné). Silhueta ÚNICA e lisa (cúpula + ponta caída num só
+// contorno), faixa branca curva acompanhando a testa com pontas arredondadas (sem quinas), pompom na ponta.
+// A ponta cai para o lado +x (à direita do personagem na tela; acompanha o facing).
 const TocaNatal: React.FC<{t: number; turn?: number}> = ({t, turn = 0}) => {
-  const sway = Math.sin(t * 2.2) * 6;
-  const tip = {x: -200 - turn * 30 + sway, y: -150 + Math.abs(sway) * 0.5};
+  const sw = Math.sin(t * 2.2) * 4;
+  const tip = {x: 196 + sw - turn * 10, y: -64 + Math.abs(sw)};
+  const body = `M-150,-50 C-158,-150 -92,-214 4,-214 C104,-214 172,-170 ${tip.x + 4},${tip.y - 22} Q${tip.x - 34},${tip.y - 6} 150,-50 Z`;
+  const band = 'M-152,-46 Q0,-92 152,-46';
   return (
     <g>
-      <path d={`M-150,-46 C-150,-150 -80,-206 10,-206 C90,-206 140,-160 150,-46 Z`} fill="#D62828" stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
-      <path d={`M-40,-200 C-120,-215 ${tip.x + 40},${tip.y - 70} ${tip.x},${tip.y} C${tip.x + 40},${tip.y + 20} -110,-140 -60,-120 Z`} fill="#D62828" stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
-      <path d="M40,-190 Q60,-130 50,-70" fill="none" stroke="#A81E1E" strokeWidth={8} strokeLinecap="round" opacity={0.6} />
-      <rect x={-166} y={-74} width={332} height={56} rx={28} fill={PALETTE.branco} stroke={K} strokeWidth={W + 1} />
-      {[-120, -70, -20, 30, 80, 130].map((x) => <circle key={x} cx={x} cy={-46} r={5} fill="#E6E6E6" />)}
+      <path d={body} fill="#D62828" stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
+      <path d="M-70,-190 Q-30,-205 20,-204" fill="none" stroke="#F25C5C" strokeWidth={12} strokeLinecap="round" opacity={0.7} />
+      <path d={band} fill="none" stroke={K} strokeWidth={58 + (W + 1) * 2} strokeLinecap="round" />
+      <path d={band} fill="none" stroke={PALETTE.branco} strokeWidth={58} strokeLinecap="round" />
+      {[-110, -55, 0, 55, 110].map((x) => <circle key={x} cx={x} cy={-58 - (1 - (x / 152) ** 2) * 18} r={5} fill="#E3E3E3" />)}
       <circle cx={tip.x} cy={tip.y} r={30} fill={PALETTE.branco} stroke={K} strokeWidth={W} />
     </g>
   );
