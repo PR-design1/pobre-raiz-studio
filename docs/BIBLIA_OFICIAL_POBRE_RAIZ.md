@@ -7214,6 +7214,11 @@ Aguarde a autorização expressa do criador para iniciar a construção do Pobre
 
 ## Regras operacionais derivadas (checklist de conformidade para cada produção)
 
+### Vídeos longos: acabamento dos cenários (pedido do criador em 28/11/2026)
+- Os vídeos longos usam cenários **mais elaborados**, no nível do primeiro vídeo: degradês, brilho de luminárias, bordas escurecidas e partículas.
+- Explicações e números vão para o **`palco_destaque`** (cenário metafórico com canhão de luz, cortinas, poeira e roleta do rotativo). A cor da luz acompanha o momento: **ouro** para títulos e taxas, **vermelho** para alertas e tetos, **azul** para comparações, **verde** para resultados e lições. É fundo escuro de uso **pontual**: as cenas da história continuam nos cenários claros (02.3).
+- Valores coloridos sobre o palco sempre com contorno branco (legibilidade). Nenhum card pode passar da borda do quadro.
+
 ### Gestos de mão (regra permanente, pedido do criador em 28/11/2026)
 - **Proibido** qualquer gesto que possa ser lido como obsceno ou ofensivo. O caso principal é **um dedo único estendido para cima**.
 - **Joinha** (`thumbs_up`): sempre no desenho do logo, com o polegar largo saindo **de lado** e os dedos dobrados à mostra no punho. Nunca um dedo reto saindo do centro.

@@ -8,7 +8,7 @@ import {SceneView, type CameraState, type SceneLayer} from '../../camera/Camera'
 import {cameraAt, type CameraKey} from '../../camera/moves';
 import {casaRaizSalaLayers, SALA} from '../../backgrounds/casa_raiz_sala/CasaRaizSala';
 import {bancoEscritorioLayers, BANCO} from '../../backgrounds/banco_escritorio/BancoEscritorio';
-import {estudioFinanceiroLayers} from '../../backgrounds/estudio_financeiro/EstudioFinanceiro';
+import {palcoDestaqueLayers, RoletaRotativo, Vignette, type PalcoMood} from '../../backgrounds/palco_destaque/PalcoDestaque';
 import {casaRaizFinancasLayers, FINANCAS} from '../../backgrounds/casa_raiz_financas/CasaRaizFinancas';
 import {InvoiceScreen, PhoneCloseUp, PurchaseApprovedScreen} from '../../backgrounds/ambiente_digital/BankApp';
 import {ZeRaiz, type ZeExpression, type ZePose} from '../../characters/ZeRaiz';
@@ -45,17 +45,20 @@ const useT = (offset: number) => (useCurrentFrame() + offset) / FPS;
 const kk = (t: number, a: number, b: number, easing = Easing.out(Easing.cubic)) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing});
 const pop = (t: number, a: number) => kk(t, a, a + 0.35, Easing.out(Easing.back(1.6)));
 
+// cor padrão do texto: escura nos cenários claros e nos cartões; clara sobre o palco escuro
+const TxtColor = React.createContext<string>(PALETTE.azulEscuro);
 // Cartão de informação (tela), usado nos capítulos explicativos
 const Card: React.FC<{x: number; y: number; w: number; h: number; appear: number; color?: string; children: React.ReactNode}> = ({x, y, w, h, appear, color = PALETTE.branco, children}) =>
   appear <= 0 ? null : (
     <g transform={`translate(${x},${y}) scale(${appear})`} opacity={Math.min(1, appear * 1.5)}>
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={28} fill={color} stroke={PALETTE.preto} strokeWidth={OUTLINE.objeto} />
-      {children}
+      <TxtColor.Provider value={PALETTE.azulEscuro}>{children}</TxtColor.Provider>
     </g>
   );
-const Txt: React.FC<{y: number; size: number; color?: string; bold?: boolean; num?: boolean; children: React.ReactNode; x?: number; anchor?: 'start' | 'middle' | 'end'; strike?: boolean}> = ({y, size, color = PALETTE.azulEscuro, num, children, x = 0, anchor = 'middle', strike}) => (
-  <text x={x} y={y} textAnchor={anchor} fontFamily={num ? N : T} fontWeight={num ? 900 : 700} fontSize={size} fill={color} textDecoration={strike ? 'line-through' : undefined}>{children}</text>
-);
+const Txt: React.FC<{y: number; size: number; color?: string; bold?: boolean; num?: boolean; children: React.ReactNode; x?: number; anchor?: 'start' | 'middle' | 'end'; strike?: boolean; halo?: boolean}> = ({y, size, color, num, children, x = 0, anchor = 'middle', strike, halo}) => {
+  const ctx = React.useContext(TxtColor);
+  return <text x={x} y={y} textAnchor={anchor} fontFamily={num ? N : T} fontWeight={num ? 900 : 700} fontSize={size} fill={color ?? ctx} stroke={halo ? PALETTE.branco : undefined} strokeWidth={halo ? size * 0.14 : undefined} paintOrder="stroke" strokeLinejoin="round" textDecoration={strike ? 'line-through' : undefined}>{children}</text>;
+};
 
 const tvScreen = <g><rect x={-260} y={-150} width={520} height={300} fill={PALETTE.azulClaro} /><circle cx={0} cy={-10} r={60} fill={PALETTE.amarelo} /><path d="M-260,120 Q-80,40 60,110 T260,90 L260,150 L-260,150Z" fill={PALETTE.verde} /></g>;
 
@@ -204,19 +207,20 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 // ============================ ESTÚDIO ============================
-const EST_CAM: CameraState = {x: 1700, y: 1000, zoom: 0.9};
+const EST_CAM: CameraState = {x: 1700, y: 1060, zoom: 0.9};
 const Estudio: React.FC<{offset: number}> = ({offset}) => {
   const frame = useCurrentFrame() + offset;
   const t = frame / FPS;
   const {width} = useVideoConfig();
   const cx = width / 2;
-  const mood = t >= 89.9 && t < 151.4 ? 'alerta' : t >= 251 ? 'progresso' : 'neutro';
-  const layers = estudioFinanceiroLayers({t, mood});
+  // palco com canhão de luz; a cor da luz acompanha o momento da história
+  const mood: PalcoMood = t >= 135.3 && t < 151.4 ? 'vermelho' : t >= 169 && t < 195.6 ? 'azul' : t >= 251 ? 'verde' : 'ouro';
+  const palco = palcoDestaqueLayers({t, mood, beams: t >= 169 && t < 189.5 ? 2 : 1});
   // Jureco no estúdio durante os números do rotativo e as regras (cresce 1 → 2; bate no teto)
   const jProps = t >= 89.9 && t < 151.4 ? (() => {
     const g = elasticStateTransition(frame, F(106.65), 22, 1, 2, 1.1);
     const state = t >= 106.65 ? g.state : 1;
-    return <Jureco positionX={2330} positionY={1430} scale={1.35} debtState={state} squash={t >= 106.65 ? g.squash : 0} expression={t > 148.6 ? 'angry' : 'greedy'} animation={t > 148.6 && t < 150.7 ? 'scared' : 'idle'} />;
+    return <Jureco positionX={2380} positionY={1600} scale={1.35} debtState={state} squash={t >= 106.65 ? g.squash : 0} expression={t > 148.6 ? 'angry' : 'greedy'} animation={t > 148.6 && t < 150.7 ? 'scared' : 'idle'} />;
   })() : null;
   const world: SceneLayer = {id: 'personagens', node: <g>{jProps}</g>};
   const ov = (
@@ -224,10 +228,11 @@ const Estudio: React.FC<{offset: number}> = ({offset}) => {
       {/* "ROTATIVO" */}
       {t >= 5.3 && t < 10.3 ? (
         <g>
-          <Txt x={cx} y={360} size={70}>Isso tem nome:</Txt>
-          <g transform={`translate(${cx},520) scale(${pop(t, 9.12)}) rotate(-4)`}>
-            <rect x={-420} y={-110} width={840} height={220} rx={30} fill={PALETTE.vermelho} stroke={PALETTE.preto} strokeWidth={10} />
-            <Txt y={50} size={150} color={PALETTE.branco}>ROTATIVO</Txt>
+          <Txt x={cx + 430} y={330} size={64}>Isso tem nome:</Txt>
+          <g transform={`translate(${cx - 330},500) scale(${0.78 * kk(t, 5.6, 6.2, Easing.out(Easing.back(1.4)))})`}><RoletaRotativo angle={(t - 5.6) * 50 + Math.pow(Math.max(0, t - 5.6), 2) * 30} bills={Math.min(8, Math.max(0, Math.floor((t - 6) * 2.5)))} /></g>
+          <g transform={`translate(${cx + 430},520) scale(${pop(t, 9.12)}) rotate(-4)`}>
+            <rect x={-330} y={-80} width={660} height={160} rx={26} fill={PALETTE.vermelho} stroke={PALETTE.preto} strokeWidth={10} />
+            <Txt y={40} size={112} color={PALETTE.branco}>ROTATIVO</Txt>
           </g>
         </g>
       ) : null}
@@ -236,8 +241,8 @@ const Estudio: React.FC<{offset: number}> = ({offset}) => {
         <g>
           <Txt x={cx} y={210} size={64}>Neste vídeo</Txt>
           {[['Como o Zé caiu', 13.06, PALETTE.vermelho], ['Quanto custou', 14.76, PALETTE.laranja], ['Como saiu em 3 meses', 16.04, PALETTE.verde]].map(([l, at, c], i) => (
-            <Card key={l as string} x={cx - 560 + i * 560} y={430} w={500} h={180} appear={pop(t, at as number)} color={c as string}>
-              <Txt y={16} size={44} color={PALETTE.branco}>{l}</Txt>
+            <Card key={l as string} x={cx - 540 + i * 540} y={430} w={500} h={180} appear={kk(t, at as number, (at as number) + 0.3)} color={c as string}>
+              <Txt y={14} size={40} color={PALETTE.branco}>{l}</Txt>
             </Card>
           ))}
           <g transform={`translate(${cx},650)`}><Badge text="+ de R$ 1.000 economizados" tone="progresso" appear={kk(t, 18.4, 18.7)} size={62} /></g>
@@ -256,7 +261,7 @@ const Estudio: React.FC<{offset: number}> = ({offset}) => {
           </Card>
           <g transform={`translate(${cx},620)`} opacity={kk(t, 63.98, 64.3)}>
             <Txt y={0} size={72} num>{brl(V.precoTv)} − {brl(V.pagamentoMinimo)} = </Txt>
-            <Txt x={480} y={0} size={84} num color={PALETTE.vermelho} anchor="start">{brl(V.saldoRotativo)}</Txt>
+            <Txt x={480} y={0} size={84} num halo color={PALETTE.vermelho} anchor="start">{brl(V.saldoRotativo)}</Txt>
           </g>
           <g transform={`translate(${cx},760)`}><Badge text="Crédito ROTATIVO" tone="alerta" appear={kk(t, 70.54, 70.8)} size={60} /></g>
         </g>
@@ -304,8 +309,8 @@ const Estudio: React.FC<{offset: number}> = ({offset}) => {
                     {hTv > 10 ? <Txt x={430} y={base - hTv - 20} size={50} num>{brl(V.precoTv)}</Txt> : null}
                     <rect x={760} y={base - hMax} width={260} height={hMax} rx={12} fill={PALETTE.vermelho} stroke={PALETTE.preto} strokeWidth={6} />
                     <Txt x={890} y={base + 50} size={40}>no máximo</Txt>
-                    {hMax > 10 ? <Txt x={890} y={base - hMax - 20} size={50} num color={PALETTE.vermelho}>{brl(V.tetoTotalTv)}</Txt> : null}
-                    <g opacity={kk(t, 140.13, 140.4)}><Txt x={1200} y={460} size={44} anchor="start">juros de até</Txt><Txt x={1200} y={530} size={64} num color={PALETTE.vermelho} anchor="start">{brl(V.tetoJuros)}</Txt></g>
+                    {hMax > 10 ? <Txt x={890} y={base - hMax - 20} size={50} num halo color={PALETTE.vermelho}>{brl(V.tetoTotalTv)}</Txt> : null}
+                    <g opacity={kk(t, 140.13, 140.4)}><Txt x={1200} y={460} size={44} anchor="start">juros de até</Txt><Txt x={1200} y={530} size={64} num halo color={PALETTE.vermelho} anchor="start">{brl(V.tetoJuros)}</Txt></g>
                     <g opacity={kk(t, 147.07, 147.3)}><Txt x={1200} y={620} size={40} anchor="start">sem contar o IOF</Txt></g>
                     <path d={`M200,${base - 520} L1150,${base - 520}`} stroke={PALETTE.preto} strokeWidth={8} strokeDasharray="24 14" opacity={kk(t, 148.67, 148.9)} />
                     <g opacity={kk(t, 148.9, 149.1)}><Txt x={1200} y={base - 505} size={52} anchor="start">TETO</Txt></g>
@@ -323,7 +328,7 @@ const Estudio: React.FC<{offset: number}> = ({offset}) => {
         <g>
           <g opacity={1 - kk(t, 183.8, 184.07)}><Txt x={cx} y={150} size={60}>Mesma dívida, prazos diferentes</Txt></g>
           {(() => {
-            const base = 730, unit = 460 / V.total12;
+            const base = 760, unit = 420 / V.total12;
             const h12 = V.total12 * unit * kk(t, 171.8, 172.8);
             const h3 = V.total3 * unit * kk(t, 180.8, 181.8);
             return (
@@ -331,14 +336,14 @@ const Estudio: React.FC<{offset: number}> = ({offset}) => {
                 <g opacity={kk(t, 169.61, 169.9)}>
                   <rect x={cx - 520} y={base - h12} width={360} height={h12} rx={16} fill={PALETTE.vermelho} stroke={PALETTE.preto} strokeWidth={6} />
                   <Txt x={cx - 340} y={base + 55} size={46}>12× {brl2(V.parcela12)}</Txt>
-                  {h12 > 10 ? <Txt x={cx - 340} y={base - h12 - 24} size={64} num color={PALETTE.vermelho}>{brl2(V.total12)}</Txt> : null}
+                  {h12 > 10 ? <Txt x={cx - 340} y={base - h12 - 24} size={64} num halo color={PALETTE.vermelho}>{brl2(V.total12)}</Txt> : null}
                 </g>
                 <g opacity={kk(t, 174.89, 175.2)}>
                   <rect x={cx + 160} y={base - h3} width={360} height={h3} rx={16} fill={PALETTE.verde} stroke={PALETTE.preto} strokeWidth={6} />
                   <Txt x={cx + 340} y={base + 55} size={46}>3× {brl2(V.parcela3)}</Txt>
-                  {h3 > 10 ? <Txt x={cx + 340} y={base - h3 - 24} size={64} num color={PALETTE.verde}>{brl2(V.total3)}</Txt> : null}
+                  {h3 > 10 ? <Txt x={cx + 340} y={base - h3 - 24} size={64} num halo color={PALETTE.verde}>{brl2(V.total3)}</Txt> : null}
                 </g>
-                <g transform={`translate(${cx},130)`}>{t >= 184.07 ? <Badge text={`${brl2(V.diferenca)} de diferença`} tone="progresso" appear={kk(t, 184.07, 184.4)} size={64} /> : null}</g>
+                <g transform={`translate(${cx},95)`}>{t >= 184.07 ? <Badge text={`${brl2(V.diferenca)} de diferença`} tone="progresso" appear={kk(t, 184.07, 184.4)} size={64} /> : null}</g>
                 {t >= 189.5 ? (
                   <g>
                     <rect x={0} y={0} width={1920} height={1080} fill={PALETTE.creme} opacity={0.85 * kk(t, 189.57, 189.9)} />
@@ -384,7 +389,12 @@ const Estudio: React.FC<{offset: number}> = ({offset}) => {
       ) : null}
     </g>
   );
-  return <SceneView camera={EST_CAM} base={EST_CAM} layers={[...layers, world, {id: 'info', screenSpace: true, node: ov}]} />;
+  return (
+    <AbsoluteFill>
+      <SceneView camera={EST_CAM} base={EST_CAM} layers={[...palco.background, world, ...palco.foreground, {id: 'info', screenSpace: true, node: <TxtColor.Provider value={PALETTE.creme}>{ov}</TxtColor.Provider>}]} />
+      <Vignette width={width} height={1080} strength={0.5} />
+    </AbsoluteFill>
+  );
 };
 
 // ============================ APP (fatura) ============================
@@ -504,6 +514,23 @@ const Planejamento: React.FC<{offset: number}> = ({offset}) => {
   return <SceneView camera={PLAN_CAM} base={PLAN_CAM} layers={[...fin.background, world, ...fin.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
+// Luz quente + vinheta suave sobre os cenários claros (profundidade, como no primeiro vídeo)
+const WarmLight: React.FC<{kind: 'sala' | 'banco' | 'plan'}> = ({kind}) => {
+  const {width, height} = useVideoConfig();
+  const spots = kind === 'banco' ? [[0.35, 0.18], [0.72, 0.18]] : kind === 'plan' ? [[0.85, 0.35]] : [[0.12, 0.3], [0.62, 0.25]];
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <svg width={width} height={height}>
+        <defs>
+          <radialGradient id={`quente-${kind}`}><stop offset="0" stopColor="#FFE7A8" stopOpacity={0.35} /><stop offset="1" stopColor="#FFE7A8" stopOpacity={0} /></radialGradient>
+        </defs>
+        {spots.map(([x, y], i) => <ellipse key={i} cx={x * width} cy={y * height} rx={width * 0.28} ry={height * 0.42} fill={`url(#quente-${kind})`} style={{mixBlendMode: 'screen'}} />)}
+      </svg>
+      <Vignette width={width} height={height} strength={0.3} />
+    </AbsoluteFill>
+  );
+};
+
 // ============================ LINHA DO TEMPO ============================
 type Seg = {from: number; to: number; kind: 'sala' | 'estudio' | 'app' | 'banco' | 'plan'};
 const SEGS: Seg[] = [
@@ -545,6 +572,8 @@ export const LONGO01: React.FC = () => {
       {SEGS.map((s, i) => (
         <Sequence key={i} from={F(s.from)} durationInFrames={F(s.to) - F(s.from)} layout="none">
           {s.kind === 'sala' ? <Sala offset={F(s.from)} /> : s.kind === 'estudio' ? <Estudio offset={F(s.from)} /> : s.kind === 'app' ? <AppFatura offset={F(s.from)} /> : s.kind === 'banco' ? <Banco offset={F(s.from)} /> : <Planejamento offset={F(s.from)} />}
+          {/* acabamento dos cenários claros: luz quente das luminárias + bordas levemente escurecidas */}
+          {s.kind === 'sala' || s.kind === 'banco' || s.kind === 'plan' ? <WarmLight kind={s.kind} /> : null}
           {i > 0 ? <Flash frame={frame} at={F(s.from)} /> : null}
         </Sequence>
       ))}
