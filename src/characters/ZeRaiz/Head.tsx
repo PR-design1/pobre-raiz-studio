@@ -169,16 +169,23 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
   </g>
 );
 
-export type HeadProps = {face: FaceDef; blink: boolean; glasses: number; cap: boolean; t: number; lookOverride?: {x: number; y: number}};
+export type HeadProps = {face: FaceDef; blink: boolean; glasses: number; cap: boolean; t: number; lookOverride?: {x: number; y: number}; turn?: number};
 
-export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookOverride}) => {
+export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookOverride, turn = 0}) => {
   const look = lookOverride ?? face.look;
   const fx = look.x * 10, fy = look.y * 6; // o rosto acompanha levemente o olhar
   const asym = face.brows.asym ?? 0;
   return (
     <g>
       <circle r={R} fill={C.pele} stroke={K} strokeWidth={W + 2} />
-      <g transform={`translate(${fx},${fy})`}>
+      {turn > 0.05 ? (
+        <g opacity={Math.min(1, turn * 1.5)} transform={`translate(${-R * 0.5 - 6},18)`}>
+          <ellipse rx={20} ry={30} fill={C.pele} stroke={K} strokeWidth={W - 1} />
+          <path d="M-4,-14 Q8,0 -4,14" fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />
+        </g>
+      ) : null}
+      {/* giro 3/4 (turn 0..1): os traços deslizam para a frente e se estreitam, como numa esfera */}
+      <g transform={`translate(${fx + turn * 52},${fy}) scale(${1 - 0.2 * turn},1)`}>
         <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} wave={face.brows.wave} />
         <Brow s={1} inner={face.brows.inner + asym} outer={face.brows.outer + asym} wave={face.brows.wave} />
         {glasses < 0.98 ? (
@@ -197,9 +204,9 @@ export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookO
       {cap ? (
         <g>
           <path d="M-146,-30 C-150,-122 -92,-174 0,-174 C92,-174 150,-122 146,-30 Q0,-52 -146,-30 Z" fill={C.bone} stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
-          <path d="M-48,-170 Q-66,-100 -58,-42 M48,-170 Q66,-100 58,-42" fill="none" stroke={CAP_SEAM} strokeWidth={4} />
-          <circle cx={0} cy={-178} r={14} fill={C.bone} stroke={K} strokeWidth={W} />
-          <path d="M44,-44 Q150,-84 232,-38 Q160,-18 56,-28 Z" fill={C.bone} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+          <g transform={`translate(${turn * 40},0) scale(${1 - 0.25 * turn},1)`}><path d="M-48,-170 Q-66,-100 -58,-42 M48,-170 Q66,-100 58,-42" fill="none" stroke={CAP_SEAM} strokeWidth={4} /></g>
+          <circle cx={turn * 30} cy={-178} r={14} fill={C.bone} stroke={K} strokeWidth={W} />
+          <path d="M44,-44 Q150,-84 232,-38 Q160,-18 56,-28 Z" transform={`translate(${turn * 22},${-turn * 4})`} fill={C.bone} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
         </g>
       ) : null}
       <Effects effects={face.effects} t={t} />

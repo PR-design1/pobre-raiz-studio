@@ -103,10 +103,10 @@ const SkinHand: React.FC<{shape: ArmPose['hand']; angle: number; held?: React.Re
 const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
   const hem = ZE_DIM.hemY + rig.bodyY;
   return (
-    <g transform={`translate(${rig.shakeX},${hem}) scale(${1 + rig.chest * 0.04},${1 + rig.breath * 0.012}) translate(0,${-ZE_DIM.hemY})`}>
+    <g transform={`translate(${rig.shakeX + rig.faceTurn * 12},${hem}) scale(${(1 + rig.chest * 0.04) * (1 - 0.14 * rig.faceTurn)},${1 + rig.breath * 0.012}) translate(0,${-ZE_DIM.hemY})`}>
       {look.saia ? <path d="M-104,-200 L104,-200 L130,-60 L-130,-60 Z" fill={look.calca} stroke={K} strokeWidth={W} strokeLinejoin="round" /> : null}
       <path d="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" fill={look.camisa} stroke={K} strokeWidth={W} strokeLinejoin="round" />
-      <path d="M-34,-337 Q0,-300 34,-337 Z" fill={look.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+      <path d="M-34,-337 Q0,-300 34,-337 Z" transform={`translate(${rig.faceTurn * 46},0) scale(${1 - 0.3 * rig.faceTurn},1)`} fill={look.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
     </g>
   );
 };
@@ -149,7 +149,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
         <Hair look={look} back />
         <circle r={R} fill={look.pele} stroke={K} strokeWidth={W + 2} />
-        <g transform={`translate(${lookX * 10},${face.look.y * 6})`}>
+        <g transform={`translate(${lookX * 10 + rig.faceTurn * 52},${face.look.y * 6}) scale(${1 - 0.2 * rig.faceTurn},1)`}>
           <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} />
           <Brow s={1} inner={face.brows.inner} outer={face.brows.outer} />
           <Eye type={face.eyes} cx={-50} s={-1} look={{x: lookX, y: face.look.y}} blink={blink} />

@@ -76,3 +76,6 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 - Braços em profundidade: o da frente dobra e cruza diante da barriga; o de trás encurta e passa por trás do tronco
   (antes abriam e fechavam para os lados).
 - Parada suave: `animationIntensity` reduz a passada até os pés se juntarem. Folha de revisão: composição `WalkSheet`.
+- Giro 3/4 na caminhada (pedido: "gira o rosto e o tronco pra frente"): traços do rosto deslizam para a frente e
+  estreitam, boné (costuras, botão, aba) acompanha, orelha aparece do lado de trás; tronco estreita, gola vai para a
+  frente, ombro e quadril do lado de longe recuam. Volta ao rosto de frente quando ele para (giro segue a intensidade).

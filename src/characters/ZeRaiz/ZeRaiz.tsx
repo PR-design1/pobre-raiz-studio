@@ -163,10 +163,10 @@ const Body: React.FC<{rig: ZeRig}> = ({rig}) => {
   const sx = 1 + rig.chest * 0.04;
   const sy = 1 + rig.breath * 0.012;
   return (
-    <g transform={`translate(${rig.shakeX},${hem}) scale(${sx},${sy}) translate(0,${-ZE_DIM.hemY})`}>
+    <g transform={`translate(${rig.shakeX + rig.faceTurn * 12},${hem}) scale(${sx * (1 - 0.14 * rig.faceTurn)},${sy}) translate(0,${-ZE_DIM.hemY})`}>
       {/* tronco macio em cápsula: ombros redondos, barriguinha leve e barra arredondada */}
       <path d="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" fill={C.camiseta} stroke={K} strokeWidth={W} strokeLinejoin="round" />
-      <path d="M-34,-337 Q0,-300 34,-337 Z" fill={C.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+      <path d="M-34,-337 Q0,-300 34,-337 Z" transform={`translate(${rig.faceTurn * 46},0) scale(${1 - 0.3 * rig.faceTurn},1)`} fill={C.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
     </g>
   );
 };
@@ -194,7 +194,7 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
         <Leg leg={rig.legs.right} s={1} />
         <Body rig={rig} />
         <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
-          <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} t={t} lookOverride={p.look ?? (rig.faceTurn > 0 ? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn, y: face.look.y} : undefined)} />
+          <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} t={t} turn={rig.faceTurn} lookOverride={p.look ?? (rig.faceTurn > 0 ? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn, y: face.look.y} : undefined)} />
         </g>
         {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} /> : null}
         {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} /> : null}

@@ -102,6 +102,7 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     lean = WALK.lean * I + Math.sin(q * Math.PI * 4) * 0.8 * I;
   }
   // -1..1: + = braço à frente (oposto à perna do mesmo lado)
+  const turn = walking ? Math.min(1, I) : 0; // giro 3/4 do tronco e do rosto para o lado da caminhada
   const swingOf = (s: 1 | -1) => (walking ? (-(s > 0 ? feet.right.dx : feet.left.dx) / Math.max(1, WA)) * Math.min(1, I) : 0);
   if (inp.animation === 'jump') {
     const c = (f / inp.fps) * 1.25; // pulos por segundo
@@ -123,14 +124,14 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     const fw = Math.max(0, w), bw = Math.max(0, -w);
     const upperAngle = s * (raise - 10 * fw - 4 * bw);
     const foreAngle = upperAngle + s * (bend - WALK.armSwing * 1.6 * fw);
-    const shoulder = {x: s * D.shoulder.x, y: D.shoulder.y - br * 2 + bodyY};
+    const shoulder = {x: s * D.shoulder.x * (s > 0 ? 1 - 0.38 * turn : 1 - 0.06 * turn) + turn * 14, y: D.shoulder.y - br * 2 + bodyY - (s > 0 ? 6 * turn : 0)};
     const elbow = add(shoulder, dir(upperAngle, D.upperArm * (1 - 0.2 * bw)));
     const wrist = add(elbow, dir(foreAngle, D.foreArm * (1 - 0.3 * bw)));
     return {shoulder, elbow, wrist, foreAngle, hand: ov?.hand ?? a.hand, behind: w < -0.35};
   };
 
   const mkLeg = (s: 1 | -1): LegRig => {
-    const hip = {x: s * D.hip.x, y: D.hip.y + bodyY};
+    const hip = {x: s * D.hip.x * (s > 0 ? 1 - 0.45 * turn : 1) + turn * 10, y: D.hip.y + bodyY};
     let ankle = {x: s * (D.hip.x + 6), y: -D.shoeH};
     let lift = 0;
     if (walking) {
@@ -157,11 +158,11 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     bodyY,
     breath: br,
     chest: pose.chest,
-    headCenter: {x: D.headCenter.x + shakeX, y: D.headCenter.y + bodyY - br * 3},
+    headCenter: {x: D.headCenter.x + shakeX + turn * 16, y: D.headCenter.y + bodyY - br * 3},
     headTilt: pose.headTilt + (walking ? Math.sin(q * Math.PI * 4 + 0.6) * 1.6 * I : 0),
     shakeX,
     lean,
-    faceTurn: walking ? Math.min(1, I) : 0,
+    faceTurn: turn,
     arms: {left: mkArm(-1, pose.left), right: mkArm(1, pose.right)},
     legs: {left: mkLeg(-1), right: mkLeg(1)},
   };
