@@ -312,3 +312,9 @@ pobre-raiz-studio/
 - EP001 corrigido (joinha novo + tela final com Curta/Compartilhe): `renders/EP001/EP001_final_vertical_v2.mp4` (−13,8 LUFS, −1,43 dBTP).
 
 - ✅ **Prévia v03 aprovada pelo criador.** Vídeo final: `renders/EP002/EP002_final_vertical.mp4` (H.264 1080×1920 bt709 30 fps, AAC 48 kHz estéreo, 1701 quadros). Controle de qualidade: −13,8 LUFS, −1,26 dBTP, nenhum quadro preto, maior trecho parado de 1,4 s. Legendas `subtitles.srt` (27 blocos). Thumbnail 1280×720 + vertical. Registro de continuidade preenchido.
+
+### Estratégia de monetização (28/11/2026, pedido do criador: 1 vídeo longo por semana)
+Regras conferidas nas páginas oficiais:
+- **YouTube:** o nível de entrada (500 inscritos + 3 envios em 90 dias + 3.000 h ou 3 mi de Shorts) não muda e está disponível no Brasil. O Programa de Parcerias completo exige, para canais novos a partir de 01/02/2027, 1.000 inscritos + 8.000 h em 365 dias ou 20 mi de Shorts em 90 dias. As horas do feed de Shorts não contam. Política de "conteúdo não original": o que é genérico ou repetitivo não é monetizado, e a análise vale para o canal inteiro. Voz clonada do próprio criador e animação não realista não precisam de aviso de IA.
+- **TikTok:** o Programa de Recompensas do Criador funciona no Brasil e exige 18+, conta pessoal, 10 mil seguidores e 100 mil visualizações em 30 dias. Só paga vídeos originais com **mais de 1 minuto** e pelo menos 1.000 visualizações no "Para você". Visualização qualificada: 5 s ou mais.
+- **Impacto na produção:** os curtos passam a ter **61–75 s**. Entra **1 vídeo longo por semana** (16:9, 6–8 min, domingo 10h) a partir de 13/12, junto com 2 curtos originais (terça e quinta) e 1 corte do longo (sábado). É preciso preparar o pipeline horizontal. Agenda: `docs/canal/agenda_postagens.html`.
