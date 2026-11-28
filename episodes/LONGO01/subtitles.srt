@@ -1,0 +1,679 @@
+1
+00:00:00,000 --> 00:00:02,610
+O Zé pagou a fatura do cartão em dia.
+
+2
+00:00:02,740 --> 00:00:05,350
+E mesmo assim, a dívida dele cresceu.
+
+3
+00:00:05,360 --> 00:00:06,460
+Parece mentira, mas
+
+4
+00:00:06,460 --> 00:00:08,170
+acontece com muita gente.
+
+5
+00:00:08,180 --> 00:00:10,150
+E tem nome: rotativo.
+
+6
+00:00:10,300 --> 00:00:11,340
+Hoje você vai ver,
+
+7
+00:00:11,340 --> 00:00:13,610
+passo a passo, como o Zé caiu nessa,
+
+8
+00:00:13,640 --> 00:00:15,450
+quanto isso custou de verdade,
+
+9
+00:00:15,480 --> 00:00:17,200
+e como ele saiu em 3 meses,
+
+10
+00:00:17,200 --> 00:00:19,460
+economizando mais de mil reais com uma
+
+11
+00:00:19,460 --> 00:00:21,690
+escolha que quase todo mundo faz errado.
+
+12
+00:00:21,940 --> 00:00:23,710
+Esse é o Zé Raiz.
+
+13
+00:00:23,820 --> 00:00:25,390
+Trabalhador, gente boa,
+
+14
+00:00:25,480 --> 00:00:27,160
+e com um defeito: O salário
+
+15
+00:00:27,160 --> 00:00:28,920
+dele já chegava contado.
+
+16
+00:00:28,920 --> 00:00:30,930
+Aluguel, mercado, luz,
+
+17
+00:00:31,020 --> 00:00:31,710
+internet.
+
+18
+00:00:31,860 --> 00:00:32,890
+Sobrava pouco.
+
+19
+00:00:32,960 --> 00:00:33,920
+Mas sobrava.
+
+20
+00:00:33,920 --> 00:00:36,650
+Até que a TV da sala resolveu morrer.
+
+21
+00:00:36,660 --> 00:00:39,290
+O Zé achou uma TV nova por 2 mil reais.
+
+22
+00:00:39,400 --> 00:00:40,990
+Não tinha esse dinheiro na conta.
+
+23
+00:00:41,000 --> 00:00:42,410
+Mas tinha o cartão.
+
+24
+00:00:42,420 --> 00:00:43,190
+Passou.
+
+25
+00:00:43,200 --> 00:00:44,000
+Aprovado.
+
+26
+00:00:44,000 --> 00:00:46,190
+E por um mês, a vida foi linda.
+
+27
+00:00:46,240 --> 00:00:47,640
+Aí chegou a fatura.
+
+28
+00:00:47,640 --> 00:00:49,610
+Total: 2 mil reais.
+
+29
+00:00:49,720 --> 00:00:51,040
+E, logo embaixo, um botão
+
+30
+00:00:51,040 --> 00:00:52,410
+que parecia um presente:
+
+31
+00:00:52,500 --> 00:00:53,690
+Pagar o mínimo.
+
+32
+00:00:53,820 --> 00:00:54,840
+300 reais.
+
+33
+00:00:54,840 --> 00:00:58,250
+O Zé pensou: ufa, assim cabe no mês.
+
+34
+00:00:58,400 --> 00:00:59,280
+E apertou.
+
+35
+00:00:59,280 --> 00:01:00,880
+O que ninguém explicou pro Zé é
+
+36
+00:01:00,880 --> 00:01:02,710
+que o mínimo não é um desconto.
+
+37
+00:01:02,780 --> 00:01:03,930
+É um empréstimo.
+
+38
+00:01:03,980 --> 00:01:06,020
+Os 1.700 reais que ficaram para
+
+39
+00:01:06,020 --> 00:01:07,930
+trás viraram uma dívida nova,
+
+40
+00:01:07,980 --> 00:01:10,250
+com um dos juros mais caros do mercado:
+
+41
+00:01:10,420 --> 00:01:11,930
+o crédito rotativo.
+
+42
+00:01:12,490 --> 00:01:15,330
+E foi nesse dia que o Jureco nasceu.
+
+43
+00:01:15,330 --> 00:01:16,500
+Na primeira semana,
+
+44
+00:01:16,530 --> 00:01:18,620
+o Zé fez o que muita gente faz:
+
+45
+00:01:18,830 --> 00:01:19,860
+fingiu que não viu.
+
+46
+00:01:20,110 --> 00:01:22,260
+Deixou o aplicativo do banco fechado.
+
+47
+00:01:22,290 --> 00:01:23,950
+Achou que, se não olhasse,
+
+48
+00:01:23,950 --> 00:01:25,300
+o problema não crescia.
+
+49
+00:01:25,390 --> 00:01:27,660
+Só que o Jureco não precisa que você olhe.
+
+50
+00:01:27,670 --> 00:01:29,840
+Ele come juros todos os dias.
+
+51
+00:01:29,930 --> 00:01:31,240
+Pra você ter uma ideia,
+
+52
+00:01:31,330 --> 00:01:32,480
+segundo o Banco Central,
+
+53
+00:01:32,530 --> 00:01:34,380
+em outubro de 2026,
+
+54
+00:01:34,410 --> 00:01:35,970
+a taxa média do rotativo para
+
+55
+00:01:35,970 --> 00:01:39,910
+pessoas físicas foi de 446% ao ano.
+
+56
+00:01:39,910 --> 00:01:43,000
+Isso dá mais ou menos 15% ao mês.
+
+57
+00:01:43,130 --> 00:01:45,470
+Na prática: os R$ 1.700 do Zé
+
+58
+00:01:45,470 --> 00:01:49,280
+viraram quase R$ 1.960 em um mês.
+
+59
+00:01:49,310 --> 00:01:51,080
+Sem ele comprar mais nada.
+
+60
+00:01:51,210 --> 00:01:52,990
+Agora, duas regras que
+
+61
+00:01:52,990 --> 00:01:54,370
+pouca gente conhece.
+
+62
+00:01:54,370 --> 00:01:56,150
+Primeira: o rotativo não
+
+63
+00:01:56,150 --> 00:01:57,540
+pode durar para sempre.
+
+64
+00:01:57,550 --> 00:01:59,660
+Ele só vale até a fatura seguinte.
+
+65
+00:01:59,730 --> 00:02:01,370
+Depois disso, o banco tem que
+
+66
+00:02:01,370 --> 00:02:03,330
+oferecer um parcelamento do saldo.
+
+67
+00:02:03,330 --> 00:02:05,520
+Segunda: desde 2024,
+
+68
+00:02:05,810 --> 00:02:06,910
+os juros e encargos do
+
+69
+00:02:06,910 --> 00:02:08,710
+rotativo e do parcelamento da
+
+70
+00:02:08,710 --> 00:02:10,510
+fatura não podem passar do
+
+71
+00:02:10,510 --> 00:02:12,000
+valor da dívida original.
+
+72
+00:02:12,150 --> 00:02:13,590
+Ou seja: a dívida pode,
+
+73
+00:02:13,590 --> 00:02:15,310
+no máximo, dobrar.
+
+74
+00:02:15,310 --> 00:02:16,330
+Parece um alívio.
+
+75
+00:02:16,330 --> 00:02:18,080
+Mas presta atenção na palavra:
+
+76
+00:02:18,150 --> 00:02:19,090
+dobrar.
+
+77
+00:02:19,090 --> 00:02:20,490
+No caso do Zé, os juros
+
+78
+00:02:20,490 --> 00:02:22,560
+poderiam chegar a R$ 1.700.
+
+79
+00:02:23,130 --> 00:02:24,790
+A TV de R$ 2.000 poderia
+
+80
+00:02:24,790 --> 00:02:26,900
+custar até R$ 3.400,
+
+81
+00:02:27,070 --> 00:02:28,670
+sem contar o IOF.
+
+82
+00:02:28,670 --> 00:02:29,850
+O teto existe.
+
+83
+00:02:29,850 --> 00:02:31,200
+Mas o teto é alto.
+
+84
+00:02:31,330 --> 00:02:32,550
+Na fatura seguinte,
+
+85
+00:02:32,550 --> 00:02:33,960
+quem apareceu foi ele.
+
+86
+00:02:34,070 --> 00:02:35,190
+O Sr. juros.
+
+87
+00:02:35,190 --> 00:02:36,810
+Com o sorriso de sempre,
+
+88
+00:02:36,810 --> 00:02:38,290
+ele ofereceu a saída mais
+
+89
+00:02:38,290 --> 00:02:39,680
+confortável do mundo:
+
+90
+00:02:39,890 --> 00:02:42,580
+12 parcelas de R$ 279.
+
+91
+00:02:42,970 --> 00:02:44,160
+Cabe no bolso, né?
+
+92
+00:02:44,290 --> 00:02:45,830
+O Zé quase aceitou.
+
+93
+00:02:45,830 --> 00:02:47,090
+Mas dessa vez, ele fez
+
+94
+00:02:47,090 --> 00:02:48,460
+uma coisa diferente.
+
+95
+00:02:48,530 --> 00:02:49,540
+Fez a conta.
+
+96
+00:02:49,610 --> 00:02:54,500
+12 vezes R$ 279 dá R$ 3.352.
+
+97
+00:02:54,890 --> 00:02:56,960
+E se ele parcelasse em 3 vezes?
+
+98
+00:02:56,970 --> 00:03:00,040
+A parcela subia para cerca de R$ 780,
+
+99
+00:03:00,470 --> 00:03:04,070
+mas o total caía para R$ 2.338.
+
+100
+00:03:04,070 --> 00:03:06,540
+Mais de R$ 1.000 de diferença.
+
+101
+00:03:06,590 --> 00:03:07,900
+Pela mesma dívida.
+
+102
+00:03:07,970 --> 00:03:09,560
+Só por causa do prazo.
+
+103
+00:03:09,570 --> 00:03:10,920
+Foi aí que o Zé entendeu:
+
+104
+00:03:11,010 --> 00:03:13,580
+O problema nunca foi o tamanho da parcela.
+
+105
+00:03:13,670 --> 00:03:15,040
+Era o tamanho da conta.
+
+106
+00:03:15,600 --> 00:03:18,660
+Só que 780 reais por mês não
+
+107
+00:03:18,660 --> 00:03:20,560
+cabiam no orçamento do Zé.
+
+108
+00:03:20,560 --> 00:03:22,800
+Então ele fez o orçamento caber.
+
+109
+00:03:22,800 --> 00:03:24,900
+Sentou na mesa, abriu a planilha
+
+110
+00:03:24,900 --> 00:03:26,830
+e olhou para onde o dinheiro ia.
+
+111
+00:03:27,060 --> 00:03:28,630
+Cortou o delivery da semana.
+
+112
+00:03:28,820 --> 00:03:30,860
+Cancelou duas assinaturas que nem usava.
+
+113
+00:03:30,860 --> 00:03:33,010
+E pegou uns bicos de fim de semana.
+
+114
+00:03:33,180 --> 00:03:34,860
+E se nem assim coubesse?
+
+115
+00:03:34,860 --> 00:03:36,800
+Aí o caminho é conversar com o banco,
+
+116
+00:03:36,800 --> 00:03:38,440
+ou procurar um crédito mais
+
+117
+00:03:38,440 --> 00:03:40,190
+barato para trocar a dívida,
+
+118
+00:03:40,300 --> 00:03:41,950
+sempre comparando o CET,
+
+119
+00:03:41,960 --> 00:03:43,300
+o custo efetivo total.
+
+120
+00:03:43,300 --> 00:03:45,080
+Trocar uma dívida cara por
+
+121
+00:03:45,080 --> 00:03:47,180
+uma mais barata é estratégia.
+
+122
+00:03:47,180 --> 00:03:48,740
+Trocar por outra cara é
+
+123
+00:03:48,740 --> 00:03:50,410
+só mudar o Jureco de casa.
+
+124
+00:03:50,500 --> 00:03:52,230
+E, o mais importante:
+
+125
+00:03:52,300 --> 00:03:54,490
+o Zé guardou o cartão na gaveta.
+
+126
+00:03:54,600 --> 00:03:56,970
+Nenhuma compra nova até a dívida acabar.
+
+127
+00:03:57,000 --> 00:03:58,340
+Porque não adianta tirar água
+
+128
+00:03:58,340 --> 00:04:00,210
+do barco com um furo no fundo.
+
+129
+00:04:00,500 --> 00:04:01,170
+Janeiro.
+
+130
+00:04:01,420 --> 00:04:02,740
+Primeira parcela paga.
+
+131
+00:04:02,740 --> 00:04:04,160
+O Jureco encolheu.
+
+132
+00:04:04,160 --> 00:04:04,970
+Fevereiro.
+
+133
+00:04:05,100 --> 00:04:06,140
+Segunda parcela.
+
+134
+00:04:06,140 --> 00:04:08,430
+O Jureco ficou do tamanho de um chaveiro.
+
+135
+00:04:08,680 --> 00:04:09,290
+Março.
+
+136
+00:04:09,360 --> 00:04:10,440
+Última parcela.
+
+137
+00:04:10,440 --> 00:04:11,380
+E o Jureco sumiu.
+
+138
+00:04:11,380 --> 00:04:13,660
+No fim, a TV de R$ 2.000
+
+139
+00:04:13,660 --> 00:04:17,270
+custou ao Zé R$ 2.638,
+
+140
+00:04:17,660 --> 00:04:20,580
+R$ 638 a mais.
+
+141
+00:04:20,580 --> 00:04:21,230
+Caro?
+
+142
+00:04:21,300 --> 00:04:21,980
+Muito.
+
+143
+00:04:21,980 --> 00:04:24,270
+Mas bem menos do que poderia ter sido.
+
+144
+00:04:24,340 --> 00:04:25,860
+Então, se você ficar com
+
+145
+00:04:25,860 --> 00:04:27,350
+uma coisa deste vídeo,
+
+146
+00:04:27,400 --> 00:04:28,530
+fica com essas três.
+
+147
+00:04:28,620 --> 00:04:29,140
+1.
+
+148
+00:04:29,140 --> 00:04:31,520
+O pagamento mínimo não é pagamento.
+
+149
+00:04:31,520 --> 00:04:34,150
+É um dos empréstimos mais caros do país.
+
+150
+00:04:34,180 --> 00:04:34,960
+2.
+
+151
+00:04:34,960 --> 00:04:36,710
+Se você caiu no rotativo,
+
+152
+00:04:36,820 --> 00:04:37,810
+saia rápido.
+
+153
+00:04:37,880 --> 00:04:39,360
+Parcele no menor prazo que
+
+154
+00:04:39,360 --> 00:04:40,400
+caiba no seu orçamento,
+
+155
+00:04:40,400 --> 00:04:41,910
+e compare o total,
+
+156
+00:04:41,940 --> 00:04:43,080
+não a parcela.
+
+157
+00:04:43,080 --> 00:04:43,750
+3.
+
+158
+00:04:43,920 --> 00:04:45,610
+Pare de alimentar o Jureco.
+
+159
+00:04:45,720 --> 00:04:46,900
+Nada de compras novas no
+
+160
+00:04:46,900 --> 00:04:48,710
+cartão até a dívida acabar.
+
+161
+00:04:48,940 --> 00:04:50,930
+O Zé aprendeu do jeito difícil.
+
+162
+00:04:51,080 --> 00:04:52,150
+E o Sr. juros?
+
+163
+00:04:52,280 --> 00:04:54,100
+Ah, esse não desiste.
+
+164
+00:04:54,100 --> 00:04:56,570
+Ele já está preparando a próxima oferta.
+
+165
+00:04:56,600 --> 00:04:57,920
+Acompanhe o Pobre Raiz para
+
+166
+00:04:57,920 --> 00:05:00,280
+descobrir os próximos desafios do Zé.
+
+167
+00:05:00,280 --> 00:05:01,790
+E me conta aqui nos comentários:
+
+168
+00:05:01,880 --> 00:05:03,370
+você já caiu no rotativo?
+
+169
+00:05:03,620 --> 00:05:04,650
+Pobre Raiz.
+
+170
+00:05:04,740 --> 00:05:05,900
+Finanças sem frescura!

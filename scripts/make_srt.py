@@ -7,7 +7,10 @@ import json, re, sys
 from pathlib import Path
 
 ep = Path(sys.argv[1])
-words = json.loads(next(ep.glob('EP*_words.json')).read_text(encoding='utf-8'))
+wf = ep / f'{ep.name}_words.json'
+if not wf.exists():
+    wf = next(p for p in ep.glob('*_words.json') if '_p' not in p.stem)
+words = json.loads(wf.read_text(encoding='utf-8'))
 cfg = json.loads((ep / 'episode.json').read_text(encoding='utf-8')).get('subtitles', {})
 corr = cfg.get('corrections', {})
 

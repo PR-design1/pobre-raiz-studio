@@ -35,7 +35,7 @@ export const LONGO01_FRAMES = episode.durationInFrames;
 const V = data.valores;
 const F = (s: number) => Math.round(s * FPS);
 const END = episode.endCardAt;
-const TOKENS = buildCaptionTokens(rawWords as WordStamp[], {corrections: episode.subtitles.corrections, keywords: episode.subtitles.keywords});
+export const LONGO01_TOKENS = buildCaptionTokens(rawWords as WordStamp[], {corrections: episode.subtitles.corrections, keywords: episode.subtitles.keywords});
 const T = fontFamily(FONTS.titulo);
 const N = fontFamily(FONTS.numeros);
 const brl = (c: number) => formatBRL(c, {decimals: false});
@@ -562,7 +562,7 @@ const SFX: [SfxName, number, number][] = [
   ['pop', 252.6, -14], ['boing', 255.36, -12], ['stamp', 268.62, -12], ['stamp', 274.18, -12], ['stamp', 283.08, -12], ['srJurosTada', 294.7, -14],
 ];
 
-export const LONGO01: React.FC = () => {
+export const LONGO01: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{backgroundColor: PALETTE.creme}}>
@@ -578,7 +578,7 @@ export const LONGO01: React.FC = () => {
         </Sequence>
       ))}
       <Sequence from={F(END)} durationInFrames={LONGO01_FRAMES - F(END)}><EndCard /></Sequence>
-      <Sequence from={0} durationInFrames={F(END)} layout="none"><WordCaption tokens={TOKENS} /></Sequence>
+      {captions ? <Sequence from={0} durationInFrames={F(END)} layout="none"><WordCaption tokens={LONGO01_TOKENS} /></Sequence> : null}
       {SFX.map(([sfx, at, db], i) => <SoundCue key={i} sfx={sfx} at={F(at)} db={db} />)}
     </AbsoluteFill>
   );
