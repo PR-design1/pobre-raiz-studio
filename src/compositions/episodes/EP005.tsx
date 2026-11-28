@@ -37,6 +37,15 @@ const scene = (id: string) => episode.scenes.find((x) => x.sceneId === id)!;
 const END_CARD_AT = scene('S10_encerramento').endCardAt as number;
 export const EP005_TOKENS = buildCaptionTokens(rawWords as WordStamp[], {corrections: episode.subtitles.corrections, keywords: episode.subtitles.keywords});
 
+// legenda no topo (y = 210) nas cenas do corredor, onde as etiquetas ocupam a parte de baixo
+const CAPTION_SPANS: [number, number, number | undefined][] = [
+  [0, 19.2, undefined],
+  [19.2, 43.6, 210],
+  [43.6, 55.6, undefined],
+  [55.6, 58.5, 210],
+  [58.5, END_CARD_AT, undefined],
+];
+
 const useGlobalFrame = (offset: number) => useCurrentFrame() + offset;
 const kk = (t: number, a: number, b: number, easing = Easing.out(Easing.cubic)) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing});
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -92,8 +101,8 @@ const SHOP_KEYS: CameraKey[] = [
   {frame: F(0), x: ZE_START + 160, y: 1080, zoom: 1.2},
   {frame: F(6.6), x: ZE_STOP + 160, y: 1080, zoom: 1.2},
   // S02: oferta piscando na vitrine
-  {frame: F(6.95), x: 2930, y: 820, zoom: 1.45},
-  {frame: F(11.3), x: 2960, y: 830, zoom: 1.5},
+  {frame: F(6.95), x: 2800, y: 840, zoom: 1.35},
+  {frame: F(11.3), x: 2820, y: 850, zoom: 1.4},
   {frame: F(11.6), x: 2800, y: 1040, zoom: 1.3},
   // S03: Zé e o caixa
   {frame: F(14.5), x: 2790, y: 1060, zoom: 1.4},
@@ -267,18 +276,25 @@ const Corredor: React.FC<{offset: number; real?: boolean}> = ({offset, real}) =>
   };
   const {background} = calendarioLayers({t, active: real ? 0 : prog});
   const zoomOut = kk(t, 36.6, 37.4);
-  const cam: CameraState = real ? {x: gateX(0) + 40, y: 1060, zoom: 1.35} : {x: x0 + 60, y: lerp(1080, 1000, zoomOut), zoom: lerp(1.35, 1.15, zoomOut) * (1 + 0.15 * (1 - kk(t, 19.2, 19.9)))};
+  // legenda no topo nesta cena: o portal começa abaixo dela; no fim a pilha vai para a esquerda e os cartões ficam à direita
+  const cam: CameraState = real ? {x: gateX(0) + 40, y: 1060, zoom: 1.2} : {x: x0 + 60 + 190 * zoomOut, y: lerp(1024, 1000, zoomOut), zoom: lerp(1.25, 1.0, zoomOut) * (1 + 0.05 * (1 - kk(t, 19.2, 19.9)))};
   const popOut = kk(t, 43.3, 43.6, Easing.in(Easing.cubic));
   const ov = real ? (
-    <g transform={`translate(${cx},300)`}><Badge text="Só as contas de janeiro" tone="progresso" appear={kk(t, 56.76, 57.0)} size={58} /></g>
+    <g transform={`translate(${cx},1560)`}><Badge text="Só as contas de janeiro" tone="progresso" appear={kk(t, 56.76, 57.0)} size={58} /></g>
   ) : (
     <g>
-      {t >= 37.3 ? <g transform={`translate(${cx},280)`}><Badge text="Sem juros ≠ sem dívida" tone="alerta" appear={kk(t, 37.3, 37.6)} size={62} /></g> : null}
+      {t >= 37.3 ? (
+        <g transform={`translate(${cx + 250},760) scale(${pop(t, 37.3)})`}>
+          <rect x={-215} y={-100} width={430} height={200} rx={28} fill={PALETTE.branco} stroke={K} strokeWidth={OUTLINE.objeto} />
+          <text y={-18} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={54} fill={PALETTE.azulEscuro}>Sem juros</text>
+          <text y={56} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={54} fill={PALETTE.vermelho}>≠ sem dívida</text>
+        </g>
+      ) : null}
       {t >= 40.66 ? (
-        <g transform={`translate(${cx},470) scale(${pop(t, 40.66)})`}>
-          <rect x={-380} y={-90} width={760} height={180} rx={28} fill={PALETTE.branco} stroke={K} strokeWidth={OUTLINE.objeto} />
-          <text y={-14} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={52} fill={PALETTE.azulEscuro}>Dinheiro do futuro</text>
-          <text y={54} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={52} fill={PALETTE.vermelho} opacity={kk(t, 41.66, 41.9)}>já comprometido</text>
+        <g transform={`translate(${cx + 250},1060) scale(${pop(t, 40.66)})`}>
+          <rect x={-215} y={-100} width={430} height={200} rx={28} fill={PALETTE.branco} stroke={K} strokeWidth={OUTLINE.objeto} />
+          <text y={-18} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={44} fill={PALETTE.azulEscuro}>Dinheiro do futuro</text>
+          <text y={50} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={44} fill={PALETTE.vermelho} opacity={kk(t, 41.66, 41.9)}>já comprometido</text>
         </g>
       ) : null}
       <DreamFrame width={width} height={height} t={t} />
@@ -399,7 +415,9 @@ export const EP005: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {seq(s9, <Licao offset={s9.from} />)}
       {seq(s10, <Casa offset={s10.from} />)}
       <Sequence from={F(END_CARD_AT)} durationInFrames={EP005_FRAMES - F(END_CARD_AT)}><EndCard /></Sequence>
-      {captions ? <Sequence from={0} durationInFrames={F(END_CARD_AT)} layout="none"><WordCaption tokens={EP005_TOKENS} /></Sequence> : null}
+      {captions ? CAPTION_SPANS.map(([a, b, y]) => (
+        <Sequence key={a} from={F(a)} durationInFrames={F(b) - F(a)} layout="none"><WordCaption tokens={EP005_TOKENS} offsetSeconds={a} y={y} /></Sequence>
+      )) : null}
       <SoundCue sfx="pop" at={F(2.2)} db={-16} />
       <SoundCue sfx="tick" at={F(4.14)} db={-12} />
       <SoundCue sfx="tick" at={F(4.6)} db={-12} />
