@@ -1,0 +1,16 @@
+{
+  "episodio": "LONGO01",
+  "arquivos": [
+    "LONGO01_narracao_p1.mp3 (71,9 s)",
+    "LONGO01_narracao_p2.mp3 (122,5 s)",
+    "LONGO01_narracao_p3.mp3 (110,4 s)"
+  ],
+  "duracao_total_s": 304.8,
+  "conferencia_texto": "bate com o roteiro; 'orçamento' (p3, 84,3 s) confirmada por transcrição do trecho e incluída nas marcações; p2 ~15,4 s: o Whisper ouviu 'corre juros' (baixa confiança) onde o roteiro diz 'come juros' → criador deve ouvir para confirmar",
+  "elevenlabs": {
+    "voz": "EXCLUSIVA",
+    "stability": "50%",
+    "similarity": "75%",
+    "modelo": "v4"
+  }
+}

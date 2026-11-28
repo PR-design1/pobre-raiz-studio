@@ -116,6 +116,29 @@ export const LoanOfferScreen: React.FC<{amount: Cents; installments: number; ins
   </Base>
 );
 
+// Tela de saldo (EP004). split 0..1 separa o "saldo disponível" em saldo próprio + limite do cheque especial.
+export const BalanceScreen: React.FC<{available: Cents; own: Cents; limit: Cents; split?: number; glow?: number; painted?: number}> = ({available, own, limit, split = 0, glow = 0, painted = 0}) => (
+  <Base title="Minha conta">
+    <text y={-360} textAnchor="middle" fontFamily={T} fontWeight={600} fontSize={36} fill={painted > 0 ? PALETTE.amarelo : '#8FA4C2'}>Saldo disponível</text>
+    {glow > 0 ? <rect x={-260} y={-330} width={520} height={130} rx={30} fill={PALETTE.amarelo} opacity={0.18 * glow} /> : null}
+    <text y={-240} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={96} fill={PALETTE.branco} opacity={1 - split}>{formatBRL(available)}</text>
+    {split > 0 ? (
+      <g opacity={split}>
+        <rect x={-250} y={-330} width={500} height={110} rx={22} fill={PALETTE.verde} stroke={PALETTE.preto} strokeWidth={OUTLINE.objeto} transform={`translate(0,${-split * 10})`} />
+        <text y={-292 - split * 10} textAnchor="middle" fontFamily={T} fontWeight={700} fontSize={28} fill={PALETTE.branco}>Seu saldo</text>
+        <text y={-240 - split * 10} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={52} fill={PALETTE.branco}>{formatBRL(own)}</text>
+        <rect x={-250} y={-200} width={500} height={110} rx={22} fill={PALETTE.vermelho} stroke={PALETTE.preto} strokeWidth={OUTLINE.objeto} transform={`translate(0,${split * 20})`} />
+        <text y={-162 + split * 20} textAnchor="middle" fontFamily={T} fontWeight={700} fontSize={28} fill={PALETTE.branco}>Limite do cheque especial</text>
+        <text y={-110 + split * 20} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={52} fill={PALETTE.branco}>{formatBRL(limit)}</text>
+      </g>
+    ) : null}
+    <rect x={-250} y={20} width={500} height={110} rx={22} fill={CARD} />
+    <text x={-220} y={88} fontFamily={T} fontWeight={600} fontSize={32} fill="#8FA4C2">Extrato</text>
+    <rect x={-250} y={160} width={500} height={110} rx={22} fill={CARD} />
+    <text x={-220} y={228} fontFamily={T} fontWeight={600} fontSize={32} fill="#8FA4C2">Pix e transferências</text>
+  </Base>
+);
+
 // Notificação de celular (banner), para cenas na sala
 export const Notification: React.FC<{title: string; body: string; width?: number}> = ({title, body, width = 560}) => (
   <g>

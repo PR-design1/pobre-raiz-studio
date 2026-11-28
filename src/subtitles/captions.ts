@@ -19,7 +19,7 @@ export const buildCaptionTokens = (words: WordStamp[], o: CaptionOptions = {}): 
     const prev = merged[merged.length - 1];
     const raw = w.w.trim();
     // "R" + "$" + "399" → "R$ 399"; "pré" + "-aprovado" → "pré-aprovado"
-    if (prev && prev.w === 'R' && /^\$/.test(raw)) { prev.w = 'R' + raw; prev.end = w.end; continue; }
+    if (prev && prev.w === 'R' && /^\$/.test(raw)) { prev.w = /^\$\d/.test(raw) ? 'R$ ' + raw.slice(1) : 'R' + raw; prev.end = w.end; continue; }
     if (prev && prev.w === 'R$' && /^\d/.test(raw)) { prev.w = 'R$ ' + raw; prev.end = w.end; continue; }
     if (prev && /^-\p{L}/u.test(raw)) { prev.w = stripEdge(prev.w) + raw; prev.end = w.end; continue; }
     if (prev && /\d/.test(stripEdge(prev.w)) && (/^[.,]\d/.test(raw) || raw === '%' || /^%/.test(raw) || /^mil[,.!?]?$/i.test(raw))) {

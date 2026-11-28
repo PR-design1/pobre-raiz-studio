@@ -1,0 +1,9 @@
+{
+  "episodeId": "EP004",
+  "moeda": "BRL",
+  "unidade": "centavos",
+  "observacao": "Valores FICTÍCIOS da história; taxa = teto regulatório (Res. CMN 4.765/2019).",
+  "valores": {"saldoDisponivel": 150000, "saldoProprio": 30000, "limiteChequeEspecial": 120000, "tenis": 40000},
+  "taxas": {"tetoMensal": 8.0, "equivalenteAnual": 151.8},
+  "textos": {"fonte": "Teto: Res. CMN 4.765/2019 · 8% a.m. ≈ 151,8% a.a."}
+}

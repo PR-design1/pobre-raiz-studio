@@ -1,7 +1,7 @@
 # EP004 — Roteiro oficial
 
 > Versão 1 · 28/11/2026 · modelo 11.20 · formato de monetização: **61–75 s**
-> Status: **roteiro proposto → aguardando aprovação do criador → gravação no ElevenLabs** · Publicação: **quinta 03/12, 19h** (YouTube Shorts + TikTok) · narração até **terça 01/12**
+> Status: **roteiro aprovado (narração v01 recebida, 71,24 s)** · prévia v01 aguardando revisão · Publicação: **quinta 03/12, 19h** (YouTube Shorts + TikTok) · narração até **terça 01/12**
 
 ## IDENTIFICAÇÃO
 | Campo | Definição |

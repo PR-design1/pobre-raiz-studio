@@ -1,0 +1,14 @@
+{
+  "episodio": "EP004",
+  "arquivo": "episodes/EP004/EP004_narracao_v01.mp3",
+  "duracao_s": 71.236,
+  "quadros_video": 2160,
+  "palavras": 210,
+  "conferencia_texto": "bate com o roteiro ('era um do Zé' do Whisper = 'eram do Zé', corrigido na legenda)",
+  "elevenlabs": {
+    "voz": "EXCLUSIVA",
+    "stability": "50%",
+    "similarity": "75%",
+    "modelo": "v4"
+  }
+}

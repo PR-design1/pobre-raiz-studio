@@ -1,0 +1,25 @@
+{
+  "episodeId": "EP004",
+  "title": "O limite que não era do Zé",
+  "series": "As Armadilhas de Sr. Juros",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 30,
+  "duration": 71.236,
+  "durationInFrames": 2160,
+  "notaDuracao": "72,0 s: a tela final segura ~0,8 s depois da narração",
+  "narrationFile": "episodes/EP004/EP004_narracao_v01.mp3",
+  "wordTimestamps": "EP004_words.json",
+  "characters": ["ze_raiz", "sr_juros"],
+  "backgrounds": ["ambiente_digital", "casa_raiz_sala", "banco_escritorio", "estudio_financeiro"],
+  "scenes": [
+    {"sceneId": "S01_saldo", "start": 0.0, "end": 4.96, "background": "ambiente_digital"},
+    {"sceneId": "S02_ze_surpreso", "start": 4.96, "end": 8.4, "background": "casa_raiz_sala"},
+    {"sceneId": "S03_cheque_especial", "start": 8.4, "end": 20.24, "background": "ambiente_digital"},
+    {"sceneId": "S04_sr_juros_pinta", "start": 20.24, "end": 26.7, "background": "banco_escritorio"},
+    {"sceneId": "S05_juros", "start": 26.7, "end": 42.5, "background": "estudio_financeiro"},
+    {"sceneId": "S06_quase_comprou", "start": 42.5, "end": 59.04, "background": "casa_raiz_sala"},
+    {"sceneId": "S07_sr_juros_frustrado", "start": 59.04, "end": 61.2, "background": "banco_escritorio"},
+    {"sceneId": "S08_licao", "start": 61.2, "end": 65.3, "background": "ambiente_digital"},
+    {"sceneId": "S09_encerramento", "start": 65.3, "end": 72.0, "background": "casa_raiz_sala", "endCardAt": 68.6}
+  ],
+  "subtitles": {"style": "palavra_por_palavra", "keywords": ["cheque", "especial", "limite", "saldo", "juros", "emprestado", "caro", "disponível"], "corrections": {"senhor": "Sr.", "raiz": "Raiz", "finança": "Finanças", "frescura": "frescura!"}}
+}

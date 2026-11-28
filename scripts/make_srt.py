@@ -18,7 +18,7 @@ for i, w in enumerate(words):
     if re.match(r'^Juros', t) and not (i and re.match(r'^senhor', words[i - 1]['w'], re.I)):
         t = 'j' + t[1:]
     if toks and toks[-1]['w'] == 'R' and t.startswith('$'):
-        toks[-1] = {**toks[-1], 'w': 'R$', 'end': w['end']}; continue
+        toks[-1] = {**toks[-1], 'w': ('R$ ' + t[1:]) if re.match(r'^\$\d', t) else 'R$', 'end': w['end']}; continue
     if toks and toks[-1]['w'] == 'R$' and re.match(r'^\d', t):
         toks[-1] = {**toks[-1], 'w': 'R$ ' + t, 'end': w['end']}; continue
     if toks and re.match(r'^-\w', t):
