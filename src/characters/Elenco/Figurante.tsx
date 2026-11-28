@@ -123,7 +123,10 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
       // mecha que cai atrás dos ombros e termina arredondada um pouco abaixo deles
       return (
         <g transform={`translate(${sh},0)`}>
-          <path d={`M${-R + 4},-40 C${-R - 26},60 ${-R - 6},${R + 70} ${-R + 40},${R + 120} Q0,${R + 150} ${R - 40},${R + 120} C${R + 6},${R + 70} ${R + 26},60 ${R - 4},-40 Z`} fill={c} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+          {/* volume arredondado atrás da cabeça (sem quinas) + mecha que cai pelas costas */}
+          <circle r={R + 6} fill={c} stroke={K} strokeWidth={W} />
+          <path d={`M${-R - 6},0 C${-R - 14},70 ${-R - 6},${R + 70} ${-R + 40},${R + 120} Q0,${R + 150} ${R - 40},${R + 120} C${R + 6},${R + 70} ${R + 14},70 ${R + 6},0 Z`} fill={c} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+          <rect x={-R - 3} y={-10} width={2 * R + 6} height={30} fill={c} />
           <path d={`M${-R + 50},${R + 40} Q${-R + 60},${R + 90} ${-R + 80},${R + 118} M${R - 50},${R + 40} Q${R - 60},${R + 90} ${R - 80},${R + 118}`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" opacity={0.35} />
         </g>
       );
@@ -134,12 +137,16 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
   }
   if (h === 'cacheado') return <g transform={`translate(${sh * 0.4},0)`}>{Array.from({length: 11}).map((_, i) => { const a = Math.PI + (i / 10) * Math.PI; return <circle key={i} cx={Math.cos(a) * (R - 6)} cy={Math.sin(a) * (R - 6) - 10} r={40} fill={c} stroke={K} strokeWidth={W - 1} />; })}</g>;
   if (h === 'longo') {
-    // topo arredondado com risca de lado; mechas laterais emolduram o rosto até a altura das bochechas
+    // topo = o próprio contorno da cabeça (raio R + 2): encaixa perfeitamente; risca de lado; a linha do cabelo
+    // desce nas laterais emoldurando o rosto
+    const rr = R + 2;
+    const ang = (12 * Math.PI) / 180; // pontas da linha do cabelo um pouco abaixo do meio da cabeça
+    const xL = -rr * Math.cos(ang), xR = rr * Math.cos(ang), yE = rr * Math.sin(ang);
     const part = -26 + turn * 40;
     return (
       <g>
-        <path d={`M${-R - 2},20 C${-R - 10},${-R - 64} ${R + 10},${-R - 64} ${R + 2},20 L${R - 18},28 C${R - 22},-30 ${part + 70},-78 ${part},-86 C${part - 60},-70 ${-R + 26},-36 ${-R + 18},28 Z`} fill={c} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
-        <path d={`M${part},-${R + 4} Q${part + 6},-110 ${part},-86`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
+        <path d={`M${xL},${yE} A${rr},${rr} 0 1 1 ${xR},${yE} C${R - 24},-10 ${part + 70},-80 ${part},-88 C${part - 60},-74 ${-R + 22},-20 ${xL},${yE} Z`} fill={c} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+        <path d={`M${part},${-rr + 4} Q${part + 8},-118 ${part},-88`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" opacity={0.45} />
       </g>
     );
   }
