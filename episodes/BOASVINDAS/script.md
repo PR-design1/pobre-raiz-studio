@@ -1,7 +1,7 @@
 # BOAS-VINDAS — Roteiro oficial
 
 > Versão 1 · 28/11/2026 · vídeo longo de apresentação do canal
-> Status: **✅ roteiro aprovado pelo criador (28/11/2026) → aguardando a gravação no ElevenLabs (2 partes, até 02/12)** · Publicação sugerida: **domingo 06/12/2026, 10h** (YouTube, 16:9) · narração até **quarta 02/12**
+> Status: **✅ vídeo final aprovado e entregue (28/11/2026)** · Publicação: **domingo 29/11/2026, 10h** (antecipada) (YouTube, 16:9)
 
 ---
 
