@@ -119,7 +119,8 @@ const Shopping: React.FC<{offset: number}> = ({offset}) => {
   const {width} = useVideoConfig();
   const cx = width / 2;
   const shop = shoppingLayers({t, promo: t >= 7.0 ? 1 : 0.4});
-  const cam = cameraAt(frame, SHOP_KEYS);
+  // S01: a câmera acompanha o Zé passo a passo (travelling travado nele)
+  const cam = t < 6.6 ? {x: zeShopX(t) + 160, y: 1080, zoom: 1.2} : cameraAt(frame, SHOP_KEYS);
   const ze = zeShopProps(t);
   const pay = t >= 14.5;
   // cartão preso à mão do Zé; a maquininha fica a "1 cm" de onde o cartão para
