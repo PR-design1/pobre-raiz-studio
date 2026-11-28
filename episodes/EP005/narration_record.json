@@ -1,0 +1,9 @@
+{
+  "episodio": "EP005",
+  "arquivo": "episodes/EP005/EP005_narracao_v01.mp3",
+  "duracao_s": 67.9,
+  "quadros_video": 2070,
+  "palavras": 191,
+  "conferencia_texto": "bate com o roteiro (Whisper pulou 23,7–30,6 s na 1ª passada; trecho retranscrito e conferido)",
+  "elevenlabs": {"voz": "EXCLUSIVA", "stability": "50%", "similarity": "75%", "modelo": "v4"}
+}

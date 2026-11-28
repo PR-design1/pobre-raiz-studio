@@ -1,0 +1,10 @@
+{
+  "episodeId": "EP005",
+  "moeda": "BRL",
+  "unidade": "centavos",
+  "observacao": "Valores FICTÍCIOS da história (compra de Natal). 10 parcelas sem juros a partir de janeiro terminam em outubro.",
+  "valores": {"compraNatal": 150000, "parcela": 15000, "numeroParcelas": 10},
+  "conferencia": {"parcelaXnumero": "10 × R$ 150 = R$ 1.500 ✔", "meses": ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT"], "ultimaParcela": "OUT ✔"},
+  "continuidade": "Envelope 'Festas' = 20% do 13º no exemplo do EP003 (não citado em valor)",
+  "textos": {"premissa": "Valores fictícios · parcelado sem juros = dívida futura"}
+}

@@ -1,0 +1,26 @@
+{
+  "episodeId": "EP005",
+  "title": "Natal em 10 vezes",
+  "series": "Jureco, o Monstro das Dívidas",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 30,
+  "duration": 69.0,
+  "durationInFrames": 2070,
+  "notaDuracao": "narração 67,9 s; a tela final segura até 69,0 s",
+  "narrationFile": "episodes/EP005/EP005_narracao_v01.mp3",
+  "wordTimestamps": "EP005_words.json",
+  "characters": ["ze_raiz", "jureco", "figurantes"],
+  "backgrounds": ["shopping", "calendario_metaforico", "casa_raiz_financas", "palco_destaque"],
+  "scenes": [
+    {"sceneId": "S01_lista", "start": 0.0, "end": 6.9, "background": "shopping"},
+    {"sceneId": "S02_oferta", "start": 6.9, "end": 14.5, "background": "shopping"},
+    {"sceneId": "S03_cartao_para", "start": 14.5, "end": 19.2, "background": "shopping"},
+    {"sceneId": "S04_corredor_meses", "start": 19.2, "end": 43.6, "background": "calendario_metaforico", "imaginacao": true},
+    {"sceneId": "S05_envelope", "start": 43.6, "end": 48.8, "background": "casa_raiz_financas"},
+    {"sceneId": "S06_lista_cabe", "start": 48.8, "end": 54.1, "background": "casa_raiz_financas"},
+    {"sceneId": "S07_a_vista", "start": 54.1, "end": 55.6, "background": "shopping"},
+    {"sceneId": "S08_janeiro_real", "start": 55.6, "end": 58.5, "background": "calendario_metaforico"},
+    {"sceneId": "S09_licao", "start": 58.5, "end": 62.7, "background": "palco_destaque"},
+    {"sceneId": "S10_encerramento", "start": 62.7, "end": 69.0, "background": "casa_raiz_financas", "endCardAt": 65.3}
+  ],
+  "subtitles": {"style": "palavra_por_palavra", "keywords": ["sem", "juros", "parcelas", "parcela", "outubro", "dívida", "comprometido", "envelope", "vista", "dezembro", "fatura", "R$"], "corrections": {"raiz": "Raiz", "frescura": "frescura!"}}
+}
