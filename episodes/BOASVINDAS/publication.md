@@ -33,7 +33,7 @@
 - **Vídeo em destaque para inscritos:** o próprio Boas-vindas (até haver um vídeo mais novo para destacar)
 - **Thumbnail:** `BOASVINDAS_thumbnail.png` (1280×720)
 - **Legendas:** `subtitles.srt`
-- **Arquivo final:** `renders/BOASVINDAS/BOASVINDAS_final_horizontal.mp4` (medições abaixo)
+- **Arquivo final:** `renders/BOASVINDAS/BOASVINDAS_final_horizontal.mp4` (1920×1080, 30 fps, H.264 bt709, 3:26; −14,2 LUFS; −1,29 dBTP · QA: sem quadros pretos, congelados ou piscadas)
 
 ## Desempenho (15.29), a preencher
 | Indicador | 48 h | 7 dias |
