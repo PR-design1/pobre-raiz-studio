@@ -80,3 +80,4 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
   estreitam, boné (costuras, botão, aba) acompanha, orelha aparece do lado de trás; tronco estreita, gola vai para a
   frente, ombro e quadril do lado de longe recuam. Volta ao rosto de frente quando ele para (giro segue a intensidade).
 - Braço do lado de longe (mão esquerda do personagem) fica escondido atrás do tronco durante a caminhada em 3/4 (pedido do criador).
+- Braço de perto (direito) na caminhada 3/4: sempre na frente do tronco, balançando frente/trás no plano da tela (o ombro não some mais).
