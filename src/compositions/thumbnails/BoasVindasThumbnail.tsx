@@ -82,6 +82,141 @@ const Seta: React.FC<{x1: number; y1: number; x2: number; y2: number; bend?: num
   );
 };
 
+// ---------- palco "realista" (veludo, madeira, fachos de luz) para a opção C ----------
+const VELUDO = (id: string, dark: string, mid: string, light: string, folds = 9) => (
+  <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+    {Array.from({length: folds * 2 + 1}).map((_, i) => {
+      const k = i / (folds * 2);
+      const c = i % 2 === 0 ? dark : i % 4 === 1 ? light : mid;
+      return <stop key={i} offset={k} stopColor={c} />;
+    })}
+  </linearGradient>
+);
+
+const PalcoRealista: React.FC<{w: number; h: number}> = ({w, h}) => {
+  const floorY = 600;
+  const vx = 800; // ponto de fuga das tábuas
+  return (
+    <g>
+      <defs>
+        <radialGradient id="pr-fundo" cx="0.62" cy="0.45" r="0.7">
+          <stop offset="0" stopColor="#4B2E7A" />
+          <stop offset="0.55" stopColor="#24143F" />
+          <stop offset="1" stopColor="#0B0716" />
+        </radialGradient>
+        {VELUDO('pr-veludo-fundo', '#1A0F2E', '#2C1B4A', '#3E2A66', 16)}
+        <linearGradient id="pr-facho" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFF6D8" stopOpacity="0.55" />
+          <stop offset="0.6" stopColor="#FFE7A0" stopOpacity="0.18" />
+          <stop offset="1" stopColor="#FFE7A0" stopOpacity="0.05" />
+        </linearGradient>
+        <linearGradient id="pr-piso" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#5A3418" />
+          <stop offset="0.5" stopColor="#7A4A22" />
+          <stop offset="1" stopColor="#3A200C" />
+        </linearGradient>
+        <radialGradient id="pr-poca">
+          <stop offset="0" stopColor="#FFE7A0" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#FFE7A0" stopOpacity="0" />
+        </radialGradient>
+        <filter id="pr-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" /></filter>
+        <filter id="pr-blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
+      </defs>
+      <rect width={w} height={h} fill="url(#pr-fundo)" />
+      {/* pano de veludo do fundo */}
+      <rect x={380} y={40} width={900} height={floorY - 40} fill="url(#pr-veludo-fundo)" opacity={0.85} />
+      <rect x={380} y={40} width={900} height={floorY - 40} fill="url(#pr-fundo)" opacity={0.45} />
+      {/* piso de tábuas em perspectiva */}
+      <path d={`M0,${floorY} L${w},${floorY} L${w},${h} L0,${h} Z`} fill="url(#pr-piso)" />
+      {Array.from({length: 26}).map((_, i) => {
+        const xb = -600 + i * 100;
+        return <path key={i} d={`M${vx + (xb - vx) * 0.18},${floorY} L${xb},${h}`} stroke="#3A200C" strokeWidth={2.5} opacity={0.55} />;
+      })}
+      {[630, 660, 700].map((y, i) => <path key={i} d={`M0,${y} L${w},${y}`} stroke="#3A200C" strokeWidth={1.5} opacity={0.35} />)}
+      <rect x={0} y={floorY - 4} width={w} height={8} fill="#C9993F" />
+      {/* fachos de luz com reflexo no chão */}
+      {[650, 815, 980].map((x) => (
+        <g key={x}>
+          <path d={`M${x - 30},-10 L${x + 30},-10 L${x + 150},${floorY + 10} L${x - 150},${floorY + 10} Z`} fill="url(#pr-facho)" filter="url(#pr-blur)" />
+          <ellipse cx={x} cy={floorY + 26} rx={170} ry={30} fill="url(#pr-poca)" />
+        </g>
+      ))}
+      {/* poeira no ar */}
+      {Array.from({length: 60}).map((_, i) => {
+        const x = 520 + ((i * 137) % 600);
+        const y = 60 + ((i * 89) % 520);
+        return <circle key={i} cx={x} cy={y} r={1 + (i % 3)} fill="#FFF3C4" opacity={0.25 + (i % 4) * 0.12} filter="url(#pr-blur2)" />;
+      })}
+      {/* ribalta: luzinhas na beira do palco */}
+      {Array.from({length: 14}).map((_, i) => {
+        const x = 470 + i * 60;
+        return (
+          <g key={i}>
+            <ellipse cx={x} cy={floorY + 6} rx={34} ry={12} fill="#FFD57A" opacity={0.35} filter="url(#pr-blur2)" />
+            <ellipse cx={x} cy={floorY + 4} rx={10} ry={5} fill="#FFF1C2" />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+const CortinasRealistas: React.FC<{w: number; h: number}> = ({w, h}) => (
+  <g>
+    <defs>
+      {VELUDO('pr-veludo', '#5A0714', '#A3122C', '#D8304A', 7)}
+      {VELUDO('pr-veludo-d', '#5A0714', '#A3122C', '#D8304A', 3)}
+      <linearGradient id="pr-sombra-v" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#000" stopOpacity="0.35" />
+        <stop offset="0.35" stopColor="#000" stopOpacity="0" />
+        <stop offset="1" stopColor="#000" stopOpacity="0.3" />
+      </linearGradient>
+      <linearGradient id="pr-ouro" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#FFE38A" />
+        <stop offset="0.5" stopColor="#D9A43A" />
+        <stop offset="1" stopColor="#8A5A12" />
+      </linearGradient>
+    </defs>
+    {/* cortina esquerda, presa por uma corda com borla */}
+    <path d="M-20,-20 L450,-20 Q405,170 470,300 Q420,470 455,720 L-20,720 Z" fill="url(#pr-veludo)" />
+    <path d="M-20,-20 L450,-20 Q405,170 470,300 Q420,470 455,720 L-20,720 Z" fill="url(#pr-sombra-v)" />
+    <path d="M450,-20 Q405,170 470,300 Q420,470 455,720" fill="none" stroke="#2A0208" strokeWidth={6} />
+    {/* braçadeira: a corda atravessa a cortina inteira e franze o veludo */}
+    <path d="M-20,262 Q120,300 300,318 Q420,326 476,300" fill="none" stroke="#3A0208" strokeWidth={30} strokeLinecap="round" opacity={0.35} />
+    <path d="M-20,262 Q120,300 300,318 Q420,326 476,300" fill="none" stroke="#5A3A0A" strokeWidth={18} strokeLinecap="round" />
+    <path d="M-20,262 Q120,300 300,318 Q420,326 476,300" fill="none" stroke="url(#pr-ouro)" strokeWidth={12} strokeLinecap="round" />
+    <path d="M-20,262 Q120,300 300,318 Q420,326 476,300" fill="none" stroke="#FFF1B8" strokeWidth={3} strokeLinecap="round" strokeDasharray="10 14" opacity={0.7} />
+    <g transform="translate(470,300)">
+      <circle r={16} fill="url(#pr-ouro)" stroke="#5A3A0A" strokeWidth={3} />
+      <path d="M-14,14 L14,14 L22,74 L-22,74 Z" fill="url(#pr-ouro)" stroke="#5A3A0A" strokeWidth={3} />
+      {Array.from({length: 7}).map((_, i) => <path key={i} d={`M${-18 + i * 6},30 L${-20 + i * 6.6},72`} stroke="#8A5A12" strokeWidth={2} />)}
+    </g>
+    {/* cortina direita */}
+    <path d={`M${w + 20},-20 L1210,-20 Q1185,300 1232,720 L${w + 20},720 Z`} fill="url(#pr-veludo-d)" />
+    <path d={`M${w + 20},-20 L1210,-20 Q1185,300 1232,720 L${w + 20},720 Z`} fill="url(#pr-sombra-v)" />
+    {/* bambinela com recorte em ondas, galão dourado e franja */}
+    <path d={`M-20,-20 L${w + 20},-20 L${w + 20},48 ${Array.from({length: 11}).map((_, i) => { const x0 = w + 20 - i * 120; return `Q${x0 - 60},96 ${x0 - 120},48`; }).join(' ')} L-20,48 Z`} fill="url(#pr-veludo)" />
+    <path d={`M${w + 20},48 ${Array.from({length: 11}).map((_, i) => { const x0 = w + 20 - i * 120; return `Q${x0 - 60},96 ${x0 - 120},48`; }).join(' ')}`} fill="none" stroke="url(#pr-ouro)" strokeWidth={8} />
+    {Array.from({length: 11}).map((_, i) => {
+      const x = w + 20 - i * 120 - 60;
+      return <g key={i} transform={`translate(${x},74)`}><circle r={7} fill="url(#pr-ouro)" /><path d="M-6,4 L6,4 L9,28 L-9,28 Z" fill="url(#pr-ouro)" /></g>;
+    })}
+    <rect x={-20} y={14} width={w + 40} height={10} fill="url(#pr-ouro)" opacity={0.9} />
+  </g>
+);
+
+const Vinheta: React.FC<{w: number; h: number}> = ({w, h}) => (
+  <g>
+    <defs>
+      <radialGradient id="pr-vinheta" cx="0.55" cy="0.5" r="0.75">
+        <stop offset="0.6" stopColor="#000" stopOpacity="0" />
+        <stop offset="1" stopColor="#000" stopOpacity="0.45" />
+      </radialGradient>
+    </defs>
+    <rect width={w} height={h} fill="url(#pr-vinheta)" />
+  </g>
+);
+
 export const BoasVindasThumbnail: React.FC<{variant?: 'A' | 'B' | 'C'}> = ({variant = 'A'}) => {
   const {width: w, height: h} = useVideoConfig();
 
@@ -111,26 +246,16 @@ export const BoasVindasThumbnail: React.FC<{variant?: 'A' | 'B' | 'C'}> = ({vari
 
   if (variant === 'C') {
     return (
-      <AbsoluteFill style={{background: 'radial-gradient(circle at 58% 45%, #3A2A6B 0%, #1C1440 60%, #0C0820 100%)'}}>
+      <AbsoluteFill style={{background: '#0B0716'}}>
         <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
-          {/* palco: piso e holofotes */}
-          <rect x={0} y={600} width={w} height={120} fill="#6B3F1F" />
-          <rect x={0} y={596} width={w} height={14} fill="#F2C14E" opacity={0.8} />
-          <Holofote x={650} top={-20} base={610} w={240} />
-          <Holofote x={815} top={-20} base={610} w={240} />
-          <Holofote x={980} top={-20} base={610} w={240} />
+          <PalcoRealista w={w} h={h} />
           <Silhuetas list={silhuetas(650, 625, 0.36, 165)} />
-          {/* cortina vermelha (esquerda), sendo aberta pelo Zé */}
-          <path d="M-20,-20 L440,-20 Q400,160 480,300 Q420,480 460,720 L-20,720 Z" fill="#B3122E" stroke={K} strokeWidth={8} />
-          {[70, 160, 250, 340].map((x) => <path key={x} d={`M${x},-20 Q${x - 30 + x * 0.1},360 ${x + x * 0.12},720`} fill="none" stroke="#7E0B20" strokeWidth={12} opacity={0.8} />)}
-          {/* cortina da direita */}
-          <path d="M1300,-20 L1215,-20 Q1190,300 1235,720 L1300,720 Z" fill="#B3122E" stroke={K} strokeWidth={8} />
-          {/* bambinela */}
-          <path d="M-20,-20 L1300,-20 L1300,40 Q640,90 -20,40 Z" fill="#B3122E" stroke={K} strokeWidth={8} />
+          <CortinasRealistas w={w} h={h} />
           {/* Sr. Juros apresenta pela direita; Jureco travesso na beira do palco */}
           <SrJuros positionX={1150} positionY={790} scale={0.5} facing={-1} expression="simpatia" pose="bow" animation="none" />
           <Jureco positionX={500} positionY={705} scale={0.58} debtState={1.4} expression="mischievous" animation="none" shadow={false} />
           <ZeRaiz positionX={300} positionY={1000} scale={0.95} expression="excited" pose="presenting" animation="none" />
+          <Vinheta w={w} h={h} />
           {/* faixa discreta "boas-vindas" sobre a bambinela */}
           <g transform="translate(800,62) rotate(-2)">
             <rect x={-150} y={-24} width={300} height={48} rx={24} fill={PALETTE.verde} stroke={K} strokeWidth={5} />
