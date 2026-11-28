@@ -14,6 +14,7 @@ import {SrJuros, type SrJurosExpression, type SrJurosPose} from '../../character
 import {Phone} from '../../props/Phone';
 import {Badge, SourceNote} from '../../graphics/Financial';
 import {SparkleBurst} from '../../effects/Effects';
+import {ThoughtBubble, SneakerStore} from '../../effects/ThoughtBubble';
 import {Flash} from '../../transitions/Transitions';
 import {SoundCue} from '../../audio/SoundCue';
 import {EndCard} from '../../scenes/EndCard';
@@ -132,7 +133,7 @@ const zeAt = (t: number): {expression: ZeExpression; pose: ZePose} => {
   if (t < 48.64) return {expression: 'thinking', pose: 'holding_phone'};
   if (t < 51.22) return {expression: 'surprised', pose: 'holding_phone'};
   if (t < 59.04) return {expression: 'determined', pose: 'holding_phone'};
-  return {expression: 'happy', pose: 'pointing'};
+  return {expression: 'happy', pose: 'thumbs_up'};
 };
 
 const SALA_KEYS: CameraKey[] = [
@@ -159,6 +160,13 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
   const split = kk(t, 48.64, 49.2);
   const ov = (
     <g>
+      {t >= 42.9 && t < 45.1 ? (
+        <g transform={`translate(${cx - 170},430)`}>
+          <ThoughtBubble w={560} h={380} appear={kk(t, 42.9, 43.3, Easing.out(Easing.back(1.6))) * (1 - kk(t, 44.74, 45.05))} tailX={-40} tailY={330}>
+            <g transform="scale(0.86)"><SneakerStore price={formatBRL(V.tenis, {decimals: false})} /></g>
+          </ThoughtBubble>
+        </g>
+      ) : null}
       {showPhone ? (
         <g transform={`translate(${cx + 210},620) scale(${0.36 * kk(t, 42.9, 43.2)})`}>
           <PhoneCloseUp>
@@ -240,18 +248,34 @@ const Estudio: React.FC<{offset: number}> = ({offset}) => {
   const {width} = useVideoConfig();
   const cx = width / 2;
   const layers = estudioFinanceiroLayers({t, mood: 'alerta'});
+  // gráfico: R$ 100 no cheque especial, a 8% ao mês, mês a mês (12 meses → R$ 251,82)
+  const months = Array.from({length: 13}).map((_, m) => 100 * Math.pow(1.08, m));
+  const chartL = cx - 420, chartW = 840, base = 1120, maxH = 470;
+  const bw = chartW / 13 - 10;
   const ov = (
     <g>
-      <g transform={`translate(${cx},420)`}><Badge text="Até 8% ao mês" tone="alerta" appear={kk(t, 28.82, 29.1)} size={70} /></g>
-      <text x={cx} y={560} textAnchor="middle" fontFamily={T} fontWeight={600} fontSize={42} fill={PALETTE.azulEscuro} opacity={kk(t, 31.16, 31.4)}>o máximo permitido</text>
-      <text x={cx} y={740} textAnchor="middle" fontFamily={T} fontWeight={700} fontSize={56} fill={PALETTE.azulEscuro} opacity={kk(t, 35.18, 35.4)}>Em 1 ano:</text>
-      {t >= 36.0 ? <text x={cx} y={940} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={170} fill={PALETTE.vermelho} stroke={PALETTE.branco} strokeWidth={12} paintOrder="stroke">+{Math.round(8 + (data.taxas.equivalenteAnual - 8) * kk(t, 36.0, 37.4, Easing.out(Easing.quad)))}%</text> : null}
-      {t >= 36.0 ? <text x={cx} y={1030} textAnchor="middle" fontFamily={T} fontWeight={700} fontSize={52} fill={PALETTE.vermelho} opacity={kk(t, 37.3, 37.5)}>ao ano</text> : null}
-      {t >= 38.32 ? (
-        <g>
-          <g transform={`translate(${cx},1160)`}><Badge text="Fácil de usar = fácil de entrar" tone="atencao" appear={kk(t, 39.4, 39.7)} size={46} /></g>
-        </g>
-      ) : null}
+      <text x={cx} y={250} textAnchor="middle" fontFamily={T} fontWeight={700} fontSize={64} fill={PALETTE.azulEscuro} opacity={kk(t, 26.7, 27.0)}>Juros do cheque especial</text>
+      <g transform={`translate(${cx},370)`}><Badge text="Até 8% ao mês" tone="alerta" appear={kk(t, 28.82, 29.1)} size={66} /></g>
+      <text x={cx} y={470} textAnchor="middle" fontFamily={T} fontWeight={600} fontSize={40} fill={PALETTE.azulEscuro} opacity={kk(t, 31.16, 31.4)}>o máximo permitido (regra do CMN)</text>
+      {/* eixo e barras crescendo mês a mês desde o início da cena */}
+      <path d={`M${chartL - 10},${base} L${chartL + chartW},${base}`} stroke={PALETTE.preto} strokeWidth={5} opacity={kk(t, 26.9, 27.2)} />
+      {months.map((v, m) => {
+        const appear = kk(t, 27.2 + m * 0.75, 27.7 + m * 0.75);
+        if (appear <= 0) return null;
+        const h = (v / months[12]) * maxH * appear;
+        const x = chartL + m * (chartW / 13);
+        return (
+          <g key={m}>
+            <rect x={x} y={base - h} width={bw} height={h} rx={6} fill={m === 0 ? PALETTE.verde : PALETTE.vermelho} stroke={PALETTE.preto} strokeWidth={3} />
+            {m === 0 || m === 12 ? <text x={x + bw / 2} y={base - h - 16} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={34} fill={PALETTE.azulEscuro}>R$ {Math.round(v)}</text> : null}
+            {m % 3 === 0 ? <text x={x + bw / 2} y={base + 40} textAnchor="middle" fontFamily={N} fontWeight={800} fontSize={26} fill={PALETTE.azulEscuro}>{m === 0 ? 'hoje' : `${m}º mês`}</text> : null}
+          </g>
+        );
+      })}
+      {t >= 36.0 ? <text x={cx - 120} y={700} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={120} fill={PALETTE.vermelho} stroke={PALETTE.branco} strokeWidth={12} paintOrder="stroke">+{Math.round(8 + (data.taxas.equivalenteAnual - 8) * kk(t, 36.0, 37.4, Easing.out(Easing.quad)))}%</text> : null}
+      {t >= 36.0 ? <text x={cx - 120} y={770} textAnchor="middle" fontFamily={T} fontWeight={700} fontSize={46} fill={PALETTE.vermelho} opacity={kk(t, 37.3, 37.5)}>em 1 ano</text> : null}
+      <text x={cx} y={1220} textAnchor="middle" fontFamily={T} fontWeight={600} fontSize={30} fill={PALETTE.azulEscuro} opacity={kk(t, 28.0, 28.3)}>Exemplo: R$ 100 usados e não pagos por 12 meses</text>
+      {t >= 38.32 ? <g transform={`translate(${cx},1300)`}><Badge text="Fácil de usar = fácil de entrar" tone="atencao" appear={kk(t, 39.4, 39.7)} size={46} /></g> : null}
       <SourceNote text={data.textos.fonte} width={width} y={1460} appear={kk(t, 32.3, 32.6)} />
     </g>
   );

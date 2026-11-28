@@ -80,9 +80,14 @@ export const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
   );
 };
 
-export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode}> = ({shape, angle, held}) => {
+export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode}> = ({shape: requested, angle, held}) => {
+  let shape: HandShape = requested;
   const fist = <circle r={27} fill={C.pele} stroke={K} strokeWidth={W - 1} />;
   const thumb = (rot: number) => <path d="M-12,-6 Q-2,-14 10,-8" transform={`rotate(${rot})`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />;
+  // TRAVA DE GESTOS (regra permanente): um dedo único apontando para CIMA pode ser lido como gesto
+  // obsceno, qualquer que seja o desenho. Se o indicador ficaria para cima (±50°), vira mão aberta.
+  const upward = Math.cos((angle * Math.PI) / 180) < -0.64;
+  if (shape === 'point' && upward) shape = 'open';
   switch (shape) {
     case 'open':
       return (
@@ -92,12 +97,14 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
         </g>
       );
     case 'point':
+      // indicador inequívoco (regra de gestos, anexo da Bíblia): punho com os dedos dobrados à mostra,
+      // o INDICADOR saindo da LATERAL do punho (nunca do centro) e o polegar visível do outro lado.
       return (
-        <g>
-          <g transform={`rotate(${-angle})`}>
-            <rect x={-9} y={10} width={18} height={44} rx={9} fill={C.pele} stroke={K} strokeWidth={W - 2} />
-          </g>
-          {fist}
+        <g transform={`rotate(${-angle})`}>
+          <rect x={2} y={8} width={17} height={56} rx={8.5} fill={C.pele} stroke={K} strokeWidth={W - 2} />
+          <rect x={-25} y={-24} width={48} height={46} rx={15} fill={C.pele} stroke={K} strokeWidth={W - 1} />
+          <path d="M-19,2 L-3,2 M-19,11 L-3,11" stroke={K} strokeWidth={3.5} strokeLinecap="round" />
+          <ellipse cx={-20} cy={-6} rx={9} ry={15} transform="rotate(-25 -20 -6)" fill={C.pele} stroke={K} strokeWidth={W - 2} />
         </g>
       );
     case 'thumbs_up':

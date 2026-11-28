@@ -7213,6 +7213,14 @@ Aguarde a autorização expressa do criador para iniciar a construção do Pobre
 > Tudo abaixo é material de apoio: checklists operacionais, notas, mapas, registros e decisões. As **decisões do criador** (registro D1–D9) valem como nível 1 da hierarquia 14.2. O restante é sugestão da IA (nível 8).
 
 ## Regras operacionais derivadas (checklist de conformidade para cada produção)
+
+### Gestos de mão (regra permanente, pedido do criador em 28/11/2026)
+- **Proibido** qualquer gesto que possa ser lido como obsceno ou ofensivo. O caso principal é **um dedo único estendido para cima**.
+- **Joinha** (`thumbs_up`): sempre no desenho do logo, com o polegar largo saindo **de lado** e os dedos dobrados à mostra no punho. Nunca um dedo reto saindo do centro.
+- **Apontar** (`point`): o indicador sai da **lateral** do punho, com os dedos dobrados e o polegar visíveis. Só pode apontar para o lado, para baixo ou na diagonal para baixo.
+- **Trava no código:** se o indicador ficaria para cima (±50°), o componente troca automaticamente para mão aberta (`src/characters/ZeRaiz/ZeRaiz.tsx`, componente `Hand`; vale para o Zé e o Sr. Juros).
+- **Fim dos episódios:** a pose padrão é o joinha (`thumbs_up`) ou os braços abertos (`celebrating`). Não usar apontar para a câmera.
+- **Conferência:** toda mudança em mãos ou poses exige renderizar a composição `HandSheet` (folha `docs/review/HandSheet.png`) e conferir todas as formas em todos os ângulos antes de entregar.
 *Resumo de verificação baseado nos Capítulos 01 a 15. Os checklists **oficiais** são os do 14.35 (antes da produção) e do 14.36 (antes da publicação); os itens abaixo são apoio operacional, ou seja, sugestão da IA, nível 8 da hierarquia 14.2 — não altera as definições acima.*
 
 **Capítulo 01**
