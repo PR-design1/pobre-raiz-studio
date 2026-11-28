@@ -68,12 +68,22 @@ export const getZeRaizAnchors = (p: ZeRaizProps, frame: number, fps: number) => 
   return {leftHandAnchor: w('leftHandAnchor'), rightHandAnchor: w('rightHandAnchor'), headAnchor: w('headAnchor'), shoulderAnchor: w('shoulderAnchor'), feetAnchor: w('feetAnchor')};
 };
 
+// Quadril da calça: cápsula arredondada ligando as duas pernas (sem quinas entre pernas e tronco).
+// layer 'outline' vai antes das pernas; 'fill' depois, cobrindo as emendas do alto das pernas.
+export const Pelvis: React.FC<{rig: ZeRig; layer: 'outline' | 'fill'; color?: string; width?: number}> = ({rig, layer, color = C.calca, width = 74}) => {
+  const l = rig.legs.left.hip, r = rig.legs.right.hip;
+  const d = `M${l.x},${l.y + 4} L${r.x},${r.y + 4}`;
+  return layer === 'outline'
+    ? <path d={d} stroke={K} strokeWidth={width + W * 2} strokeLinecap="round" fill="none" />
+    : <path d={d} stroke={color} strokeWidth={width} strokeLinecap="round" fill="none" />;
+};
+
 export const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
   const d = `M${leg.hip.x},${leg.hip.y} L${leg.knee.x},${leg.knee.y} L${leg.ankle.x},${leg.ankle.y + 6}`;
   return (
     <g>
-      <path d={d} fill="none" stroke={K} strokeWidth={62 + W * 2} strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={C.calca} strokeWidth={62} strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={K} strokeWidth={62 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={C.calca} strokeWidth={62} strokeLinejoin="round" strokeLinecap="round" />
       <g transform={`translate(${leg.ankle.x + s * 6},${leg.ankle.y}) rotate(${s * 5})`}>
         <path d="M-52,38 L52,38 Q60,38 60,24 Q60,-2 30,-6 L-30,-6 Q-60,-2 -60,24 Q-60,38 -52,38 Z" fill={C.sapato} stroke={K} strokeWidth={W} strokeLinejoin="round" />
         <rect x={-58} y={26} width={116} height={14} rx={7} fill={C.sola} stroke={K} strokeWidth={W - 1} />
@@ -190,8 +200,10 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
       <g transform={rig.lean ? `rotate(${rig.lean})` : undefined}>
         {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} /> : null}
         {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} /> : null}
+        <Pelvis rig={rig} layer="outline" />
         <Leg leg={rig.legs.left} s={-1} />
         <Leg leg={rig.legs.right} s={1} />
+        <Pelvis rig={rig} layer="fill" />
         <Body rig={rig} />
         <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
           <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} t={t} turn={rig.faceTurn} lookOverride={p.look ?? (rig.faceTurn > 0 ? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn, y: face.look.y} : undefined)} />

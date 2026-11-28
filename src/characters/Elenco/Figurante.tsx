@@ -7,7 +7,7 @@ import {isBlinking} from '../../animations/cycles';
 import {OUTLINE, PALETTE} from '../../config/brand';
 import {add, dir, toWorld, type Placement} from '../../utils/geometry';
 import {Brow, Effects, Eye, Mouth} from '../ZeRaiz/Head';
-import {Hand} from '../ZeRaiz/ZeRaiz';
+import {Hand, Pelvis} from '../ZeRaiz/ZeRaiz';
 import {ZE_EXPRESSIONS, type ZeExpression} from '../ZeRaiz/expressions';
 import type {ArmPose, ZePose} from '../ZeRaiz/poses';
 import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from '../ZeRaiz/rig';
@@ -65,8 +65,8 @@ const Leg: React.FC<{leg: LegRig; s: 1 | -1; look: FiguranteLook}> = ({leg, s, l
   const d = `M${leg.hip.x},${leg.hip.y} L${leg.knee.x},${leg.knee.y} L${leg.ankle.x},${leg.ankle.y + 6}`;
   return (
     <g>
-      <path d={d} fill="none" stroke={K} strokeWidth={56 + W * 2} strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={look.saia ? look.pele : look.calca} strokeWidth={56} strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={K} strokeWidth={56 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={look.saia ? look.pele : look.calca} strokeWidth={56} strokeLinejoin="round" strokeLinecap="round" />
       <g transform={`translate(${leg.ankle.x + s * 6},${leg.ankle.y}) rotate(${s * 5})`}>
         <path d="M-48,36 L50,36 Q58,36 56,22 Q52,-2 26,-6 L-28,-6 Q-56,-2 -56,22 Q-56,36 -48,36 Z" fill={look.sapato ?? K} stroke={K} strokeWidth={W} strokeLinejoin="round" />
       </g>
@@ -171,8 +171,10 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       <g transform={rig.lean ? `rotate(${rig.lean})` : undefined}>
       {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} /> : null}
       {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} /> : null}
+      <Pelvis rig={rig} layer="outline" width={68} />
       <Leg leg={rig.legs.left} s={-1} look={look} />
       <Leg leg={rig.legs.right} s={1} look={look} />
+      <Pelvis rig={rig} layer="fill" width={68} color={look.saia ? look.calca : look.calca} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}><Hair look={look} back turn={rig.faceTurn} /></g>
       <Body rig={rig} look={look} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
