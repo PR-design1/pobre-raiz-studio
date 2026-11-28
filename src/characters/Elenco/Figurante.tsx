@@ -1,0 +1,177 @@
+// Elenco de apoio (D17): figurantes configuráveis no esqueleto do Zé (rig compartilhado, 13.6).
+// Pele, roupa, cabelo e acessórios por parâmetro; expressões e poses do Zé; mãos com a trava de gestos.
+// Universo Pobre Raiz: NÃO falam. Causos: podem ter falas curtas (D13), animadas por fora (boca).
+import React from 'react';
+import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {isBlinking} from '../../animations/cycles';
+import {OUTLINE, PALETTE} from '../../config/brand';
+import {add, dir, toWorld, type Placement} from '../../utils/geometry';
+import {Brow, Effects, Eye, Mouth} from '../ZeRaiz/Head';
+import {Hand} from '../ZeRaiz/ZeRaiz';
+import {ZE_EXPRESSIONS, type ZeExpression} from '../ZeRaiz/expressions';
+import type {ArmPose, ZePose} from '../ZeRaiz/poses';
+import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from '../ZeRaiz/rig';
+
+const K = PALETTE.preto;
+const W = OUTLINE.personagem;
+const R = ZE_DIM.headR;
+
+export type HairStyle = 'curto' | 'longo' | 'rabo' | 'coque' | 'careca' | 'cacheado';
+export type FiguranteLook = {
+  pele: string;
+  camisa: string;
+  calca: string;
+  sapato?: string;
+  cabelo?: string;
+  hair?: HairStyle;
+  saia?: boolean; // parte de baixo como saia/vestido na cor da calça
+  oculos?: boolean;
+  gorro?: string; // gorro de Natal ou touca (cor)
+};
+
+export type FiguranteProps = {
+  look: FiguranteLook;
+  positionX: number;
+  positionY: number;
+  scale?: number;
+  facing?: 1 | -1;
+  rotation?: number;
+  opacity?: number;
+  expression?: ZeExpression;
+  pose?: ZePose;
+  animation?: ZeAnimation;
+  animationSpeed?: number;
+  armOverride?: {left?: Partial<ArmPose>; right?: Partial<ArmPose>};
+  held?: {left?: React.ReactNode; right?: React.ReactNode};
+  talking?: number; // 0..1 abertura da boca (falas curtas dos Causos, D13)
+  seed?: number;
+  shadow?: boolean;
+};
+
+const resolve = (p: FiguranteProps, frame: number, fps: number) => {
+  const rig = computeZeRig({pose: p.pose ?? 'standing', animation: p.animation ?? 'idle', frame, fps, speed: p.animationSpeed ?? 1, intensity: 1, seed: p.seed ?? 11, armOverride: p.armOverride});
+  const placement: Placement = {x: p.positionX, y: p.positionY, scale: p.scale ?? 1, facing: p.facing ?? 1, rotation: p.rotation ?? 0};
+  return {rig, placement};
+};
+
+export const getFiguranteAnchors = (p: FiguranteProps, frame: number, fps: number) => {
+  const {rig, placement} = resolve(p, frame, fps);
+  const a = zeAnchors(rig);
+  return {rightHandAnchor: toWorld(a.rightHandAnchor, placement), leftHandAnchor: toWorld(a.leftHandAnchor, placement), headAnchor: toWorld(a.headAnchor, placement)};
+};
+
+const Leg: React.FC<{leg: LegRig; s: 1 | -1; look: FiguranteLook}> = ({leg, s, look}) => {
+  const d = `M${leg.hip.x},${leg.hip.y} L${leg.knee.x},${leg.knee.y} L${leg.ankle.x},${leg.ankle.y + 6}`;
+  return (
+    <g>
+      <path d={d} fill="none" stroke={K} strokeWidth={56 + W * 2} strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={look.saia ? look.pele : look.calca} strokeWidth={56} strokeLinejoin="round" />
+      <g transform={`translate(${leg.ankle.x + s * 6},${leg.ankle.y}) rotate(${s * 5})`}>
+        <path d="M-48,36 L50,36 Q58,36 56,22 Q52,-2 26,-6 L-28,-6 Q-56,-2 -56,22 Q-56,36 -48,36 Z" fill={look.sapato ?? K} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+      </g>
+    </g>
+  );
+};
+
+const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.ReactNode}> = ({arm, s, look, held}) => {
+  const d = `M${arm.shoulder.x},${arm.shoulder.y} L${arm.elbow.x},${arm.elbow.y} L${arm.wrist.x},${arm.wrist.y}`;
+  const ua = Math.atan2(arm.elbow.x - arm.shoulder.x, arm.elbow.y - arm.shoulder.y);
+  const sEnd = {x: arm.shoulder.x + Math.sin(ua) * 40, y: arm.shoulder.y + Math.cos(ua) * 40};
+  const sleeve = `M${arm.shoulder.x + Math.sin(ua) * 8},${arm.shoulder.y + Math.cos(ua) * 8} L${sEnd.x},${sEnd.y}`;
+  const handPos = add(arm.wrist, dir(arm.foreAngle, 12));
+  return (
+    <g>
+      <path d={d} fill="none" stroke={K} strokeWidth={40 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={look.pele} strokeWidth={40} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={sleeve} fill="none" stroke={K} strokeWidth={54 + W * 2} strokeLinecap="round" />
+      <path d={sleeve} fill="none" stroke={look.camisa} strokeWidth={54} strokeLinecap="round" />
+      <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
+        <SkinHand shape={arm.hand} angle={arm.foreAngle * s} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} skin={look.pele} />
+      </g>
+    </g>
+  );
+};
+
+// a mão do Zé usa a pele do Zé; aqui recolorimos trocando o preenchimento via filtro simples de grupo
+const SkinHand: React.FC<{shape: ArmPose['hand']; angle: number; held?: React.ReactNode; skin: string}> = ({shape, angle, held, skin}) => (
+  <g style={{['--pele' as string]: skin}}>
+    <g className="mao-figurante"><Hand shape={shape} angle={angle} held={held} /></g>
+  </g>
+);
+
+const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
+  const hem = ZE_DIM.hemY + rig.bodyY;
+  return (
+    <g transform={`translate(${rig.shakeX},${hem}) scale(${1 + rig.chest * 0.04},${1 + rig.breath * 0.012}) translate(0,${-ZE_DIM.hemY})`}>
+      {look.saia ? <path d="M-104,-200 L104,-200 L130,-60 L-130,-60 Z" fill={look.calca} stroke={K} strokeWidth={W} strokeLinejoin="round" /> : null}
+      <path d="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" fill={look.camisa} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+      <path d="M-34,-337 Q0,-300 34,-337 Z" fill={look.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+    </g>
+  );
+};
+
+const Hair: React.FC<{look: FiguranteLook; back?: boolean}> = ({look, back}) => {
+  const c = look.cabelo ?? '#3B2A1E';
+  const h = look.hair ?? 'curto';
+  if (h === 'careca') return null;
+  if (back) {
+    if (h === 'longo') return <path d={`M${-R - 10},-20 Q${-R - 20},${R + 40} ${-R + 30},${R + 60} L${R - 30},${R + 60} Q${R + 20},${R + 40} ${R + 10},-20 Z`} fill={c} stroke={K} strokeWidth={W} />;
+    if (h === 'rabo') return <path d={`M${R - 20},-40 Q${R + 90},20 ${R + 40},${R + 20} Q${R + 10},40 ${R - 10},0 Z`} fill={c} stroke={K} strokeWidth={W} />;
+    if (h === 'coque') return <circle cx={0} cy={-R - 30} r={52} fill={c} stroke={K} strokeWidth={W} />;
+    return null;
+  }
+  if (h === 'cacheado') return <g>{Array.from({length: 11}).map((_, i) => { const a = Math.PI + (i / 10) * Math.PI; return <circle key={i} cx={Math.cos(a) * (R - 6)} cy={Math.sin(a) * (R - 6) - 10} r={40} fill={c} stroke={K} strokeWidth={W - 1} />; })}</g>;
+  return <path d={`M${-R - 4},-10 C${-R - 10},${-R - 20} ${R + 10},${-R - 20} ${R + 4},-10 C${R - 10},-60 ${R - 60},-86 0,-90 C${-R + 60},-86 ${-R + 10},-60 ${-R - 4},-10 Z`} fill={c} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />;
+};
+
+export const Figurante: React.FC<FiguranteProps> = (p) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const {rig, placement} = resolve(p, frame, fps);
+  const face = ZE_EXPRESSIONS[p.expression ?? 'neutral'];
+  const blink = (p.animation ?? 'idle') !== 'none' && isBlinking(frame, fps, p.seed ?? 11);
+  const t = frame / fps;
+  const look = p.look;
+  const s = placement.scale;
+  const talk = p.talking ?? 0;
+  return (
+    <g transform={`translate(${placement.x},${placement.y}) rotate(${placement.rotation}) scale(${s * placement.facing},${s})`} opacity={p.opacity ?? 1}>
+      <style>{`.mao-figurante circle, .mao-figurante ellipse, .mao-figurante rect, .mao-figurante path[fill]:not([fill="none"]) { fill: ${look.pele}; }`}</style>
+      {p.shadow !== false ? <ellipse cx={0} cy={2} rx={120} ry={17} fill={K} opacity={0.18} /> : null}
+      <Leg leg={rig.legs.left} s={-1} look={look} />
+      <Leg leg={rig.legs.right} s={1} look={look} />
+      <Body rig={rig} look={look} />
+      <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
+        <Hair look={look} back />
+        <circle r={R} fill={look.pele} stroke={K} strokeWidth={W + 2} />
+        <g transform={`translate(${face.look.x * 10},${face.look.y * 6})`}>
+          <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} />
+          <Brow s={1} inner={face.brows.inner} outer={face.brows.outer} />
+          <Eye type={face.eyes} cx={-50} s={-1} look={face.look} blink={blink} />
+          <Eye type={face.eyes} cx={50} s={1} look={face.look} blink={blink} />
+          {talk > 0.05 ? <ellipse cx={0} cy={76} rx={26} ry={6 + 22 * talk} fill="#580101" stroke={K} strokeWidth={6} /> : <Mouth type={face.mouth} />}
+          {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
+        </g>
+        <Hair look={look} />
+        {look.gorro ? (
+          <g>
+            <path d={`M${-R + 6},-60 Q0,${-R - 120} ${R + 60},${-R + 10} L${R - 6},-60 Z`} fill={look.gorro} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+            <rect x={-R} y={-80} width={R * 2} height={40} rx={20} fill={PALETTE.branco} stroke={K} strokeWidth={W - 1} />
+            <circle cx={R + 60} cy={-R + 10} r={26} fill={PALETTE.branco} stroke={K} strokeWidth={W - 1} />
+          </g>
+        ) : null}
+        <Effects effects={face.effects} t={t} />
+      </g>
+      <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} />
+      <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} />
+    </g>
+  );
+};
+
+// Elenco fixo de figurantes (para reaparecerem iguais entre episódios)
+export const ELENCO = {
+  vendedora: {pele: '#C98B5E', camisa: PALETTE.verde, calca: '#243B53', cabelo: '#2A1A12', hair: 'coque', gorro: PALETTE.vermelho} as FiguranteLook,
+  clienteSacolas: {pele: '#F2C9A0', camisa: PALETTE.roxo, calca: '#3A4A63', cabelo: '#7A4A20', hair: 'longo'} as FiguranteLook,
+  clienteApressado: {pele: '#8D5A3B', camisa: PALETTE.azulClaro, calca: '#2A2A2A', cabelo: '#161616', hair: 'cacheado'} as FiguranteLook,
+  senhora: {pele: '#F5D7B8', camisa: '#E8A0B4', calca: '#6E4BB0', cabelo: '#D9D9D9', hair: 'coque', oculos: true, saia: true} as FiguranteLook,
+};
