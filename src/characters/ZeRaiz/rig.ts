@@ -120,14 +120,17 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     // balanço em PROFUNDIDADE (corpo de frente): o braço da frente dobra e a mão cruza diante da barriga;
     // o de trás encurta e passa por trás do tronco. Nada de abrir e fechar para os lados.
     const relaxed = Math.abs(raise) < 25 && Math.abs(bend) < 25;
-    const w = swingOf(s) * (relaxed ? 1 : 0.25);
+    // braço do lado de longe (s > 0, mão esquerda do personagem) no giro 3/4: fica atrás do tronco, sem aparecer
+    const far = s > 0 && turn > 0;
+    const w = swingOf(s) * (relaxed ? 1 : 0.25) * (far ? 1 - turn : 1);
     const fw = Math.max(0, w), bw = Math.max(0, -w);
-    const upperAngle = s * (raise - 10 * fw - 4 * bw);
+    const upperAngle = s * (raise - 10 * fw - 4 * bw - (far ? 6 * turn : 0));
     const foreAngle = upperAngle + s * (bend - WALK.armSwing * 1.6 * fw);
+    const farK = far ? 1 - 0.4 * turn : 1;
     const shoulder = {x: s * D.shoulder.x * (s > 0 ? 1 - 0.38 * turn : 1 - 0.06 * turn) + turn * 14, y: D.shoulder.y - br * 2 + bodyY - (s > 0 ? 6 * turn : 0)};
-    const elbow = add(shoulder, dir(upperAngle, D.upperArm * (1 - 0.2 * bw)));
-    const wrist = add(elbow, dir(foreAngle, D.foreArm * (1 - 0.3 * bw)));
-    return {shoulder, elbow, wrist, foreAngle, hand: ov?.hand ?? a.hand, behind: w < -0.35};
+    const elbow = add(shoulder, dir(upperAngle, D.upperArm * (1 - 0.2 * bw) * farK));
+    const wrist = add(elbow, dir(foreAngle, D.foreArm * (1 - 0.3 * bw) * farK));
+    return {shoulder, elbow, wrist, foreAngle, hand: ov?.hand ?? a.hand, behind: w < -0.35 || (far && turn > 0.3)};
   };
 
   const mkLeg = (s: 1 | -1): LegRig => {

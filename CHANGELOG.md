@@ -79,3 +79,4 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 - Giro 3/4 na caminhada (pedido: "gira o rosto e o tronco pra frente"): traços do rosto deslizam para a frente e
   estreitam, boné (costuras, botão, aba) acompanha, orelha aparece do lado de trás; tronco estreita, gola vai para a
   frente, ombro e quadril do lado de longe recuam. Volta ao rosto de frente quando ele para (giro segue a intensidade).
+- Braço do lado de longe (mão esquerda do personagem) fica escondido atrás do tronco durante a caminhada em 3/4 (pedido do criador).
