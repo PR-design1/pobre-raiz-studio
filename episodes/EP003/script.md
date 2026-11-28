@@ -1,7 +1,7 @@
 # EP003 — Roteiro oficial
 
 > Versão 1 · 28/11/2026 · modelo 11.20 · formato de monetização: **61–75 s** (TikTok só paga vídeos com mais de 1 minuto)
-> Status: **roteiro aprovado (narração v01 recebida, 61,15 s)** · prévia v01 aguardando revisão · Publicação: **terça 01/12, 12h** (YouTube Shorts + TikTok)
+> Status: **roteiro aprovado (narração v01 recebida, 61,15 s)** · prévia v02 (cenário trocado para `casa_raiz_financas` a pedido do criador) aguardando revisão · Publicação: **terça 01/12, 12h** (YouTube Shorts + TikTok)
 
 ---
 
@@ -16,7 +16,7 @@
 | Duração estimada | ~64 s (177 palavras); **precisa passar de 61 s** |
 | Objetivo educativo | Mostrar que o 13º chega em duas parcelas (a segunda menor, por causa dos descontos) e que dar um destino ao dinheiro **antes** de gastar evita o aperto de janeiro |
 | Personagens | **Zé Raiz** · **Sr. Juros** (participação rápida, pela tela do celular) · Jureco **não aparece** (Zé não tem dívida, Estado 0) |
-| Cenários | `casa_raiz_sala` (fim de novembro → janeiro) · `ambiente_digital` (extrato, notificação) |
+| Cenários | **`casa_raiz_financas`** (área de planejamento financeiro da casa: mesa, duas cadeiras, notebook, calculadora, caderno, boletos, cofrinho, calendário, quadro de metas; pedido do criador) · `ambiente_digital` |
 | Objetos | celular, cofrinho (continuidade do EP002), 3 envelopes ("Contas de janeiro", "Reserva", "Festas"), calendário de parede, contas (IPVA/IPTU/material escolar genéricos) |
 | Fases | Zé: Fase 4 (início da reserva de emergência, 3.13) |
 | Continuidade | Depois do EP002: sem dívidas, cofrinho amarelo na sala, calendário em NOV |

@@ -6,7 +6,7 @@ import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame,
 import {FONTS, OUTLINE, PALETTE, fontFamily} from '../../config/brand';
 import {SceneView, type CameraState, type SceneLayer} from '../../camera/Camera';
 import {cameraAt, shake, withShake, type CameraKey} from '../../camera/moves';
-import {casaRaizSalaLayers, SALA} from '../../backgrounds/casa_raiz_sala/CasaRaizSala';
+import {casaRaizFinancasLayers, FINANCAS} from '../../backgrounds/casa_raiz_financas/CasaRaizFinancas';
 import {ZeRaiz, type ZeExpression, type ZePose, type ZeRaizProps} from '../../characters/ZeRaiz';
 import {SrJuros} from '../../characters/SrJuros';
 import {Phone} from '../../props/Phone';
@@ -38,9 +38,10 @@ const kk = (t: number, a: number, b: number, easing = Easing.out(Easing.cubic)) 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 const ZE_X = 1560;
-const Y = SALA.characterY;
-const S = SALA.characterScale;
-const PIG = {x: 1980, y: Y - 84};
+const Y = FINANCAS.characterY;
+const S = FINANCAS.characterScale;
+// cofrinho em cima da mesa de planejamento
+const PIG = {x: FINANCAS.piggy.x, y: FINANCAS.desk.top - 84};
 const BASE_CAM: CameraState = {x: 1760, y: 1010, zoom: 1.12};
 const ENV_COLORS = [PALETTE.laranja, PALETTE.verde, PALETTE.azulClaro];
 
@@ -113,11 +114,9 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
   const {width} = useVideoConfig();
   const t = frame / FPS;
   const flashback = t >= 7.4 && t < 16.9;
-  const sala = casaRaizSalaLayers({
-    variant: flashback ? 'tarde' : 'dia', t, tvOn: 1,
-    tvScreen: <g><rect x={-260} y={-150} width={520} height={300} fill={PALETTE.azulClaro} /><circle cx={0} cy={-10} r={60} fill={PALETTE.amarelo} /><path d="M-260,120 Q-80,40 60,110 T260,90 L260,150 L-260,150Z" fill={PALETTE.verde} /></g>,
-    drawerOpen: 0, calendar: calendarAt(t), clock: {h: flashback ? 17 : 10, m: (t * 20) % 60},
-  });
+  // cenário: área de planejamento financeiro (casa_raiz_financas), pedido do criador
+  const sala = casaRaizFinancasLayers({variant: flashback ? 'tarde' : 'dia', calendar: calendarAt(t)});
+
   let cam = cameraAt(frame, CAM_KEYS);
   cam = withShake(cam, shake(frame, F(14.5), 12));
 
