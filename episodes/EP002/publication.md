@@ -25,7 +25,7 @@
 ## Publicação (15.37)
 | Campo | Registro |
 |---|---|
-| Data | ⏳ |
+| Data | 29/11/2026 (domingo, 11h), planejada pelo criador |
 | Link | ⏳ |
 
 ## Desempenho (15.29), a preencher
