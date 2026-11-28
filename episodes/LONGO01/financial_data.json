@@ -1,0 +1,20 @@
+{
+  "episodeId": "LONGO01",
+  "moeda": "BRL",
+  "unidade": "centavos",
+  "observacao": "Mesma história canônica do EP001. Taxas médias do BCB (out/2026), simulação sem IOF.",
+  "valores": {
+    "precoTv": 200000, "pagamentoMinimo": 30000, "saldoRotativo": 170000, "saldoApos1Mes": 195831,
+    "tetoJuros": 170000, "tetoTotalTv": 340000,
+    "parcela12": 27936, "total12": 335228,
+    "parcela3": 77950, "total3": 233850,
+    "diferenca": 101378,
+    "custoFinalTv": 263850, "aMais": 63850
+  },
+  "taxas": {"rotativoAnual": 446.0, "rotativoMensal": 15.2, "parceladoAnual": 194.7, "parceladoMensal": 9.42},
+  "textos": {
+    "fonteRotativo": "Banco Central — taxa média do rotativo (PF), out/2026: 446% a.a.",
+    "fonteTeto": "Lei 14.690/2023 + Res. CMN 5.112/2023 (desde 03/01/2024) · Res. CMN 4.549/2017",
+    "premissaParcelas": "Simulação com a taxa média do parcelamento da fatura (BCB, out/2026: 194,7% a.a. ≈ 9,4% a.m.), sem IOF"
+  }
+}

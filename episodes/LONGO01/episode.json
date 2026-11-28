@@ -1,0 +1,30 @@
+{
+  "episodeId": "LONGO01",
+  "title": "Como o Zé saiu do rotativo (e economizou mais de mil reais)",
+  "format": "horizontal", "width": 1920, "height": 1080, "fps": 30,
+  "audioParts": [
+    {"file": "episodes/LONGO01/LONGO01_narracao_p1.mp3", "start": 0.0, "duration": 71.889},
+    {"file": "episodes/LONGO01/LONGO01_narracao_p2.mp3", "start": 72.489, "duration": 122.514},
+    {"file": "episodes/LONGO01/LONGO01_narracao_p3.mp3", "start": 195.603, "duration": 110.446}
+  ],
+  "duration": 307.6,
+  "durationInFrames": 9228,
+  "endCardAt": 303.55,
+  "wordTimestamps": "LONGO01_words.json",
+  "chapters": [
+    {"t": 0.0, "titulo": "A dívida que cresceu mesmo pagando"},
+    {"t": 21.94, "titulo": "Quem é o Zé"},
+    {"t": 33.92, "titulo": "A TV e o botão do mínimo"},
+    {"t": 72.49, "titulo": "O Jureco nasce"},
+    {"t": 89.93, "titulo": "Quanto custa o rotativo"},
+    {"t": 111.21, "titulo": "As duas regras que pouca gente conhece"},
+    {"t": 151.33, "titulo": "A oferta do Sr. Juros"},
+    {"t": 164.29, "titulo": "12× ou 3×? A conta que muda tudo"},
+    {"t": 195.6, "titulo": "Fazendo o orçamento caber"},
+    {"t": 240.5, "titulo": "Janeiro, fevereiro, março"},
+    {"t": 251.38, "titulo": "Quanto a TV custou no fim"},
+    {"t": 264.34, "titulo": "As 3 lições"},
+    {"t": 288.94, "titulo": "O Sr. Juros não desiste"}
+  ],
+  "subtitles": {"style": "palavra_por_palavra", "keywords": ["rotativo", "mínimo", "juros", "dívida", "parcela", "parcelas", "total", "conta", "cet", "orçamento", "teto", "jureco"], "corrections": {"raiz": "Raiz", "pobre": "Pobre", "finança": "Finanças", "frescura": "frescura!", "jureco": "Jureco", "rotativo": "rotativo"}}
+}

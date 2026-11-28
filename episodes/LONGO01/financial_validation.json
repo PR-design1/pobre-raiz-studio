@@ -1,0 +1,19 @@
+{
+  "episodeId": "LONGO01",
+  "validado_em": "2026-11-28",
+  "contas": [
+    {"item": "Saldo para o rotativo", "calculo": "200000 - 30000", "resultado": 170000, "ok": true},
+    {"item": "Saldo após 1 mês", "calculo": "170000 * ((1+4.46)^(1/12))", "resultado": 195831, "ok": true},
+    {"item": "Teto de juros e encargos", "calculo": "<= 100% de 170000", "resultado": "juros até 170000; total TV até 340000 (sem IOF)", "ok": true},
+    {"item": "12 parcelas", "calculo": "PMT(9,42% a.m.; 12; 1958,31)", "resultado": "27936 · total 335228", "ok": true},
+    {"item": "3 parcelas", "calculo": "PMT(9,42% a.m.; 3; 1958,31)", "resultado": "77950 · total 233850", "ok": true},
+    {"item": "Diferença", "calculo": "335228 - 233850", "resultado": 101378, "narracao": "mais de mil reais", "ok": true},
+    {"item": "Custo final da TV", "calculo": "30000 + 233850", "resultado": 263850, "narracao": "dois mil, seiscentos e trinta e oito", "ok": true},
+    {"item": "Teto respeitado", "calculo": "encargos 63850 (3×) e 165228 (12×) <= 170000", "ok": true}
+  ],
+  "fontes_externas": [
+    {"dado": "Rotativo PF out/2026 = 446,0% a.a.; parcelado = 194,7% a.a.", "fonte": "Banco Central (validado no EP001)"},
+    {"dado": "Teto de 100%", "fonte": "Lei 14.690/2023 art. 28; Res. CMN 5.112/2023"},
+    {"dado": "Rotativo só até a fatura seguinte", "fonte": "Res. CMN 4.549/2017"}
+  ]
+}

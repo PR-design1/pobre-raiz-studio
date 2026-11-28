@@ -7,6 +7,7 @@ import {EP001, EP001_FRAMES} from './compositions/episodes/EP001';
 import {EP002, EP002_FRAMES} from './compositions/episodes/EP002';
 import {EP003, EP003_FRAMES} from './compositions/episodes/EP003';
 import {EP004, EP004_FRAMES} from './compositions/episodes/EP004';
+import {LONGO01, LONGO01_FRAMES} from './compositions/episodes/LONGO01';
 import {EP001Thumbnail} from './compositions/thumbnails/EP001Thumbnail';
 import {EP002Thumbnail} from './compositions/thumbnails/EP002Thumbnail';
 import {EP003Thumbnail} from './compositions/thumbnails/EP003Thumbnail';
@@ -21,6 +22,7 @@ import {ZeRaizCharacterTest, ZeRaizExpressionSheet, ZeRaizPoseSheet, ZE_TEST_DUR
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="LONGO01" component={LONGO01} durationInFrames={LONGO01_FRAMES} fps={FPS} width={FORMATS.horizontal.width} height={FORMATS.horizontal.height} />
       <Composition id="EP004" component={EP004} durationInFrames={EP004_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP003" component={EP003} durationInFrames={EP003_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP002" component={EP002} durationInFrames={EP002_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
