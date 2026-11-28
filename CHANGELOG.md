@@ -5,6 +5,7 @@
 - Sr. Juros (✅ aprovado): 12 expressões, poses próprias, gravata com movimento.
 - EP002 "A parcela que cabia no bolso": composição completa (14 cenas), dados e validação financeira.
 - Objetos e tela de oferta de empréstimo; confete; 3 sons novos; tela final com Curta e Compartilhe.
+- Novo cenário `banco_escritorio` (pedido do criador). Joinha do Zé redesenhado (o antigo podia parecer gesto obsceno); EP001 re-renderizado (v2).
 ### studio-0.6.0 — 27/11/2026 · Fase 06 — EP001 (✅ aprovado pelo criador; vídeo final entregue)
 - Composição EP001 completa (12 cenas), dados e validação financeira, storyboard e textos de publicação.
 - Prévia 540×960 gerada para revisão (15.18).

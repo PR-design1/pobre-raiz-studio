@@ -1,7 +1,7 @@
 # EP002 — Roteiro oficial
 
 > Versão 1 · 27/11/2026 · modelo 11.20 · regras de som do Cap. 12 · estreia do **Sr. Juros** (Fase 07, decisão C1)
-> Status: **roteiro proposto → aguardando aprovação do criador → gravação no ElevenLabs**
+> Status: **roteiro aprovado (narração v01 recebida)** · Ajuste de montagem pedido pelo criador: cenas na sala trocadas pelo **banco** do Sr. Juros, que surge de trás da mesa (em vez de sair do celular).
 
 ---
 
@@ -16,7 +16,7 @@
 | Duração estimada | ~55 s (156 palavras; a duração real será a do áudio) |
 | Objetivo educativo | Mostrar que uma parcela "pequena" pode esconder um custo total alto: **multiplicar parcela × prazo** e olhar o **CET** antes de aceitar um empréstimo. Mostrar também que, para algo que **não é urgente**, juntar o dinheiro antes sai mais barato. |
 | Personagens | **Zé Raiz** e **Sr. Juros** (estreia). Jureco **não aparece** (Estado 0: Zé não contrata a dívida). |
-| Cenários | `casa_raiz_sala` (variação dia), `ambiente_digital` (oferta de empréstimo, simulação) |
+| Cenários | `casa_raiz_sala` (só o gancho, S01) · **`banco_escritorio`** (escritório do Sr. Juros, 5.15; do S03 em diante, pedido do criador) · `ambiente_digital` (oferta de empréstimo, simulação) |
 | Objetos | celular, contrato em rolo (se desenrola pelo chão, 5.11), calculadora, cofrinho, controle de videogame genérico (sem marca), calendário de parede |
 | Gráficos | `AnimatedCounter`, `ProgressBar` (meta R$ 3.000), cartão de conta (12 × R$ 399) |
 | Fases | Zé: Fase 2 → 3, quitou o cartão no EP001 e agora toma uma decisão consciente (3.13) · Sr. Juros: Simpatia → Persuasão → Surpresa → Frustração → Derrota/desmaio cômico (5.8, 5.11) |

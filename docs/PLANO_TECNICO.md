@@ -307,4 +307,6 @@ pobre-raiz-studio/
 - Novos recursos: `LoanOfferScreen`; objetos `Calculator`, `PiggyBank`, `GameController`, `ContractScroll`, `PriceSign`; efeito `Confetti`; 3 sons sintetizados (fanfarra, "uóóó", teclas).
 - Pedido do criador: tela final com botões animados **Curta** e **Compartilhe** (vale para todos os episódios).
 - Legendas: as regras novas juntam "R" + "$" + número e palavras com hífen; a legenda do EP001 não mudou.
-- Prévia v01 (540×960, 56,7 s): `renders/EP002/EP002_preview_v01.mp4`. **Aguardando revisão do criador.**
+- Prévia v01 (540×960, 56,7 s). Pedidos do criador: (1) trocar a sala pelo **banco** → novo cenário `banco_escritorio` (5.15: roxo e dourado, cofre, mesa executiva, cadeira, computador, contratos, gráficos, letreiro genérico "BANCO"), com o Sr. Juros surgindo de trás da mesa; (2) **joinha** do Zé redesenhado (polegar de lado e dedos dobrados à mostra), porque o antigo podia ser lido como gesto obsceno.
+- Prévia v03: `renders/EP002/EP002_preview_v03.mp4`. **Aguardando revisão do criador.**
+- EP001 corrigido (joinha novo + tela final com Curta/Compartilhe): `renders/EP001/EP001_final_vertical_v2.mp4` (−13,8 LUFS, −1,43 dBTP).

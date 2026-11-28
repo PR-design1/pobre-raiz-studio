@@ -8,6 +8,7 @@ import {FONTS, PALETTE, fontFamily} from '../../config/brand';
 import {SceneView, type CameraState, type SceneLayer} from '../../camera/Camera';
 import {cameraAt, shake, withShake, type CameraKey} from '../../camera/moves';
 import {casaRaizSalaLayers, SALA} from '../../backgrounds/casa_raiz_sala/CasaRaizSala';
+import {bancoEscritorioLayers, BANCO} from '../../backgrounds/banco_escritorio/BancoEscritorio';
 import {LoanOfferScreen, Notification, PhoneCloseUp} from '../../backgrounds/ambiente_digital/BankApp';
 import {ZeRaiz, getZeRaizAnchors, type ZeExpression, type ZePose, type ZeRaizProps} from '../../characters/ZeRaiz';
 import {SrJuros, type SrJurosExpression, type SrJurosPose, type SrJurosProps} from '../../characters/SrJuros';
@@ -90,8 +91,9 @@ const CAM_KEYS: CameraKey[] = [
   {frame: 0, x: ZE_X + 40, y: 1080, zoom: 1.3},
   {frame: F(2.6), x: ZE_X + 40, y: 1080, zoom: 1.3},
   {frame: F(3.6), x: ZE_X + 80, y: 1120, zoom: 1.45},
-  {frame: F(7.28), x: ZE_X + 120, y: 1100, zoom: 1.3},
-  {frame: F(8.3), ...BASE_CAM},
+  {frame: F(7.28), x: 1950, y: 1000, zoom: 0.92},
+  {frame: F(8.4), x: 1950, y: 1000, zoom: 0.92},
+  {frame: F(9.4), ...BASE_CAM},
   {frame: F(13.0), x: 1760, y: 1010, zoom: 1.1},
   {frame: F(14.6), x: 1900, y: 990, zoom: 0.98},
   {frame: F(17.0), x: 1880, y: 1000, zoom: 1.0},
@@ -119,13 +121,16 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
   const t = frame / FPS;
   let idx = 0, flip = 0;
   FLIP_TIMES.forEach((ft, i) => { if (t >= ft + 0.18) idx = i + 1; else if (t >= ft) { idx = i; flip = kk(t, ft, ft + 0.18); } });
-  const sala = casaRaizSalaLayers({
-    variant: 'dia', t, tvOn: 1,
-    tvScreen: <g><rect x={-260} y={-150} width={520} height={300} fill={PALETTE.azulClaro} /><circle cx={0} cy={-10} r={60} fill={PALETTE.amarelo} /><path d="M-260,120 Q-80,40 60,110 T260,90 L260,150 L-260,150Z" fill={PALETTE.verde} /></g>,
-    drawerOpen: 0,
-    calendar: {month: MONTHS[idx], nextMonth: MONTHS[Math.min(idx + 1, MONTHS.length - 1)], flip},
-    clock: {h: 10, m: (t * 20) % 60},
-  });
+  // S01 em casa (continuidade do EP001); a partir do S03, no banco do Sr. Juros (pedido do criador)
+  const inBank = t >= 7.28;
+  const cal = {month: MONTHS[idx], nextMonth: MONTHS[Math.min(idx + 1, MONTHS.length - 1)], flip};
+  const sala = inBank
+    ? bancoEscritorioLayers({t, calendar: cal})
+    : casaRaizSalaLayers({
+        variant: 'dia', t, tvOn: 1,
+        tvScreen: <g><rect x={-260} y={-150} width={520} height={300} fill={PALETTE.azulClaro} /><circle cx={0} cy={-10} r={60} fill={PALETTE.amarelo} /><path d="M-260,120 Q-80,40 60,110 T260,90 L260,150 L-260,150Z" fill={PALETTE.verde} /></g>,
+        drawerOpen: 0, calendar: cal, clock: {h: 10, m: (t * 20) % 60},
+      });
   let cam = cameraAt(frame, CAM_KEYS);
   cam = withShake(cam, shake(frame, F(2.8), 10));
   cam = withShake(cam, shake(frame, F(42.9), 14));
@@ -146,13 +151,15 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
   const sj = sjAt(t);
   let sjNode: React.ReactNode = null;
   if (sj) {
-    const fly = kk(t, 7.4, 8.05, Easing.inOut(Easing.cubic));
+    const rise = kk(t, 7.4, 7.7, Easing.out(Easing.back(1.6)));
+    const fly = kk(t, 7.75, 8.3, Easing.inOut(Easing.cubic));
     const faint = kk(t, 42.2, 42.9, Easing.in(Easing.quad));
     const small = t >= 44.34 ? 1 : 1 - kk(t, 42.2, 43.2) * 0.3;
-    const x = lerp(hand.x, SJ_X, fly), y = lerp(hand.y + 40, Y, fly) - Math.sin(fly * Math.PI) * 260;
+    const deskX = BANCO.desk.x, deskY = BANCO.desk.top - 20 + (1 - rise) * 420;
+    const x = lerp(deskX, SJ_X, fly), y = lerp(deskY, Y, fly) - Math.sin(fly * Math.PI) * 220;
     const p: SrJurosProps = {
-      positionX: x, positionY: y, scale: S * lerp(0.12, 1, fly) * small, facing: -1,
-      rotation: t < 44.34 ? (1 - fly) * 360 + faint * 84 : 0,
+      positionX: x, positionY: y, scale: S * small, facing: -1,
+      rotation: t < 44.34 ? faint * 84 : 0,
       expression: sj.expression, pose: sj.pose, animation: t >= 34.9 && t < 36.22 ? 'shake' : 'idle',
       armOverride: t >= 12.92 && t < 17.4 ? {right: {raise: 128, bend: 8, hand: 'hold'}} : undefined,
       tieSwing: t >= 42.2 && t < 43.4 ? Math.sin(t * 30) * 25 * (1 - faint * 0.5) : 0,
@@ -163,7 +170,12 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
         </g>
       ) : undefined},
     };
-    sjNode = <SrJuros {...p} />;
+    sjNode = t < 7.75 ? (
+      <g>
+        <clipPath id="atras-da-mesa"><rect x={0} y={-400} width={4000} height={BANCO.desk.top - 20 + 400} /></clipPath>
+        <g clipPath="url(#atras-da-mesa)"><SrJuros {...p} /></g>
+      </g>
+    ) : <SrJuros {...p} />;
   }
 
   // contrato que se desenrola atrás do Sr. Juros (S04) e se enrola de volta (S09)
@@ -197,7 +209,7 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
         {note}
         {coins}
         {dream > 0 ? <g transform={`translate(${ZE_X - 120},${Y - 880 - Math.sin(t * 4) * 10}) scale(${dream})`}><GameController width={260} glow={1} /><SparkleBurst progress={(t * 0.8) % 1} radius={170} /></g> : null}
-        <g transform={`translate(${SJ_X},${Y - 400})`}><Confetti progress={kk(t, 7.9, 9.4, Easing.linear)} /></g>
+        <g transform={`translate(${BANCO.desk.x},${BANCO.desk.top - 500})`}><Confetti progress={kk(t, 7.45, 9.0, Easing.linear)} spread={520} /></g>
         <g transform={`translate(${PIG.x},${PIG.y - 120})`}><ImpactRing progress={kk(t, 41.22, 41.8, Easing.linear)} radius={300} color={PALETTE.verde} /></g>
         {holdsCtrl ? <g transform={`translate(${hand.x},${hand.y})`}><SparkleBurst progress={kk(t, 43.3, 44.2, Easing.linear)} radius={150} /></g> : null}
       </g>

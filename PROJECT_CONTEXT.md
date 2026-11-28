@@ -43,7 +43,7 @@
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-EP002 (estreia do Sr. Juros): criador revisar a prévia `renders/EP002/EP002_preview_v01.mp4`. Depois: render final, masterização, controle de qualidade, legendas e thumbnail. Pendente: GitHub (P2, **lembrar**); dados de desempenho do EP001 (48 h / 7 dias).
+EP002 (estreia do Sr. Juros, no banco): criador revisar a prévia `renders/EP002/EP002_preview_v03.mp4`. EP001 corrigido (joinha) em `renders/EP001/EP001_final_vertical_v2.mp4`, para substituir o publicado se o criador quiser. Depois: render final, masterização, controle de qualidade, legendas e thumbnail. Pendente: GitHub (P2, **lembrar**); dados de desempenho do EP001 (48 h / 7 dias).
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).

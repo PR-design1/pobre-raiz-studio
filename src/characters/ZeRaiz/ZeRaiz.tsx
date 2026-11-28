@@ -101,11 +101,13 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
         </g>
       );
     case 'thumbs_up':
+      // joinha inequívoco (como no logo): punho deitado com os dedos dobrados à mostra
+      // e o polegar largo saindo DE LADO, inclinado. Nunca um dedo reto no centro (evita gesto obsceno).
       return (
         <g>
-          {fist}
-          <rect x={-9} y={-52} width={18} height={36} rx={9} fill={C.pele} stroke={K} strokeWidth={W - 2} />
-          <path d="M-14,-8 L14,-8 M-14,4 L14,4" stroke={K} strokeWidth={3} />
+          <path d="M-22,-14 C-30,-40 -26,-62 -10,-66 C4,-69 10,-56 6,-40 L2,-14 Z" fill={C.pele} stroke={K} strokeWidth={W - 1} strokeLinejoin="round" />
+          <rect x={-26} y={-18} width={56} height={54} rx={18} fill={C.pele} stroke={K} strokeWidth={W - 1} />
+          <path d="M6,-4 L28,-4 M6,9 L28,9 M6,22 L26,22" stroke={K} strokeWidth={4} strokeLinecap="round" />
         </g>
       );
     case 'hold':
