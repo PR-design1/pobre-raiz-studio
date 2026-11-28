@@ -1,33 +1,186 @@
 {
   "episodeId": "BOASVINDAS",
   "title": "Bem-vindo ao Pobre Raiz: finanças sem frescura (conheça a turma)",
-  "format": "horizontal", "width": 1920, "height": 1080, "fps": 30,
+  "format": "horizontal",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
   "duration": 206.5,
   "durationInFrames": 6195,
   "narration": [
-    {"file": "episodes/BOASVINDAS/BOASVINDAS_narracao_p1.mp3", "start": 0, "duration": 71.24},
-    {"file": "episodes/BOASVINDAS/BOASVINDAS_narracao_p2.mp3", "start": 71.84, "duration": 132.83}
+    {
+      "file": "episodes/BOASVINDAS/BOASVINDAS_narracao_p1.mp3",
+      "start": 0,
+      "duration": 71.24
+    },
+    {
+      "file": "episodes/BOASVINDAS/BOASVINDAS_narracao_p2.mp3",
+      "start": 71.84,
+      "from": 0,
+      "duration": 44.36,
+      "nota": "p2 até o fim de 'guardada.'"
+    },
+    {
+      "file": "episodes/BOASVINDAS/BOASVINDAS_narracao_p2_fix_causos.mp3",
+      "start": 116.25,
+      "from": 0,
+      "duration": 4.6,
+      "nota": "frase regravada: 'Além da série do Zé... os Causos do Dinheiro.' (a original tinha um estouro em 'Causos')"
+    },
+    {
+      "file": "episodes/BOASVINDAS/BOASVINDAS_narracao_p2.mp3",
+      "start": 121.04,
+      "from": 48.85,
+      "duration": 83.98,
+      "nota": "resto da p2, deslocado +0,35 s"
+    }
   ],
   "wordTimestamps": "BOASVINDAS_words.json",
-  "characters": ["ze_raiz", "jureco", "sr_juros", "silhuetas: dona_raiz, juninho_ostentacao, seu_real"],
-  "backgrounds": ["rua_bairro", "casa_raiz_sala", "palco_destaque", "banco_escritorio", "estante_de_historias", "estudio_financeiro", "casa_raiz_financas"],
+  "characters": [
+    "ze_raiz",
+    "jureco",
+    "sr_juros",
+    "silhuetas: dona_raiz, juninho_ostentacao, seu_real"
+  ],
+  "backgrounds": [
+    "rua_bairro",
+    "casa_raiz_sala",
+    "palco_destaque",
+    "banco_escritorio",
+    "estante_de_historias",
+    "estudio_financeiro",
+    "casa_raiz_financas"
+  ],
   "scenes": [
-    {"sceneId": "S01_rua", "start": 0.0, "end": 10.6, "background": "rua_bairro"},
-    {"sceneId": "S02_o_canal", "start": 10.6, "end": 22.7, "background": "casa_raiz_sala"},
-    {"sceneId": "S03_sem_frescura", "start": 22.7, "end": 32.8, "background": "palco_destaque"},
-    {"sceneId": "S04_ze", "start": 32.8, "end": 51.9, "background": "palco_destaque"},
-    {"sceneId": "S05_jureco", "start": 51.9, "end": 71.7, "background": "palco_destaque"},
-    {"sceneId": "S06_sr_juros", "start": 71.7, "end": 99.9, "background": "banco_escritorio"},
-    {"sceneId": "S07_em_breve", "start": 99.9, "end": 116.3, "background": "palco_destaque"},
-    {"sceneId": "S08_causos", "start": 116.3, "end": 141.0, "background": "estante_de_historias"},
-    {"sceneId": "S09_combinados", "start": 141.0, "end": 170.4, "background": "estudio_financeiro"},
-    {"sceneId": "S10_primeira_licao", "start": 170.4, "end": 189.7, "background": "casa_raiz_financas"},
-    {"sceneId": "S11_inscreva_se", "start": 189.7, "end": 206.5, "background": "casa_raiz_sala", "endCardAt": 202.0}
+    {
+      "sceneId": "S01_rua",
+      "start": 0.0,
+      "end": 10.6,
+      "background": "rua_bairro"
+    },
+    {
+      "sceneId": "S02_o_canal",
+      "start": 10.6,
+      "end": 22.7,
+      "background": "casa_raiz_sala"
+    },
+    {
+      "sceneId": "S03_sem_frescura",
+      "start": 22.7,
+      "end": 32.8,
+      "background": "palco_destaque"
+    },
+    {
+      "sceneId": "S04_ze",
+      "start": 32.8,
+      "end": 51.9,
+      "background": "palco_destaque"
+    },
+    {
+      "sceneId": "S05_jureco",
+      "start": 51.9,
+      "end": 71.7,
+      "background": "palco_destaque"
+    },
+    {
+      "sceneId": "S06_sr_juros",
+      "start": 71.7,
+      "end": 99.9,
+      "background": "banco_escritorio"
+    },
+    {
+      "sceneId": "S07_em_breve",
+      "start": 99.9,
+      "end": 116.3,
+      "background": "palco_destaque"
+    },
+    {
+      "sceneId": "S08_causos",
+      "start": 116.3,
+      "end": 141.0,
+      "background": "estante_de_historias"
+    },
+    {
+      "sceneId": "S09_combinados",
+      "start": 141.0,
+      "end": 170.4,
+      "background": "estudio_financeiro"
+    },
+    {
+      "sceneId": "S10_primeira_licao",
+      "start": 170.4,
+      "end": 189.7,
+      "background": "casa_raiz_financas"
+    },
+    {
+      "sceneId": "S11_inscreva_se",
+      "start": 189.7,
+      "end": 206.5,
+      "background": "casa_raiz_sala",
+      "endCardAt": 202.35
+    }
   ],
   "chapters": [
-    ["0:00", "O salário caiu e já foi embora?"], ["0:10", "O que é o Pobre Raiz"], ["0:32", "Conheça o Zé Raiz"],
-    ["0:52", "O Jureco"], ["1:11", "O Sr. Juros"], ["1:40", "Vem aí: a turma cresce"], ["1:56", "Causos do Dinheiro"],
-    ["2:21", "Nossos combinados"], ["2:50", "Sua primeira lição: 7 dias anotando"], ["3:09", "Inscreva-se"]
+    [
+      "0:00",
+      "O salário caiu e já foi embora?"
+    ],
+    [
+      "0:10",
+      "O que é o Pobre Raiz"
+    ],
+    [
+      "0:32",
+      "Conheça o Zé Raiz"
+    ],
+    [
+      "0:52",
+      "O Jureco"
+    ],
+    [
+      "1:11",
+      "O Sr. Juros"
+    ],
+    [
+      "1:40",
+      "Vem aí: a turma cresce"
+    ],
+    [
+      "1:56",
+      "Causos do Dinheiro"
+    ],
+    [
+      "2:21",
+      "Nossos combinados"
+    ],
+    [
+      "2:50",
+      "Sua primeira lição: 7 dias anotando"
+    ],
+    [
+      "3:09",
+      "Inscreva-se"
+    ]
   ],
-  "subtitles": {"style": "palavra_por_palavra", "keywords": ["Pobre", "Raiz,", "Zé", "Jureco", "Jureco.", "Sr.", "Juros.", "400%", "Causos", "anote", "susto.", "inscreva", "sininho."], "corrections": {"frescura.": "frescura!"}}
+  "subtitles": {
+    "style": "palavra_por_palavra",
+    "keywords": [
+      "Pobre",
+      "Raiz,",
+      "Zé",
+      "Jureco",
+      "Jureco.",
+      "Sr.",
+      "Juros.",
+      "400%",
+      "Causos",
+      "anote",
+      "susto.",
+      "inscreva",
+      "sininho."
+    ],
+    "corrections": {
+      "frescura.": "frescura!"
+    }
+  }
 }

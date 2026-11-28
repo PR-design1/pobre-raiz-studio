@@ -163,26 +163,26 @@ const Sala: React.FC<{offset: number; final?: boolean}> = ({offset, final}) => {
   const ov = final ? (
     <g>
       {/* inscreva-se + sininho */}
-      <g transform={`translate(${cx + 420},${330}) scale(${pop(t, 192.0) * (1 - kk(t, 198.9, 199.3))})`}>
+      <g transform={`translate(${cx + 420},${330}) scale(${pop(t, 192.0) * (1 - kk(t, 199.2, 199.6))})`}>
         <rect x={-250} y={-60} width={500} height={120} rx={60} fill={t >= 192.6 ? '#D62828' : PALETTE.vermelho} stroke={K} strokeWidth={6} />
         <Txt y={18} size={52} color={PALETTE.branco}>{t >= 192.6 ? 'INSCRITO ✓' : 'INSCREVA-SE'}</Txt>
       </g>
-      <g transform={`translate(${cx + 760},330) scale(${pop(t, 193.1) * (1 - kk(t, 198.9, 199.3))}) rotate(${t >= 193.2 && t < 194.2 ? Math.sin(t * 40) * 18 : 0})`}>
+      <g transform={`translate(${cx + 760},330) scale(${pop(t, 193.1) * (1 - kk(t, 199.2, 199.6))}) rotate(${t >= 193.2 && t < 194.2 ? Math.sin(t * 40) * 18 : 0})`}>
         <path d="M-40,30 Q-40,-50 0,-56 Q40,-50 40,30 L52,44 L-52,44 Z" fill={PALETTE.amarelo} stroke={K} strokeWidth={6} strokeLinejoin="round" />
         <circle cx={0} cy={56} r={12} fill={PALETTE.amarelo} stroke={K} strokeWidth={5} />
       </g>
-      <Card x={cx + 460} y={600} w={760} h={150} appear={pop(t, 194.4) * (1 - kk(t, 198.9, 199.3))}>
+      <Card x={cx + 460} y={600} w={760} h={150} appear={pop(t, 194.4) * (1 - kk(t, 199.2, 199.6))}>
         <circle cx={-310} cy={0} r={40} fill={PALETTE.azulClaro} stroke={K} strokeWidth={5} />
         <Txt x={-250} y={-12} size={36} anchor="start">Qual armadilha do dinheiro</Txt>
         <Txt x={-250} y={36} size={36} anchor="start" color={PALETTE.vermelho}>já te pegou? 💬</Txt>
       </Card>
-      {t >= 199.3 ? (
-        <g transform={`translate(${cx + 430},${height * 0.36}) scale(${pop(t, 199.3)})`}>
+      {t >= 199.6 ? (
+        <g transform={`translate(${cx + 430},${height * 0.36}) scale(${pop(t, 199.6)})`}>
           <circle r={190} fill={PALETTE.branco} stroke={K} strokeWidth={8} />
           <image href={staticFile('logos/oficial/logo_pobre_raiz_v1_circulo.png')} x={-180} y={-180} width={360} height={360} />
         </g>
       ) : null}
-      {t >= 199.3 ? <g transform={`translate(${cx + 430},${height * 0.36})`}><Confetti progress={kk(t, 199.3, 201.5, Easing.linear)} count={26} spread={520} /></g> : null}
+      {t >= 199.6 ? <g transform={`translate(${cx + 430},${height * 0.36})`}><Confetti progress={kk(t, 199.6, 201.8, Easing.linear)} count={26} spread={520} /></g> : null}
     </g>
   ) : (
     <g>
@@ -440,7 +440,7 @@ const Causos: React.FC<{offset: number}> = ({offset}) => {
   ) : null;
   const ov = (
     <g>
-      <g transform={`translate(${cx},${height * 0.12})`} opacity={1 - kk(t, 121.9, 122.3)}><Badge text="Segunda linha do canal: CAUSOS DO DINHEIRO" tone="atencao" appear={kk(t, 119.4, 119.7)} size={52} /></g>
+      <g transform={`translate(${cx},${height * 0.12})`} opacity={1 - kk(t, 121.9, 122.3)}><Badge text="Segunda linha do canal: CAUSOS DO DINHEIRO" tone="atencao" appear={kk(t, 119.8, 120.1)} size={52} /></g>
       {awayC < 1 || final > 0 ? bookC : null}
       {bookH}
       {t >= 122.4 && t < 126.0 ? <g transform={`translate(${cx},${height * 0.1})`}><Badge text="Comédia" tone="atencao" appear={kk(t, 122.6, 122.9)} size={52} /></g> : null}
@@ -560,9 +560,14 @@ export const BOASVINDAS: React.FC<{captions?: boolean}> = ({captions = true}) =>
   const s11 = {from: F(scene('S11_inscreva_se').start), to: F(END_CARD_AT)};
   return (
     <AbsoluteFill style={{backgroundColor: PALETTE.creme}}>
-      {NARR.map((p, i) => (
-        <Sequence key={i} from={F(p.start)} durationInFrames={F(p.duration) + 2} layout="none"><Audio src={staticFile(p.file)} /></Sequence>
-      ))}
+      {NARR.map((p, i) => {
+        const from = 'from' in p ? (p.from as number) : 0;
+        return (
+          <Sequence key={i} from={F(p.start)} durationInFrames={F(p.duration)} layout="none">
+            <Audio src={staticFile(p.file)} trimBefore={F(from)} trimAfter={F(from + p.duration)} />
+          </Sequence>
+        );
+      })}
       {seq(s1, <Rua offset={s1.from} />, false)}
       {seq(s2, <Sala offset={s2.from} />)}
       {seq(palcoA, <Palco offset={palcoA.from} />)}
@@ -616,7 +621,7 @@ export const BOASVINDAS: React.FC<{captions?: boolean}> = ({captions = true}) =>
       <SoundCue sfx="paymentApproved" at={F(188.6)} db={-14} />
       <SoundCue sfx="pop" at={F(192.0)} db={-12} />
       <SoundCue sfx="notification" at={F(193.2)} db={-12} />
-      <SoundCue sfx="pop" at={F(199.3)} db={-14} />
+      <SoundCue sfx="pop" at={F(199.6)} db={-14} />
     </AbsoluteFill>
   );
 };
