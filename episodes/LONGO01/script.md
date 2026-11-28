@@ -1,7 +1,7 @@
 # LONGO 01 — Roteiro oficial
 
 > Versão 1 · 28/11/2026 · modelo 11.20 + estrutura de vídeo longo (11.7) · **primeiro vídeo longo do canal**
-> Status: **roteiro proposto → aguardando aprovação do criador → gravação no ElevenLabs (3 partes)** · Publicação: **domingo 13/12/2026, 10h** (YouTube, 16:9)
+> Status: **✅ roteiro aprovado pelo criador (28/11/2026) → aguardando a gravação no ElevenLabs (3 partes, até 07/12)** · Publicação: **domingo 13/12/2026, 10h** (YouTube, 16:9)
 
 ---
 
