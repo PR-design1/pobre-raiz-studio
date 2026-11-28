@@ -18,6 +18,7 @@ import {LONGO01Thumbnail} from './compositions/thumbnails/LONGO01Thumbnail';
 import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJurosTest';
 import {HandSheet} from './compositions/tests/HandSheet';
 import {ShoppingTest} from './compositions/tests/ShoppingTest';
+import {WalkSheet} from './compositions/tests/WalkSheet';
 import {CalendarioTest} from './compositions/tests/CalendarioTest';
 import {NarrativeKitTest, KIT_DURATION} from './compositions/tests/NarrativeKitTest';
 import {JurecoCharacterTest, JurecoSheet, JURECO_TEST_DURATION} from './compositions/tests/JurecoCharacterTest';
@@ -57,6 +58,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SrJurosExpressionSheet" component={SrJurosExpressionSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="SrJurosPoseSheet" component={SrJurosPoseSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="CalendarioTest" component={CalendarioTest} durationInFrames={330} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="WalkSheet" component={WalkSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="ShoppingTest" component={ShoppingTest} durationInFrames={360} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="HandSheet" component={HandSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="NarrativeKitTest" component={NarrativeKitTest} durationInFrames={KIT_DURATION} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />

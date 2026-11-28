@@ -52,7 +52,14 @@ const COUNTER_X = 3020;
 const COUNTER_TOP = SY + 10 - 300;
 const ZE_STOP = 2560; // onde o Zé para, ao lado do caixa
 
-const zeShopX = (t: number) => (t < 6.6 ? lerp(700, ZE_STOP, kk(t, 0.2, 6.6, Easing.inOut(Easing.sin))) : ZE_STOP);
+// caminhada: velocidade constante e desaceleração no último 1 s (passos sincronizados com o deslocamento)
+const ZE_START = 1000;
+const WALK_V = (ZE_STOP - ZE_START) / 6.1;
+const zeShopX = (t: number) => {
+  if (t <= 5.6) return ZE_START + WALK_V * Math.max(0, t);
+  const u = Math.min(1, (t - 5.6) / 1.0);
+  return ZE_START + WALK_V * 5.6 + WALK_V * (u - u * u / 2);
+};
 // braço do cartão: estende entre 15,2 e 16,6 s e PARA em "parou" (16,84)
 const cardReach = (t: number) => (t >= 54.1 ? kk(t, 54.2, 54.7) : kk(t, 15.18, 16.7, Easing.inOut(Easing.cubic)));
 const zeShopProps = (t: number): ZeRaizProps => {
@@ -74,13 +81,15 @@ const zeShopProps = (t: number): ZeRaizProps => {
     expression,
     pose,
     animation: walking ? 'walk' : 'idle',
+    animationIntensity: walking ? 1 - kk(t, 5.9, 6.6, Easing.inOut(Easing.quad)) : 1,
+    walkDistance: walking ? zeShopX(t) - ZE_START : undefined,
     armOverride: pay ? {right: {raise: lerp(20, 82, reach), bend: lerp(-120, 0, reach), hand: 'hold'}} : undefined,
     held: {left: t >= 54.1 ? <ShoppingBag width={120} color={PALETTE.vermelho} tag="✓" /> : undefined},
   };
 };
 
 const SHOP_KEYS: CameraKey[] = [
-  {frame: F(0), x: 900, y: 1080, zoom: 1.2},
+  {frame: F(0), x: ZE_START + 160, y: 1080, zoom: 1.2},
   {frame: F(6.6), x: ZE_STOP + 160, y: 1080, zoom: 1.2},
   // S02: oferta piscando na vitrine
   {frame: F(6.95), x: 2930, y: 820, zoom: 1.45},
@@ -117,8 +126,8 @@ const Shopping: React.FC<{offset: number}> = ({offset}) => {
       <g>
         {t < 6.9 ? (
           <g>
-            <Figurante look={ELENCO.clienteSacolas} positionX={2300 - t * 170} positionY={SY + 50} facing={-1} pose="standing" animation="walk" expression="happy" seed={4} armOverride={{left: {raise: 10, bend: 4, hand: 'hold'}, right: {raise: 10, bend: 4, hand: 'hold'}}} held={{left: <ShoppingBag width={110} color="#E85D75" />, right: <ShoppingBag width={110} color={PALETTE.verde} />}} />
-            <Figurante look={ELENCO.clienteApressado} positionX={150 + t * 300} positionY={SY + 80} pose="holding_phone" animation="walk" expression="worried" seed={7} animationSpeed={1.3} />
+            <Figurante look={ELENCO.clienteSacolas} positionX={2300 - t * 170} positionY={SY + 50} facing={-1} pose="standing" animation="walk" walkDistance={t * 170} expression="happy" seed={4} armOverride={{left: {raise: 10, bend: 4, hand: 'hold'}, right: {raise: 10, bend: 4, hand: 'hold'}}} held={{left: <ShoppingBag width={110} color="#E85D75" />, right: <ShoppingBag width={110} color={PALETTE.verde} />}} />
+            <Figurante look={ELENCO.clienteApressado} positionX={150 + t * 300} positionY={SY + 80} pose="holding_phone" animation="walk" walkDistance={t * 300} expression="worried" seed={7} />
           </g>
         ) : null}
         <Figurante look={ELENCO.senhora} positionX={4250} positionY={SY + 20} scale={0.98} pose="presenting" expression="happy" seed={9} />

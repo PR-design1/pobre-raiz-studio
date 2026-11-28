@@ -38,6 +38,7 @@ export type ZeRaizProps = {
   endFrame?: number;
   seed?: number;
   shadow?: boolean;
+  walkDistance?: number; // deslocamento já percorrido (unidades do quadro): passos sincronizados, sem patinar
 };
 
 const resolve = (p: ZeRaizProps, frame: number, fps: number) => {
@@ -53,6 +54,7 @@ const resolve = (p: ZeRaizProps, frame: number, fps: number) => {
     intensity: p.animationIntensity ?? 1,
     seed: p.seed ?? 3,
     armOverride: p.armOverride,
+    walkDistance: p.walkDistance !== undefined ? p.walkDistance / (p.scale ?? 1) : undefined,
   });
   const placement: Placement = {x: p.positionX, y: p.positionY, scale: p.scale ?? 1, facing: p.facing ?? 1, rotation: p.rotation ?? 0};
   return {rig, local, placement};
@@ -185,14 +187,18 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
   return (
     <g transform={`translate(${placement.x},${placement.y}) rotate(${placement.rotation}) scale(${s * placement.facing},${s})`} opacity={p.opacity ?? 1}>
       {p.shadow !== false ? <ellipse cx={0} cy={2} rx={128} ry={18} fill={K} opacity={0.18} /> : null}
-      <Leg leg={rig.legs.left} s={-1} />
-      <Leg leg={rig.legs.right} s={1} />
-      <Body rig={rig} />
-      <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
-        <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} t={t} lookOverride={p.look} />
+      <g transform={rig.lean ? `rotate(${rig.lean})` : undefined}>
+        {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} /> : null}
+        {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} /> : null}
+        <Leg leg={rig.legs.left} s={-1} />
+        <Leg leg={rig.legs.right} s={1} />
+        <Body rig={rig} />
+        <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
+          <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} t={t} lookOverride={p.look ?? (rig.faceTurn > 0 ? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn, y: face.look.y} : undefined)} />
+        </g>
+        {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} /> : null}
+        {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} /> : null}
       </g>
-      <Arm arm={rig.arms.left} s={-1} held={p.held?.left} />
-      <Arm arm={rig.arms.right} s={1} held={p.held?.right} />
     </g>
   );
 };

@@ -46,10 +46,11 @@ export type FiguranteProps = {
   talking?: number; // 0..1 abertura da boca (falas curtas dos Causos, D13)
   seed?: number;
   shadow?: boolean;
+  walkDistance?: number;
 };
 
 const resolve = (p: FiguranteProps, frame: number, fps: number) => {
-  const rig = computeZeRig({pose: p.pose ?? 'standing', animation: p.animation ?? 'idle', frame, fps, speed: p.animationSpeed ?? 1, intensity: 1, seed: p.seed ?? 11, armOverride: p.armOverride});
+  const rig = computeZeRig({pose: p.pose ?? 'standing', animation: p.animation ?? 'idle', frame, fps, speed: p.animationSpeed ?? 1, intensity: 1, seed: p.seed ?? 11, armOverride: p.armOverride, walkDistance: p.walkDistance !== undefined ? p.walkDistance / (p.scale ?? 1) : undefined});
   const placement: Placement = {x: p.positionX, y: p.positionY, scale: p.scale ?? 1, facing: p.facing ?? 1, rotation: p.rotation ?? 0};
   return {rig, placement};
 };
@@ -134,21 +135,25 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
   const look = p.look;
   const s = placement.scale;
   const talk = p.talking ?? 0;
+  const lookX = face.look.x + (0.65 - face.look.x) * rig.faceTurn;
   return (
     <g transform={`translate(${placement.x},${placement.y}) rotate(${placement.rotation}) scale(${s * placement.facing},${s})`} opacity={p.opacity ?? 1}>
       <style>{`.mao-figurante circle, .mao-figurante ellipse, .mao-figurante rect, .mao-figurante path[fill]:not([fill="none"]) { fill: ${look.pele}; }`}</style>
       {p.shadow !== false ? <ellipse cx={0} cy={2} rx={120} ry={17} fill={K} opacity={0.18} /> : null}
+      <g transform={rig.lean ? `rotate(${rig.lean})` : undefined}>
+      {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} /> : null}
+      {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} /> : null}
       <Leg leg={rig.legs.left} s={-1} look={look} />
       <Leg leg={rig.legs.right} s={1} look={look} />
       <Body rig={rig} look={look} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
         <Hair look={look} back />
         <circle r={R} fill={look.pele} stroke={K} strokeWidth={W + 2} />
-        <g transform={`translate(${face.look.x * 10},${face.look.y * 6})`}>
+        <g transform={`translate(${lookX * 10},${face.look.y * 6})`}>
           <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} />
           <Brow s={1} inner={face.brows.inner} outer={face.brows.outer} />
-          <Eye type={face.eyes} cx={-50} s={-1} look={face.look} blink={blink} />
-          <Eye type={face.eyes} cx={50} s={1} look={face.look} blink={blink} />
+          <Eye type={face.eyes} cx={-50} s={-1} look={{x: lookX, y: face.look.y}} blink={blink} />
+          <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: face.look.y}} blink={blink} />
           {talk > 0.05 ? <ellipse cx={0} cy={76} rx={26} ry={6 + 22 * talk} fill="#580101" stroke={K} strokeWidth={6} /> : <Mouth type={face.mouth} />}
           {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
         </g>
@@ -162,8 +167,9 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
         ) : null}
         <Effects effects={face.effects} t={t} />
       </g>
-      <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} />
-      <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} />
+      {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} /> : null}
+      {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} /> : null}
+      </g>
     </g>
   );
 };

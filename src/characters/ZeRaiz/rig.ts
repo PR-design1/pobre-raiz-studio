@@ -1,7 +1,7 @@
 // Esqueleto (rig) de Zé Raiz: articulações de pescoço, ombros, cotovelos, punhos,
 // quadril, joelhos e tornozelos (13.6). Coordenadas locais: origem no chão,
 // entre os pés; y negativo para cima. Altura total ≈ 650 unidades.
-import {breath, walkPhase} from '../../animations/cycles';
+import {breath} from '../../animations/cycles';
 import {add, dir, lerp, type Vec} from '../../utils/geometry';
 import {ZE_POSES, type ArmPose, type HandShape, type PoseDef, type ZePose} from './poses';
 
@@ -33,9 +33,10 @@ export type RigInput = {
   intensity: number;
   seed: number;
   armOverride?: {left?: Partial<ArmPose>; right?: Partial<ArmPose>};
+  walkDistance?: number; // distância andada (unidades locais): sincroniza os passos com o deslocamento (pé não patina)
 };
 
-export type ArmRig = {shoulder: Vec; elbow: Vec; wrist: Vec; foreAngle: number; hand: HandShape};
+export type ArmRig = {shoulder: Vec; elbow: Vec; wrist: Vec; foreAngle: number; hand: HandShape; behind?: boolean};
 export type LegRig = {hip: Vec; knee: Vec; ankle: Vec; lift: number};
 export type ZeRig = {
   bodyY: number; // deslocamento vertical do corpo inteiro (pulo, balanço)
@@ -44,9 +45,15 @@ export type ZeRig = {
   headCenter: Vec;
   headTilt: number;
   shakeX: number;
+  lean: number; // inclinação do corpo (graus, + = para a frente)
+  faceTurn: number; // 0..1 rosto virado para a frente da caminhada (3/4)
   arms: {left: ArmRig; right: ArmRig};
   legs: {left: LegRig; right: LegRig};
 };
+
+// Parâmetros da caminhada (v2). 1 ciclo = 2 passos = 4 × stride de deslocamento.
+export const WALK = {stride: 56, lift: 30, armSwing: 26, lean: 4, cyclesPerSecond: 1.1} as const;
+const frac = (x: number) => x - Math.floor(x);
 
 const blendArm = (a: ArmPose, b: ArmPose, t: number): ArmPose => ({
   raise: lerp(a.raise, b.raise, t),
@@ -72,12 +79,30 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
 
   let bodyY = pose.crouch;
   let shakeX = 0;
-  const p = walkPhase(f, inp.fps, 2);
-  let swing = 0;
-  if (inp.animation === 'walk') {
-    bodyY += -Math.abs(Math.sin(p)) * 8 * I;
-    swing = Math.sin(p) * 14 * I;
+  // ---- caminhada (v2): passada sincronizada, pé plantado no chão, joelho dobrando, braços frente/trás ----
+  const walking = inp.animation === 'walk';
+  const WA = WALK.stride * I; // meia passada
+  const q = walking ? (inp.walkDistance !== undefined ? inp.walkDistance / (4 * WALK.stride) : (f / inp.fps) * WALK.cyclesPerSecond) : 0;
+  const footAt = (s: 1 | -1) => {
+    if (!walking) return {dx: 0, lift: 0, stance: true};
+    const qs = frac(q + (s > 0 ? 0.5 : 0));
+    if (qs < 0.5) return {dx: WA * (1 - 4 * qs), lift: 0, stance: true};
+    const u = (qs - 0.5) / 0.5;
+    const e = u * u * (3 - 2 * u);
+    return {dx: -WA + 2 * WA * e, lift: Math.sin(u * Math.PI) * WALK.lift * I, stance: false};
+  };
+  const feet = {left: footAt(-1), right: footAt(1)};
+  let lean = 0;
+  if (walking) {
+    // o quadril desce no contato (pernas abertas) e sobe na passagem
+    const L = (ZE_DIM.thigh + ZE_DIM.shin) * 0.985;
+    const planted = [feet.left, feet.right].filter((x) => x.stance);
+    const dx = Math.max(0, ...planted.map((x) => Math.abs(x.dx)));
+    bodyY += (ZE_DIM.thigh + ZE_DIM.shin) - Math.sqrt(Math.max(0, L * L - dx * dx));
+    lean = WALK.lean * I + Math.sin(q * Math.PI * 4) * 0.8 * I;
   }
+  // -1..1: + = braço à frente (oposto à perna do mesmo lado)
+  const swingOf = (s: 1 | -1) => (walking ? (-(s > 0 ? feet.right.dx : feet.left.dx) / Math.max(1, WA)) * Math.min(1, I) : 0);
   if (inp.animation === 'jump') {
     const c = (f / inp.fps) * 1.25; // pulos por segundo
     const ph = c - Math.floor(c);
@@ -88,30 +113,43 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
   const D = ZE_DIM;
   const mkArm = (s: 1 | -1, a: ArmPose): ArmRig => {
     const ov = s > 0 ? inp.armOverride?.right : inp.armOverride?.left;
-    const walkSwing = inp.animation === 'walk' ? swing * s : 0; // braços alternados, opostos às pernas
     const idleSway = inp.animation === 'idle' ? Math.sin((f / inp.fps) * 1.7 + s) * 1.5 * I : 0;
-    const raise = (ov?.raise ?? a.raise) + walkSwing + idleSway;
+    const raise = (ov?.raise ?? a.raise) + idleSway;
     const bend = ov?.bend ?? a.bend;
-    const upperAngle = s * raise;
-    const foreAngle = upperAngle + s * bend;
+    // balanço em PROFUNDIDADE (corpo de frente): o braço da frente dobra e a mão cruza diante da barriga;
+    // o de trás encurta e passa por trás do tronco. Nada de abrir e fechar para os lados.
+    const relaxed = Math.abs(raise) < 25 && Math.abs(bend) < 25;
+    const w = swingOf(s) * (relaxed ? 1 : 0.25);
+    const fw = Math.max(0, w), bw = Math.max(0, -w);
+    const upperAngle = s * (raise - 10 * fw - 4 * bw);
+    const foreAngle = upperAngle + s * (bend - WALK.armSwing * 1.6 * fw);
     const shoulder = {x: s * D.shoulder.x, y: D.shoulder.y - br * 2 + bodyY};
-    const elbow = add(shoulder, dir(upperAngle, D.upperArm));
-    const wrist = add(elbow, dir(foreAngle, D.foreArm));
-    return {shoulder, elbow, wrist, foreAngle, hand: ov?.hand ?? a.hand};
+    const elbow = add(shoulder, dir(upperAngle, D.upperArm * (1 - 0.2 * bw)));
+    const wrist = add(elbow, dir(foreAngle, D.foreArm * (1 - 0.3 * bw)));
+    return {shoulder, elbow, wrist, foreAngle, hand: ov?.hand ?? a.hand, behind: w < -0.35};
   };
 
   const mkLeg = (s: 1 | -1): LegRig => {
     const hip = {x: s * D.hip.x, y: D.hip.y + bodyY};
     let ankle = {x: s * (D.hip.x + 6), y: -D.shoeH};
     let lift = 0;
-    if (inp.animation === 'walk') {
-      const ph = p + (s > 0 ? Math.PI : 0);
-      lift = Math.max(0, Math.sin(ph)) * 26 * I;
-      ankle = {x: ankle.x + Math.cos(ph) * 20 * I, y: ankle.y - lift};
+    if (walking) {
+      const ft = s > 0 ? feet.right : feet.left;
+      lift = ft.lift;
+      ankle = {x: ankle.x + ft.dx, y: ankle.y - lift};
     }
     if (inp.animation === 'jump' && bodyY < 0) ankle = {x: ankle.x, y: ankle.y + bodyY};
-    // joelho: ponto médio empurrado levemente para fora e, ao levantar, para cima
-    const knee = {x: (hip.x + ankle.x) / 2 + s * 4, y: (hip.y + ankle.y) / 2 - lift * 0.3};
+    let knee = {x: (hip.x + ankle.x) / 2 + s * 4, y: (hip.y + ankle.y) / 2 - lift * 0.3};
+    if (walking) {
+      // IK de 2 ossos: o joelho dobra sempre para a frente da caminhada
+      const vx = ankle.x - hip.x, vy = ankle.y - hip.y;
+      const d = Math.min(Math.hypot(vx, vy), D.thigh + D.shin - 0.01);
+      const ux = vx / Math.hypot(vx, vy), uy = vy / Math.hypot(vx, vy);
+      const cosA = Math.max(-1, Math.min(1, (D.thigh * D.thigh + d * d - D.shin * D.shin) / (2 * D.thigh * d)));
+      const sinA = Math.sqrt(1 - cosA * cosA);
+      const nx = uy, ny = -ux; // perpendicular com x > 0 (para a frente)
+      knee = {x: hip.x + D.thigh * (ux * cosA + nx * sinA), y: hip.y + D.thigh * (uy * cosA + ny * sinA)};
+    }
     return {hip, knee, ankle, lift};
   };
 
@@ -120,8 +158,10 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     breath: br,
     chest: pose.chest,
     headCenter: {x: D.headCenter.x + shakeX, y: D.headCenter.y + bodyY - br * 3},
-    headTilt: pose.headTilt,
+    headTilt: pose.headTilt + (walking ? Math.sin(q * Math.PI * 4 + 0.6) * 1.6 * I : 0),
     shakeX,
+    lean,
+    faceTurn: walking ? Math.min(1, I) : 0,
     arms: {left: mkArm(-1, pose.left), right: mkArm(1, pose.right)},
     legs: {left: mkLeg(-1), right: mkLeg(1)},
   };

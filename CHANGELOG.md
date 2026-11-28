@@ -68,3 +68,11 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 
 ### Histórico anterior (rascunhos)
 - v0.1 a v0.14 (27/11/2026): incorporação progressiva dos capítulos 01→14, recebidos fora de ordem (o 09 chegou depois do 10 e do 11). As imagens oficiais chegaram depois do Cap. 08.
+
+## Caminhada v2 (EP005, pedido do criador: "muito mecânico e lateral")
+- Esqueleto compartilhado (Zé + figurantes): passada sincronizada com o deslocamento (`walkDistance`, pé plantado não patina),
+  quadril desce no contato e sobe na passagem, joelho dobra para a frente (IK de 2 ossos), corpo inclinado 4°,
+  rosto virado para o lado da caminhada (efeito 3/4), cabeça balança de leve.
+- Braços em profundidade: o da frente dobra e cruza diante da barriga; o de trás encurta e passa por trás do tronco
+  (antes abriam e fechavam para os lados).
+- Parada suave: `animationIntensity` reduz a passada até os pés se juntarem. Folha de revisão: composição `WalkSheet`.
