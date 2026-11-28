@@ -1,7 +1,7 @@
 # EP005 — Roteiro oficial
 
 > Versão 1 · 28/11/2026 · modelo 11.20 · formato de monetização: **61–75 s**
-> Status: **✅ roteiro aprovado (28/11/2026) → aguardando a narração** · Publicação: **sábado 05/12, 11h** (YouTube Shorts + TikTok) · narração até **quinta 03/12**
+> Status: **✅ episódio aprovado (28/11/2026), final renderizado** · Publicação: **sábado 05/12, 11h** (YouTube Shorts + TikTok) · narração até **quinta 03/12**
 
 ## IDENTIFICAÇÃO
 | Campo | Definição |

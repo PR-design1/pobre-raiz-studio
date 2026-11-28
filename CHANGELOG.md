@@ -85,3 +85,8 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 - Figurantes: topo do cabelo longo = contorno da cabeça (encaixe perfeito); volume de trás arredondado. D18: autorrevisão antes da prévia.
 - Braço de longe (esquerdo) na caminhada 3/4 refeito: ombro sempre visível na borda do peito; balança em oposição ao direito, aparece à frente do peito na ida e some atrás das costas na volta (antes ficava 100% escondido e parecia não ter braço).
 - Calça: quadril arredondado (cápsula) ligando as pernas e pontas das pernas arredondadas — sem quinas quadradas entre pernas e tronco na caminhada (Zé e figurantes).
+
+## EP005 "Natal em 10 vezes" — final (28/11/2026)
+- Final `renders/EP005/EP005_final_vertical.mp4` (69,1 s; −14,1 LUFS; −1,37 dBTP), SRT, thumbnails (horizontal e vertical),
+  pacote de publicação (sáb 05/12, 11h) e registro de continuidade na bíblia. Prévias v01→v05 (caminhada v2, giro 3/4,
+  braços, cabelo das figurantes, quadril da calça, legendas no topo no corredor).
