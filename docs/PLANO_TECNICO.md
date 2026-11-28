@@ -300,3 +300,11 @@ pobre-raiz-studio/
 - Entrega final: `renders/EP001/EP001_final_vertical.mp4`, com H.264 1080×1920 yuv420p bt709 30 fps, AAC 48 kHz estéreo e 1468 quadros (48,93 s).
 - Controle de qualidade: −13,8 LUFS integrado, true peak −1,45 dBTP (a masterização passou a mirar −1,5 dBTP como margem para o AAC), nenhum quadro preto, e a única imagem parada é a do logo nos últimos 1,6 s (esperado).
 - Legendas: `episodes/EP001/subtitles.srt` (27 blocos, ≤ 42 caracteres), gerado por `scripts/make_srt.py`. Registro de continuidade preenchido (anexo da Bíblia).
+
+### Fase 07 — EP002 + Sr. Juros (iniciada em 27/11/2026, após a publicação do EP001)
+- Roteiro v1 aprovado (o criador enviou a narração). Narração v01: 56,69 s (1701 quadros). ElevenLabs: EXCLUSIVA, 50%/75%, v4.
+- ✅ **Sr. Juros aprovado pelo criador**: componente modular (`src/characters/SrJuros/`) no esqueleto compartilhado do Zé; 12 expressões (5.8); poses próprias (esfregar as mãos, ajeitar a gravata, reverência, oferecer); gravata com movimento independente (5.17); desmaio por rotação.
+- Novos recursos: `LoanOfferScreen`; objetos `Calculator`, `PiggyBank`, `GameController`, `ContractScroll`, `PriceSign`; efeito `Confetti`; 3 sons sintetizados (fanfarra, "uóóó", teclas).
+- Pedido do criador: tela final com botões animados **Curta** e **Compartilhe** (vale para todos os episódios).
+- Legendas: as regras novas juntam "R" + "$" + número e palavras com hífen; a legenda do EP001 não mudou.
+- Prévia v01 (540×960, 56,7 s): `renders/EP002/EP002_preview_v01.mp4`. **Aguardando revisão do criador.**

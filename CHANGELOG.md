@@ -1,6 +1,10 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
+### studio-0.7.0-preview — 28/11/2026 · Fase 07 — Sr. Juros + EP002 (prévia, aguardando revisão)
+- Sr. Juros (✅ aprovado): 12 expressões, poses próprias, gravata com movimento.
+- EP002 "A parcela que cabia no bolso": composição completa (14 cenas), dados e validação financeira.
+- Objetos e tela de oferta de empréstimo; confete; 3 sons novos; tela final com Curta e Compartilhe.
 ### studio-0.6.0 — 27/11/2026 · Fase 06 — EP001 (✅ aprovado pelo criador; vídeo final entregue)
 - Composição EP001 completa (12 cenas), dados e validação financeira, storyboard e textos de publicação.
 - Prévia 540×960 gerada para revisão (15.18).

@@ -15,7 +15,9 @@
     "render:kit": "remotion render NarrativeKitTest renders/tests/NarrativeKitTest_raw.mp4",
     "synth:sfx": "python scripts/synth_sfx.py",
     "render:ep001:preview": "remotion render EP001 renders/EP001/EP001_preview_v03.mp4 --scale=0.5",
-    "render:ep001:raw": "remotion render EP001 renders/EP001/EP001_raw.mp4"
+    "render:ep001:raw": "remotion render EP001 renders/EP001/EP001_raw.mp4",
+    "render:ep002:preview": "remotion render EP002 renders/EP002/EP002_preview_v01.mp4 --scale=0.5",
+    "render:ep002:raw": "remotion render EP002 renders/EP002/EP002_raw.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",

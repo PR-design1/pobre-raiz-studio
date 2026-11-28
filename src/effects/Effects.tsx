@@ -41,3 +41,21 @@ export const SparkleBurst: React.FC<{progress: number; count?: number; radius?: 
 // Anel de impacto/expansão (crescimento do Jureco, revelação de valor)
 export const ImpactRing: React.FC<{progress: number; radius?: number; color?: string}> = ({progress, radius = 260, color = PALETTE.vermelho}) =>
   progress > 0 && progress < 1 ? <circle r={radius * progress} fill="none" stroke={color} strokeWidth={OUTLINE.objeto * 2 * (1 - progress)} opacity={1 - progress} /> : null;
+
+// Confete colorido (entrada teatral do Sr. Juros, 5.11): explode e cai girando
+export const Confetti: React.FC<{progress: number; count?: number; spread?: number; seed?: number}> = ({progress, count = 26, spread = 420, seed = 11}) => {
+  if (progress <= 0 || progress >= 1) return null;
+  const colors = [PALETTE.amarelo, PALETTE.verde, PALETTE.laranja, PALETTE.azulClaro, PALETTE.vermelho, PALETTE.roxo];
+  return (
+    <g>
+      {Array.from({length: count}).map((_, i) => {
+        const a = -Math.PI / 2 + (hash(i + seed) - 0.5) * Math.PI * 1.4;
+        const v = spread * (0.5 + hash(i + seed + 3) * 0.7);
+        const x = Math.cos(a) * v * progress;
+        const y = Math.sin(a) * v * progress + progress * progress * spread * 1.3;
+        const rot = progress * 720 * (hash(i + seed + 7) - 0.5) * 2;
+        return <rect key={i} x={-9} y={-5} width={18} height={10} rx={2} fill={colors[i % colors.length]} stroke={PALETTE.preto} strokeWidth={2} transform={`translate(${x},${y}) rotate(${rot}) scale(${Math.cos(progress * 20 + i)},1)`} opacity={1 - progress * progress} />;
+      })}
+    </g>
+  );
+};

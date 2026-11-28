@@ -4,6 +4,7 @@ import './config/fonts';
 import {FORMATS, FPS, secondsToFrames} from './config/video';
 import {StructureTest} from './compositions/tests/StructureTest';
 import {EP001, EP001_FRAMES} from './compositions/episodes/EP001';
+import {EP002, EP002_FRAMES} from './compositions/episodes/EP002';
 import {EP001Thumbnail} from './compositions/thumbnails/EP001Thumbnail';
 import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJurosTest';
 import {NarrativeKitTest, KIT_DURATION} from './compositions/tests/NarrativeKitTest';
@@ -14,6 +15,7 @@ import {ZeRaizCharacterTest, ZeRaizExpressionSheet, ZeRaizPoseSheet, ZE_TEST_DUR
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="EP002" component={EP002} durationInFrames={EP002_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP001" component={EP001} durationInFrames={EP001_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP001Thumbnail" component={EP001Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP001ThumbnailVertical" component={EP001Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
