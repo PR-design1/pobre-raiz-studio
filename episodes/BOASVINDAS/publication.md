@@ -31,7 +31,7 @@
 - **Playlist:** Comece por aqui (fixar no topo do canal)
 - **Trailer do canal:** `renders/BOASVINDAS/BOASVINDAS_trailer.mp4` (~58 s) → YouTube Studio > Personalização > Destaques em vídeo > "Trailer do canal para quem não é inscrito"
 - **Vídeo em destaque para inscritos:** o próprio Boas-vindas (até haver um vídeo mais novo para destacar)
-- **Thumbnail:** `BOASVINDAS_thumbnail.png` (1280×720)
+- **Thumbnail:** `BOASVINDAS_thumbnail.png` (1280×720) — opção C "Conheça a turma!" com faixa "Boas-vindas!", Sr. Juros e Jureco; A e B guardadas para teste A/B no YouTube Studio
 - **Legendas:** `subtitles.srt`
 - **Arquivo final:** `renders/BOASVINDAS/BOASVINDAS_final_horizontal.mp4` (1920×1080, 30 fps, H.264 bt709, 3:26; −14,2 LUFS; −1,29 dBTP · QA: sem quadros pretos, congelados ou piscadas)
 

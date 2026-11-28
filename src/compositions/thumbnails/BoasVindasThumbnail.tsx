@@ -111,24 +111,32 @@ export const BoasVindasThumbnail: React.FC<{variant?: 'A' | 'B' | 'C'}> = ({vari
 
   if (variant === 'C') {
     return (
-      <AbsoluteFill style={{background: 'radial-gradient(circle at 62% 45%, #3A2A6B 0%, #1C1440 60%, #0C0820 100%)'}}>
+      <AbsoluteFill style={{background: 'radial-gradient(circle at 58% 45%, #3A2A6B 0%, #1C1440 60%, #0C0820 100%)'}}>
         <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
           {/* palco: piso e holofotes */}
           <rect x={0} y={600} width={w} height={120} fill="#6B3F1F" />
           <rect x={0} y={596} width={w} height={14} fill="#F2C14E" opacity={0.8} />
-          <Holofote x={700} top={-20} base={610} w={260} />
-          <Holofote x={880} top={-20} base={610} w={260} />
-          <Holofote x={1060} top={-20} base={610} w={260} />
-          <Silhuetas list={silhuetas(700, 625, 0.38, 180)} />
-          {/* cortina vermelha (esquerda), sendo puxada pelo Zé */}
-          <path d="M-20,-20 L470,-20 Q430,160 520,300 Q460,480 500,720 L-20,720 Z" fill="#B3122E" stroke={K} strokeWidth={8} />
-          {[80, 180, 280, 380].map((x) => <path key={x} d={`M${x},-20 Q${x - 30 + x * 0.1},360 ${x + x * 0.12},720`} fill="none" stroke="#7E0B20" strokeWidth={12} opacity={0.8} />)}
+          <Holofote x={650} top={-20} base={610} w={240} />
+          <Holofote x={815} top={-20} base={610} w={240} />
+          <Holofote x={980} top={-20} base={610} w={240} />
+          <Silhuetas list={silhuetas(650, 625, 0.36, 165)} />
+          {/* cortina vermelha (esquerda), sendo aberta pelo Zé */}
+          <path d="M-20,-20 L440,-20 Q400,160 480,300 Q420,480 460,720 L-20,720 Z" fill="#B3122E" stroke={K} strokeWidth={8} />
+          {[70, 160, 250, 340].map((x) => <path key={x} d={`M${x},-20 Q${x - 30 + x * 0.1},360 ${x + x * 0.12},720`} fill="none" stroke="#7E0B20" strokeWidth={12} opacity={0.8} />)}
+          {/* cortina da direita */}
+          <path d="M1300,-20 L1215,-20 Q1190,300 1235,720 L1300,720 Z" fill="#B3122E" stroke={K} strokeWidth={8} />
+          {/* bambinela */}
           <path d="M-20,-20 L1300,-20 L1300,40 Q640,90 -20,40 Z" fill="#B3122E" stroke={K} strokeWidth={8} />
-          <ZeRaiz positionX={330} positionY={1000} scale={0.95} expression="excited" pose="presenting" animation="none" />
-          {/* o Jureco espia pela borda direita; Sr. Juros sorri ao lado das silhuetas */}
-          <path d="M1300,-20 L1180,-20 Q1150,300 1200,720 L1300,720 Z" fill="#B3122E" stroke={K} strokeWidth={8} />
-          <Jureco positionX={1180} positionY={560} scale={0.6} debtState={1.4} expression="mischievous" animation="none" shadow={false} rotation={-12} />
-          <Title x={800} y={150} size={84} lines={['CONHEÇA', 'A TURMA!']} />
+          {/* Sr. Juros apresenta pela direita; Jureco travesso na beira do palco */}
+          <SrJuros positionX={1150} positionY={790} scale={0.5} facing={-1} expression="simpatia" pose="bow" animation="none" />
+          <Jureco positionX={500} positionY={705} scale={0.58} debtState={1.4} expression="mischievous" animation="none" shadow={false} />
+          <ZeRaiz positionX={300} positionY={1000} scale={0.95} expression="excited" pose="presenting" animation="none" />
+          {/* faixa discreta "boas-vindas" sobre a bambinela */}
+          <g transform="translate(800,62) rotate(-2)">
+            <rect x={-150} y={-24} width={300} height={48} rx={24} fill={PALETTE.verde} stroke={K} strokeWidth={5} />
+            <text textAnchor="middle" y={11} fontFamily={T} fontWeight={800} fontSize={30} fill={PALETTE.branco} letterSpacing={2}>BOAS-VINDAS!</text>
+          </g>
+          <Title x={800} y={175} size={84} lines={['CONHEÇA', 'A TURMA!']} />
         </svg>
       </AbsoluteFill>
     );
