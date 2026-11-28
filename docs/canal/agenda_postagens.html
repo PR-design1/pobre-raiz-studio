@@ -1,0 +1,307 @@
+<title>Agenda Pobre Raiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: uma coluna de leitura com o "ritmo da semana" em destaque, depois rotina e calendário por semana */
+:root {
+  --bg: #FFFBF3;
+  --surface: #FFFFFF;
+  --ink: #1D2B22;
+  --muted: #5B6B60;
+  --line: #E7DFCF;
+  --green: #168A55;
+  --green-soft: #E3F3EA;
+  --orange: #E9781C;
+  --orange-soft: #FFEBD8;
+  --yellow: #FFD447;
+  --purple: #6E4BB0;
+  --purple-soft: #EEE6FA;
+  --red: #C93A3A;
+  --red-soft: #FBE4E4;
+  --display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131A16; --surface: #1B241F; --ink: #EEF3EF; --muted: #A9B8AE; --line: #2E3A33;
+    --green: #4CC489; --green-soft: #1F3A2C; --orange: #FFA25A; --orange-soft: #3A2A1C;
+    --yellow: #FFD447; --purple: #B59BEA; --purple-soft: #2C2440; --red: #F07B7B; --red-soft: #3D2323;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131A16; --surface: #1B241F; --ink: #EEF3EF; --muted: #A9B8AE; --line: #2E3A33;
+  --green: #4CC489; --green-soft: #1F3A2C; --orange: #FFA25A; --orange-soft: #3A2A1C;
+  --yellow: #FFD447; --purple: #B59BEA; --purple-soft: #2C2440; --red: #F07B7B; --red-soft: #3D2323;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--green); }
+header { display: grid; gap: 10px; }
+header p { color: var(--muted); font-size: 1.05rem; }
+section { display: grid; gap: 16px; }
+
+/* ritmo da semana */
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px; min-height: 150px; display: grid; align-content: start; gap: 6px; min-width: 0; }
+.day .dname { font-family: var(--display); font-weight: 600; font-size: .95rem; color: var(--muted); }
+.day.post { border: 2px solid var(--green); background: var(--green-soft); }
+.day.long { border: 2px dashed var(--purple); background: var(--purple-soft); }
+.day .time { font-family: var(--display); font-weight: 700; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.day .what { font-size: .85rem; font-weight: 700; }
+.day .why { font-size: .8rem; color: var(--muted); }
+.day.off .what { color: var(--muted); font-weight: 600; }
+@media (max-width: 760px) {
+  .week { grid-template-columns: 1fr; }
+  .day { min-height: 0; grid-template-columns: 90px 1fr; align-items: baseline; column-gap: 12px; }
+  .day .dname { grid-row: span 3; }
+}
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.tag { display: inline-block; font-size: .75rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; letter-spacing: .02em; white-space: nowrap; }
+.t-short { background: var(--green-soft); color: var(--green); }
+.t-long { background: var(--purple-soft); color: var(--purple); }
+.t-ready { background: var(--yellow); color: #2A2200; }
+.t-new { background: var(--orange-soft); color: var(--orange); }
+.t-warn { background: var(--red-soft); color: var(--red); }
+
+/* rotina */
+.routine { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 6px; align-content: start; }
+.step .who { font-size: .8rem; font-weight: 800; }
+.who.you { color: var(--orange); }
+.who.claude { color: var(--green); }
+.step .when { font-family: var(--display); font-weight: 600; }
+
+/* calendário */
+.calendar { display: grid; gap: 18px; }
+.wk { display: grid; gap: 8px; }
+.wk-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
+.wk-head .note { font-size: .85rem; color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: .92rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+th { font-family: var(--display); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td.date { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+td.theme strong { display: block; }
+td.theme span { color: var(--muted); font-size: .85rem; }
+tr.longrow { background: var(--purple-soft); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .85rem; color: var(--muted); }
+.callout { border-left: 4px solid var(--orange); background: var(--orange-soft); border-radius: 0 12px 12px 0; padding: 14px 16px; display: grid; gap: 6px; }
+footer { color: var(--muted); font-size: .85rem; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Pobre Raiz · Finanças sem frescura!</span>
+    <h1>Agenda de postagens</h1>
+    <p>Dezembro de 2026 a janeiro de 2027. O ritmo segue a Bíblia (15.26): três vídeos curtos por semana e, a partir de janeiro, um vídeo longo a cada 15 dias. Os horários são um ponto de partida: depois de 4 semanas, ajustamos com os dados do YouTube Studio.</p>
+  </header>
+
+  <section>
+    <div>
+      <span class="eyebrow">O ritmo fixo</span>
+      <h2>A semana do canal</h2>
+    </div>
+    <div class="week" role="list">
+      <div class="day off" role="listitem"><span class="dname">Segunda</span><span class="what">Revisar números</span><span class="why">e aprovar roteiros</span></div>
+      <div class="day post" role="listitem"><span class="dname">Terça</span><span class="time">12h</span><span class="what">Short #1</span><span class="why">horário de almoço</span></div>
+      <div class="day off" role="listitem"><span class="dname">Quarta</span><span class="what">Gravar narrações</span><span class="why">ElevenLabs, ~30 min</span></div>
+      <div class="day post" role="listitem"><span class="dname">Quinta</span><span class="time">19h</span><span class="what">Short #2</span><span class="why">depois do trabalho</span></div>
+      <div class="day off" role="listitem"><span class="dname">Sexta</span><span class="what">Aprovar prévias</span><span class="why">e agendar</span></div>
+      <div class="day post" role="listitem"><span class="dname">Sábado</span><span class="time">11h</span><span class="what">Short #3</span><span class="why">manhã de folga</span></div>
+      <div class="day long" role="listitem"><span class="dname">Domingo</span><span class="time">11h</span><span class="what">Vídeo longo</span><span class="why">a cada 15 dias, a partir de 10/01</span></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Onde postar cada vídeo curto</h3>
+        <ul>
+          <li><strong>YouTube Shorts</strong>: plataforma principal, sempre primeiro.</li>
+          <li><strong>TikTok</strong> e <strong>Instagram Reels</strong>: o mesmo vídeo, no mesmo dia e horário (ou até 1 hora depois).</li>
+          <li>Use a capa vertical e a mesma legenda. Hashtags: #PobreRaiz #EducaçãoFinanceira + 1 do tema.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Curto ou longo?</h3>
+        <ul>
+          <li><span class="tag t-short">Curto</span> 9:16, 45–60 s, uma história e uma lição. É o que traz público novo.</li>
+          <li><span class="tag t-long">Longo</span> 16:9, 4–8 min, uma história com começo, meio e fim mais completos. É o que segura o inscrito e conta para a monetização.</li>
+          <li>Começamos só com curtos em dezembro, para firmar o ritmo. O primeiro longo sai em 10/01.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Por que esses horários</h3>
+        <ul>
+          <li>Terça 12h: as pessoas olham o celular no almoço.</li>
+          <li>Quinta 19h: o pico depois do expediente.</li>
+          <li>Sábado e domingo 11h: manhã de descanso, com mais tempo para vídeos longos.</li>
+          <li>São hipóteses. A aba "Quando seus espectadores estão no YouTube" (Studio → Análises → Público) vai mostrar o horário real do seu público.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <span class="eyebrow">Quem faz o quê</span>
+      <h2>Rotina de produção</h2>
+    </div>
+    <div class="routine">
+      <div class="step"><span class="who claude">Claude</span><span class="when">Fim de semana</span><p>Escreve os 3 roteiros da semana seguinte, com os números conferidos.</p></div>
+      <div class="step"><span class="who you">Você</span><span class="when">Segunda</span><p>Lê e aprova (ou pede ajustes). Me manda os números da semana que passou.</p></div>
+      <div class="step"><span class="who you">Você</span><span class="when">Quarta</span><p>Grava as 3 narrações no ElevenLabs, com a voz e a configuração oficiais.</p></div>
+      <div class="step"><span class="who claude">Claude</span><span class="when">Quarta a sexta</span><p>Monta os 3 vídeos, gera as prévias, as legendas e as thumbnails.</p></div>
+      <div class="step"><span class="who you">Você</span><span class="when">Sexta</span><p>Aprova as prévias e agenda as postagens no YouTube Studio, no TikTok e no Instagram.</p></div>
+    </div>
+    <div class="callout">
+      <h3>A regra que mais importa: trabalhar com uma semana de folga</h3>
+      <p>Os vídeos de uma semana ficam prontos e agendados na sexta da semana anterior. Assim, se algo atrasar, nada sai do ar. Com o EP002 já pronto, começamos com essa folga.</p>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <span class="eyebrow">Próximas 9 semanas</span>
+      <h2>Calendário e temas sugeridos</h2>
+    </div>
+    <div class="legend">
+      <span class="tag t-ready">Pronto</span> já produzido
+      <span class="tag t-new">Personagem novo</span> precisa construir o personagem antes
+      <span class="tag t-warn">Data especial</span> horário ou dia ajustado
+    </div>
+    <p>Os temas são sugestões e podem ser trocados. Eles alternam histórias de problema e de conquista (15.27), aproveitam o 13º salário, o Natal e as contas de janeiro, e apresentam os personagens novos aos poucos.</p>
+
+    <div class="calendar">
+      <div class="wk">
+        <div class="wk-head"><h3>Semana 1 · 1 a 5 de dezembro</h3><span class="note">Mês do 13º salário</span></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Data</th><th>Hora</th><th>Formato</th><th>Vídeo</th><th>Série · personagens</th></tr></thead>
+          <tbody>
+            <tr><td class="date">Ter 01/12</td><td>12h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP002 · A parcela que cabia no bolso</strong><span>Empréstimo pré-aprovado: olhar o total e o CET</span></td><td><span class="tag t-ready">Pronto</span> Sr. Juros · Zé</td></tr>
+            <tr><td class="date">Qui 03/12</td><td>19h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP003 · O 13º do Zé</strong><span>Quitar dívida cara antes de gastar</span></td><td>Aventuras de Zé · Zé, Jureco</td></tr>
+            <tr><td class="date">Sáb 05/12</td><td>11h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP004 · O limite que não era do Zé</strong><span>Cheque especial não é salário</span></td><td>Armadilhas de Sr. Juros · Sr. Juros, Zé</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head"><h3>Semana 2 · 8 a 12 de dezembro</h3><span class="note">Estreia da Dona Raiz</span></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Data</th><th>Hora</th><th>Formato</th><th>Vídeo</th><th>Série · personagens</th></tr></thead>
+          <tbody>
+            <tr><td class="date">Ter 08/12</td><td>12h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP005 · O primeiro tijolo</strong><span>Começar a reserva de emergência com pouco</span></td><td>Aventuras de Zé · Zé (fase 4)</td></tr>
+            <tr><td class="date">Qui 10/12</td><td>19h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP006 · Natal em 10 vezes</strong><span>Presentes parcelados que chegam em março</span></td><td>Jureco · Zé, Jureco</td></tr>
+            <tr><td class="date">Sáb 12/12</td><td>11h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP007 · A lista da Dona Raiz</strong><span>Teto de gasto para os presentes</span></td><td><span class="tag t-new">Personagem novo</span> Dona Raiz em Ação · Dona Raiz, Zé</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head"><h3>Semana 3 · 15 a 19 de dezembro</h3><span class="note">Estreia do Juninho</span></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Data</th><th>Hora</th><th>Formato</th><th>Vídeo</th><th>Série · personagens</th></tr></thead>
+          <tbody>
+            <tr><td class="date">Ter 15/12</td><td>12h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP008 · As contas de janeiro já estão vindo</strong><span>Separar em dezembro o que vence em janeiro</span></td><td>Dona Raiz em Ação · Dona Raiz, Zé</td></tr>
+            <tr><td class="date">Qui 17/12</td><td>19h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP009 · O amigo secreto do Juninho</strong><span>Presente caro para impressionar</span></td><td><span class="tag t-new">Personagem novo</span> Escolhas de Juninho · Juninho, Zé</td></tr>
+            <tr><td class="date">Sáb 19/12</td><td>11h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP010 · O boleto que não era do banco</strong><span>Golpe do boleto falso: conferir antes de pagar</span></td><td>Aventuras de Zé · Zé</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head"><h3>Semana 4 · 21 a 26 de dezembro</h3><span class="note">Natal</span></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Data</th><th>Hora</th><th>Formato</th><th>Vídeo</th><th>Série · personagens</th></tr></thead>
+          <tbody>
+            <tr><td class="date">Ter 22/12</td><td>12h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP011 · A ceia que coube no orçamento</strong><span>Planejar a ceia sem cartão</span></td><td>Dona Raiz em Ação · Dona Raiz, Zé</td></tr>
+            <tr><td class="date">Qua 23/12</td><td>19h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP012 · O presente do Juninho chegou na fatura</strong><span>A conta do amigo secreto</span></td><td><span class="tag t-warn">Data especial</span> Juninho, Jureco · sai na quarta porque 24/12 é véspera de Natal</td></tr>
+            <tr><td class="date">Sáb 26/12</td><td>11h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP013 · O ano do Zé em 50 segundos</strong><span>Do mínimo do cartão ao cofrinho</span></td><td>Aventuras de Zé · reaproveita cenas prontas</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head"><h3>Semana 5 · 28 de dezembro a 2 de janeiro</h3><span class="note">Ano Novo: semana mais leve, só 2 vídeos</span></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Data</th><th>Hora</th><th>Formato</th><th>Vídeo</th><th>Série · personagens</th></tr></thead>
+          <tbody>
+            <tr><td class="date">Ter 29/12</td><td>12h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP014 · Promessa de Ano Novo que dá para cumprir</strong><span>Uma meta de dinheiro só, e pequena</span></td><td>Aventuras de Zé · Zé, Dona Raiz</td></tr>
+            <tr><td class="date">Sáb 02/01</td><td>11h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP015 · Chegou janeiro</strong><span>A família que se preparou × a que não se preparou</span></td><td>Dois Caminhos · Zé, Dona Raiz, Juninho</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head"><h3>Semana 6 · 5 a 10 de janeiro</h3><span class="note">Estreia do Seu Real e primeiro vídeo longo</span></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Data</th><th>Hora</th><th>Formato</th><th>Vídeo</th><th>Série · personagens</th></tr></thead>
+          <tbody>
+            <tr><td class="date">Ter 05/01</td><td>12h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP016 · Imposto à vista ou parcelado?</strong><span>Comparar o desconto com o que sobra no mês</span></td><td><span class="tag t-new">Personagem novo</span> Lições de Seu Real · Seu Real, Zé</td></tr>
+            <tr><td class="date">Qui 07/01</td><td>19h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP017 · A lista de material escolar</strong><span>Pesquisar preço e reaproveitar</span></td><td>Dona Raiz em Ação · Dona Raiz</td></tr>
+            <tr><td class="date">Sáb 09/01</td><td>11h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP018 · Trailer do vídeo longo</strong><span>Chamada de 30 s para o episódio de domingo</span></td><td>Zé, Jureco, Sr. Juros</td></tr>
+            <tr class="longrow"><td class="date">Dom 10/01</td><td>11h</td><td><span class="tag t-long">Longo</span></td><td class="theme"><strong>LONGO 01 · A saga do Zé: do mínimo ao cofrinho</strong><span>4–6 min, 16:9. A história completa do Zé saindo das dívidas</span></td><td>Zé, Jureco, Sr. Juros, Seu Real</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head"><h3>Semanas 7 a 9 · 12 a 31 de janeiro</h3><span class="note">Ritmo normal; temas definidos com os números de dezembro</span></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Data</th><th>Hora</th><th>Formato</th><th>Vídeo</th><th>Série · personagens</th></tr></thead>
+          <tbody>
+            <tr><td class="date">Ter, Qui, Sáb</td><td>12h · 19h · 11h</td><td><span class="tag t-short">Curto</span></td><td class="theme"><strong>EP019 a EP027</strong><span>Mais pedidos pelo público + séries que performarem melhor</span></td><td>Todos os personagens</td></tr>
+            <tr class="longrow"><td class="date">Dom 24/01</td><td>11h</td><td><span class="tag t-long">Longo</span></td><td class="theme"><strong>LONGO 02 · Dois Caminhos: Zé × Juninho</strong><span>O mesmo salário, decisões diferentes, um ano depois</span></td><td>Zé, Juninho, Dona Raiz, Seu Real</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <span class="eyebrow">Acompanhamento</span>
+      <h2>O que olhar toda segunda</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Nos curtos</h3>
+        <ul>
+          <li><strong>Escolheram assistir × deslizaram</strong>: mostra se o começo prende.</li>
+          <li><strong>% médio assistido</strong>: acima de 100% quer dizer que as pessoas assistem de novo.</li>
+          <li>Compartilhamentos e inscritos por vídeo.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Nos longos</h3>
+        <ul>
+          <li><strong>Taxa de cliques da thumbnail</strong> (CTR).</li>
+          <li><strong>Retenção</strong> nos primeiros 30 segundos e ao longo do vídeo.</li>
+          <li>Tempo de exibição total.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Como ajustar</h3>
+        <ul>
+          <li>Mude uma coisa por vez: o horário, o gancho ou a thumbnail (15.31).</li>
+          <li>Na semana 5, trocamos os horários pelos do seu público real.</li>
+          <li>Se o ritmo pesar, voltamos para 2 curtos por semana. Constância vale mais que quantidade.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Pobre Raiz Studio · agenda criada em 28/11/2026. Os temas são sugestões: cada roteiro só é produzido depois da sua aprovação, com os números conferidos em fonte oficial e data.</p>
+  </footer>
+</div>
