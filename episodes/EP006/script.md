@@ -10,7 +10,7 @@
 | Título | O primeiro tijolo |
 | Alternativos | "Reserva de emergência não é coisa de rico" · "A geladeira quebrou e o Zé não chamou o Sr. Juros" |
 | Categoria | Reserva de emergência (11.8) · Fase 4 do Zé (3.13) |
-| Formato | Vertical 9:16 · ~66 s (≈190 palavras) |
+| Formato | Vertical 9:16 · ~72 s (208 palavras) |
 | Objetivo educativo | Mostrar que a reserva de emergência **começa pequena**: um valor fixo separado assim que o salário cai, num lugar à parte, que dá para sacar quando precisar. E que ela serve **só para emergência** e, depois de usada, é **reposta** |
 | Personagens | Zé Raiz · Sr. Juros (oferta no celular, rejeitada) · Jureco (**só tenta nascer** e some: o Zé não faz a dívida) |
 | Animações novas (D17) | **Tijolos caindo e empilhando** numa parede que cresce mês a mês · **geladeira pifando** (luz piscando, gotinhas, fumacinha) · a **parede da reserva perde tijolos e é reconstruída** |
