@@ -310,3 +310,5 @@ pobre-raiz-studio/
 - Prévia v01 (540×960, 56,7 s). Pedidos do criador: (1) trocar a sala pelo **banco** → novo cenário `banco_escritorio` (5.15: roxo e dourado, cofre, mesa executiva, cadeira, computador, contratos, gráficos, letreiro genérico "BANCO"), com o Sr. Juros surgindo de trás da mesa; (2) **joinha** do Zé redesenhado (polegar de lado e dedos dobrados à mostra), porque o antigo podia ser lido como gesto obsceno.
 - Prévia v03: `renders/EP002/EP002_preview_v03.mp4`. **Aguardando revisão do criador.**
 - EP001 corrigido (joinha novo + tela final com Curta/Compartilhe): `renders/EP001/EP001_final_vertical_v2.mp4` (−13,8 LUFS, −1,43 dBTP).
+
+- ✅ **Prévia v03 aprovada pelo criador.** Vídeo final: `renders/EP002/EP002_final_vertical.mp4` (H.264 1080×1920 bt709 30 fps, AAC 48 kHz estéreo, 1701 quadros). Controle de qualidade: −13,8 LUFS, −1,26 dBTP, nenhum quadro preto, maior trecho parado de 1,4 s. Legendas `subtitles.srt` (27 blocos). Thumbnail 1280×720 + vertical. Registro de continuidade preenchido.

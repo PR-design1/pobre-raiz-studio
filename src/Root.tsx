@@ -6,6 +6,7 @@ import {StructureTest} from './compositions/tests/StructureTest';
 import {EP001, EP001_FRAMES} from './compositions/episodes/EP001';
 import {EP002, EP002_FRAMES} from './compositions/episodes/EP002';
 import {EP001Thumbnail} from './compositions/thumbnails/EP001Thumbnail';
+import {EP002Thumbnail} from './compositions/thumbnails/EP002Thumbnail';
 import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJurosTest';
 import {NarrativeKitTest, KIT_DURATION} from './compositions/tests/NarrativeKitTest';
 import {JurecoCharacterTest, JurecoSheet, JURECO_TEST_DURATION} from './compositions/tests/JurecoCharacterTest';
@@ -19,6 +20,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP001" component={EP001} durationInFrames={EP001_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP001Thumbnail" component={EP001Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP001ThumbnailVertical" component={EP001Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="EP002Thumbnail" component={EP002Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="EP002ThumbnailVertical" component={EP002Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="StructureTest" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{showGuides: false}} />
       <Composition id="StructureTestHorizontal" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.horizontal.width} height={FORMATS.horizontal.height} defaultProps={{showGuides: false}} />
       <Composition id="StructureTestSafeArea" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{showGuides: true}} />

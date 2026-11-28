@@ -12,8 +12,19 @@ cfg = json.loads((ep / 'episode.json').read_text(encoding='utf-8')).get('subtitl
 corr = cfg.get('corrections', {})
 
 toks = []
-for w in words:
+for i, w in enumerate(words):
     t = w['w'].strip()
+    # "Juros" com maiúscula só no nome do personagem (depois de "senhor")
+    if re.match(r'^Juros', t) and not (i and re.match(r'^senhor', words[i - 1]['w'], re.I)):
+        t = 'j' + t[1:]
+    if toks and toks[-1]['w'] == 'R' and t.startswith('$'):
+        toks[-1] = {**toks[-1], 'w': 'R$', 'end': w['end']}; continue
+    if toks and toks[-1]['w'] == 'R$' and re.match(r'^\d', t):
+        toks[-1] = {**toks[-1], 'w': 'R$ ' + t, 'end': w['end']}; continue
+    if toks and re.match(r'^-\w', t):
+        toks[-1] = {**toks[-1], 'w': toks[-1]['w'].rstrip(',.') + t, 'end': w['end']}; continue
+    if toks and re.match(r'^mil[,.!?]?$', t) and re.search(r'\d$', toks[-1]['w']):
+        toks[-1] = {**toks[-1], 'w': toks[-1]['w'] + ' ' + t, 'end': w['end']}; continue
     if toks and (re.match(r'^[.,]\d', t) or t in ('%',)):
         toks[-1] = {**toks[-1], 'w': toks[-1]['w'] + t, 'end': w['end']}
     else:
@@ -32,7 +43,8 @@ phrases, cur = [], []
 for t in toks:
     cur.append(t)
     line = ' '.join(x['w'] for x in cur)
-    if t['w'][-1] in '.?!' or (t['w'][-1] in ',:' and len(line) >= 18):
+    abbrev = t['w'] in ('Sr.', 'Sra.', 'Dr.')
+    if (t['w'][-1] in '.?!' and not abbrev) or (t['w'][-1] in ',:' and len(line) >= 18):
         phrases.append(cur); cur = []
 if cur:
     phrases.append(cur)

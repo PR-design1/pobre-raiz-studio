@@ -12,7 +12,7 @@ import data from '../../../episodes/EP001/financial_data.json';
 
 const V = data.valores;
 
-const Burst: React.FC<{cx: number; cy: number; r: number; n?: number}> = ({cx, cy, r, n = 18}) => (
+export const Burst: React.FC<{cx: number; cy: number; r: number; n?: number}> = ({cx, cy, r, n = 18}) => (
   <g>
     {Array.from({length: n}).map((_, i) => {
       const a0 = (i / n) * Math.PI * 2, a1 = a0 + Math.PI / n;
@@ -21,7 +21,7 @@ const Burst: React.FC<{cx: number; cy: number; r: number; n?: number}> = ({cx, c
   </g>
 );
 
-const Title: React.FC<{x: number; y: number; size: number; lines: string[]; anchor?: 'start' | 'middle' | 'end'}> = ({x, y, size, lines, anchor = 'middle'}) => (
+export const Title: React.FC<{x: number; y: number; size: number; lines: string[]; anchor?: 'start' | 'middle' | 'end'}> = ({x, y, size, lines, anchor = 'middle'}) => (
   <g fontFamily={fontFamily(FONTS.titulo)} fontWeight={700} fontSize={size} textAnchor={anchor} strokeLinejoin="round" paintOrder="stroke">
     {lines.map((l, i) => (
       <g key={i}>

@@ -36,14 +36,14 @@
 |---|---|
 | Bíblia | **v1.0.0** consolidada |
 | Plano técnico | `docs/PLANO_TECNICO.md`: recomendações aprovadas; registro de execução por fase |
-| Código | Fases 01–05 ✅ aprovadas · **Fase 06 (EP001) ✅ aprovada: vídeo final entregue** |
+| Código | Fases 01–07 ✅ aprovadas · EP001 e EP002 entregues |
 | Recursos implementados | Configuração central (paleta, fontes, vídeo, áudio, áreas seguras), composições de teste. Ver `registry/asset_registry.json` |
 | EP001 | Roteiro v3 **aprovado**; narração v01 recebida (48,93 s, 1468 quadros), com marcações de tempo por palavra em `EP001_words.json` |
 | Logo | **Oficial:** `assets/logos/oficial/logo_pobre_raiz_v1.png` (enviado pelo criador) |
 | Repositório remoto | ⏳ Aguardando o criador criar `pobre-raiz-studio` no GitHub e dar acesso |
 
 ## Próxima tarefa
-EP002 (estreia do Sr. Juros, no banco): criador revisar a prévia `renders/EP002/EP002_preview_v03.mp4`. EP001 corrigido (joinha) em `renders/EP001/EP001_final_vertical_v2.mp4`, para substituir o publicado se o criador quiser. Depois: render final, masterização, controle de qualidade, legendas e thumbnail. Pendente: GitHub (P2, **lembrar**); dados de desempenho do EP001 (48 h / 7 dias).
+EP002 entregue (`renders/EP002/EP002_final_vertical.mp4` + `episodes/EP002/subtitles.srt` + thumbnails). EP001 v2 corrigido (joinha) disponível. Próxima: **EP003**, quando o criador mandar o tema ou o roteiro. Pendentes: GitHub (P2, **lembrar**); dados de desempenho dos episódios.
 
 ## Ao iniciar uma sessão nova
 Ler nesta ordem: este arquivo → `docs/BIBLIA_OFICIAL_POBRE_RAIZ.md` (anexos "Decisões do criador") → `docs/PLANO_TECNICO.md` → `CHANGELOG.md` → arquivos do episódio atual. Se faltar algum arquivo, avisar. Não inventar definições (14.27).
