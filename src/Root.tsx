@@ -8,6 +8,7 @@ import {EP002, EP002_FRAMES} from './compositions/episodes/EP002';
 import {EP003, EP003_FRAMES} from './compositions/episodes/EP003';
 import {EP001Thumbnail} from './compositions/thumbnails/EP001Thumbnail';
 import {EP002Thumbnail} from './compositions/thumbnails/EP002Thumbnail';
+import {EP003Thumbnail} from './compositions/thumbnails/EP003Thumbnail';
 import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJurosTest';
 import {NarrativeKitTest, KIT_DURATION} from './compositions/tests/NarrativeKitTest';
 import {JurecoCharacterTest, JurecoSheet, JURECO_TEST_DURATION} from './compositions/tests/JurecoCharacterTest';
@@ -24,6 +25,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP001ThumbnailVertical" component={EP001Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP002Thumbnail" component={EP002Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP002ThumbnailVertical" component={EP002Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="EP003Thumbnail" component={EP003Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="EP003ThumbnailVertical" component={EP003Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="StructureTest" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{showGuides: false}} />
       <Composition id="StructureTestHorizontal" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.horizontal.width} height={FORMATS.horizontal.height} defaultProps={{showGuides: false}} />
       <Composition id="StructureTestSafeArea" component={StructureTest} durationInFrames={secondsToFrames(5)} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{showGuides: true}} />
