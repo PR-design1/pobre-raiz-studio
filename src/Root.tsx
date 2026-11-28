@@ -51,7 +51,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EP003Thumbnail" component={EP003Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP003ThumbnailVertical" component={EP003Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP004Thumbnail" component={EP004Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
-      <Composition id="BoasVindasThumbnail" component={BoasVindasThumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="BoasVindasThumbA" component={BoasVindasThumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{variant: 'A' as const}} />
+      <Composition id="BoasVindasThumbB" component={BoasVindasThumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{variant: 'B' as const}} />
+      <Composition id="BoasVindasThumbC" component={BoasVindasThumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{variant: 'C' as const}} />
       <Composition id="EP005Thumbnail" component={EP005Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP005ThumbnailVertical" component={EP005Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP004ThumbnailVertical" component={EP004Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />

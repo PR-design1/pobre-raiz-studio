@@ -27,6 +27,7 @@ export type FiguranteLook = {
   saia?: boolean; // parte de baixo como saia/vestido na cor da calça
   oculos?: boolean;
   gorro?: string; // gorro de Natal ou touca (cor)
+  bone?: string; // boné virado para trás (cor)
 };
 
 export type FiguranteProps = {
@@ -188,6 +189,13 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
         </g>
         <Hair look={look} turn={rig.faceTurn} />
+        {look.bone ? (
+          <g>
+            <path d={`M${-R - 2},-30 C${-R - 6},${-R - 22} ${R + 6},${-R - 22} ${R + 2},-30 Q0,-52 ${-R - 2},-30 Z`} fill={look.bone} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+            <path d={`M${-R + 30},-44 Q${-R - 70},-70 ${-R - 96},-28 Q${-R - 40},-18 ${-R + 30},-28 Z`} fill={look.bone} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+            <circle cx={0} cy={-R - 18} r={12} fill={look.bone} stroke={K} strokeWidth={W - 1} />
+          </g>
+        ) : null}
         {look.gorro ? (
           <g>
             <path d={`M${-R + 6},-60 Q0,${-R - 120} ${R + 60},${-R + 10} L${R - 6},-60 Z`} fill={look.gorro} stroke={K} strokeWidth={W} strokeLinejoin="round" />
