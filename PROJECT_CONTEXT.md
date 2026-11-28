@@ -7,7 +7,8 @@
 - Nunca humilhar quem é pobre ou está endividado. Nunca prometer enriquecimento. Todo número tem que estar correto, com fonte e data quando for dado real.
 
 ## Regra absoluta
-**NENHUM PERSONAGEM FALA.** Sem diálogos, balões de fala, lip-sync ou vozes de personagem. Só um **narrador externo** em 3ª pessoa: a voz clonada do criador no ElevenLabs.
+**NENHUM PERSONAGEM FALA** no Universo Pobre Raiz. Sem diálogos, balões de fala, lip-sync ou vozes de personagem. Só um **narrador externo** em 3ª pessoa: a voz clonada do criador no ElevenLabs.
+**Exceção (D13/D14):** na linha **Causos do Dinheiro**, falas **curtas** de personagens são permitidas quando necessário (até ~8 palavras, 2–3 por episódio), com vozes prontas do ElevenLabs (uma fixa por personagem). A voz do criador é só do narrador.
 
 ## Personagens oficiais (referências em `assets/references/characters/`)
 | ID | Papel | Marca visual |
