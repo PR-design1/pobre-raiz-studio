@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {SceneView} from '../../camera/Camera';
-import {estanteLayers, ESTANTE, LivroCauso, IconeRisada, IconeAmpulhetaMoeda, EtiquetaTrocando, CedulaTroca, TulipaBalanca, CascaTombo} from '../../backgrounds/estante_de_historias/EstanteDeHistorias';
+import {estanteLayers, ESTANTE, LivroCauso, IconeRisada, IconeAmpulhetaMoeda, EtiquetaTrocando, CedulaTroca, TulipaBalanca, MascaraComedia} from '../../backgrounds/estante_de_historias/EstanteDeHistorias';
 import {PALETTE} from '../../config/brand';
 
 const kk = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
@@ -19,7 +19,7 @@ export const EstanteTest: React.FC = () => {
     <g>
       {pullC > 0 && pullH < 0.5 ? (
         <g transform={`translate(${interpolate(pullC, [0, 1], [width * 0.36, width * 0.5])},${interpolate(pullC, [0, 1], [height * 0.36, height * 0.5])}) scale(${interpolate(pullC, [0, 1], [0.15, 0.85]) * (1 - kk(t, 2.8, 3.1) * 0.4)})`}>
-          <LivroCauso titulo={['COMÉDIA']} cor="#E8A33A" icone={<IconeRisada />} open={openC} left={<CascaTombo t={t} s={1.3} />}><g transform="scale(1.5)"><IconeRisada /></g></LivroCauso>
+          <LivroCauso titulo={['COMÉDIA']} cor="#E8A33A" icone={<IconeRisada />} open={openC} left={<g transform="translate(0,60)"><MascaraComedia t={t} s={1.2} /></g>}><g transform="scale(1.5)"><IconeRisada /></g></LivroCauso>
         </g>
       ) : null}
       {pullH > 0 ? (

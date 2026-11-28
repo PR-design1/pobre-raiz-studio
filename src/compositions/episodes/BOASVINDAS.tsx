@@ -9,7 +9,7 @@ import {ruaBairroLayers, RUA} from '../../backgrounds/rua_bairro/RuaBairro';
 import {casaRaizSalaLayers, SALA} from '../../backgrounds/casa_raiz_sala/CasaRaizSala';
 import {palcoDestaqueLayers, PALCO, type PalcoMood} from '../../backgrounds/palco_destaque/PalcoDestaque';
 import {bancoEscritorioLayers, BANCO} from '../../backgrounds/banco_escritorio/BancoEscritorio';
-import {estanteLayers, LivroCauso, IconeRisada, IconeAmpulhetaMoeda, EtiquetaTrocando, CedulaTroca, TulipaBalanca, CascaTombo} from '../../backgrounds/estante_de_historias/EstanteDeHistorias';
+import {estanteLayers, LivroCauso, IconeRisada, IconeAmpulhetaMoeda, EtiquetaTrocando, CedulaTroca, TulipaBalanca, MascaraComedia} from '../../backgrounds/estante_de_historias/EstanteDeHistorias';
 import {estudioFinanceiroLayers} from '../../backgrounds/estudio_financeiro/EstudioFinanceiro';
 import {casaRaizFinancasLayers, FINANCAS} from '../../backgrounds/casa_raiz_financas/CasaRaizFinancas';
 import {ZeRaiz, type ZeExpression, type ZePose} from '../../characters/ZeRaiz';
@@ -163,15 +163,15 @@ const Sala: React.FC<{offset: number; final?: boolean}> = ({offset, final}) => {
   const ov = final ? (
     <g>
       {/* inscreva-se + sininho */}
-      <g transform={`translate(${cx + 420},${330}) scale(${pop(t, 192.0)})`}>
+      <g transform={`translate(${cx + 420},${330}) scale(${pop(t, 192.0) * (1 - kk(t, 198.9, 199.3))})`}>
         <rect x={-250} y={-60} width={500} height={120} rx={60} fill={t >= 192.6 ? '#D62828' : PALETTE.vermelho} stroke={K} strokeWidth={6} />
         <Txt y={18} size={52} color={PALETTE.branco}>{t >= 192.6 ? 'INSCRITO ✓' : 'INSCREVA-SE'}</Txt>
       </g>
-      <g transform={`translate(${cx + 760},330) scale(${pop(t, 193.1)}) rotate(${t >= 193.2 && t < 194.2 ? Math.sin(t * 40) * 18 : 0})`}>
+      <g transform={`translate(${cx + 760},330) scale(${pop(t, 193.1) * (1 - kk(t, 198.9, 199.3))}) rotate(${t >= 193.2 && t < 194.2 ? Math.sin(t * 40) * 18 : 0})`}>
         <path d="M-40,30 Q-40,-50 0,-56 Q40,-50 40,30 L52,44 L-52,44 Z" fill={PALETTE.amarelo} stroke={K} strokeWidth={6} strokeLinejoin="round" />
         <circle cx={0} cy={56} r={12} fill={PALETTE.amarelo} stroke={K} strokeWidth={5} />
       </g>
-      <Card x={cx + 460} y={600} w={760} h={150} appear={pop(t, 194.4)}>
+      <Card x={cx + 460} y={600} w={760} h={150} appear={pop(t, 194.4) * (1 - kk(t, 198.9, 199.3))}>
         <circle cx={-310} cy={0} r={40} fill={PALETTE.azulClaro} stroke={K} strokeWidth={5} />
         <Txt x={-250} y={-12} size={36} anchor="start">Qual armadilha do dinheiro</Txt>
         <Txt x={-250} y={36} size={36} anchor="start" color={PALETTE.vermelho}>já te pegou? 💬</Txt>
@@ -428,7 +428,7 @@ const Causos: React.FC<{offset: number}> = ({offset}) => {
   const cam: CameraState = {x: 1700, y: 900, zoom: lerp(0.62, 0.68, kk(t, 116.3, 141, Easing.linear))};
   const bookC = pullC > 0 ? (
     <g transform={`translate(${lerp(lerp(width * 0.4, cx, pullC), width * 0.3, final)},${lerp(lerp(height * 0.35, height * 0.5, pullC), height * 0.52, final)}) scale(${lerp(0.15, 0.78, pullC) * (1 - awayC * (1 - final)) * lerp(1, 0.55 / 0.78, final)})`}>
-      <LivroCauso titulo={['COMÉDIA']} cor="#E8A33A" icone={<IconeRisada />} open={openC * (1 - final)} left={<CascaTombo t={t} s={1.3} />}><g transform="scale(1.5)"><IconeRisada /></g></LivroCauso>
+      <LivroCauso titulo={['COMÉDIA']} cor="#E8A33A" icone={<IconeRisada />} open={openC * (1 - final)} left={<g transform="translate(0,60)"><MascaraComedia t={t} s={1.2} /></g>}><g transform="scale(1.5)"><IconeRisada /></g></LivroCauso>
     </g>
   ) : null;
   const bookH = pullH > 0 ? (

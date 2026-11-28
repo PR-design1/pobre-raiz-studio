@@ -181,26 +181,39 @@ export const IconeAmpulhetaMoeda: React.FC = () => (
   </g>
 );
 
-// ilustração de "Comédia": a casca de banana e o tombo (estrelinhas), clássico de humor físico, sem personagem real
-export const CascaTombo: React.FC<{t: number; s?: number}> = ({t, s = 1}) => (
-  <g transform={`scale(${s})`}>
-    <g transform="translate(0,40)">
-      <ellipse cx={0} cy={62} rx={120} ry={14} fill={K} opacity={0.15} />
-      {/* casca aberta: 3 abas caídas + miolo com o cabinho */}
-      <path d="M-14,0 C-60,10 -100,40 -112,58 C-80,62 -46,52 -16,30 Z" fill="#FFD447" stroke={K} strokeWidth={6} strokeLinejoin="round" />
-      <path d="M14,0 C60,10 100,40 112,58 C80,62 46,52 16,30 Z" fill="#FFD447" stroke={K} strokeWidth={6} strokeLinejoin="round" />
-      <path d="M-12,20 C-20,46 -10,62 0,64 C10,62 20,46 12,20 Z" fill="#F2C14E" stroke={K} strokeWidth={6} strokeLinejoin="round" />
-      <path d="M-18,4 C-22,-40 -14,-70 -4,-86 L6,-84 C12,-66 18,-40 18,4 Z" fill="#FFE27A" stroke={K} strokeWidth={6} strokeLinejoin="round" />
-      <rect x={-6} y={-102} width={12} height={20} rx={4} fill="#7A4A2B" stroke={K} strokeWidth={4} />
-      <path d="M-60,30 Q-84,44 -96,54 M60,30 Q84,44 96,54" fill="none" stroke="#D9A520" strokeWidth={4} strokeLinecap="round" />
+// ilustração de "Comédia": a máscara do teatro (comédia) dourada com fitas, e balões "HA HA!" balançando
+export const MascaraComedia: React.FC<{t: number; s?: number}> = ({t, s = 1}) => {
+  const bob = (i: number) => Math.sin(t * 3 + i * 1.7) * 8;
+  return (
+    <g transform={`scale(${s})`}>
+      {/* fitas */}
+      <path d="M-110,-40 C-170,-20 -170,60 -130,110" fill="none" stroke={PALETTE.vermelho} strokeWidth={14} strokeLinecap="round" />
+      <path d="M110,-40 C170,-20 170,60 130,110" fill="none" stroke={PALETTE.vermelho} strokeWidth={14} strokeLinecap="round" />
+      {/* máscara */}
+      <path d="M-120,-90 C-120,-150 120,-150 120,-90 C125,10 80,110 0,130 C-80,110 -125,10 -120,-90 Z" fill="#F2C14E" stroke={K} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M-100,-90 C-90,-128 90,-128 100,-90" fill="none" stroke="#FFE08A" strokeWidth={10} strokeLinecap="round" />
+      {/* olhos sorrindo (vazados) */}
+      <path d="M-78,-40 Q-50,-82 -22,-40 Q-50,-56 -78,-40 Z" fill={K} />
+      <path d="M22,-40 Q50,-82 78,-40 Q50,-56 22,-40 Z" fill={K} />
+      {/* bochechas e boca aberta sorrindo */}
+      <circle cx={-72} cy={10} r={16} fill="#F28C6B" opacity={0.7} />
+      <circle cx={72} cy={10} r={16} fill="#F28C6B" opacity={0.7} />
+      <path d="M-60,24 Q0,40 60,24 Q46,96 0,98 Q-46,96 -60,24 Z" fill={K} />
+      <path d="M-30,70 Q0,92 30,70 Q0,80 -30,70 Z" fill="#E85D75" />
+      {/* balões de risada */}
+      <g transform={`translate(-150,${-170 + bob(0)}) rotate(-10)`}>
+        <ellipse rx={78} ry={46} fill={PALETTE.branco} stroke={K} strokeWidth={6} />
+        <path d="M20,40 L40,72 L-2,44 Z" fill={PALETTE.branco} stroke={K} strokeWidth={6} strokeLinejoin="round" />
+        <text y={16} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={46} fill={PALETTE.vermelho}>HA!</text>
+      </g>
+      <g transform={`translate(150,${-190 + bob(1)}) rotate(8)`}>
+        <ellipse rx={98} ry={50} fill={PALETTE.branco} stroke={K} strokeWidth={6} />
+        <path d="M-30,44 L-50,78 L-6,48 Z" fill={PALETTE.branco} stroke={K} strokeWidth={6} strokeLinejoin="round" />
+        <text y={17} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={46} fill={PALETTE.vermelho}>HA HA!</text>
+      </g>
     </g>
-    {[0, 1, 2, 3, 4].map((i) => {
-      const a = t * 3 + (i / 5) * Math.PI * 2;
-      return <path key={i} transform={`translate(${Math.cos(a) * 90},${-80 + Math.sin(a) * 26})`} d="M0,-18 L5,-5 L18,-5 L8,3 L12,17 L0,9 L-12,17 L-8,3 L-18,-5 L-5,-5 Z" fill="#FFD447" stroke={K} strokeWidth={3} />;
-    })}
-    <text y={170} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={54} fill={PALETTE.vermelho}>KKKK</text>
-  </g>
-);
+  );
+};
 
 // ilustrações de "Dinheiro na História"
 // 1) etiqueta de preço trocando sem parar (inflação: "o preço mudava todo dia")
