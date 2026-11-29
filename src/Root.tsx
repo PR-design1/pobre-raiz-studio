@@ -18,6 +18,7 @@ import {EP002Thumbnail} from './compositions/thumbnails/EP002Thumbnail';
 import {EP003Thumbnail} from './compositions/thumbnails/EP003Thumbnail';
 import {EP004Thumbnail} from './compositions/thumbnails/EP004Thumbnail';
 import {EP005Thumbnail} from './compositions/thumbnails/EP005Thumbnail';
+import {EP006Thumbnail} from './compositions/thumbnails/EP006Thumbnail';
 import {BoasVindasThumbnail} from './compositions/thumbnails/BoasVindasThumbnail';
 import {LONGO01Thumbnail} from './compositions/thumbnails/LONGO01Thumbnail';
 import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJurosTest';
@@ -57,6 +58,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BoasVindasThumbA" component={BoasVindasThumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{variant: 'A' as const}} />
       <Composition id="BoasVindasThumbB" component={BoasVindasThumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{variant: 'B' as const}} />
       <Composition id="BoasVindasThumbC" component={BoasVindasThumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} defaultProps={{variant: 'C' as const}} />
+      <Composition id="EP006Thumbnail" component={EP006Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="EP006ThumbnailVertical" component={EP006Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP005Thumbnail" component={EP005Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP005ThumbnailVertical" component={EP005Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP004ThumbnailVertical" component={EP004Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
