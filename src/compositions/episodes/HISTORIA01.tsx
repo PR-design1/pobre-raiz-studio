@@ -534,9 +534,9 @@ const Moral: React.FC<{offset: number}> = ({offset}) => {
 const VO_LURDES: FiguranteLook = {...DONA_LURDES, cabelo: '#CFC9C2', faixa: '#7FB069', camisa: '#8E7CC3', estampa: 'flores', estampaCor: '#F6E7A8', oculos: true};
 const NETA: FiguranteLook = {pele: '#A86B48', camisa: '#2A9D8F', calca: '#3D5A80', cabelo: '#2B1A12', hair: 'rabo', sapato: '#E63946'};
 const COMENTARIOS = [
-  {txt: 'Minha mãe corria na frente do remarcador!', at: 279.9, x: -430},
-  {txt: 'Meu avô fazia a compra do mês no dia do salário', at: 281.0, x: 380},
-  {txt: 'Lá em casa o arroz subia toda semana', at: 282.2, x: -300},
+  {txt: 'Minha mãe corria na frente do remarcador!', at: 279.9, x: 470},
+  {txt: 'Meu avô fazia a compra do mês no dia do salário', at: 281.0, x: 430},
+  {txt: 'Lá em casa o arroz subia toda semana', at: 282.2, x: 490},
 ];
 /** balão de lembrança (sépia): dentro, a mesma etiqueta remarcada várias vezes */
 const BalaoLembranca: React.FC<{t: number; t0: number}> = ({t, t0}) => {
@@ -580,22 +580,22 @@ const Varanda: React.FC<{offset: number}> = ({offset}) => {
     id: 'cena',
     node: (
       <g>
-        <CadeiraBalanco x={1400} y={VY} balanco={bal} />
-        <Figurante look={VO_LURDES} positionX={1420} positionY={VY - 120} scale={0.95} expression={t < 279.6 ? 'happy' : 'laughing'} pose="presenting" seed={81} />
-        <Figurante look={NETA} positionX={1950} positionY={VY} scale={0.72} facing={-1} expression={t < 277.2 ? 'surprised' : 'excited'} pose={t < 281.0 ? 'standing' : 'celebrating'} animation={t >= 281.0 ? 'jump' : 'idle'} seed={95} />
+        <CadeiraBalanco x={860} y={VY - 20} balanco={bal} />
+        <Figurante look={VO_LURDES} positionX={1160} positionY={VY} scale={1.0} expression={t < 279.6 ? 'happy' : 'laughing'} pose="presenting" seed={81} />
+        <Figurante look={NETA} positionX={1520} positionY={VY} scale={0.74} facing={-1} expression={t < 277.2 ? 'surprised' : 'excited'} pose={t < 281.0 ? 'standing' : 'celebrating'} animation={t >= 281.0 ? 'jump' : 'idle'} seed={95} />
       </g>
     ),
   };
   const ov = (
     <g>
       <defs><filter id="sepia"><feColorMatrix type="matrix" values="0.39 0.77 0.19 0 0  0.35 0.69 0.17 0 0  0.27 0.53 0.13 0 0  0 0 0 1 0" /></filter></defs>
-      <g transform={`translate(${cx - 120},${330})`}><BalaoLembranca t={t} t0={275.8} /></g>
-      {t >= 279.8 ? COMENTARIOS.map((c) => <g key={c.txt} transform={`translate(${cx + c.x},${940})`}><ComentarioBolha txt={c.txt} k={kk(t, c.at, c.at + 3.2, Easing.linear)} /></g>) : null}
-      {t < 282.4 ? <g transform={`translate(${cx + 470},${130})`}><Badge text="E você? Conta nos comentários!" tone="atencao" appear={pop(t, 279.9)} size={44} /></g> : null}
+      <g transform={`translate(${cx - 600},${260}) scale(0.62)`}><BalaoLembranca t={t} t0={275.8} /></g>
+      {t >= 279.8 ? COMENTARIOS.map((c) => <g key={c.txt} transform={`translate(${cx + c.x + 60},${900}) scale(0.78)`}><ComentarioBolha txt={c.txt} k={kk(t, c.at, c.at + 3.2, Easing.linear)} /></g>) : null}
+      {t < 282.4 ? <g transform={`translate(${cx + 430},${130})`}><Badge text="E você? Conta nos comentários!" tone="atencao" appear={pop(t, 279.9)} size={44} /></g> : null}
       {t >= 282.4 ? <g transform={`translate(${cx},${130})`}><Badge text="Pobre Raiz · Finanças sem frescura!" tone="neutro" appear={pop(t, 282.5)} size={50} /></g> : null}
     </g>
   );
-  const cam: CameraState = {x: lerp(1650, 1600, kk(t, 275.6, 284, Easing.linear)), y: 1150, zoom: lerp(0.78, 0.86, kk(t, 275.6, 284, Easing.linear))};
+  const cam: CameraState = {x: lerp(1700, 1680, kk(t, 275.6, 284, Easing.linear)), y: 1130, zoom: lerp(0.8, 0.85, kk(t, 275.6, 284, Easing.linear))};
   return <SceneView camera={cam} base={{x: cam.x, y: cam.y}} layers={[...l.background, world, ...l.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
