@@ -19,7 +19,7 @@ const K = PALETTE.preto;
 const W = OUTLINE.personagem;
 const R = ZE_DIM.headR;
 
-export type HairStyle = 'curto' | 'longo' | 'rabo' | 'coque' | 'careca' | 'cacheado' | 'topete';
+export type HairStyle = 'curto' | 'longo' | 'rabo' | 'coque' | 'careca' | 'cacheado' | 'topete' | 'puffs';
 export type FiguranteLook = {
   pele: string;
   camisa: string;
@@ -44,6 +44,7 @@ export type FiguranteLook = {
   faixa?: string; // faixa de cabelo (cor)
   bigode?: string; // bigode (cor)
   cracha?: string; // crachá de funcionário (texto)
+  elastico?: string; // cor dos elásticos dos puffs
 };
 
 export type FiguranteProps = {
@@ -220,6 +221,28 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
         </g>
       );
     }
+    if (h === 'puffs') {
+      // dois puffs de cachos no alto da cabeça (maria-chiquinha black), cada um uma nuvem de cachos
+      return (
+        <g transform={`translate(${sh},0)`}>
+          {[-1, 1].map((d) => {
+            const px = d * (R * 1.02) - turn * 20 * (d > 0 ? 1.6 : 0.6), py = -R * 0.92;
+            const cl = Array.from({length: 9}).map((_, i) => {
+              const a = (i / 9) * Math.PI * 2;
+              return {x: px + Math.cos(a) * 54, y: py + Math.sin(a) * 50, r: 34 + (i % 3) * 6};
+            });
+            return (
+              <g key={d}>
+                {cl.map((q, i) => <circle key={`o${i}`} cx={q.x} cy={q.y} r={q.r} fill={c} stroke={K} strokeWidth={W} />)}
+                {cl.map((q, i) => <circle key={`f${i}`} cx={q.x} cy={q.y} r={q.r - W / 2} fill={c} />)}
+                <circle cx={px} cy={py} r={64} fill={c} />
+                {cl.slice(0, 6).map((q, i) => <path key={`d${i}`} d={`M${q.x - 10},${q.y + 4} q10,-12 20,0`} fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.18} />)}
+              </g>
+            );
+          })}
+        </g>
+      );
+    }
     if (h === 'coque') return (
       <g transform={`translate(${sh * 0.8},0)`}>
         <circle cx={0} cy={-R - 34} r={54} fill={c} stroke={K} strokeWidth={W} />
@@ -271,6 +294,31 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
           </g>
         );
       })()}
+    </g>
+  );
+  if (h === 'puffs') return (
+    <g>
+      {base}
+      {/* elásticos na base de cada puff (por cima da cabeça) */}
+      {[-1, 1].map((d) => {
+        const ang2 = Math.atan2(-0.92, d * 1.02);
+        const ex = Math.cos(ang2) * (rr + 4) - turn * 14, ey = Math.sin(ang2) * (rr + 4);
+        return (
+          <g key={`el${d}`} transform={`translate(${ex},${ey}) rotate(${(ang2 * 180) / Math.PI + 90})`}>
+            <rect x={-30} y={-11} width={60} height={22} rx={11} fill={look.elastico ?? '#F2B705'} stroke={K} strokeWidth={4} />
+            <circle cx={0} cy={-2} r={11} fill={look.elastico ?? '#F2B705'} stroke={K} strokeWidth={3} />
+          </g>
+        );
+      })}
+      {/* risca no meio puxada para os dois lados + cachinhos nas têmporas */}
+      <path d={`M${fx},${-rr + 6} L${fx},-84`} stroke={K} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
+      <path d={`M${fx - 8},-100 Q${fx - 60},-118 ${fx - 110},-92 M${fx + 8},-100 Q${fx + 60},-118 ${fx + 110},-92`} fill="none" stroke={K} strokeWidth={3} strokeLinecap="round" opacity={0.35} />
+      {[-1, 1].map((d) => (
+        <g key={d} transform={`translate(${d * (R - 14) + fx * 0.3},${-34})`}>
+          <path d={`M0,0 q${d * 14},10 0,22 q${-d * 12},10 0,20`} fill="none" stroke={c} strokeWidth={9} strokeLinecap="round" />
+          <path d={`M0,0 q${d * 14},10 0,22 q${-d * 12},10 0,20`} fill="none" stroke={K} strokeWidth={2.5} strokeLinecap="round" opacity={0.5} />
+        </g>
+      ))}
     </g>
   );
   if (h === 'curto' || h === 'rabo' || h === 'coque') return (

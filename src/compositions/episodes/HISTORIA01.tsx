@@ -532,7 +532,7 @@ const Moral: React.FC<{offset: number}> = ({offset}) => {
 
 // ===================== S14 · encerramento na varanda: a vó conta como era (novo fundo, animações novas) =====================
 const VO_LURDES: FiguranteLook = {...DONA_LURDES, cabelo: '#CFC9C2', faixa: '#7FB069', camisa: '#8E7CC3', estampa: 'flores', estampaCor: '#F6E7A8', oculos: true};
-const NETA: FiguranteLook = {pele: '#A86B48', camisa: '#2A9D8F', calca: '#3D5A80', cabelo: '#2B1A12', hair: 'rabo', sapato: '#E63946'};
+const NETA: FiguranteLook = {pele: '#A86B48', camisa: '#2A9D8F', estampa: 'bolinhas', estampaCor: '#BFEDE6', calca: '#3D5A80', saia: true, cabelo: '#2B1A12', hair: 'puffs', elastico: '#F2B705', sapato: '#E63946'};
 const COMENTARIOS = [
   {txt: 'Minha mãe corria na frente do remarcador!', at: 279.9, x: 470},
   {txt: 'Meu avô fazia a compra do mês no dia do salário', at: 281.0, x: 430},
