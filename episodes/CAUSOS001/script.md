@@ -10,7 +10,7 @@
 | Título | Dublê de rico |
 | Alternativos | "Rico por um dia, pobre o mês inteiro" · "Ele gastou um salário para parecer rico numa noite" |
 | Linha | **Causos do Dinheiro** (D10) · Comédia · episódio independente (fora do Universo Pobre Raiz) |
-| Formato | Vertical 9:16 · ~72 s (≈195 palavras de narração + 3 falas curtas) |
+| Formato | Vertical 9:16 · ~68 s (160 palavras de narração + 3 falas curtas + pausas) |
 | Lição (D11) | **Aparência não paga boleto.** Gastar para impressionar custa caro e o aplauso dura uma noite; a fatura dura o mês |
 | Personagens | **NOVO: Tavinho** (personagem dos Causos: vinte e poucos anos, topete, camisa social emprestada, muito carismático, um pouco exibido; não é pobre nem rico, ganha um salário comum) · **NOVO: garçom** (elenco de apoio) · **NOVOS: a turma da escola** (4 amigos, figurantes) |
 | Falas (D13) | 3 falas curtas (≤ 8 palavras), vozes prontas do ElevenLabs (D14). Boca anima só enquanto fala; legenda das falas em cor diferente da do narrador |
