@@ -103,3 +103,4 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 - Fala final padrão em todo vídeo: "Curte, compartilha com quem precisa e segue o canal." · longos com chamada curta no primeiro terço. EP006 já atualizado.
 - Celular segurado pela borda lateral (prop `Phone`, `grip` padrão): o punho não cobre mais a tela nem o rosto (pedido do criador, EP006).
 - Mão 'grip' (nova) para o celular: palma atrás, 4 dedos dobrados na borda de FORA, polegar por cima; celular do lado de dentro, na altura do peito (anatomia natural da mão direita, pedido do criador). Objetos pendurados (sacolas, cartões) continuam com o punho 'hold'.
+- Celular segurado: o público vê o VERSO (capa colorida + câmeras), a tela fica virada para o personagem; dedos abraçando a borda de fora, polegar escondido do lado da tela (pedido do criador). Celulares com conteúdo de tela (`screen`) e os close-ups continuam de frente.
