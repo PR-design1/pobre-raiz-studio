@@ -21,7 +21,13 @@ export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: numb
   if (blink && type !== 'closed_happy' && type !== 'closed_relaxed') {
     return <path d={`M${cx - 24},${cy} L${cx + 24},${cy}`} stroke={K} strokeWidth={7} strokeLinecap="round" />;
   }
-  if (type === 'closed_happy') return <path d={`M${cx - 24},${cy + 8} Q${cx},${cy - 18} ${cx + 24},${cy + 8}`} fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />;
+  if (type === 'closed_happy') return (
+    <g>
+      <path d={`M${cx - 26},${cy + 8} Q${cx},${cy - 20} ${cx + 26},${cy + 8}`} fill="none" stroke={K} strokeWidth={8} strokeLinecap="round" />
+      {/* bochecha empurrando o olho (sorriso de verdade) */}
+      <path d={`M${cx - 18},${cy + 24} Q${cx},${cy + 16} ${cx + 18},${cy + 24}`} fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.45} />
+    </g>
+  );
   if (type === 'closed_relaxed') return <path d={`M${cx - 22},${cy} Q${cx},${cy + 14} ${cx + 22},${cy}`} fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />;
   const r = type === 'wide' ? 37 : 31; // v3: olhos maiores
   const pr = type === 'wide' ? 9 : 12.5;
@@ -38,10 +44,20 @@ export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: numb
     <g>
       <circle cx={cx} cy={cy} r={r} fill={PALETTE.branco} stroke={K} strokeWidth={6} />
       <path d={`M${cx - r + 4},${cy - r * 0.35} Q${cx},${cy - r * 0.95} ${cx + r - 4},${cy - r * 0.35} Q${cx},${cy - r * 0.62} ${cx - r + 4},${cy - r * 0.35} Z`} fill="#DCE3EE" />
-      <circle cx={px} cy={py} r={Math.min(ir, r - 5)} fill={IRIS} />
+      {/* íris com anel escuro, miolo mais claro e raios; pupila; brilho grande + brilho pequeno */}
+      <circle cx={px} cy={py} r={Math.min(ir, r - 5)} fill="#3E2716" />
+      <circle cx={px} cy={py} r={Math.min(ir, r - 5) * 0.82} fill={IRIS} />
+      <circle cx={px} cy={py + Math.min(ir, r - 5) * 0.25} r={Math.min(ir, r - 5) * 0.5} fill="#9C6A3E" opacity={0.7} />
+      {Array.from({length: 8}).map((_, i) => {
+        const a = (i / 8) * Math.PI * 2, ri = Math.min(ir, r - 5);
+        return <path key={i} d={`M${px + Math.cos(a) * pr},${py + Math.sin(a) * pr} L${px + Math.cos(a) * ri * 0.78},${py + Math.sin(a) * ri * 0.78}`} stroke="#4A2C16" strokeWidth={1.6} opacity={0.55} />;
+      })}
       <circle cx={px} cy={py} r={pr * 0.92} fill={K} />
-      <circle cx={px + pr * 0.55} cy={py - pr * 0.6} r={pr * 0.42} fill={PALETTE.branco} />
-      <circle cx={px - pr * 0.55} cy={py + pr * 0.55} r={pr * 0.2} fill={PALETTE.branco} opacity={0.9} />
+      <ellipse cx={px + pr * 0.6} cy={py - pr * 0.62} rx={pr * 0.5} ry={pr * 0.42} fill={PALETTE.branco} transform={`rotate(-25 ${px + pr * 0.6} ${py - pr * 0.62})`} />
+      <circle cx={px - pr * 0.6} cy={py + pr * 0.6} r={pr * 0.22} fill={PALETTE.branco} opacity={0.9} />
+      {/* sombra suave no branco do olho, embaixo */}
+      <path d={`M${cx - r + 6},${cy + r * 0.45} Q${cx},${cy + r * 1.05} ${cx + r - 6},${cy + r * 0.45}`} fill="none" stroke="#C9D3E0" strokeWidth={4} opacity={0.8} />
+      {type === 'wide' ? <path d={`M${cx - r * 0.7},${cy + r + 10} Q${cx},${cy + r + 18} ${cx + r * 0.7},${cy + r + 10}`} fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.5} /> : null}
       {/* linha superior mais grossa, SEM o tracinho de cílio no canto (pedido do criador) */}
       <path d={`M${cx - r - 1},${cy - 2} A${r + 1},${r + 1} 0 0 1 ${cx + r + 1},${cy - 2}`} fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />
       {type === 'sparkle' ? <path d={`M${px},${py - 9} L${px + 3},${py - 3} L${px + 9},${py} L${px + 3},${py + 3} L${px},${py + 9} L${px - 3},${py + 3} L${px - 9},${py} L${px - 3},${py - 3}Z`} fill={PALETTE.amarelo} /> : null}
@@ -69,12 +85,23 @@ export const Mouth: React.FC<{type: MouthType}> = ({type}) => {
   const sw = 8;
   switch (type) {
     case 'grin':
+      // sorriso aberto v3.1: céu da boca escuro, dentes de cima com separações, dentes de baixo, língua com brilho,
+      // lábio inferior com brilho e covinhas
       return (
         <g>
-          <path d="M-58,50 Q0,60 58,50 Q50,120 0,120 Q-50,120 -58,50 Z" fill={MOUTH_IN} stroke={K} strokeWidth={7} strokeLinejoin="round" />
-          <path d="M-52,54 Q0,63 52,54 L49,68 Q0,75 -49,68 Z" fill={PALETTE.branco} />
-          <path d="M-26,110 Q0,84 26,110 Q0,120 -26,110 Z" fill={PALETTE.vermelho} />
-          <path d="M-30,104 Q0,92 30,104" fill="none" stroke="#B3122E" strokeWidth={3} opacity={0.7} />
+          <clipPath id="boca-grin"><path d="M-58,50 Q0,60 58,50 Q50,120 0,120 Q-50,120 -58,50 Z" /></clipPath>
+          <path d="M-58,50 Q0,60 58,50 Q50,120 0,120 Q-50,120 -58,50 Z" fill={MOUTH_IN} />
+          <g clipPath="url(#boca-grin)">
+            <ellipse cx={0} cy={82} rx={40} ry={18} fill="#2A0000" opacity={0.6} />
+            <path d="M-60,48 Q0,60 60,48 L60,72 Q0,82 -60,72 Z" fill={PALETTE.branco} />
+            {[-30, -10, 10, 30].map((x) => <path key={x} d={`M${x},60 L${x},${74 - Math.abs(x) * 0.08}`} stroke="#C9CED6" strokeWidth={2.5} />)}
+            <path d="M-40,122 Q0,104 40,122 L40,130 L-40,130 Z" fill={PALETTE.branco} />
+            <path d="M-30,118 Q0,86 30,118 Q0,128 -30,118 Z" fill="#E5484D" />
+            <path d="M-6,100 Q0,108 6,100" fill="none" stroke="#B3122E" strokeWidth={3} />
+            <ellipse cx={-12} cy={100} rx={8} ry={4} fill="#FFFFFF" opacity={0.35} />
+          </g>
+          <path d="M-58,50 Q0,60 58,50 Q50,120 0,120 Q-50,120 -58,50 Z" fill="none" stroke={K} strokeWidth={7} strokeLinejoin="round" />
+          <path d="M-22,128 Q0,134 22,128" fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.35} />
           <path d="M-66,44 q-8,8 -2,16 M66,44 q8,8 2,16" fill="none" stroke={K} strokeWidth={5} strokeLinecap="round" />
         </g>
       );
@@ -86,12 +113,19 @@ export const Mouth: React.FC<{type: MouthType}> = ({type}) => {
         </g>
       );
     case 'frown':
-      return <path d="M-28,88 Q0,64 28,88" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />;
+      return (
+        <g>
+          <path d="M-30,88 Q0,62 30,88" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />
+          <path d="M-12,104 Q0,108 12,104" fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.4} />
+        </g>
+      );
     case 'o':
       return (
         <g>
-          <ellipse cx={0} cy={76} rx={15} ry={20} fill={MOUTH_IN} stroke={K} strokeWidth={6} />
-          <ellipse cx={0} cy={86} rx={8} ry={6} fill={PALETTE.vermelho} />
+          <ellipse cx={0} cy={78} rx={18} ry={24} fill={MOUTH_IN} stroke={K} strokeWidth={6} />
+          <ellipse cx={0} cy={70} rx={11} ry={10} fill="#2A0000" opacity={0.6} />
+          <ellipse cx={0} cy={90} rx={10} ry={7} fill="#E5484D" />
+          <path d="M-8,58 Q0,55 8,58" fill="none" stroke="#FFFFFF" strokeWidth={3} opacity={0.4} strokeLinecap="round" />
         </g>
       );
     case 'clenched':
@@ -102,14 +136,31 @@ export const Mouth: React.FC<{type: MouthType}> = ({type}) => {
         </g>
       );
     case 'scream':
+      // grito v3.1: boca grande trêmula, garganta escura, úvula, dentes de cima e de baixo, língua com brilho
       return (
         <g>
-          <path d="M-48,62 q12,-10 24,0 q12,10 24,0 q12,-10 24,0 q12,10 24,0 L42,112 Q0,124 -42,112 Z" fill={MOUTH_IN} stroke={K} strokeWidth={7} strokeLinejoin="round" />
-          <path d="M-22,112 Q0,94 22,112 Q0,120 -22,112 Z" fill={PALETTE.vermelho} />
+          <clipPath id="boca-grito"><path d="M-54,58 q13,-12 27,0 q13,12 27,0 q13,-12 27,0 q13,12 27,0 L48,118 Q0,134 -48,118 Z" /></clipPath>
+          <path d="M-54,58 q13,-12 27,0 q13,12 27,0 q13,-12 27,0 q13,12 27,0 L48,118 Q0,134 -48,118 Z" fill={MOUTH_IN} />
+          <g clipPath="url(#boca-grito)">
+            <ellipse cx={0} cy={84} rx={34} ry={22} fill="#1A0000" />
+            <path d="M-6,62 Q0,84 6,62 Z" fill="#B3122E" />
+            <circle cx={0} cy={80} r={6} fill="#B3122E" />
+            <path d="M-60,50 L60,50 L60,66 Q0,74 -60,66 Z" fill={PALETTE.branco} />
+            <path d="M-40,130 Q0,116 40,130 L40,140 L-40,140 Z" fill={PALETTE.branco} />
+            <path d="M-32,124 Q0,92 32,124 Q0,134 -32,124 Z" fill="#E5484D" />
+            <ellipse cx={-10} cy={110} rx={8} ry={4} fill="#FFFFFF" opacity={0.35} />
+          </g>
+          <path d="M-54,58 q13,-12 27,0 q13,12 27,0 q13,-12 27,0 q13,12 27,0 L48,118 Q0,134 -48,118 Z" fill="none" stroke={K} strokeWidth={7} strokeLinejoin="round" />
+          <path d="M-60,96 q-8,10 -4,20 M60,96 q8,10 4,20" fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
         </g>
       );
     case 'wobble':
-      return <path d="M-34,74 q8.5,-10 17,0 q8.5,10 17,0 q8.5,-10 17,0 q8.5,10 17,0" fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />;
+      return (
+        <g>
+          <path d="M-34,74 q8.5,-10 17,0 q8.5,10 17,0 q8.5,-10 17,0 q8.5,10 17,0" fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />
+          <path d="M-42,68 q-6,6 -2,12 M42,68 q6,6 2,12" fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.45} />
+        </g>
+      );
     case 'smirk':
       return <path d="M-30,72 Q10,88 44,58" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />;
     case 'flat':
@@ -152,11 +203,33 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
           return (
             <g key={e}>
               {sides.map((s) => (
-                <path key={s} transform={`translate(${s * 128},${-20 + k * 24})`} d="M0,-22 Q12,-2 0,10 Q-12,-2 0,-22Z" fill={TEAR} stroke={K} strokeWidth={4} opacity={1 - k * 0.6} />
+                <g key={s} transform={`translate(${s * 128},${-20 + k * 24})`} opacity={1 - k * 0.6}>
+                  <path d="M0,-28 Q16,-2 0,14 Q-16,-2 0,-28Z" fill={TEAR} stroke={K} strokeWidth={4} />
+                  <path d="M-4,-10 Q-6,-2 -2,4" fill="none" stroke="#FFFFFF" strokeWidth={3.5} strokeLinecap="round" />
+                </g>
               ))}
             </g>
           );
         }
+        case 'gloom':
+          // linhas de pavor (mangá) descendo pela testa
+          return (
+            <g key={e} opacity={0.5}>
+              {/* sombra azulada na testa + linhas verticais entre olhos e testa */}
+              <path d="M-90,-30 Q0,-70 90,-30 L90,-12 Q0,-46 -90,-12 Z" fill="#5B6FB5" opacity={0.35} />
+              <g stroke="#3F4F94" strokeWidth={4} strokeLinecap="round">
+                {[-54, -34, -14, 14, 34, 54].map((x, i) => <path key={x} d={`M${x},${-46 + (i % 2) * 4} L${x},${-22 - (i % 3) * 4}`} />)}
+              </g>
+            </g>
+          );
+        case 'forehead':
+          // rugas de tensão na testa
+          return (
+            <g key={e} fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.4}>
+              <path d="M-26,-50 Q0,-58 26,-50" />
+              <path d="M-16,-38 Q0,-43 16,-38" />
+            </g>
+          );
         case 'anger':
           return (
             <g key={e} transform="translate(92,-118)" stroke={PALETTE.vermelho} strokeWidth={8} strokeLinecap="round" fill="none">

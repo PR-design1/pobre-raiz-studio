@@ -45,6 +45,7 @@ import {Super90Teste} from './compositions/tests/Super90Teste';
 import {Coz93Teste} from './compositions/tests/Coz93Teste';
 import {GolpeTeste} from './compositions/tests/GolpeTeste';
 import {HistoriaAnimTeste} from './compositions/tests/HistoriaAnimTeste';
+import {ExpressoesTeste} from './compositions/tests/ExpressoesTeste';
 import {RuaTest, RuaOverview} from './compositions/tests/RuaTest';
 import {EndCard} from './scenes/EndCard';
 import {EstanteTest} from './compositions/tests/EstanteTest';
@@ -124,6 +125,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Coz93Teste" component={Coz93Teste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="GolpeTeste" component={GolpeTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="HistoriaAnimTeste" component={HistoriaAnimTeste} durationInFrames={180} fps={FPS} width={1920} height={1080} />
+      <Composition id="ExpressoesTeste" component={ExpressoesTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="HairSheet" component={HairSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="GripSheet" component={GripSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="WalkSheet" component={WalkSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />

@@ -3,7 +3,7 @@
 
 export type EyeType = 'open' | 'wide' | 'closed_happy' | 'closed_relaxed' | 'half' | 'angry' | 'sad' | 'sparkle';
 export type MouthType = 'grin' | 'smile' | 'frown' | 'o' | 'clenched' | 'scream' | 'wobble' | 'smirk' | 'flat' | 'flat_down';
-export type Effect = 'tears' | 'sweat' | 'sweat_both' | 'anger' | 'surprise_lines' | 'question' | 'sparkles';
+export type Effect = 'tears' | 'sweat' | 'sweat_both' | 'anger' | 'surprise_lines' | 'question' | 'sparkles' | 'gloom' | 'forehead';
 
 export type FaceDef = {
   eyes: EyeType;
@@ -22,9 +22,9 @@ export const ZE_EXPRESSIONS = {
   excited: {eyes: 'sparkle', brows: {inner: -16, outer: -12}, mouth: 'grin', look: {x: 0, y: -0.2}, headTilt: 0, effects: ['sparkles']},
   sad: {eyes: 'sad', brows: {inner: -16, outer: 8}, mouth: 'frown', look: {x: 0, y: 0.5}, headTilt: -5, effects: ['tears']},
   angry: {eyes: 'angry', brows: {inner: 16, outer: -8}, mouth: 'clenched', look: {x: 0, y: 0}, headTilt: 0, effects: ['anger']},
-  scared: {eyes: 'wide', brows: {inner: -20, outer: -10, wave: true}, mouth: 'scream', look: {x: 0.2, y: 0}, headTilt: 0, effects: ['sweat_both']},
-  surprised: {eyes: 'wide', brows: {inner: -22, outer: -18}, mouth: 'o', look: {x: 0, y: 0}, headTilt: 0, effects: ['surprise_lines']},
-  worried: {eyes: 'sad', brows: {inner: -16, outer: 6}, mouth: 'wobble', look: {x: 0.3, y: 0.3}, headTilt: 0, effects: ['sweat']},
+  scared: {eyes: 'wide', brows: {inner: -20, outer: -10, wave: true}, mouth: 'scream', look: {x: 0.2, y: 0}, headTilt: 0, effects: ['sweat_both', 'gloom', 'forehead']},
+  surprised: {eyes: 'wide', brows: {inner: -22, outer: -18}, mouth: 'o', look: {x: 0, y: 0}, headTilt: 0, effects: ['surprise_lines', 'forehead']},
+  worried: {eyes: 'sad', brows: {inner: -16, outer: 6}, mouth: 'wobble', look: {x: 0.3, y: 0.3}, headTilt: 0, effects: ['sweat', 'forehead']},
   confused: {eyes: 'open', brows: {inner: 0, outer: 0, asym: -16}, mouth: 'flat', look: {x: 0.5, y: -0.6}, headTilt: 8, effects: ['question']},
   thinking: {eyes: 'open', brows: {inner: -4, outer: -2, asym: -10}, mouth: 'smirk', look: {x: 0.7, y: -0.8}, headTilt: 5, effects: []},
   confident: {eyes: 'half', brows: {inner: 4, outer: -6}, mouth: 'smirk', look: {x: 0, y: 0}, headTilt: -4, effects: []},
