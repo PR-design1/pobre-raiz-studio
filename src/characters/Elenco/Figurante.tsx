@@ -48,6 +48,7 @@ export type FiguranteProps = {
   animationSpeed?: number;
   armOverride?: {left?: Partial<ArmPose>; right?: Partial<ArmPose>};
   held?: {left?: React.ReactNode; right?: React.ReactNode};
+  heldSize?: {left?: number; right?: number};
   talking?: number; // 0..1 abertura da boca (falas curtas dos Causos, D13)
   seed?: number;
   shadow?: boolean;
@@ -79,7 +80,7 @@ const Leg: React.FC<{leg: LegRig; s: 1 | -1; look: FiguranteLook}> = ({leg, s, l
   );
 };
 
-const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.ReactNode}> = ({arm, s, look, held}) => {
+const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.ReactNode; gripW?: number}> = ({arm, s, look, held, gripW}) => {
   const d = `M${arm.shoulder.x},${arm.shoulder.y} L${arm.elbow.x},${arm.elbow.y} L${arm.wrist.x},${arm.wrist.y}`;
   const ua = Math.atan2(arm.elbow.x - arm.shoulder.x, arm.elbow.y - arm.shoulder.y);
   const sEnd = {x: arm.shoulder.x + Math.sin(ua) * 40, y: arm.shoulder.y + Math.cos(ua) * 40};
@@ -107,7 +108,7 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.R
         </g>
       ) : null}
       <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
-        <SkinHand shape={arm.hand} angle={arm.foreAngle * s} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} skin={look.pele} />
+        <SkinHand shape={arm.hand} angle={arm.foreAngle * s} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} skin={look.pele} gripW={gripW} />
       </g>
     </g>
   );
@@ -202,8 +203,8 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       <style>{`.mao-figurante circle, .mao-figurante ellipse, .mao-figurante rect, .mao-figurante path[fill]:not([fill="none"]) { fill: ${look.pele}; }`}</style>
       {p.shadow !== false ? <ellipse cx={0} cy={2} rx={120} ry={17} fill={K} opacity={0.18} /> : null}
       <g transform={rig.lean ? `rotate(${rig.lean})` : undefined}>
-      {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} /> : null}
-      {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} /> : null}
+      {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
+      {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} gripW={p.heldSize?.right} /> : null}
       <Pelvis rig={rig} layer="outline" width={68} />
       <Leg leg={rig.legs.left} s={-1} look={look} />
       <Leg leg={rig.legs.right} s={1} look={look} />
@@ -238,8 +239,8 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
         ) : null}
         <Effects effects={face.effects} t={t} />
       </g>
-      {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} /> : null}
-      {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} /> : null}
+      {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
+      {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} gripW={p.heldSize?.right} /> : null}
       </g>
     </g>
   );
