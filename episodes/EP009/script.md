@@ -1,7 +1,7 @@
 # EP009 — Roteiro oficial
 
 > Versão 1 · 29/11/2026 · Universo Pobre Raiz · formato de monetização: **61–75 s**
-> Status: **⏳ aguardando aprovação do criador** · Publicação: **domingo 06/12, 12h** (YouTube Shorts + TikTok) · narração até **quinta 03/12**
+> Status: **✅ roteiro aprovado pelo criador (29/11/2026) → aguardando narração** · Publicação: **domingo 06/12, 12h** (YouTube Shorts + TikTok) · narração até **quinta 03/12**
 
 ## IDENTIFICAÇÃO
 | Campo | Definição |
