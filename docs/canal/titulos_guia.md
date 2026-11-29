@@ -45,7 +45,8 @@
 | HISTORIA01 | Quando o preço mudava todo dia | **O tempo em que o arroz subia de manhã e de tarde** |
 | EP009 | O boleto que não era do banco | **3 coisas pra conferir antes de pagar um boleto** |
 
-> Decisão do criador: manter ou trocar cada título. Nos vídeos já publicados, trocar o título é permitido e não perde views; pode ser testado se o CTR estiver baixo.
+> **Decisão do criador (29/11/2026):** o padrão novo de títulos vale **a partir da semana 2 (07/12)**. Os vídeos da semana 1 mantêm os títulos atuais; as sugestões acima ficam só como registro.
+> (Antes:) manter ou trocar cada título. Nos vídeos já publicados, trocar o título é permitido e não perde views; pode ser testado se o CTR estiver baixo.
 
 ## Fontes
 - vidIQ, "How to Write YouTube Titles That Get More Clicks" — https://vidiq.com/blog/post/youtube-video-title/
