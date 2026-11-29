@@ -61,7 +61,9 @@ const Burst: React.FC<{x: number; y?: number; k: number; color: string; w?: numb
 export const EndCard: React.FC<{background?: string; signature?: boolean; cta?: boolean; follow?: boolean; pressAt?: [number, number, number]}> = ({background = PALETTE.creme, signature = true, cta = true, follow = true, pressAt = [38, 50, 62]}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
-  const s = spring({frame, fps, config: {damping: 11, mass: 0.7}});
+  // a mola termina em 0,9999…: travar em 1 depois que assentou evita um tremor de subpixel na logo
+  const s0 = spring({frame, fps, config: {damping: 11, mass: 0.7}});
+  const s = frame > 45 || Math.abs(1 - s0) < 0.002 ? 1 : s0;
   const size = Math.min(width, height) * (cta && follow && width > height ? 0.5 : 0.62);
   const slogan = interpolate(frame, [12, 24], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const k = (a: number, b: number) => interpolate(frame, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
