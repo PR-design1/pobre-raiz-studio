@@ -352,28 +352,28 @@ export const EP006: React.FC<{captions?: boolean}> = ({captions = true}) => {
       {/* tela final (D19): "curte" 71,0 · "compartilha" 71,4 · "segue" 72,9 */}
       <Sequence from={endAt} durationInFrames={EP006_FRAMES - endAt}><EndCard pressAt={[F(71.0) - endAt, F(71.4) - endAt, F(72.9) - endAt]} /></Sequence>
       {captions ? <Sequence from={0} durationInFrames={endAt} layout="none"><WordCaption tokens={EP006_TOKENS} /></Sequence> : null}
-      <SoundCue sfx="notification" at={F(4.4)} db={-16} />
-      <SoundCue sfx="whoosh" at={F(8.5)} db={-14} />
-      <SoundCue sfx="stamp" at={F(12.95)} db={-8} />
-      <SoundCue sfx="pop" at={F(15.7)} db={-14} />
-      <SoundCue sfx="coin" at={F(17.2)} db={-12} />
-      <SoundCue sfx="notification" at={F(22.8)} db={-14} />
-      <SoundCue sfx="paymentApproved" at={F(23.9)} db={-14} />
-      <SoundCue sfx="tick" at={F(31.0)} db={-12} />
+      <SoundCue sfx="notification" at={F(4.4)} db={-18} />
+      <SoundCue sfx="whoosh" at={F(8.5)} db={-18} />
+      <SoundCue sfx="stamp" at={F(12.95)} db={-15} />
+      <SoundCue sfx="pop" at={F(15.7)} db={-18} />
+      <SoundCue sfx="coin" at={F(17.2)} db={-18} />
+      <SoundCue sfx="notification" at={F(22.8)} db={-18} />
+      <SoundCue sfx="paymentApproved" at={F(23.9)} db={-18} />
+      <SoundCue sfx="tick" at={F(31.0)} db={-18} />
       <SoundCue sfx="tick" at={F(32.3)} db={-12} />
-      <SoundCue sfx="tick" at={F(33.4)} db={-12} />
+      <SoundCue sfx="tick" at={F(33.4)} db={-18} />
       {MESES.map((_, j) => <SoundCue key={j} sfx="stamp" at={F(fallAt(j))} db={-20} />)}
-      <SoundCue sfx="cashRegister" at={F(38.3)} db={-14} />
-      <SoundCue sfx="boing" at={F(44.3)} db={-10} />
-      <SoundCue sfx="srJurosTada" at={F(45.3)} db={-14} />
+      <SoundCue sfx="cashRegister" at={F(38.3)} db={-18} />
+      <SoundCue sfx="boing" at={F(44.3)} db={-16} />
+      <SoundCue sfx="srJurosTada" at={F(45.3)} db={-18} />
       <SoundCue sfx="pop" at={F(49.5)} db={-12} />
-      <SoundCue sfx="jurecoSpawn" at={F(50.8)} db={-12} />
-      <SoundCue sfx="paymentApproved" at={F(54.4)} db={-12} />
-      <SoundCue sfx="jurecoDisappear" at={F(54.6)} db={-10} />
-      <SoundCue sfx="whoosh" at={F(56.1)} db={-14} />
-      <SoundCue sfx="stamp" at={F(60.3)} db={-14} />
-      <SoundCue sfx="stamp" at={F(60.8)} db={-14} />
-      <SoundCue sfx="pop" at={F(64.2)} db={-14} />
+      <SoundCue sfx="jurecoSpawn" at={F(50.8)} db={-18} />
+      <SoundCue sfx="paymentApproved" at={F(54.4)} db={-18} />
+      <SoundCue sfx="jurecoDisappear" at={F(54.6)} db={-18} />
+      <SoundCue sfx="whoosh" at={F(56.1)} db={-18} />
+      <SoundCue sfx="pop" at={F(60.3)} db={-24} />
+      <SoundCue sfx="pop" at={F(60.8)} db={-24} />
+      <SoundCue sfx="pop" at={F(64.2)} db={-18} />
     </AbsoluteFill>
   );
 };
