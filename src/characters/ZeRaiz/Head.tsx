@@ -194,14 +194,14 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
 // Touca de Natal (acessório sazonal, substitui o boné). Silhueta ÚNICA e lisa (cúpula + ponta caída num só
 // contorno), faixa branca curva acompanhando a testa com pontas arredondadas (sem quinas), pompom na ponta.
 // A ponta cai para o lado +x (à direita do personagem na tela; acompanha o facing).
-const TocaNatal: React.FC<{t: number; turn?: number}> = ({t, turn = 0}) => {
+export const TocaNatal: React.FC<{t: number; turn?: number; cor?: string}> = ({t, turn = 0, cor = '#D62828'}) => {
   const sw = Math.sin(t * 2.2) * 4;
   const tip = {x: 196 + sw - turn * 10, y: -64 + Math.abs(sw)};
   const body = `M-150,-50 C-158,-150 -92,-214 4,-214 C104,-214 172,-170 ${tip.x + 4},${tip.y - 22} Q${tip.x - 34},${tip.y - 6} 150,-50 Z`;
   const band = 'M-152,-46 Q0,-92 152,-46';
   return (
     <g>
-      <path d={body} fill="#D62828" stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
+      <path d={body} fill={cor} stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
       <path d="M-70,-190 Q-30,-205 20,-204" fill="none" stroke="#F25C5C" strokeWidth={12} strokeLinecap="round" opacity={0.7} />
       <path d={band} fill="none" stroke={K} strokeWidth={58 + (W + 1) * 2} strokeLinecap="round" />
       <path d={band} fill="none" stroke={PALETTE.branco} strokeWidth={58} strokeLinecap="round" />

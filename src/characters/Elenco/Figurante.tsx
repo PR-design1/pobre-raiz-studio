@@ -6,7 +6,7 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {isBlinking} from '../../animations/cycles';
 import {OUTLINE, PALETTE} from '../../config/brand';
 import {add, dir, toWorld, type Placement} from '../../utils/geometry';
-import {Brow, Effects, Eye, Mouth} from '../ZeRaiz/Head';
+import {Brow, Effects, Eye, Mouth, TocaNatal} from '../ZeRaiz/Head';
 import {Hand, Pelvis} from '../ZeRaiz/ZeRaiz';
 import {HeadShade, Blush, BodyShade} from '../style/Shading';
 import {shade} from '../../utils/color';
@@ -292,12 +292,14 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
         </g>
         <Hair look={look} turn={rig.faceTurn} />
         {look.cartola ? (
-          <g transform="translate(0,-86) rotate(-8)">
-            <ellipse cx={0} cy={0} rx={R * 0.86} ry={22} fill={look.cartola} stroke={K} strokeWidth={W} />
-            <path d="M-78,-4 L-70,-190 Q0,-202 70,-190 L78,-4 Q0,12 -78,-4 Z" fill={look.cartola} stroke={K} strokeWidth={W} strokeLinejoin="round" />
-            <path d="M-77,-30 Q0,-16 77,-30 L76,-66 Q0,-52 -76,-66 Z" fill="#C0392B" stroke={K} strokeWidth={4} strokeLinejoin="round" />
-            <path d="M-50,-170 L-46,-90" stroke="#FFFFFF" strokeWidth={9} strokeLinecap="round" opacity={0.3} />
-            <ellipse cx={0} cy={-192} rx={70} ry={12} fill={shade(look.cartola, -0.15)} stroke={K} strokeWidth={W - 2} />
+          // cartola apoiada no alto da cabeça (aba encaixada na curva do crânio), levemente inclinada
+          <g transform="translate(4,-118) rotate(-6)">
+            <path d="M-136,6 Q0,-40 136,6 Q0,40 -136,6 Z" fill={look.cartola} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+            <path d="M-84,0 L-92,-196 Q0,-214 92,-196 L84,0 Q0,18 -84,0 Z" fill={look.cartola} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+            <path d="M-85,-26 Q0,-10 85,-26 L87,-66 Q0,-50 -87,-66 Z" fill="#C0392B" stroke={K} strokeWidth={4} strokeLinejoin="round" />
+            <path d="M-56,-180 L-52,-90" stroke="#FFFFFF" strokeWidth={10} strokeLinecap="round" opacity={0.3} />
+            <ellipse cx={0} cy={-198} rx={92} ry={16} fill={shade(look.cartola, -0.18)} stroke={K} strokeWidth={W - 2} />
+            <path d="M-120,10 Q0,30 120,10" fill="none" stroke={shade(look.cartola, -0.25)} strokeWidth={5} strokeLinecap="round" />
           </g>
         ) : null}
         {look.bone ? (
@@ -307,13 +309,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
             <circle cx={0} cy={-R - 18} r={12} fill={look.bone} stroke={K} strokeWidth={W - 1} />
           </g>
         ) : null}
-        {look.gorro ? (
-          <g>
-            <path d={`M${-R + 6},-60 Q0,${-R - 120} ${R + 60},${-R + 10} L${R - 6},-60 Z`} fill={look.gorro} stroke={K} strokeWidth={W} strokeLinejoin="round" />
-            <rect x={-R} y={-80} width={R * 2} height={40} rx={20} fill={PALETTE.branco} stroke={K} strokeWidth={W - 1} />
-            <circle cx={R + 60} cy={-R + 10} r={26} fill={PALETTE.branco} stroke={K} strokeWidth={W - 1} />
-          </g>
-        ) : null}
+        {look.gorro ? <g transform="translate(0,-24)"><TocaNatal t={t} turn={rig.faceTurn} cor={look.gorro} /></g> : null}
         <Effects effects={face.effects} t={t} />
       </g>
       {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
