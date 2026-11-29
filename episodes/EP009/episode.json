@@ -1,0 +1,13 @@
+{
+  "episodeId": "EP009",
+  "title": "O boleto que não era do banco",
+  "series": "Zé Raiz · golpes",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 30,
+  "duration": 68.4,
+  "durationInFrames": 2052,
+  "narrationFile": "episodes/EP009/EP009_narracao_v01.mp3",
+  "wordTimestamps": "EP009_words.json",
+  "characters": ["ze_raiz", "golpista"],
+  "backgrounds": ["ponto_onibus"],
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {}}
+}

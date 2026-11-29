@@ -1,0 +1,15 @@
+{
+  "episodeId": "HISTORIA01",
+  "title": "Quando o preço mudava todo dia",
+  "series": "Causos do Dinheiro · Dinheiro na História",
+  "format": "horizontal", "width": 1920, "height": 1080, "fps": 30,
+  "duration": 290.0,
+  "durationInFrames": 8700,
+  "narrationFile": "episodes/HISTORIA01/HISTORIA01_narracao_v01.mp3",
+  "wordTimestamps": "HISTORIA01_words.json",
+  "timeline": "timeline.json",
+  "characters": ["dona_lurdes", "remarcador", "clientes", "vo_lurdes", "neta"],
+  "backgrounds": ["supermercado_anos90", "cozinha_1993", "estudio_financeiro", "varanda"],
+  "voices": {"narrador": "EXCLUSIVA", "dona_lurdes": "SENHORA (Voice Design)", "remarcador": "Jack John – Conversational and Upbeat"},
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {}}
+}

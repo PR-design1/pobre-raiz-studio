@@ -27,6 +27,8 @@ import {BoasVindasThumbnail} from './compositions/thumbnails/BoasVindasThumbnail
 import {LONGO01Thumbnail} from './compositions/thumbnails/LONGO01Thumbnail';
 import {CAUSOS001Thumbnail} from './compositions/thumbnails/CAUSOS001Thumbnail';
 import {CAUSOS002Thumbnail} from './compositions/thumbnails/CAUSOS002Thumbnail';
+import {HISTORIA01Thumbnail} from './compositions/thumbnails/HISTORIA01Thumbnail';
+import {EP009Thumbnail} from './compositions/thumbnails/EP009Thumbnail';
 import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJurosTest';
 import {HandSheet} from './compositions/tests/HandSheet';
 import {ShoppingTest} from './compositions/tests/ShoppingTest';
@@ -86,6 +88,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="CAUSOS001ThumbnailVertical" component={CAUSOS001Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="CAUSOS002Thumbnail" component={CAUSOS002Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="CAUSOS002ThumbnailVertical" component={CAUSOS002Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="HISTORIA01Thumbnail" component={HISTORIA01Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="HISTORIA01ThumbnailVertical" component={HISTORIA01Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="EP009Thumbnail" component={EP009Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="EP009ThumbnailVertical" component={EP009Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP005Thumbnail" component={EP005Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP005ThumbnailVertical" component={EP005Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP004ThumbnailVertical" component={EP004Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
