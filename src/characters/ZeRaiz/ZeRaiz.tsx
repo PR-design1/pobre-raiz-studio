@@ -117,7 +117,8 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
               {[[-15, -12, 32], [-5, -4, 37], [5, 4, 36], [15, 12, 30]].map(([x, r, l]) => (
                 <rect key={x} transform={`translate(${x},6) rotate(${r})`} x={-8} y={0} width={16} height={l} rx={8} />
               ))}
-              <rect transform="translate(-20,-2) rotate(52)" x={-8.5} y={-2} width={17} height={32} rx={8.5} />
+              {/* polegar colado aos dedos (regra de gestos: com o braço na horizontal, um polegar solto lia como "joinha para baixo") */}
+              <rect transform="translate(-20,0) rotate(20)" x={-8.5} y={-2} width={17} height={27} rx={8.5} />
               <rect x={-23} y={-22} width={46} height={42} rx={18} />
             </g>
           ))}

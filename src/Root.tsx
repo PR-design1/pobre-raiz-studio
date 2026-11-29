@@ -30,6 +30,7 @@ import {GripSheet} from './compositions/tests/GripSheet';
 import {HairSheet} from './compositions/tests/HairSheet';
 import {StyleSheet} from './compositions/tests/StyleSheet';
 import {StyleSheet2} from './compositions/tests/StyleSheet2';
+import {ElencoTeste} from './compositions/tests/ElencoTeste';
 import {RuaTest, RuaOverview} from './compositions/tests/RuaTest';
 import {EndCard} from './scenes/EndCard';
 import {EstanteTest} from './compositions/tests/EstanteTest';
@@ -90,6 +91,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="RuaTest" component={RuaTest} durationInFrames={360} fps={FPS} width={1920} height={1080} />
       <Composition id="StyleSheet" component={StyleSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="StyleSheet2" component={StyleSheet2} durationInFrames={1} fps={FPS} width={1920} height={1080} />
+      <Composition id="ElencoTeste" component={ElencoTeste} durationInFrames={300} fps={FPS} width={1920} height={1080} />
       <Composition id="HairSheet" component={HairSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="GripSheet" component={GripSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="WalkSheet" component={WalkSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
