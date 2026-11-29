@@ -157,7 +157,7 @@ const Quitinete: React.FC<{offset: number}> = ({offset}) => {
     id: 'tavinho',
     node: (
       <g>
-        <g transform={`translate(${tx},0) scale(${spin > 0 && spin < 1 ? Math.cos(spin * Math.PI * 4) : scaleX},1) translate(${-tx},0)`}>
+        <g transform={`translate(${tx},0) scale(${spin > 0 && spin < 1 ? Math.cos(spin * Math.PI * 2) : scaleX},1) translate(${-tx},0)`}>
           <Tavinho t={t} x={tx} y={QY} rico={rico} expression={expr} pose={pose} held={pose === 'holding_phone' ? {right: <Phone />} : undefined} animation={t >= 49.4 && t < 50.4 ? 'shake' : pose === 'celebrating' ? 'jump' : 'idle'} />
         </g>
         {spin > 0 && spin < 1 ? <g transform={`translate(${tx},${QY - 380})`}><SparkleBurst progress={spin} radius={420} /></g> : null}
