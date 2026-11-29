@@ -143,7 +143,7 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
     id: 'personagens',
     node: (
       <g>
-        <ZeRaiz positionX={ZE_X} positionY={Y} scale={S} expression={z.expression} pose={z.pose} held={{right: held}} animation={t >= 42.4 && t < 46.2 ? 'jump' : t >= 2.7 && t < 5.3 ? 'shake' : 'idle'} />
+        <ZeRaiz positionX={ZE_X} positionY={Y} scale={S} expression={z.expression} pose={z.pose} held={{right: held}} armOverride={z.held === 'card' && z.pose === 'holding_phone' ? {right: {hand: 'hold'}} : undefined} animation={t >= 42.4 && t < 46.2 ? 'jump' : t >= 2.7 && t < 5.3 ? 'shake' : 'idle'} />
         {j ? <Jureco positionX={JU_X} positionY={Y} scale={S} debtState={j.state} squash={j.squash} spawn={j.spawn} disappear={j.disappear} expression={j.expression} animation={j.animation} /> : null}
         {cardFly}
         {percents}
@@ -438,7 +438,7 @@ const Banco: React.FC<{offset: number}> = ({offset}) => {
     node: (
       <g>
         {t >= 159.5 && t < 169 ? <g transform={`translate(${SJ.x - 330},${SJ.y + 10}) scale(1.6)`}><ContractScroll length={scroll / 1.6} /></g> : null}
-        {zeIn ? <ZeRaiz positionX={1450} positionY={SALA.characterY} scale={1.05} expression={t < 166.9 ? 'thinking' : 'determined'} pose={t < 168.5 ? 'thinking' : 'holding_phone'} held={{right: t >= 168.5 ? <Calculator width={90} display="12×279" /> : undefined}} /> : null}
+        {zeIn ? <ZeRaiz positionX={1450} positionY={SALA.characterY} scale={1.05} expression={t < 166.9 ? 'thinking' : 'determined'} pose={t < 168.5 ? 'thinking' : 'holding_phone'} armOverride={t >= 168.5 ? {right: {hand: 'hold'}} : undefined} held={{right: t >= 168.5 ? <Calculator width={90} display="12×279" /> : undefined}} /> : null}
         <SrJuros positionX={SJ.x} positionY={SJ.y} scale={1.05} facing={-1} expression={sj.expression} pose={sj.pose}
           armOverride={sign ? {right: {raise: 128, bend: 8, hand: 'hold'}} : undefined}
           held={{right: sign ? <g transform={`scale(${-pop(t, 159.89)},${pop(t, 159.89)})`}><PriceSign lines={['12×', brl(V.parcela12)]} width={250} /></g> : undefined}} />
@@ -550,16 +550,16 @@ const SEGS: Seg[] = [
 ];
 
 const SFX: [SfxName, number, number][] = [
-  ['paymentApproved', 0.98, -14], ['boing', 4.44, -12], ['stamp', 9.12, -10], ['pop', 13.06, -14], ['pop', 14.76, -14], ['pop', 16.04, -14], ['coin', 18.4, -14],
-  ['pop', 22.86, -14], ['coin', 26.8, -16], ['pop', 28.92, -16], ['pop', 29.7, -16], ['pop', 30.42, -16], ['pop', 31.02, -16],
-  ['boing', 35.84, -12], ['pop', 38.18, -14], ['paymentApproved', 42.42, -12], ['notification', 46.3, -14], ['tick', 58.4, -8],
-  ['stamp', 61.38, -12], ['stamp', 62.78, -12], ['whoosh', 64.0, -14], ['boing', 70.98, -14],
-  ['jurecoSpawn', 74.0, -10], ['jurecoEat', 88.0, -12], ['jurecoEat', 88.8, -12],
-  ['stamp', 97.49, -12], ['jurecoGrow', 106.65, -12], ['pop', 114.37, -14], ['pop', 123.33, -14], ['boing', 134.55, -12], ['stamp', 148.9, -12],
-  ['srJurosTada', 153.3, -10], ['pop', 159.89, -12], ['whoosh', 160.0, -12], ['tick', 168.53, -8], ['calcKeys', 169.6, -12], ['boing', 172.79, -12], ['calcKeys', 175.4, -12], ['paymentApproved', 181.85, -12], ['cashRegister', 184.07, -12],
-  ['pop', 207.06, -14], ['pop', 208.82, -14], ['coin', 211.24, -14], ['pop', 215.74, -16], ['pop', 217.24, -16], ['pop', 220.6, -16], ['boing', 229.0, -14],
-  ['drawerClick', 232.6, -12], ['drawerClick', 233.7, -10], ['paymentApproved', 241.42, -14], ['jurecoShrink', 243.22, -12], ['paymentApproved', 245.1, -14], ['jurecoShrink', 247.7, -12], ['paymentApproved', 249.36, -14], ['jurecoDisappear', 250.9, -10],
-  ['pop', 252.6, -14], ['boing', 255.36, -12], ['stamp', 268.62, -12], ['stamp', 274.18, -12], ['stamp', 283.08, -12], ['srJurosTada', 294.7, -14],
+  ['paymentApproved', 0.98, -18], ['boing', 4.44, -18], ['stamp', 9.12, -18], ['pop', 13.06, -18], ['pop', 14.76, -18], ['pop', 16.04, -18], ['coin', 18.4, -18],
+  ['pop', 22.86, -18], ['coin', 26.8, -18], ['pop', 28.92, -18], ['pop', 29.7, -18], ['pop', 30.42, -18], ['pop', 31.02, -18],
+  ['boing', 35.84, -18], ['pop', 38.18, -18], ['paymentApproved', 42.42, -18], ['notification', 46.3, -18], ['tick', 58.4, -18],
+  ['stamp', 61.38, -18], ['stamp', 62.78, -18], ['whoosh', 64.0, -18], ['boing', 70.98, -18],
+  ['jurecoSpawn', 74.0, -15], ['jurecoEat', 88.0, -18], ['jurecoEat', 88.8, -18],
+  ['stamp', 97.49, -18], ['jurecoGrow', 106.65, -18], ['pop', 114.37, -18], ['pop', 123.33, -18], ['boing', 134.55, -18], ['stamp', 148.9, -18],
+  ['srJurosTada', 153.3, -18], ['pop', 159.89, -18], ['whoosh', 160.0, -18], ['tick', 168.53, -18], ['calcKeys', 169.6, -18], ['boing', 172.79, -18], ['calcKeys', 175.4, -18], ['paymentApproved', 181.85, -18], ['cashRegister', 184.07, -18],
+  ['pop', 207.06, -18], ['pop', 208.82, -18], ['coin', 211.24, -18], ['pop', 215.74, -18], ['pop', 217.24, -18], ['pop', 220.6, -18], ['boing', 229.0, -18],
+  ['drawerClick', 232.6, -18], ['drawerClick', 233.7, -18], ['paymentApproved', 241.42, -18], ['jurecoShrink', 243.22, -18], ['paymentApproved', 245.1, -18], ['jurecoShrink', 247.7, -18], ['paymentApproved', 249.36, -18], ['jurecoDisappear', 250.9, -15],
+  ['pop', 252.6, -18], ['boing', 255.36, -18], ['stamp', 268.62, -18], ['stamp', 274.18, -18], ['stamp', 283.08, -18], ['srJurosTada', 294.7, -18],
 ];
 
 export const LONGO01: React.FC<{captions?: boolean}> = ({captions = true}) => {
