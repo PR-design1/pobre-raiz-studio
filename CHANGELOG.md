@@ -97,3 +97,7 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 ## Boas-vindas (roteiro aprovado 28/11/2026)
 - Cenários novos (D17): `rua_bairro` (fim de tarde, casas coloridas, padaria/mercadinho genéricos, ponto de ônibus, postes que acendem, casa do Zé nº 27) e `estante_de_historias` (biblioteca dos Causos; volumes 'Comédia' e 'Dinheiro na História' que saem da estante e abrem; ilustrações: etiqueta de preço trocando, cédula antiga→nova, tulipa na balança contra uma casinha, casca de banana).
 - Agenda: Boas-vindas no domingo 06/12, 10h.
+
+## D19 · padrão de chamadas (29/11/2026)
+- `EndCard`: 3º botão **Siga o canal** (sininho), apertado no quadro 62 depois de Curta (38) e Compartilhe (50); layout em 2 linhas no vertical e 3 lado a lado no horizontal (logo menor).
+- Fala final padrão em todo vídeo: "Curte, compartilha com quem precisa e segue o canal." · longos com chamada curta no primeiro terço. EP006 já atualizado.

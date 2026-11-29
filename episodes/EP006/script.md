@@ -10,7 +10,7 @@
 | Título | O primeiro tijolo |
 | Alternativos | "Reserva de emergência não é coisa de rico" · "A geladeira quebrou e o Zé não chamou o Sr. Juros" |
 | Categoria | Reserva de emergência (11.8) · Fase 4 do Zé (3.13) |
-| Formato | Vertical 9:16 · ~72 s (208 palavras) |
+| Formato | Vertical 9:16 · ~75 s (216 palavras, com a chamada final padrão D19) |
 | Objetivo educativo | Mostrar que a reserva de emergência **começa pequena**: um valor fixo separado assim que o salário cai, num lugar à parte, que dá para sacar quando precisar. E que ela serve **só para emergência** e, depois de usada, é **reposta** |
 | Personagens | Zé Raiz · Sr. Juros (oferta no celular, rejeitada) · Jureco (**só tenta nascer** e some: o Zé não faz a dívida) |
 | Animações novas (D17) | **Tijolos caindo e empilhando** numa parede que cresce mês a mês · **geladeira pifando** (luz piscando, gotinhas, fumacinha) · a **parede da reserva perde tijolos e é reconstruída** |
@@ -46,6 +46,8 @@ Reserva de emergência não começa grande. Começa com o primeiro tijolo.
 E você, já colocou o seu?
 
 Pobre Raiz. Finanças sem frescura!
+
+Curte, compartilha com quem precisa e segue o canal.
 ```
 **ElevenLabs:** voz EXCLUSIVA · Stability 50% · Similarity 75% · v4. Sem falas de personagens (Universo: ninguém fala). A oferta do Sr. Juros aparece **escrita na tela do celular**; o narrador a lê.
 
@@ -64,7 +66,7 @@ Pobre Raiz. Finanças sem frescura!
 | 10 | O Jureco já ia nascer… à vista. | O Jureco começa a surgir (spawn), o Zé toca em "**Reserva**" e "**Pagar à vista ✓**": o Jureco faz "puf" e some; o Sr. Juros murcha |
 | 11 | A parede perdeu… repor. | Canteiro: alguns tijolos saem do muro (o conserto), mas ele fica de pé; tijolos novos voltam a cair: "**repor**" |
 | 12 | Reserva de emergência… primeiro tijolo. | Cartão grande com a frase; um único tijolo dourado no centro |
-| 13 | E você…? Pobre Raiz… | O Zé com joinha (regra de gestos) ao lado do muro; tela final Curta/Compartilhe |
+| 13 | E você…? Pobre Raiz… Curte, compartilha… segue o canal. | O Zé com joinha (regra de gestos) ao lado do muro; tela final com **Curta → Compartilhe → Siga o canal** (D19), botões apertados junto com as palavras |
 
 ## VALIDAÇÃO
 | Item | Cálculo / fonte | Situação |
