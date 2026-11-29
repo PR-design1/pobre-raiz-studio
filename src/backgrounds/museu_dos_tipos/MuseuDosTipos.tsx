@@ -103,7 +103,7 @@ export const VitrineVidro: React.FC<{x: number; lit: number}> = ({x, lit}) => {
 /** plaquinha de latão: flip 0..1 (gira e revela o texto), lit 0..1 (acende) */
 export const Plaquinha: React.FC<{x: number; titulo: string; sub?: string; flip: number; lit: number; ouro?: boolean; y?: number}> = ({x, titulo, sub, flip, lit, ouro, y = MUSEU.pedestalTop + 72}) => {
   if (flip <= 0) return null;
-  const sy = Math.abs(Math.cos((1 - Math.min(1, flip)) * Math.PI * 1.5)) * (flip < 1 ? 1 : 1);
+  const sy = Math.sin((Math.min(1, flip) * Math.PI) / 2); // abre como uma placa girando (uma vez só, sem estrobo)
   const w = Math.max(420, titulo.length * 30 + 80, (sub?.length ?? 0) * 17 + 70);
   return (
     <g transform={`translate(${x},${y}) scale(1,${Math.max(0.05, sy)})`}>

@@ -42,3 +42,7 @@
 | Retenção média · % que assistiu até o fim | | |
 | Curtidas / comentários / compartilhamentos | | |
 | Inscritos conquistados | | |
+
+
+## Atualização 29/11/2026
+- Calendário "Toda semana no canal" (2:44–2:50) atualizado para a agenda D21: 1 curto por dia às 12h + longos qua 19h e dom 10h. Só esse trecho foi re-renderizado e emendado no final aprovado (personagens no estilo antigo preservados). Arquivo anterior: `BOASVINDAS_final_horizontal_v1_antigo.mp4`.

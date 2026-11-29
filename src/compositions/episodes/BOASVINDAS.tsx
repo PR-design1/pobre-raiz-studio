@@ -487,16 +487,17 @@ const Combinados: React.FC<{offset: number}> = ({offset}) => {
           <Txt x={cx} y={height * 0.2} size={66}>Toda semana no canal</Txt>
           {['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'].map((d, i) => {
             const x = cx - 3 * 230 + i * 230;
-            const curto = i === 1 || i === 3 || i === 5;
-            const longo = i === 6;
+            // agenda D21: 1 curto original por dia às 12h + 2 longos (qua 19h · dom 10h)
+            const curto = true;
+            const longo = i === 2 ? '19h' : i === 6 ? '10h' : null;
             const a = pop(t, 164.6 + i * 0.08);
             return (
               <g key={d} transform={`translate(${x},${height * 0.5}) scale(${a})`}>
                 <rect x={-95} y={-130} width={190} height={260} rx={20} fill={PALETTE.branco} stroke={K} strokeWidth={6} />
                 <rect x={-95} y={-130} width={190} height={66} rx={20} fill={PALETTE.verde} stroke={K} strokeWidth={6} />
                 <Txt y={-84} size={36} color={PALETTE.branco}>{d}</Txt>
-                {curto ? <g opacity={kk(t, 165.6, 165.9)}><rect x={-70} y={-20} width={140} height={90} rx={14} fill={PALETTE.azulClaro} stroke={K} strokeWidth={5} /><Txt y={40} size={30}>curto</Txt></g> : null}
-                {longo ? <g opacity={kk(t, 167.7, 168.0)}><rect x={-75} y={-30} width={150} height={120} rx={14} fill={PALETTE.roxo} stroke={K} strokeWidth={5} /><Txt y={42} size={34} color={PALETTE.branco}>longo</Txt></g> : null}
+                {curto ? <g opacity={kk(t, 165.6 + i * 0.05, 165.9 + i * 0.05)}><rect x={-78} y={-52} width={156} height={78} rx={14} fill={PALETTE.azulClaro} stroke={K} strokeWidth={5} /><Txt y={-18} size={28}>curto</Txt><Txt y={14} size={26}>12h</Txt></g> : null}
+                {longo ? <g opacity={kk(t, 167.7, 168.0)}><rect x={-78} y={38} width={156} height={78} rx={14} fill={PALETTE.roxo} stroke={K} strokeWidth={5} /><Txt y={72} size={28} color={PALETTE.branco}>longo</Txt><Txt y={104} size={26} color={PALETTE.branco}>{longo}</Txt></g> : null}
               </g>
             );
           })}
