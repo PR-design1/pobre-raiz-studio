@@ -99,9 +99,9 @@ export const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
 };
 
 // gripW: largura (px, espaço do personagem) do objeto segurado com a mão 'grip' — o objeto fica ao lado do punho.
-export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode; gripW?: number}> = ({shape: requested, angle, held, gripW = 74}) => {
+export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode; gripW?: number; skin?: string}> = ({shape: requested, angle, held, gripW = 74, skin = C.pele}) => {
   let shape: HandShape = requested;
-  const fist = <circle r={31} fill={C.pele} stroke={K} strokeWidth={W - 1} />;
+  const fist = <circle r={31} fill={skin} stroke={K} strokeWidth={W - 1} />;
   const thumb = (rot: number) => <path d="M-12,-6 Q-2,-14 10,-8" transform={`rotate(${rot})`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />;
   // TRAVA DE GESTOS (regra permanente): um dedo único apontando para CIMA pode ser lido como gesto
   // obsceno, qualquer que seja o desenho. Se o indicador ficaria para cima (±50°), vira mão aberta.
@@ -110,9 +110,18 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
   switch (shape) {
     case 'open':
       return (
+        // mão aberta v3: palma + 4 dedos em leque + polegar, com UM contorno só (passe de contorno e depois o recheio)
         <g transform={`rotate(${-angle})`}>
-          <ellipse cx={0} cy={6} rx={24} ry={30} fill={C.pele} stroke={K} strokeWidth={W - 1} />
-          <ellipse cx={-22} cy={-4} rx={8} ry={14} transform="rotate(35 -22 -4)" fill={C.pele} stroke={K} strokeWidth={W - 2} />
+          {[true, false].map((outline) => (
+            <g key={String(outline)} fill={outline ? K : skin} stroke={outline ? K : 'none'} strokeWidth={outline ? (W - 2) * 2 : 0} strokeLinejoin="round">
+              {[[-15, -12, 32], [-5, -4, 37], [5, 4, 36], [15, 12, 30]].map(([x, r, l]) => (
+                <rect key={x} transform={`translate(${x},6) rotate(${r})`} x={-8} y={0} width={16} height={l} rx={8} />
+              ))}
+              <rect transform="translate(-20,-2) rotate(52)" x={-8.5} y={-2} width={17} height={32} rx={8.5} />
+              <rect x={-23} y={-22} width={46} height={42} rx={18} />
+            </g>
+          ))}
+          <path d="M-10,22 L-11,34 M0,22 L0,36 M10,22 L11,33" stroke={K} strokeWidth={3} strokeLinecap="round" opacity={0.7} />
         </g>
       );
     case 'point':
@@ -120,10 +129,10 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
       // o INDICADOR saindo da LATERAL do punho (nunca do centro) e o polegar visível do outro lado.
       return (
         <g transform={`rotate(${-angle})`}>
-          <rect x={2} y={8} width={17} height={56} rx={8.5} fill={C.pele} stroke={K} strokeWidth={W - 2} />
-          <rect x={-25} y={-24} width={48} height={46} rx={15} fill={C.pele} stroke={K} strokeWidth={W - 1} />
+          <rect x={2} y={8} width={17} height={56} rx={8.5} fill={skin} stroke={K} strokeWidth={W - 2} />
+          <rect x={-25} y={-24} width={48} height={46} rx={15} fill={skin} stroke={K} strokeWidth={W - 1} />
           <path d="M-19,2 L-3,2 M-19,11 L-3,11" stroke={K} strokeWidth={3.5} strokeLinecap="round" />
-          <ellipse cx={-20} cy={-6} rx={9} ry={15} transform="rotate(-25 -20 -6)" fill={C.pele} stroke={K} strokeWidth={W - 2} />
+          <ellipse cx={-20} cy={-6} rx={9} ry={15} transform="rotate(-25 -20 -6)" fill={skin} stroke={K} strokeWidth={W - 2} />
         </g>
       );
     case 'thumbs_up':
@@ -131,8 +140,8 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
       // e o polegar largo saindo DE LADO, inclinado. Nunca um dedo reto no centro (evita gesto obsceno).
       return (
         <g>
-          <path d="M-22,-14 C-30,-40 -26,-62 -10,-66 C4,-69 10,-56 6,-40 L2,-14 Z" fill={C.pele} stroke={K} strokeWidth={W - 1} strokeLinejoin="round" />
-          <rect x={-26} y={-18} width={56} height={54} rx={18} fill={C.pele} stroke={K} strokeWidth={W - 1} />
+          <path d="M-22,-14 C-30,-40 -26,-62 -10,-66 C4,-69 10,-56 6,-40 L2,-14 Z" fill={skin} stroke={K} strokeWidth={W - 1} strokeLinejoin="round" />
+          <rect x={-26} y={-18} width={56} height={54} rx={18} fill={skin} stroke={K} strokeWidth={W - 1} />
           <path d="M6,-4 L28,-4 M6,9 L28,9 M6,22 L26,22" stroke={K} strokeWidth={4} strokeLinecap="round" />
         </g>
       );
@@ -151,14 +160,14 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
       return (
         <g>
           <g transform="scale(-1,1)">
-            <ellipse cx={-6} cy={6} rx={25} ry={29} fill={C.pele} stroke={K} strokeWidth={W - 1} />
-            <g transform="translate(6,-10) rotate(-28)"><rect x={-10} y={-32} width={20} height={44} rx={10} fill={C.pele} stroke={K} strokeWidth={W - 2} /></g>
+            <ellipse cx={-6} cy={6} rx={25} ry={29} fill={skin} stroke={K} strokeWidth={W - 1} />
+            <g transform="translate(6,-10) rotate(-28)"><rect x={-10} y={-32} width={20} height={44} rx={10} fill={skin} stroke={K} strokeWidth={W - 2} /></g>
           </g>
           <g transform={`translate(${-gripW / 2 + 4},${Math.min(14, gripW * 0.15)})`}>{held}</g>
           <g transform="scale(-1,1)">
             {[-24, -8, 8, 24].map((y, i) => (
               <g key={i} transform={`translate(${-3 + i * 1.5},${y})`}>
-                <rect x={-19} y={-8.5} width={32} height={17} rx={8.5} fill={C.pele} stroke={K} strokeWidth={W - 2.5} />
+                <rect x={-19} y={-8.5} width={32} height={17} rx={8.5} fill={skin} stroke={K} strokeWidth={W - 2.5} />
                 <path d={`M${-6},-6 Q${-10},0 ${-6},6`} fill="none" stroke={K} strokeWidth={2.4} strokeLinecap="round" opacity={0.5} />
               </g>
             ))}
@@ -166,9 +175,11 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
         </g>
       );
     default:
+      // punho v3: dedos dobrados aparecendo como gomos + polegar
       return (
         <g>
           {fist}
+          <path d="M8,-20 Q20,-18 24,-8 M10,-4 Q24,-2 28,8 M8,12 Q20,14 22,22" fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.75} />
           {thumb(-35)}
         </g>
       );

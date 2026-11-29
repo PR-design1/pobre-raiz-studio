@@ -7,7 +7,9 @@ import {isBlinking} from '../../animations/cycles';
 import {CHARACTER_COLORS, OUTLINE, PALETTE} from '../../config/brand';
 import {add, dir, toWorld, type Placement} from '../../utils/geometry';
 import {Brow, Effects, Eye, Mouth} from '../ZeRaiz/Head';
-import {HeadShade, Blush} from '../style/Shading';
+import {HeadShade, Blush, BodyShade} from '../style/Shading';
+import {SleeveOutline} from '../style/Sleeve';
+import {shade} from '../../utils/color';
 import {Hand} from '../ZeRaiz/ZeRaiz';
 import type {ArmPose, ZePose} from '../ZeRaiz/poses';
 import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from '../ZeRaiz/rig';
@@ -79,10 +81,13 @@ const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
     <g>
       <path d={d} fill="none" stroke={K} strokeWidth={66 + W * 2} strokeLinejoin="round" />
       <path d={d} fill="none" stroke={C.terno} strokeWidth={66} strokeLinejoin="round" />
+      <path d={d} transform={`translate(${s * 16},0)`} fill="none" stroke={shade(C.terno, 0.2)} strokeWidth={18} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} transform={`translate(${-s * 6},0)`} fill="none" stroke={SUIT_SHADE} strokeWidth={3} strokeLinejoin="round" opacity={0.6} />
       {/* sapato social: bico arredondado, sem sola branca */}
       <g transform={`translate(${leg.ankle.x + s * 8},${leg.ankle.y}) rotate(${s * 4})`}>
         <path d="M-50,36 L56,36 Q66,36 64,20 Q58,-4 26,-6 L-30,-6 Q-58,-2 -58,22 Q-58,36 -50,36 Z" fill={C.sapato} stroke={K} strokeWidth={W} strokeLinejoin="round" />
         <path d="M-20,4 Q10,-2 40,8" fill="none" stroke="#595858" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
+        <ellipse cx={-26} cy={8} rx={18} ry={6} fill="#FFFFFF" opacity={0.28} />
       </g>
     </g>
   );
@@ -97,12 +102,15 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode; gripW?: num
   const handPos = add(arm.wrist, dir(arm.foreAngle, 14));
   return (
     <g>
-      <path d={d} fill="none" stroke={K} strokeWidth={50 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
+      {/* terno em peça única: o contorno do braço (ombro→cotovelo) vem do SleeveOutline, atrás do paletó;
+          aqui só o antebraço ganha contorno próprio (para ler na frente do corpo) */}
+      <path d={`M${arm.elbow.x},${arm.elbow.y} L${arm.wrist.x},${arm.wrist.y}`} fill="none" stroke={K} strokeWidth={50 + W * 2} strokeLinecap="round" />
       <path d={d} fill="none" stroke={C.terno} strokeWidth={50} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} transform={`translate(${s * 13},4)`} fill="none" stroke={shade(C.terno, 0.16)} strokeWidth={12} strokeLinejoin="round" strokeLinecap="round" />
       <path d={cuff} fill="none" stroke={K} strokeWidth={44 + W * 2} strokeLinecap="butt" />
       <path d={cuff} fill="none" stroke={C.camisa} strokeWidth={44} strokeLinecap="butt" />
       <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
-        <Hand shape={arm.hand} angle={arm.foreAngle * s} gripW={gripW} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
+        <Hand shape={arm.hand} angle={arm.foreAngle * s} gripW={gripW} skin={C.pele} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
       </g>
     </g>
   );
@@ -116,6 +124,7 @@ const Body: React.FC<{rig: ZeRig; tie: number}> = ({rig, tie}) => {
     <g transform={`translate(${rig.shakeX},${hem}) scale(${sx},${sy}) translate(0,${-ZE_DIM.hemY})`}>
       {/* paletó: ombros redondos e barra um pouco abaixo do quadril */}
       <path d="M-58,-336 Q0,-344 58,-336 C98,-330 114,-306 114,-276 C116,-236 122,-196 118,-170 C114,-146 96,-138 70,-138 L-70,-138 C-96,-138 -114,-146 -118,-170 C-122,-196 -116,-236 -114,-276 C-114,-306 -98,-330 -58,-336 Z" fill={C.terno} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+      <BodyShade torso="M-58,-336 Q0,-344 58,-336 C98,-330 114,-306 114,-276 C116,-236 122,-196 118,-170 C114,-146 96,-138 70,-138 L-70,-138 C-96,-138 -114,-146 -118,-170 C-122,-196 -116,-236 -114,-276 C-114,-306 -98,-330 -58,-336 Z" color={C.terno} />
       {/* camisa branca em V */}
       <path d="M-46,-338 L0,-236 L46,-338 Z" fill={C.camisa} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
       {/* gravata amarela com movimento próprio */}
@@ -130,6 +139,9 @@ const Body: React.FC<{rig: ZeRig; tie: number}> = ({rig, tie}) => {
       {/* abertura do paletó e botão dourado */}
       <path d="M0,-236 L0,-140" stroke={K} strokeWidth={W - 2} />
       <circle cx={0} cy={-212} r={11} fill={C.botao} stroke={K} strokeWidth={5} />
+      {/* lenço no bolso do peito */}
+      <path d="M58,-284 L94,-284 L90,-276 L62,-276 Z" fill={SUIT_SHADE} />
+      <path d="M62,-284 L68,-298 L76,-288 L84,-300 L90,-284 Z" fill={C.gravata} stroke={K} strokeWidth={4} strokeLinejoin="round" />
       {/* bolsos */}
       <path d="M-92,-196 L-52,-196 M52,-196 L92,-196" stroke={K} strokeWidth={5} strokeLinecap="round" />
     </g>
@@ -207,6 +219,8 @@ export const SrJuros: React.FC<SrJurosProps> = (p) => {
       {p.shadow !== false ? <ellipse cx={0} cy={2} rx={132} ry={18} fill={K} opacity={0.18} /> : null}
       <Leg leg={rig.legs.left} s={-1} />
       <Leg leg={rig.legs.right} s={1} />
+      <SleeveOutline arm={rig.arms.left} long />
+      <SleeveOutline arm={rig.arms.right} long />
       <Body rig={rig} tie={tie} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
         <Head expression={expression} blink={blink} t={t} look={p.look} />

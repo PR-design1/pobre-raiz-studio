@@ -7,6 +7,7 @@ import {CHARACTER_COLORS, FONTS, OUTLINE, PALETTE, fontFamily} from '../../confi
 import {add, dir, toWorld, type Placement} from '../../utils/geometry';
 import {JURECO_EXPRESSIONS, type JArmPose, type JEffect, type JEye, type JMouth, type JurecoExpression} from './expressions';
 import {heightFactor, ZE_HEIGHT_UNITS} from './sizes';
+import {shade} from '../../utils/color';
 
 const J = CHARACTER_COLORS.jureco;
 const K = PALETTE.preto;
@@ -70,6 +71,8 @@ const Eye: React.FC<{type: JEye; s: 1 | -1; pupil: number; look: {x: number; y: 
       <ellipse cx={cx} cy={cy} rx={rx * asymScale} ry={ry * asymScale} fill={J.olhos} stroke={K} strokeWidth={sw} />
       <circle cx={px} cy={py} r={pr * asymScale} fill={K} />
       <circle cx={px + pr * 0.35} cy={py - pr * 0.4} r={pr * 0.32} fill={PALETTE.branco} />
+      <circle cx={px - pr * 0.35} cy={py + pr * 0.42} r={pr * 0.14} fill={PALETTE.branco} />
+      <path d={`M${cx - rx * 0.7},${cy + ry * 0.62} Q${cx},${cy + ry * 1.0} ${cx + rx * 0.7},${cy + ry * 0.62}`} fill="none" stroke="#E7DCCB" strokeWidth={sw * 0.9} strokeLinecap="round" opacity={0.8} />
       {type === 'half' ? <path d={`M${cx - rx - 4},${cy} A${rx + 4},${ry + 4} 0 0 1 ${cx + rx + 4},${cy} Z`} fill={J.corpo} stroke={K} strokeWidth={sw} strokeLinejoin="round" /> : null}
       {type === 'angry' ? <path d={`M${cx - s * (rx + 6)},${cy - ry - 6} L${cx + s * (rx + 6)},${cy - ry - 6} L${cx + s * (rx + 6)},${cy - 6} L${cx - s * (rx + 6)},${cy - ry + 14}Z`} fill={J.corpo} /> : null}
       {type === 'sad' ? <path d={`M${cx - s * (rx + 6)},${cy - ry - 6} L${cx + s * (rx + 6)},${cy - ry - 6} L${cx + s * (rx + 6)},${cy - ry + 18} L${cx - s * (rx + 6)},${cy - 10}Z`} fill={J.corpo} /> : null}
@@ -182,6 +185,7 @@ export const getJurecoAnchors = (p: JurecoProps) => {
 export const Jureco: React.FC<JurecoProps> = (p) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const uid = React.useId().replace(/:/g, '');
   if (p.visible === false) return null;
   if (p.startFrame !== undefined && frame < p.startFrame) return null;
   if (p.endFrame !== undefined && frame > p.endFrame) return null;
@@ -253,7 +257,7 @@ export const Jureco: React.FC<JurecoProps> = (p) => {
     const lift = anim === 'walk' || anim === 'run' ? Math.max(0, Math.sin(ph + (s > 0 ? Math.PI : 0))) * 26 * I : 0;
     return (
       <g key={s} transform={`translate(${s * 72},${-lift})`}>
-        <rect x={-38} y={-90} width={76} height={70} fill={J.corpo} stroke={K} strokeWidth={sw} />
+        <rect x={-38} y={-100} width={76} height={80} rx={26} fill={J.corpo} stroke={K} strokeWidth={sw} />
         <path d="M-50,0 Q-56,-34 -30,-34 L30,-34 Q56,-34 50,0 Z" fill={J.corpo} stroke={K} strokeWidth={sw} strokeLinejoin="round" />
         <path d="M-16,-2 L-16,-16 M16,-2 L16,-16" stroke={K} strokeWidth={sw * 0.7} strokeLinecap="round" />
       </g>
@@ -282,7 +286,16 @@ export const Jureco: React.FC<JurecoProps> = (p) => {
         <path d="M-44,-418 Q-62,-458 -36,-486 Q-36,-462 -16,-452 Q-20,-494 10,-506 Q2,-478 18,-460 Q30,-488 58,-482 Q40,-462 46,-420 Z" fill={J.corpo} stroke={K} strokeWidth={sw} strokeLinejoin="round" />
         {/* corpo */}
         <path d="M0,-432 C116,-432 190,-344 190,-236 C190,-112 124,-52 0,-52 C-124,-52 -190,-112 -190,-236 C-190,-344 -116,-432 0,-432 Z" fill={J.corpo} stroke={K} strokeWidth={sw * 1.15} />
+        {/* v3: volume (sombra em meia-lua + brilho) recortado no corpo */}
+        <clipPath id={`jb${uid}`}><path d="M0,-432 C116,-432 190,-344 190,-236 C190,-112 124,-52 0,-52 C-124,-52 -190,-112 -190,-236 C-190,-344 -116,-432 0,-432 Z" /></clipPath>
+        <g clipPath={`url(#jb${uid})`}>
+          <ellipse cx={-30} cy={-260} rx={230} ry={230} fill="none" stroke={shade(J.corpo, 0.16)} strokeWidth={70} transform="translate(36,26)" />
+          <ellipse cx={-96} cy={-356} rx={44} ry={22} transform="rotate(-38 -96 -356)" fill="#FFFFFF" opacity={0.3} />
+        </g>
         <ellipse cx={0} cy={-122} rx={100 * belly} ry={70 * belly} fill={J.barriga} />
+        <ellipse cx={-22 * belly} cy={-140} rx={42 * belly} ry={20 * belly} fill="#FFFFFF" opacity={0.3} />
+        <path d={`M${-80 * belly},${-90} Q0,${-122 + 80 * belly} ${80 * belly},${-90}`} fill="none" stroke={shade(J.barriga, 0.14)} strokeWidth={sw * 1.2} strokeLinecap="round" opacity={0.8} />
+        {[-1, 1].map((s) => <ellipse key={s} cx={s * 126} cy={-232} rx={30} ry={15} fill="#FF9AA6" opacity={0.45} />)}
         {[[-150, -250, 12], [-132, -214, 9], [-164, -210, 7], [150, -250, 12], [132, -214, 9], [164, -210, 7]].map(([x, y, r]) => <circle key={`${x}${y}`} cx={x} cy={y} r={r} fill={J.manchas} />)}
         {/* rosto */}
         <g transform={`translate(${look.x * 8},${look.y * 5})`}>

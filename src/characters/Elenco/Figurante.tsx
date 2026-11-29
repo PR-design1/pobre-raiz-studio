@@ -107,11 +107,9 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.R
   );
 };
 
-// a mão do Zé usa a pele do Zé; aqui recolorimos trocando o preenchimento via filtro simples de grupo
+// mão do Zé com a pele do figurante (prop skin; antes era um <style> global que vazava entre personagens)
 const SkinHand: React.FC<{shape: ArmPose['hand']; angle: number; held?: React.ReactNode; skin: string; gripW?: number}> = ({shape, angle, held, skin, gripW}) => (
-  <g style={{['--pele' as string]: skin}}>
-    <g className="mao-figurante"><Hand shape={shape} angle={angle} held={held} gripW={gripW} /></g>
-  </g>
+  <Hand shape={shape} angle={angle} held={held} gripW={gripW} skin={skin} />
 );
 
 const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
@@ -246,7 +244,6 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
   const lookX = face.look.x + (0.65 - face.look.x) * rig.faceTurn;
   return (
     <g transform={`translate(${placement.x},${placement.y}) rotate(${placement.rotation}) scale(${s * placement.facing},${s})`} opacity={p.opacity ?? 1}>
-      <style>{`.mao-figurante circle, .mao-figurante ellipse, .mao-figurante rect, .mao-figurante path[fill]:not([fill="none"]) { fill: ${look.pele}; }`}</style>
       {p.shadow !== false ? <ellipse cx={0} cy={2} rx={120} ry={17} fill={K} opacity={0.18} /> : null}
       <g transform={rig.lean ? `rotate(${rig.lean})` : undefined}>
       {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
