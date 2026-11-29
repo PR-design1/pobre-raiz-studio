@@ -1,6 +1,10 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
+### studio-0.15.0 — 29/11/2026 · HISTORIA01 + EP009 (✅ aprovados pelo criador; vídeos finais entregues)
+- HISTORIA01 "Quando o preço mudava todo dia" (longo, Dinheiro na História): cenários novos `supermercado_anos90` (setores organizados, entrada, ilha de promoção, refrigerador, hortifrúti, caixa), `cozinha_1993` (mesa detalhada) e `varanda`; Dona Lurdes, remarcador, vó e neta; etiquetadora, cédulas que trocam de nome, CR$ × URV, bola de neve na ladeira, cofre bloqueado, régua URV, balão de lembrança e comentários subindo. Final −14,2 LUFS / −1,2 dBTP; thumbnail a partir da referência do criador.
+- EP009 "O boleto que não era do banco": cenário novo `ponto_onibus`; golpista (silhueta), lupa, checklist, boleto com layout real e boleto falso com sinais de golpe. Final −14,2 LUFS / −1,4 dBTP.
+- Figurante: penteados `puffs` e cachos com volume atrás, estampa, brincos, faixa, bigode, crachá, cartola, capa, avental.
 ### studio-0.14.0 — 29/11/2026 · CAUSOS002 (✅ aprovado pelo criador; vídeo final entregue)
 - Cenário novo `museu_dos_tipos` (vitrines com spot, plaquinhas de latão que giram, cordão de veludo).
 - Elenco novo: o Mágico (cartola + capa; voz "Dioke") e a Dona Cida (coque, óculos, avental; voz "Mariana – Bright and expressive").

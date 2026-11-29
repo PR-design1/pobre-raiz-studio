@@ -29,7 +29,7 @@
 - **Thumbnail:** `HISTORIA01_thumbnail.png` (1280×720) e `HISTORIA01_thumbnail_vertical.png`
 - **Legendas:** `subtitles.srt` (narração + 3 falas com o nome do personagem)
 - **Vozes:** narrador EXCLUSIVA · Dona Lurdes "SENHORA" (Voice Design) · Remarcador "Jack John – Conversational and Upbeat" · encerramento padrão reaproveitado da narração do CAUSOS002
-- **Arquivo final:** `renders/HISTORIA01/HISTORIA01_final_horizontal.mp4` (1920×1080, 30 fps, 4:50)
+- **Arquivo final:** `renders/HISTORIA01/HISTORIA01_final_horizontal.mp4` (1920×1080, 30 fps, 4:50; −14,2 LUFS; −1,2 dBTP · QA: sem quadros pretos nem piscadas)
 
 ## Desempenho (15.29), a preencher
 | Indicador | 48 h | 7 dias |
