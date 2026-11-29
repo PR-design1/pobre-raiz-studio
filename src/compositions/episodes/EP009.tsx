@@ -1,5 +1,5 @@
 // EP009 — "O boleto que não era do banco" (Universo Pobre Raiz · golpe do boleto falso). Vertical, ~68 s.
-// Universo: NINGUÉM fala (só o narrador, voz EXCLUSIVA). Lição (D11): conferir de onde veio, quem recebe e se bate com
+// Cenário: ponto_onibus (novo, pedido do criador). Universo: NINGUÉM fala (só o narrador, voz EXCLUSIVA). Lição (D11): conferir de onde veio, quem recebe e se bate com
 // o boleto tirado no canal oficial. Fontes: orientação da FEBRABAN (beneficiário na tela antes de confirmar; 2ª via no
 // site oficial). D17: golpista (só silhueta) e quartinho escuro, lupa, checklist, boleto que descasca, boletos lado a lado.
 // Sem marcas: companhia de energia, banco e app genéricos; beneficiário e códigos de barras fictícios.
@@ -7,7 +7,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {FONTS, OUTLINE, PALETTE, fontFamily} from '../../config/brand';
 import {SceneView, type CameraState, type SceneLayer} from '../../camera/Camera';
-import {casaRaizSalaLayers, SALA} from '../../backgrounds/casa_raiz_sala/CasaRaizSala';
+import {pontoLayers, PONTO} from '../../backgrounds/ponto_onibus/PontoOnibus';
 import {ZeRaiz, type ZeExpression, type ZePose} from '../../characters/ZeRaiz';
 import {Phone} from '../../props/Phone';
 import {Golpista, QuartinhoEscuro, Lupa, Checklist, BoletoConta, MensagemSuspeita} from '../../props/GolpeBoleto';
@@ -54,17 +54,17 @@ const zeAt = (t: number): {e: ZeExpression; p: ZePose} => {
   return {e: t < 56.6 ? 'happy' : 'laughing', p: 'thumbs_up'};
 };
 
-// ===================== sala do Zé (base de quase todo o episódio) =====================
+// ===================== ponto de ônibus no fim da tarde (base de quase todo o episódio) =====================
 const Sala: React.FC<{offset: number; ov: (t: number, cx: number) => React.ReactNode; cam?: (t: number) => CameraState}> = ({offset, ov, cam}) => {
   const frame = useGlobalFrame(offset);
   const t = frame / FPS;
   const {width} = useVideoConfig();
-  const sala = casaRaizSalaLayers({variant: 'tarde', t, calendar: {month: 'DEZ'}});
+  const sala = pontoLayers({t});
   const z = zeAt(t);
   const vibra = t >= 0.5 && t < 1.2 ? Math.sin(t * 90) * 4 : 0;
   const world: SceneLayer = {
     id: 'ze',
-    node: <ZeRaiz positionX={1500 + vibra} positionY={SALA.characterY} scale={SALA.characterScale} expression={z.e} pose={z.p} held={{right: z.p === 'holding_phone' ? <Phone /> : undefined}} />,
+    node: <ZeRaiz positionX={1500 + vibra} positionY={PONTO.characterY} scale={1.05} expression={z.e} pose={z.p} held={{right: z.p === 'holding_phone' ? <Phone /> : undefined}} />,
   };
   const c = cam ? cam(t) : {x: 1560, y: 1060, zoom: 1.0};
   return <SceneView camera={c} base={{x: c.x, y: c.y}} layers={[...sala.background, world, ...sala.foreground, {id: 'info', screenSpace: true, node: <g>{ov(t, width / 2)}</g>}]} />;

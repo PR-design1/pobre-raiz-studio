@@ -132,9 +132,9 @@ const Cozinha: React.FC<{offset: number}> = ({offset}) => {
     id: 'cena',
     node: (
       <g>
+        <MesaXadrez />
         <Figurante look={DONA_LURDES} positionX={lx} positionY={CY93} scale={1} expression={t < 29.6 ? 'happy' : 'excited'} pose={t >= 24.0 ? 'holding_phone' : 'standing'} animation={walking ? 'walk' : 'idle'} walkDistance={walking ? (t - 31.0) * 900 : undefined}
           held={{right: t >= 24.0 ? <EnvelopeSalario s={0.42} aberto={kk(t, 24.4, 25.0)} /> : undefined, left: t >= 30.5 ? <g transform="translate(0,40)"><ShoppingBag width={110} color="#E9C46A" /></g> : undefined}} heldSize={{right: 90}} seed={81} />
-        <MesaXadrez />
       </g>
     ),
   };

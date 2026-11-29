@@ -7,14 +7,20 @@ import React from 'react';
 import {FONTS, OUTLINE, PALETTE, fontFamily} from '../../config/brand';
 import type {SceneLayer} from '../../camera/Camera';
 
+// Planta (esquerda → direita): entrada · mercearia · limpeza · ilha de promoção · laticínios (refrigerador) ·
+// hortifrúti · caixa. As placas de seção ficam penduradas exatamente sobre cada setor.
 export const SUPER90 = {
-  width: 4200,
+  width: 4600,
   height: 1920,
   floorY: 1400,
   characterY: 1700,
-  gondolas: [700, 1550, 2400],
-  caixa: {x: 3420},
-  janela: {x: 3700},
+  entrada: {x: -60},
+  gondolas: [700, 1550],
+  ilha: {x: 2020},
+  refrigerador: {x: 2600},
+  horti: {x: 3300},
+  caixa: {x: 4050},
+  janela: {x: 4350},
 } as const;
 
 const K = PALETTE.preto;
@@ -176,14 +182,6 @@ const Luminaria: React.FC<{x: number; y: number}> = ({x, y}) => (
   </g>
 );
 
-const Cartaz: React.FC<{x: number; y: number; t1: string; t2: string; rot?: number}> = ({x, y, t1, t2, rot = 0}) => (
-  <g transform={`translate(${x},${y}) rotate(${rot})`}>
-    <rect x={-130} y={-90} width={260} height={180} fill="#FFF36B" stroke={K} strokeWidth={5} />
-    <text y={-30} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={44} fill={PALETTE.vermelho}>{t1}</text>
-    <text y={40} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={50} fill={K}>{t2}</text>
-    <circle cx={0} cy={-80} r={6} fill="#C0392B" />
-  </g>
-);
 
 const Parede: React.FC<{hora: Hora}> = ({hora}) => {
   const tarde = hora === 'tarde';
@@ -207,11 +205,12 @@ const Parede: React.FC<{hora: Hora}> = ({hora}) => {
         <path d="M0,-200 L0,160 M-260,-20 L260,-20" stroke={K} strokeWidth={8} />
       </g>
       {/* placas de seção e cartazes de oferta */}
-      <PlacaSecao x={700} txt="MERCEARIA" cor="#C0392B" />
-      <PlacaSecao x={1550} txt="LIMPEZA" cor="#2A6FB0" />
-      <PlacaSecao x={2400} txt="LATICÍNIOS" cor="#1E8A5A" />
-      <Cartaz x={3100} y={420} t1="OFERTA!" t2="HOJE" rot={-5} />
-      <Cartaz x={180} y={440} t1="SÓ HOJE" t2="!!!" rot={4} />
+      <Bandeirolas />
+      <PlacaSecao x={SUPER90.gondolas[0]} txt="MERCEARIA" cor="#C0392B" />
+      <PlacaSecao x={SUPER90.gondolas[1]} txt="LIMPEZA" cor="#2A6FB0" />
+      <PlacaSecao x={SUPER90.refrigerador.x} txt="LATICÍNIOS" cor="#1E8A5A" />
+      <PlacaSecao x={SUPER90.horti.x} txt="HORTIFRÚTI" cor="#E07A3F" />
+      <Relogio x={3700} y={420} />
     </g>
   );
 };
@@ -286,13 +285,178 @@ export const CarrinhoFerro: React.FC<{cheio?: number; roll?: number}> = ({cheio 
   </g>
 );
 
+// ---------------- setores e detalhes novos ----------------
+/** refrigerador de laticínios com portas de vidro, luz interna e prateleiras */
+export const Refrigerador: React.FC<{x: number}> = ({x}) => {
+  const base = SUPER90.floorY + 60;
+  const w = 760, h = 960;
+  const itens = [LeiteSaquinho, Manteiga, Iogurte, LeiteSaquinho, Iogurte, Manteiga];
+  return (
+    <g transform={`translate(${x},0)`}>
+      <rect x={-w / 2} y={base - h} width={w} height={h} rx={16} fill="#E9ECEF" stroke={K} strokeWidth={O} />
+      <rect x={-w / 2 + 20} y={base - h + 60} width={w - 40} height={h - 180} rx={8} fill="#DFF2FB" />
+      <rect x={-w / 2} y={base - h} width={w} height={60} rx={14} fill="#2A6FB0" stroke={K} strokeWidth={O} />
+      <text y={base - h + 44} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={40} fill={PALETTE.branco}>GELADOS ❄</text>
+      {[0, 1, 2, 3].map((r) => {
+        const sy = base - h + 260 + r * 190;
+        return (
+          <g key={r}>
+            {Array.from({length: 7}).map((_, j) => { const P = itens[(r + j) % itens.length]; return <g key={j} transform={`translate(${-w / 2 + 75 + j * 102},${sy})`}><P w={P === LeiteSaquinho ? 56 : undefined} /></g>; })}
+            <rect x={-w / 2 + 20} y={sy} width={w - 40} height={14} fill="#B5C2CC" stroke={K} strokeWidth={3} />
+          </g>
+        );
+      })}
+      {/* portas de vidro com reflexo e puxadores */}
+      {[-1, 1].map((d) => (
+        <g key={d}>
+          <rect x={d < 0 ? -w / 2 + 20 : 0} y={base - h + 60} width={w / 2 - 20} height={h - 180} fill="#BFE3F5" opacity={0.25} stroke="#8E98A3" strokeWidth={8} />
+          <path d={`M${d * 60},${base - h + 120} L${d * 160},${base - h + 520}`} stroke="#FFFFFF" strokeWidth={22} opacity={0.35} strokeLinecap="round" />
+          <rect x={d * 30 - 8} y={base - h + 380} width={16} height={180} rx={8} fill="#8E98A3" stroke={K} strokeWidth={4} />
+        </g>
+      ))}
+      <rect x={-w / 2} y={base - 120} width={w} height={120} rx={8} fill="#C9CED6" stroke={K} strokeWidth={O} />
+      {Array.from({length: 9}).map((_, i) => <rect key={i} x={-w / 2 + 40 + i * 78} y={base - 90} width={50} height={8} rx={4} fill="#8E98A3" />)}
+    </g>
+  );
+};
+
+const Tomate: React.FC<{x: number; y: number}> = ({x, y}) => <g transform={`translate(${x},${y})`}><circle r={22} fill="#E63946" stroke={K} strokeWidth={3} /><path d="M-8,-20 L0,-14 L8,-20" stroke="#2A9D8F" strokeWidth={5} fill="none" /></g>;
+const Laranja: React.FC<{x: number; y: number}> = ({x, y}) => <g transform={`translate(${x},${y})`}><circle r={22} fill="#F4A261" stroke={K} strokeWidth={3} /><circle cx={-6} cy={-6} r={5} fill="#FFFFFF" opacity={0.4} /></g>;
+const Batata: React.FC<{x: number; y: number}> = ({x, y}) => <g transform={`translate(${x},${y})`}><ellipse rx={26} ry={18} fill="#C9A26B" stroke={K} strokeWidth={3} /><circle cx={-6} cy={-2} r={2} fill="#7A5A30" /><circle cx={8} cy={4} r={2} fill="#7A5A30" /></g>;
+const Banana: React.FC<{x: number; y: number}> = ({x, y}) => <g transform={`translate(${x},${y})`}>{[-1, 0, 1].map((i) => <path key={i} d={`M${-34 + i * 6},${-10 + i * 8} Q0,${24 + i * 8} ${34 + i * 6},${-14 + i * 8}`} fill="none" stroke="#F2C94C" strokeWidth={14} strokeLinecap="round" />)}<path d="M-34,-10 Q0,24 34,-14" fill="none" stroke={K} strokeWidth={3} opacity={0.4} /></g>;
+/** banca de hortifrúti: caixotes de madeira inclinados com frutas e legumes, plaquinhas e balança pendurada */
+export const BancaHortifruti: React.FC<{x: number}> = ({x}) => {
+  const base = SUPER90.floorY + 60;
+  const caixotes: {dx: number; nome: string; F: React.FC<{x: number; y: number}>}[] = [
+    {dx: -270, nome: 'TOMATE', F: Tomate}, {dx: -90, nome: 'BANANA', F: Banana}, {dx: 90, nome: 'LARANJA', F: Laranja}, {dx: 270, nome: 'BATATA', F: Batata},
+  ];
+  return (
+    <g transform={`translate(${x},0)`}>
+      <path d={`M-380,${base - 360} L380,${base - 360} L400,${base} L-400,${base} Z`} fill="#8E5A3A" stroke={K} strokeWidth={O} strokeLinejoin="round" />
+      {caixotes.map((c) => (
+        <g key={c.nome} transform={`translate(${c.dx},${base - 360})`}>
+          <path d="M-80,-10 L80,-10 L86,-90 L-86,-90 Z" fill="#C9935A" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+          {[-60, -20, 20, 60].map((fx, i) => <c.F key={i} x={fx} y={-80 - (i % 2) * 18} />)}
+          {[-30, 30].map((fx) => <c.F key={fx} x={fx} y={-112} />)}
+          <path d="M-80,-40 L80,-40" stroke="#A9773F" strokeWidth={4} />
+          <g transform="translate(0,40)"><rect x={-70} y={-24} width={140} height={48} rx={6} fill={PALETTE.branco} stroke={K} strokeWidth={4} /><text y={10} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={24} fill="#1E8A5A">{c.nome}</text></g>
+        </g>
+      ))}
+      {/* balança de prato pendurada */}
+      <g transform={`translate(330,${base - 820})`}>
+        <path d="M0,-300 L0,-120" stroke="#6E7681" strokeWidth={6} />
+        <circle cx={0} cy={-70} r={60} fill={PALETTE.branco} stroke={K} strokeWidth={6} />
+        <path d="M0,-70 L30,-100" stroke={PALETTE.vermelho} strokeWidth={6} strokeLinecap="round" />
+        <path d="M-90,30 Q0,90 90,30 Z" fill="#C9CED6" stroke={K} strokeWidth={5} />
+        <path d="M0,-10 L-80,30 M0,-10 L80,30" stroke="#6E7681" strokeWidth={4} />
+      </g>
+    </g>
+  );
+};
+
+/** ilha de promoção: pirâmide de latas de óleo com cartaz de oferta (preço ilustrativo) */
+export const IlhaPromocao: React.FC<{x: number}> = ({x}) => {
+  const base = SUPER90.floorY + 120;
+  const rows = [6, 5, 4, 3, 2, 1];
+  return (
+    <g transform={`translate(${x},${base})`}>
+      <rect x={-200} y={-40} width={400} height={40} rx={8} fill="#C0392B" stroke={K} strokeWidth={5} />
+      {rows.map((n, r) => Array.from({length: n}).map((_, i) => <g key={`${r}-${i}`} transform={`translate(${(i - (n - 1) / 2) * 62},${-40 - r * 74})`}><LataOleo w={48} /></g>))}
+      <g transform="translate(0,-560)">
+        <path d="M0,-40 L0,80" stroke="#6E7681" strokeWidth={6} />
+        <rect x={-150} y={-150} width={300} height={130} rx={12} fill="#FFF36B" stroke={K} strokeWidth={6} transform="rotate(-4)" />
+        <text y={-98} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={44} fill={PALETTE.vermelho} transform="rotate(-4)">OFERTA!</text>
+        <text y={-46} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={42} fill={K} transform="rotate(-4)">CR$ 990</text>
+      </g>
+    </g>
+  );
+};
+
+/** entrada com porta de vidro, tapete e pilha de cestinhas */
+const Entrada: React.FC<{x: number}> = ({x}) => {
+  const base = SUPER90.floorY + 40;
+  return (
+    <g transform={`translate(${x},0)`}>
+      <rect x={-200} y={base - 760} width={400} height={760} fill="#BFE3F5" opacity={0.6} stroke="#8E98A3" strokeWidth={14} />
+      <path d={`M0,${base - 760} L0,${base}`} stroke="#8E98A3" strokeWidth={10} />
+      <path d={`M-150,${base - 700} L-60,${base - 380}`} stroke="#FFFFFF" strokeWidth={22} opacity={0.5} strokeLinecap="round" />
+      <rect x={-240} y={base - 830} width={480} height={70} rx={10} fill="#1E8A5A" stroke={K} strokeWidth={6} />
+      <text y={base - 782} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={40} fill={PALETTE.branco}>ENTRADA</text>
+      <rect x={-210} y={base + 10} width={420} height={50} rx={10} fill="#8E1B2B" stroke={K} strokeWidth={5} />
+      <text y={base + 46} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={30} fill="#F2E3B3">BEM-VINDO</text>
+      <g transform={`translate(330,${base + 40})`}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i} transform={`translate(0,${-i * 34})`}>
+            <path d="M-80,0 L80,0 L95,-60 L-95,-60 Z" fill="#E63946" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+            <path d="M-60,-60 Q0,-120 60,-60" fill="none" stroke="#2F3337" strokeWidth={8} />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+};
+
+/** caixas de papelão do estoque em cima da gôndola */
+const EstoqueTopo: React.FC<{x: number}> = ({x}) => {
+  const top = SUPER90.floorY + 60 - 900;
+  const cx = [[-260, 120, 90], [-120, 150, 110], [40, 110, 80], [180, 160, 120], [300, 100, 70]];
+  return (
+    <g transform={`translate(${x},${top})`}>
+      {cx.map(([dx, w, h], i) => (
+        <g key={i} transform={`translate(${dx},0)`}>
+          <rect x={-w / 2} y={-h} width={w} height={h} fill="#C9935A" stroke={K} strokeWidth={4} />
+          <path d={`M${-w / 2},${-h + 18} L${w / 2},${-h + 18} M0,${-h} L0,${-h + 18}`} stroke="#8E6234" strokeWidth={4} />
+          <text y={-h * 0.35} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={18} fill="#6B4226">FRÁGIL</text>
+        </g>
+      ))}
+    </g>
+  );
+};
+
+const Relogio: React.FC<{x: number; y: number}> = ({x, y}) => (
+  <g transform={`translate(${x},${y})`}>
+    <circle r={70} fill={PALETTE.branco} stroke={K} strokeWidth={8} />
+    {Array.from({length: 12}).map((_, i) => <rect key={i} x={-3} y={-62} width={6} height={12} fill={K} transform={`rotate(${i * 30})`} />)}
+    <path d="M0,0 L0,-40 M0,0 L30,12" stroke={K} strokeWidth={7} strokeLinecap="round" />
+    <circle r={6} fill={PALETTE.vermelho} />
+  </g>
+);
+
+const Bandeirolas: React.FC = () => {
+  const cores = ['#E63946', '#F2B705', '#2A9D8F', '#3A86D6', '#F4A261'];
+  const xs = Array.from({length: 46}).map((_, i) => -400 + i * 110);
+  return (
+    <g>
+      <path d={`M-400,120 Q${SUPER90.width / 2},220 ${SUPER90.width + 400},120`} fill="none" stroke="#6E7681" strokeWidth={4} />
+      {xs.map((x, i) => {
+        const tt = (x + 400) / (SUPER90.width + 800);
+        const y = 120 + 4 * 100 * tt * (1 - tt);
+        return <path key={i} d={`M${x - 40},${y} L${x + 40},${y} L${x},${y + 70} Z`} fill={cores[i % cores.length]} stroke={K} strokeWidth={3} />;
+      })}
+      <g transform={`translate(${SUPER90.ilha.x + 55},420)`}>
+        <rect x={-260} y={-50} width={520} height={100} rx={14} fill={PALETTE.vermelho} stroke={K} strokeWidth={6} />
+        <text y={18} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={52} fill={PALETTE.branco}>OFERTAS DO MÊS</text>
+      </g>
+    </g>
+  );
+};
+
 export const super90Layers = (p: {t?: number; hora?: Hora; vazia?: number}): {background: SceneLayer[]; foreground: SceneLayer[]} => {
   const hora = p.hora ?? 'manha';
   return {
     background: [
       {id: 'sup-01-parede', parallax: 0.85, node: <Parede hora={hora} />},
       {id: 'sup-02-piso', parallax: 1, node: <Piso />},
-      {id: 'sup-03-gondolas', parallax: 1, node: <g>{SUPER90.gondolas.map((x, i) => <Gondola key={x} x={x} seed={i * 2} vazia={p.vazia ?? 0} secao={(['mercearia', 'limpeza', 'laticinios'] as Secao[])[i]} />)}<Caixa /></g>},
+      {id: 'sup-03-setores', parallax: 1, node: (
+        <g>
+          <Entrada x={SUPER90.entrada.x} />
+          {SUPER90.gondolas.map((x, i) => <g key={x}><Gondola x={x} seed={i * 2} vazia={p.vazia ?? 0} secao={(['mercearia', 'limpeza'] as Secao[])[i]} /><EstoqueTopo x={x} /></g>)}
+          <Refrigerador x={SUPER90.refrigerador.x} />
+          <BancaHortifruti x={SUPER90.horti.x} />
+          <Caixa />
+          <IlhaPromocao x={SUPER90.ilha.x} />
+        </g>
+      )},
     ],
     foreground: hora === 'tarde' ? [{id: 'sup-07-tarde', parallax: 1, node: <rect x={-700} y={-500} width={SUPER90.width + 1400} height={3000} fill="#FF9A3C" opacity={0.1} />}] : [],
   };

@@ -168,19 +168,116 @@ const Bancada: React.FC<{t: number}> = ({t}) => (
   </g>
 );
 
-/** mesa com toalha xadrez (primeiro plano opcional) */
-export const MesaXadrez: React.FC<{x?: number; y?: number}> = ({x = COZ93.mesa.x, y = COZ93.characterY + 10}) => (
-  <g transform={`translate(${x},${y})`}>
-    <rect x={-420} y={-330} width={840} height={60} rx={10} fill="#E63946" stroke={K} strokeWidth={O} />
-    <clipPath id="xadrez93"><path d="M-430,-300 L430,-300 L450,-120 L-450,-120 Z" /></clipPath>
-    <path d="M-430,-300 L430,-300 L450,-120 L-450,-120 Z" fill="#FFFFFF" stroke={K} strokeWidth={O} strokeLinejoin="round" />
-    <g clipPath="url(#xadrez93)">
-      {Array.from({length: 18}).map((_, i) => <rect key={`v${i}`} x={-450 + i * 54} y={-300} width={27} height={200} fill="#E63946" opacity={0.6} />)}
-      {Array.from({length: 4}).map((_, i) => <rect key={`h${i}`} x={-450} y={-300 + i * 54} width={900} height={27} fill="#E63946" opacity={0.6} />)}
-    </g>
-    <path d="M-380,-120 L-390,0 M380,-120 L390,0" stroke="#8E5A3A" strokeWidth={26} />
+/** cadeira de madeira com encosto de ripas (vista de frente; fica atrás da mesa) */
+const Cadeira: React.FC<{x: number}> = ({x}) => (
+  <g transform={`translate(${x},0)`}>
+    <rect x={-110} y={-640} width={22} height={420} rx={8} fill="#8E5A3A" stroke={K} strokeWidth={5} />
+    <rect x={88} y={-640} width={22} height={420} rx={8} fill="#8E5A3A" stroke={K} strokeWidth={5} />
+    <rect x={-120} y={-660} width={240} height={40} rx={14} fill="#A06A44" stroke={K} strokeWidth={5} />
+    {[-60, 0, 60].map((sx) => <rect key={sx} x={sx - 9} y={-620} width={18} height={180} rx={6} fill="#A06A44" stroke={K} strokeWidth={4} />)}
+    <rect x={-110} y={-450} width={220} height={22} rx={8} fill="#8E5A3A" stroke={K} strokeWidth={4} />
   </g>
 );
+
+/** garrafa térmica de bomba (anos 80/90) */
+const GarrafaTermica: React.FC = () => (
+  <g>
+    <path d="M-36,0 L-40,-150 Q-40,-170 -20,-176 L20,-176 Q40,-170 40,-150 L36,0 Z" fill="#E63946" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+    <rect x={-30} y={-120} width={60} height={60} rx={8} fill="#F4F1EA" opacity={0.9} />
+    {[0, 1, 2].map((i) => <circle key={i} cx={-14 + i * 14} cy={-90} r={6} fill="#F2B705" />)}
+    <rect x={-26} y={-196} width={52} height={24} rx={8} fill="#2F3337" stroke={K} strokeWidth={4} />
+    <path d="M26,-188 L58,-188 L58,-176" fill="none" stroke="#2F3337" strokeWidth={8} strokeLinecap="round" />
+    <path d="M-24,-200 Q0,-226 24,-200" fill="#2F3337" stroke={K} strokeWidth={4} />
+    <path d="M40,-140 Q70,-110 40,-60" fill="none" stroke="#C0392B" strokeWidth={10} strokeLinecap="round" />
+    <path d="M-28,-160 L-30,-20" stroke="#FFFFFF" strokeWidth={6} opacity={0.4} strokeLinecap="round" />
+  </g>
+);
+const Xicara: React.FC<{cor?: string}> = ({cor = '#FFFFFF'}) => (
+  <g>
+    <ellipse cx={0} cy={0} rx={46} ry={10} fill="#F4F1EA" stroke={K} strokeWidth={4} />
+    <path d="M-28,-4 L-24,-42 L24,-42 L28,-4 Z" fill={cor} stroke={K} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M24,-34 Q44,-30 30,-14" fill="none" stroke={K} strokeWidth={5} />
+    <ellipse cx={0} cy={-42} rx={24} ry={6} fill="#6B3E26" />
+    {[0, 1].map((i) => <path key={i} d={`M${-8 + i * 14},-54 q-6,-14 0,-26`} fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.6} strokeLinecap="round" />)}
+  </g>
+);
+const PratoPao: React.FC = () => (
+  <g>
+    <ellipse cx={0} cy={0} rx={80} ry={16} fill="#FFFFFF" stroke={K} strokeWidth={4} />
+    {[-28, 22].map((dx, i) => (
+      <g key={dx} transform={`translate(${dx},${-14 - i * 6}) rotate(${i ? 8 : -6})`}>
+        <ellipse rx={36} ry={18} fill="#E0A458" stroke={K} strokeWidth={4} />
+        <path d="M-14,-8 Q0,4 14,-8" fill="none" stroke="#B5763A" strokeWidth={4} />
+      </g>
+    ))}
+  </g>
+);
+const Fruteira: React.FC = () => (
+  <g>
+    <path d="M-90,-40 Q0,20 90,-40 Z" fill="#8E5A3A" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+    <rect x={-20} y={-12} width={40} height={14} rx={4} fill="#6B3E26" stroke={K} strokeWidth={4} />
+    {[[-40, -56], [0, -62], [40, -54]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={24} fill="#F4A261" stroke={K} strokeWidth={4} />)}
+    {[-1, 0, 1].map((i) => <path key={i} d={`M${-70 + i * 6},${-80 + i * 8} Q-10,${-30 + i * 8} ${50 + i * 6},${-100 + i * 8}`} fill="none" stroke="#F2C94C" strokeWidth={14} strokeLinecap="round" />)}
+  </g>
+);
+const Acucareiro: React.FC = () => (
+  <g>
+    <path d="M-30,0 Q-36,-40 -24,-50 L24,-50 Q36,-40 30,0 Z" fill="#8ECAE6" stroke={K} strokeWidth={4} />
+    <ellipse cx={0} cy={-52} rx={28} ry={7} fill="#6FB3D2" stroke={K} strokeWidth={4} />
+    <circle cx={0} cy={-62} r={8} fill="#6FB3D2" stroke={K} strokeWidth={3} />
+  </g>
+);
+
+/** mesa da cozinha (1993): madeira com pés torneados, toalha xadrez com babado e crochê, cadeiras e café posto */
+export const MesaXadrez: React.FC<{x?: number; y?: number; posta?: boolean}> = ({x = COZ93.mesa.x, y = COZ93.characterY + 10, posta = true}) => {
+  const id = React.useId().replace(/:/g, '');
+  const topY = -330;
+  const tampo = `M-400,${topY - 46} L400,${topY - 46} L440,${topY} L-440,${topY} Z`;
+  const pano = `M-440,${topY} L440,${topY} L446,${topY + 150} L-446,${topY + 150} Z`;
+  return (
+    <g transform={`translate(${x},${y})`}>
+      {/* cadeiras atrás */}
+      <Cadeira x={-250} />
+      <Cadeira x={250} />
+      {/* pés torneados (aparecem abaixo da toalha) */}
+      {[-370, 370].map((lx) => (
+        <g key={lx} transform={`translate(${lx},0)`}>
+          <path d={`M-16,${topY + 150} L-16,-120 Q-30,-100 -16,-80 L-14,-20 Q-26,-8 -14,0 L14,0 Q26,-8 14,-20 L16,-80 Q30,-100 16,-120 L16,${topY + 150} Z`} fill="#8E5A3A" stroke={K} strokeWidth={6} strokeLinejoin="round" />
+          <path d={`M-6,${topY + 160} L-6,-30`} stroke="#B07A4A" strokeWidth={4} opacity={0.7} />
+        </g>
+      ))}
+      <rect x={-380} y={-150} width={760} height={18} rx={8} fill="#7A4A2E" stroke={K} strokeWidth={4} />
+      {/* toalha: tampo em leve perspectiva + caimento com babado */}
+      <clipPath id={`tp${id}`}><path d={tampo} /></clipPath>
+      <clipPath id={`pn${id}`}><path d={pano} /></clipPath>
+      <path d={tampo} fill="#FFFFFF" stroke={K} strokeWidth={O} strokeLinejoin="round" />
+      <g clipPath={`url(#tp${id})`}>
+        {Array.from({length: 24}).map((_, i) => <path key={i} d={`M${-470 + i * 40},${topY} L${-440 + i * 37.5},${topY - 46}`} stroke="#E63946" strokeWidth={18} opacity={0.55} />)}
+        <rect x={-460} y={topY - 34} width={920} height={14} fill="#E63946" opacity={0.55} />
+      </g>
+      <path d={pano} fill="#FFFFFF" stroke={K} strokeWidth={O} strokeLinejoin="round" />
+      <g clipPath={`url(#pn${id})`}>
+        {Array.from({length: 23}).map((_, i) => <rect key={i} x={-446 + i * 40} y={topY} width={20} height={160} fill="#E63946" opacity={0.55} />)}
+        {[0, 1, 2].map((r) => <rect key={r} x={-460} y={topY + 20 + r * 44} width={920} height={20} fill="#E63946" opacity={0.55} />)}
+        <path d={`M-446,${topY + 4} L446,${topY + 4}`} stroke="#000" strokeWidth={14} opacity={0.08} />
+      </g>
+      {/* babado + crochê */}
+      <path d={`M-446,${topY + 148} ${Array.from({length: 22}).map((_, i) => `q20,30 40,0`).join(' ')} L446,${topY + 148}`} fill="#FFFFFF" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+      {Array.from({length: 22}).map((_, i) => <circle key={i} cx={-426 + i * 40} cy={topY + 176} r={6} fill="none" stroke="#E9C46A" strokeWidth={3} />)}
+      {/* café posto */}
+      {posta ? (
+        <g transform={`translate(0,${topY - 20})`}>
+          <g transform="translate(-300,0)"><GarrafaTermica /></g>
+          <g transform="translate(-170,6)"><Xicara cor="#F6B7C3" /></g>
+          <g transform="translate(-60,8)"><Xicara cor="#BFE3F5" /></g>
+          <g transform="translate(70,6)"><PratoPao /></g>
+          <g transform="translate(200,4)"><Acucareiro /></g>
+          <g transform="translate(320,0)"><Fruteira /></g>
+        </g>
+      ) : null}
+    </g>
+  );
+};
 
 /** envelope de salário (papel pardo, "SALÁRIO" escrito à mão) */
 export const EnvelopeSalario: React.FC<{s?: number; aberto?: number}> = ({s = 1, aberto = 0}) => (

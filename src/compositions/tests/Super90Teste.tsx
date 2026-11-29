@@ -25,7 +25,7 @@ export const Super90Teste: React.FC<{hora?: 'manha' | 'tarde'}> = ({hora = 'manh
   const l = super90Layers({hora});
   return (
     <AbsoluteFill>
-      <SceneView camera={{x: 1650, y: 1050, zoom: 0.6}} base={{x: 1650, y: 1050}} layers={[...l.background, world, ...l.foreground]} />
+      <SceneView camera={{x: 2100, y: 1000, zoom: 0.4}} base={{x: 2100, y: 1000}} layers={[...l.background, world, ...l.foreground]} />
     </AbsoluteFill>
   );
 };

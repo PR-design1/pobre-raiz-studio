@@ -204,6 +204,22 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
         <ellipse cx={R - 6} cy={-48} rx={16} ry={22} transform={`rotate(-30 ${R - 6} -48)`} fill={PALETTE.vermelho} stroke={K} strokeWidth={4} />
       </g>
     );
+    if (h === 'cacheado') {
+      // volume de cachos atrás da cabeça: nuvem que emoldura o rosto até a altura do queixo
+      const cl = Array.from({length: 15}).map((_, i) => {
+        const a = Math.PI * (0.78 + (i / 14) * 1.44);
+        const lado = Math.cos(a) > 0 ? 1 - turn * 0.6 : 1;
+        return {x: Math.cos(a) * (R + 22) * lado, y: Math.sin(a) * (R + 18) - 6, r: 52 + (i % 3) * 6};
+      });
+      return (
+        <g transform={`translate(${sh * 1.1},0)`}>
+          {cl.map((c2b, i) => <circle key={`o${i}`} cx={c2b.x} cy={c2b.y} r={c2b.r} fill={c} stroke={K} strokeWidth={W} />)}
+          {cl.map((c2b, i) => <circle key={`f${i}`} cx={c2b.x} cy={c2b.y} r={c2b.r - W / 2} fill={c} />)}
+          <circle r={R + 20} fill={c} />
+          {cl.map((c2b, i) => <path key={`d${i}`} d={`M${c2b.x - 14},${c2b.y + 8} q14,-16 28,0`} fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.15} />)}
+        </g>
+      );
+    }
     if (h === 'coque') return (
       <g transform={`translate(${sh * 0.8},0)`}>
         <circle cx={0} cy={-R - 34} r={54} fill={c} stroke={K} strokeWidth={W} />
@@ -222,14 +238,17 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
   const hairline = `C${R - 16},-46 ${fx + 46},-78 ${fx},-80 C${fx - 46},-78 ${-R + 16},-46 ${xL},${yE}`;
   const cap = `M${xL},${yE} A${rr},${rr} 0 1 1 ${xR},${yE} ${hairline} Z`;
   if (h === 'cacheado') {
-    const curls = Array.from({length: 13}).map((_, i) => {
-      const a2 = Math.PI * (1.06 + (i / 12) * 0.88);
-      return {x: Math.cos(a2) * (rr - 4), y: Math.sin(a2) * (rr - 4) - 6};
+    // no giro 3/4 (caminhada), os cachos do lado do rosto recuam e encolhem para não cobrir a face
+    const curls = Array.from({length: 11}).map((_, i) => {
+      const a2 = Math.PI * (1.12 + (i / 10) * 0.76);
+      const x0 = Math.cos(a2) * (rr - 8), y0 = Math.sin(a2) * (rr - 8) - 4;
+      const lado = Math.max(0, x0 / rr); // 0 = alto/trás, 1 = lado do rosto
+      return {x: x0 - turn * lado * 60, y: y0 - turn * lado * 22, r: 30 * (1 - turn * lado * 0.45)};
     });
     return (
       <g transform={`translate(${-turn * 10},0)`}>
-        {curls.map((c, i) => <circle key={`o${i}`} cx={c.x} cy={c.y} r={38} fill={c2} stroke={K} strokeWidth={W} />)}
-        {curls.map((c, i) => <circle key={`f${i}`} cx={c.x} cy={c.y} r={38 - W / 2} fill={c2} />)}
+        {curls.map((c, i) => <circle key={`o${i}`} cx={c.x} cy={c.y} r={c.r} fill={c2} stroke={K} strokeWidth={W} />)}
+        {curls.map((c, i) => <circle key={`f${i}`} cx={c.x} cy={c.y} r={c.r - W / 2} fill={c2} />)}
         <path d={cap} fill={c2} />
         <path d={`M${xR},${yE} ${hairline}`} fill="none" stroke={K} strokeWidth={W} strokeLinecap="round" />
         {curls.slice(2, 11).map((c, i) => <path key={`d${i}`} d={`M${c.x * 0.86 - 8},${c.y * 0.86 + 6} q8,-10 16,0`} fill="none" stroke={K} strokeWidth={3} opacity={0.35} />)}
@@ -326,9 +345,24 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           {look.oculosEscuros ? <g><path d="M-96,-10 Q-50,-16 -12,-8 Q-14,44 -54,44 Q-92,40 -96,-10 Z M96,-10 Q50,-16 12,-8 Q14,44 54,44 Q92,40 96,-10 Z" fill="#1B1B1B" stroke={K} strokeWidth={5} /><path d="M-12,-6 L12,-6" stroke={K} strokeWidth={6} /><path d="M-80,2 L-56,-4" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.6} /></g> : null}
         </g>
         <Hair look={look} turn={rig.faceTurn} />
-        {look.faixa ? <path d={`M${-R + 8},-62 Q0,${-R - 40} ${R - 8},-62`} fill="none" stroke={look.faixa} strokeWidth={26} strokeLinecap="round" /> : null}
-        {look.faixa ? <path d={`M${-R + 8},-62 Q0,${-R - 40} ${R - 8},-62`} fill="none" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={0.35} transform="translate(0,-6)" /> : null}
-        {look.brincos ? [-1, 1].map((d) => <circle key={d} cx={d * (R - 4) - rig.faceTurn * 30} cy={44} r={18} fill="none" stroke={look.brincos} strokeWidth={6} />) : null}
+        {look.faixa ? (() => {
+          // faixa acompanha o giro: a ponta do lado do rosto sobe e recua
+          const tr = rig.faceTurn;
+          const d = `M${-R + 8 - tr * 10},${-62 - tr * 10} Q${-tr * 30},${-R - 40} ${(R - 8) * (1 - tr * 0.35)},${-62 - tr * 40}`;
+          return (
+            <g>
+              <path d={d} fill="none" stroke={look.faixa} strokeWidth={26} strokeLinecap="round" />
+              <path d={d} fill="none" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={0.35} transform="translate(0,-6)" />
+            </g>
+          );
+        })() : null}
+        {look.brincos ? [-1, 1].map((d) => {
+          // no giro, o brinco da frente some atrás do rosto e o de trás vai para a orelha visível
+          const tr = rig.faceTurn;
+          const cx = d < 0 ? -(R - 4) + tr * R * 0.42 : R - 4;
+          const op = d < 0 ? 1 : Math.max(0, 1 - tr * 3);
+          return op > 0 ? <circle key={d} cx={cx} cy={44} r={18} fill="none" stroke={look.brincos} strokeWidth={6} opacity={op} /> : null;
+        }) : null}
         {look.cartola ? (
           // cartola apoiada no alto da cabeça (aba encaixada na curva do crânio), levemente inclinada
           <g transform="translate(4,-118) rotate(-6)">
