@@ -1,0 +1,8 @@
+{
+  "episodeId": "EP006",
+  "moeda": "BRL",
+  "unidade": "centavos",
+  "observacao": "Valores FICTÍCIOS da história. Reserva de emergência: começa pequena; '6 meses de gastos' citado como referência comum (sem regra oficial).",
+  "valores": {"aporteMensal": 5000, "meses": 12, "totalAno": 60000},
+  "conferencia": {"12x50": "12 × R$ 50 = R$ 600 ✔"}
+}

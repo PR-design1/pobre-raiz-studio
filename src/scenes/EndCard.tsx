@@ -58,7 +58,7 @@ const Burst: React.FC<{x: number; y?: number; k: number; color: string; w?: numb
 
 // D19 (padrão de chamadas): Curta → Compartilhe → Siga o canal, "apertados" nos quadros 38, 50 e 62,
 // na mesma ordem da fala final padrão ("Curte, compartilha com quem precisa e segue o canal").
-export const EndCard: React.FC<{background?: string; signature?: boolean; cta?: boolean; follow?: boolean}> = ({background = PALETTE.creme, signature = true, cta = true, follow = true}) => {
+export const EndCard: React.FC<{background?: string; signature?: boolean; cta?: boolean; follow?: boolean; pressAt?: [number, number, number]}> = ({background = PALETTE.creme, signature = true, cta = true, follow = true, pressAt = [38, 50, 62]}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const s = spring({frame, fps, config: {damping: 11, mass: 0.7}});
@@ -68,18 +68,19 @@ export const EndCard: React.FC<{background?: string; signature?: boolean; cta?: 
   // sequência: botões entram (quadros 20 e 26); "curte" no 38; "compartilha" no 50
   const likeIn = spring({frame: frame - 20, fps, config: {damping: 10, mass: 0.6}});
   const shareIn = spring({frame: frame - 26, fps, config: {damping: 10, mass: 0.6}});
-  const likePress = k(36, 42);
-  const sharePress = k(48, 54);
+  const [pL, pS, pF] = pressAt;
+  const likePress = k(pL - 2, pL + 4);
+  const sharePress = k(pS - 2, pS + 4);
   const followIn = spring({frame: frame - 32, fps, config: {damping: 10, mass: 0.6}});
-  const followPress = k(60, 66);
+  const followPress = k(pF - 2, pF + 4);
   const vertical = height > width;
   const gap = vertical ? 238 : 260;
   return (
     <AbsoluteFill style={{backgroundColor: background, alignItems: 'center', justifyContent: 'center'}}>
       {signature ? <SoundCue sfx="brandSignature" at={0} db={-6} /> : null}
-      {cta ? <SoundCue sfx="pop" at={38} db={-14} /> : null}
-      {cta ? <SoundCue sfx="pop" at={50} db={-14} /> : null}
-      {cta && follow ? <SoundCue sfx="notification" at={62} db={-14} /> : null}
+      {cta ? <SoundCue sfx="pop" at={pL} db={-14} /> : null}
+      {cta ? <SoundCue sfx="pop" at={pS} db={-14} /> : null}
+      {cta && follow ? <SoundCue sfx="notification" at={pF} db={-14} /> : null}
       <Img src={staticFile('logos/oficial/logo_pobre_raiz_v1_circulo.png')} style={{width: size, height: size, transform: `scale(${s}) rotate(${(1 - s) * -8}deg)`}} />
       <div style={{marginTop: size * 0.06, opacity: slogan, transform: `translateY(${(1 - slogan) * 30}px)`, fontFamily: fontFamily(FONTS.titulo), fontWeight: 700, fontSize: size * 0.11, color: PALETTE.verde, WebkitTextStroke: `${size * 0.012}px ${PALETTE.preto}`, paintOrder: 'stroke'}}>
         Finanças sem frescura!
@@ -90,9 +91,9 @@ export const EndCard: React.FC<{background?: string; signature?: boolean; cta?: 
           <CtaButton x={follow && !vertical ? -500 : -gap} label="Curta" appear={likeIn} press={likePress} tone={PALETTE.vermelho} icon="like" wiggle={Math.sin(frame * 0.5) * 8 * (1 - likePress) * likeIn} />
           <CtaButton x={follow && !vertical ? 0 : gap} label="Compartilhe" appear={shareIn} press={sharePress} tone={PALETTE.verde} icon="share" wiggle={Math.sin(frame * 0.5 + 1) * 8 * (1 - sharePress) * shareIn} />
           {follow ? <CtaButton x={vertical ? 0 : 500} y={vertical ? 150 : 0} label="Siga o canal" appear={followIn} press={followPress} tone={PALETTE.azulEscuro} icon="bell" w={vertical ? 520 : 470} wiggle={Math.sin(frame * 0.5 + 2) * 10 * (1 - followPress) * followIn} /> : null}
-          <Burst x={follow && !vertical ? -500 : -gap} k={k(40, 56)} color={PALETTE.vermelho} />
-          <Burst x={follow && !vertical ? 0 : gap} k={k(52, 68)} color={PALETTE.verde} />
-          {follow ? <Burst x={vertical ? 0 : 500} y={vertical ? 150 : 0} w={vertical ? 520 : 470} k={k(64, 80)} color={PALETTE.amarelo} /> : null}
+          <Burst x={follow && !vertical ? -500 : -gap} k={k(pL + 2, pL + 18)} color={PALETTE.vermelho} />
+          <Burst x={follow && !vertical ? 0 : gap} k={k(pS + 2, pS + 18)} color={PALETTE.verde} />
+          {follow ? <Burst x={vertical ? 0 : 500} y={vertical ? 150 : 0} w={vertical ? 520 : 470} k={k(pF + 2, pF + 18)} color={PALETTE.amarelo} /> : null}
         </svg>
       ) : null}
     </AbsoluteFill>

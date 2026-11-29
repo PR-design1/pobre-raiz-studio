@@ -1,0 +1,25 @@
+{
+  "episodeId": "EP006",
+  "title": "O primeiro tijolo",
+  "series": "Zé Raiz · Fase 4 (reserva de emergência)",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 30,
+  "duration": 75.0,
+  "durationInFrames": 2250,
+  "narrationFile": "episodes/EP006/EP006_narracao_v01.mp3",
+  "wordTimestamps": "EP006_words.json",
+  "characters": ["ze_raiz", "sr_juros", "jureco"],
+  "backgrounds": ["casa_raiz_sala", "canteiro_metaforico", "casa_raiz_financas", "estudio_financeiro", "cozinha"],
+  "scenes": [
+    {"sceneId": "S01_sala", "start": 0.0, "end": 8.4},
+    {"sceneId": "S02_muro", "start": 8.4, "end": 13.5},
+    {"sceneId": "S03_envelope", "start": 13.5, "end": 18.2},
+    {"sceneId": "S04_combinado", "start": 18.2, "end": 28.5},
+    {"sceneId": "S05_onde_guardar", "start": 28.5, "end": 35.2},
+    {"sceneId": "S06_um_ano", "start": 35.2, "end": 41.4},
+    {"sceneId": "S07_geladeira", "start": 41.4, "end": 55.6},
+    {"sceneId": "S08_repor", "start": 55.6, "end": 61.8},
+    {"sceneId": "S09_licao", "start": 61.8, "end": 66.1},
+    {"sceneId": "S10_encerramento", "start": 66.1, "end": 75.0, "endCardAt": 69.73}
+  ],
+  "subtitles": {"style": "palavra_por_palavra", "keywords": ["reserva", "tijolo,", "tijolo.", "envelope", "50", "600", "geladeira", "Juros", "vista,", "repor.", "primeiro"], "corrections": {"frescura,": "frescura!", "jureco": "Jureco"}}
+}
