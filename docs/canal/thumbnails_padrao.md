@@ -1,6 +1,7 @@
 # Padrão visual das thumbnails — Pobre Raiz (D23, 29/11/2026)
 
 > Este ambiente de produção **não gera imagens por IA**. Para cada vídeo, entrego um **prompt pronto** para ferramenta de geração de imagens (ChatGPT/DALL·E, Midjourney, Ideogram, Leonardo etc.), montado com os blocos abaixo. Anexe sempre a **imagem de referência de estilo** (enviada pelo criador em 29/11/2026) e a **referência oficial do personagem** na ferramenta.
+> **Fluxo (definido pelo criador em 29/11/2026):** eu escrevo o prompt → o criador gera a imagem no ChatGPT e me envia → eu finalizo (enquadramento 1280×720, título se precisar, checagem no celular e do canto inferior direito) e coloco no pacote de publicação.
 > Os textos da thumbnail podem ser gerados pela ferramenta ou aplicados depois. Se a ferramenta errar as letras, gere **sem texto** e me envie a imagem: eu aplico o título com a tipografia do canal.
 
 ## 1. Bloco de estilo (colar em todo prompt)
