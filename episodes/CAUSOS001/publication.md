@@ -17,7 +17,7 @@
 - **Playlist:** Causos: Comédia
 - **Thumbnail:** `CAUSOS001_thumbnail.png` (1280×720) e `CAUSOS001_thumbnail_vertical.png` (1080×1920)
 - **Legendas:** `subtitles.srt`
-- **Arquivo final:** `renders/CAUSOS001/CAUSOS001_final_vertical.mp4` (1080×1920, 30 fps, 68,6 s)
+- **Arquivo final:** `renders/CAUSOS001/CAUSOS001_final_vertical.mp4` (1080×1920, 30 fps, 68,6 s; −14,2 LUFS; −1,3 dBTP · QA: sem quadros pretos nem piscadas)
 - **Estilo:** primeiro vídeo no estilo de personagens v3 (aprovado em 29/11/2026)
 
 ## Desempenho (15.29), a preencher

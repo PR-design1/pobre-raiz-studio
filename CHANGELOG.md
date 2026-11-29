@@ -1,6 +1,13 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
+### studio-0.13.0 — 29/11/2026 · Estilo v3 dos personagens + CAUSOS001 (✅ aprovado pelo criador; vídeo final entregue)
+- Estilo v3 (pedido do criador, referência enviada): sombreamento suave, brilho e bochechas; olhos com íris, dois brilhos e sem o tracinho de cílio; bochecha acompanha o tom de pele.
+- Camisas em peça única (manga integrada ao tronco, sem ombro sobreposto); terno do Sr. Juros em peça única com sombreado e lenço; Jureco com volume.
+- Mãos: mão aberta com dedos e contorno único (polegar colado, regra de gestos), punho com dobras; figurantes com a mão na própria cor de pele (fim do `<style>` global).
+- Carro novo (`src/props/Carro.tsx`): SUV prata em vista lateral, inspirado na referência do criador.
+- Cenários com chão/asfalto estendidos (fim da faixa creme no rodapé em enquadramentos verticais).
+- CAUSOS001 "Dublê de rico": final masterizado (−14,2 LUFS / −1,3 dBTP), SRT com falas, thumbnails e pacote de publicação. Vídeos anteriores mantidos no estilo antigo (decisão do criador).
 ### studio-0.7.0 — 28/11/2026 · Fase 07 — Sr. Juros + EP002 (✅ aprovado pelo criador; vídeo final entregue)
 - Sr. Juros (✅ aprovado): 12 expressões, poses próprias, gravata com movimento.
 - EP002 "A parcela que cabia no bolso": composição completa (14 cenas), dados e validação financeira.
