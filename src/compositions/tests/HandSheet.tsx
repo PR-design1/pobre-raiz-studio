@@ -6,7 +6,7 @@ import {Hand} from '../../characters/ZeRaiz/ZeRaiz';
 import type {HandShape} from '../../characters/ZeRaiz/poses';
 import {FONTS, PALETTE, fontFamily} from '../../config/brand';
 
-const SHAPES: HandShape[] = ['fist', 'open', 'point', 'thumbs_up', 'hold'];
+const SHAPES: HandShape[] = ['fist', 'open', 'point', 'thumbs_up', 'hold', 'grip'];
 const ANGLES = [0, 45, 90, 135, 180, -90];
 
 export const HandSheet: React.FC = () => {

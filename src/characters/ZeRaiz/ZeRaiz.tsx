@@ -137,6 +137,29 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
           {thumb(-30)}
         </g>
       );
+    case 'grip':
+      // mão segurando o CELULAR (v2, pedido do criador): palma ATRÁS do objeto; 4 dedos dobrados com as pontas
+      // aparecendo na borda esquerda (escalonados, com dobrinhas); polegar POR CIMA da borda, sem cobrir
+      // o centro do objeto (o celular fica ao lado do punho — prop Phone com grip).
+      return (
+        <g>
+          {/* anatomia da mão direita: celular do lado de DENTRO; dedos dobrados na borda de FORA e polegar na borda de dentro */}
+          <g transform="scale(-1,1)"><ellipse cx={-6} cy={6} rx={25} ry={29} fill={C.pele} stroke={K} strokeWidth={W - 1} /></g>
+          {held}
+          <g transform="scale(-1,1)">
+          {[-24, -8, 8, 24].map((y, i) => (
+            <g key={i} transform={`translate(${-16 + i * 1.5},${y})`}>
+              <rect x={-19} y={-8.5} width={32} height={17} rx={8.5} fill={C.pele} stroke={K} strokeWidth={W - 2.5} />
+              <path d={`M${-6},-6 Q${-10},0 ${-6},6`} fill="none" stroke={K} strokeWidth={2.4} strokeLinecap="round" opacity={0.5} />
+            </g>
+          ))}
+          <g transform="translate(2,-6) rotate(-28)">
+            <rect x={-10} y={-32} width={20} height={44} rx={10} fill={C.pele} stroke={K} strokeWidth={W - 2} />
+            <path d="M-5,-24 Q0,-28 5,-24" fill="none" stroke={K} strokeWidth={2.2} strokeLinecap="round" opacity={0.5} />
+          </g>
+          </g>
+        </g>
+      );
     default:
       return (
         <g>
