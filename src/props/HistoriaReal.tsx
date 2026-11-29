@@ -109,3 +109,73 @@ export const SalarioDerretendo: React.FC<{k: number; w?: number}> = ({k, w = 260
     </g>
   );
 };
+
+/** bola de neve rolando com etiquetas grudando nela (aluguel, salário, preço…); k 0..1 cresce, rot gira */
+export const BolaDeNeve: React.FC<{k: number; rot: number; rotulos: {txt: string; on: number}[]}> = ({k, rot, rotulos}) => {
+  const r = 90 + 140 * clamp01(k);
+  return (
+    <g>
+      <ellipse cx={0} cy={r + 6} rx={r * 0.9} ry={r * 0.12} fill={K} opacity={0.15} />
+      <g transform={`rotate(${rot})`}>
+        <circle r={r} fill="#F4F8FB" stroke={K} strokeWidth={O} />
+        <circle cx={-r * 0.3} cy={-r * 0.35} r={r * 0.25} fill="#FFFFFF" />
+        {[0.2, 0.5, 0.8].map((a, i) => <circle key={i} cx={Math.cos(a * 7) * r * 0.55} cy={Math.sin(a * 7) * r * 0.55} r={r * 0.08} fill="#DCE6EE" />)}
+        {rotulos.map((l, i) => {
+          const s = clamp01(l.on);
+          if (s <= 0) return null;
+          const a = (i * 115 + 30) * (Math.PI / 180);
+          return (
+            <g key={i} transform={`translate(${Math.cos(a) * r * 0.78},${Math.sin(a) * r * 0.78}) rotate(${(a * 180) / Math.PI + 90}) scale(${s})`}>
+              <rect x={-80} y={-28} width={160} height={56} rx={8} fill="#FFF3C4" stroke={K} strokeWidth={4} />
+              <text y={12} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={30} fill={PALETTE.vermelho}>{l.txt}</text>
+            </g>
+          );
+        })}
+      </g>
+    </g>
+  );
+};
+
+/** porta de cofre de banco com correntes e cadeado (o dinheiro guardado bloqueado em 1990); trava 0..1 */
+export const CofreBloqueado: React.FC<{trava: number}> = ({trava}) => {
+  const k = clamp01(trava);
+  return (
+    <g>
+      <rect x={-260} y={-260} width={520} height={520} rx={30} fill="#8E98A3" stroke={K} strokeWidth={O} />
+      <circle r={190} fill="#AEB7C0" stroke={K} strokeWidth={O} />
+      <circle r={60} fill="#6F7A86" stroke={K} strokeWidth={6} />
+      {[0, 60, 120, 180, 240, 300].map((a) => <rect key={a} x={-8} y={-150} width={16} height={90} rx={8} fill="#6F7A86" stroke={K} strokeWidth={4} transform={`rotate(${a})`} />)}
+      <text y={240} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={40} fill={PALETTE.branco}>POUPANÇA</text>
+      {k > 0 ? (
+        <g opacity={Math.min(1, k * 1.5)}>
+          {[-1, 1].map((d) => <path key={d} d={`M${-300 * d},${-300} L${300 * d},${300}`} stroke="#5A5F66" strokeWidth={26} strokeDasharray="40 14" strokeLinecap="round" />)}
+          <g transform={`translate(0,${-40 + (1 - k) * -200})`}>
+            <path d="M-50,-40 L-50,-100 Q-50,-150 0,-150 Q50,-150 50,-100 L50,-40" fill="none" stroke="#5A5F66" strokeWidth={22} />
+            <rect x={-80} y={-50} width={160} height={130} rx={18} fill="#F2B705" stroke={K} strokeWidth={6} />
+            <circle cx={0} cy={4} r={16} fill={K} />
+            <rect x={-6} y={4} width={12} height={36} fill={K} />
+          </g>
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+/** a "régua" da URV: uma régua grande com o nome; vira cédula de real com virar 0..1 */
+export const ReguaURV: React.FC<{virar?: number; w?: number}> = ({virar = 0, w = 760}) => {
+  const v = clamp01(virar);
+  const sx = Math.abs(Math.cos(v * Math.PI));
+  return (
+    <g transform={`scale(${Math.max(0.04, sx)},1)`}>
+      {v < 0.5 ? (
+        <g>
+          <rect x={-w / 2} y={-70} width={w} height={140} rx={14} fill="#F2D16B" stroke={K} strokeWidth={O} />
+          {Array.from({length: 31}).map((_, i) => <path key={i} d={`M${-w / 2 + 20 + i * ((w - 40) / 30)},-70 l0,${i % 5 ? 28 : 50}`} stroke={K} strokeWidth={4} />)}
+          <text y={50} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={60} fill="#1E5A3A">URV</text>
+        </g>
+      ) : (
+        <Cedula nome="REAL" simbolo="R$" valor="1" cor="#4FB477" w={w * 0.7} />
+      )}
+    </g>
+  );
+};

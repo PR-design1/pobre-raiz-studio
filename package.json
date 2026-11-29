@@ -29,6 +29,8 @@
     "render:causos001:raw": "remotion render CAUSOS001 renders/CAUSOS001/CAUSOS001_raw.mp4 --concurrency=1",
     "render:causos002:preview": "remotion render CAUSOS002 renders/CAUSOS002/CAUSOS002_preview_v02.mp4 --scale=0.5 --concurrency=1",
     "render:causos002:raw": "remotion render CAUSOS002 renders/CAUSOS002/CAUSOS002_raw.mp4 --concurrency=1",
+    "render:historia01:preview": "remotion render HISTORIA01 renders/HISTORIA01/HISTORIA01_preview_v01.mp4 --scale=0.5 --concurrency=1",
+    "render:historia01:raw": "remotion render HISTORIA01 renders/HISTORIA01/HISTORIA01_raw.mp4 --concurrency=1",
     "render:ep006:preview": "remotion render EP006 renders/EP006/EP006_preview_v02.mp4 --scale=0.5 --concurrency=1",
     "render:ep006:raw": "remotion render EP006 renders/EP006/EP006_raw.mp4 --concurrency=1",
     "render:ep005:preview": "remotion render EP005 renders/EP005/EP005_preview_v05.mp4 --scale=0.5",
