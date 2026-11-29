@@ -14,7 +14,7 @@
 - **Playlist:** Comece por aqui · Zé Raiz
 - **Thumbnail:** `EP006_thumbnail.png` (1280×720) e `EP006_thumbnail_vertical.png`
 - **Legendas:** `subtitles.srt`
-- **Arquivo final:** `renders/EP006/EP006_final_vertical.mp4` (medições abaixo)
+- **Arquivo final:** `renders/EP006/EP006_final_vertical.mp4` (1080×1920, 30 fps, 75,1 s; −14,1 LUFS; −1,44 dBTP · QA: sem quadros pretos nem piscadas)
 
 ## Desempenho (15.29), a preencher
 | Indicador | 48 h | 7 dias |
