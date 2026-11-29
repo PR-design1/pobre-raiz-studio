@@ -75,7 +75,7 @@ const Mensagem: React.FC<{offset: number}> = ({offset}) => (
   <Sala offset={offset} cam={(t) => ({x: 1560, y: lerp(1060, 1040, kk(t, 0, 11)), zoom: lerp(1.0, 1.05, kk(t, 0, 11))})} ov={(t, cx) => (
     <g>
       <g transform={`translate(${cx},${300}) scale(${pop(t, 1.1) * 1.2})`}><MensagemSuspeita /></g>
-      {t >= 6.1 ? <g transform={`translate(${cx},${690}) scale(${0.8 * pop(t, 6.2)})`}><BoletoConta falso peel={0} /></g> : null}
+      {t >= 6.1 ? <g transform={`translate(${cx},${700}) scale(${pop(t, 6.2)})`}><BoletoConta falso peel={0} w={760} /></g> : null}
       {t >= 8.5 ? <g transform={`translate(${cx - 190},${830}) rotate(-4)`}><Badge text="valor: parece certo" tone="neutro" appear={pop(t, 8.6)} size={40} /></g> : null}
       {t >= 10.4 ? <g transform={`translate(${cx + 200},${560}) rotate(4)`}><Badge text="logotipo: parece certo" tone="neutro" appear={pop(t, 10.5)} size={40} /></g> : null}
     </g>
@@ -122,9 +122,9 @@ const Item2: React.FC<{offset: number}> = ({offset}) => (
   <Sala offset={offset} cam={() => ({x: 1560, y: 1060, zoom: 1.0})} ov={(t, cx) => (
     <g>
       <g transform={`translate(${cx},${170}) scale(0.78)`}><Checklist itens={ITENS} marks={marks(t)} /></g>
-      <g transform={`translate(${cx},${640}) scale(${0.95 * pop(t, 24.0)})`}><BoletoConta falso peel={kk(t, 29.4, 30.6, Easing.inOut(Easing.quad))} /></g>
-      {t >= 26.6 ? <g transform={`translate(${cx - 150 * 0.95},${640 - 6 * 0.95})`} opacity={kk(t, 26.7, 27.0)}><Lupa r={125}><g transform="scale(1.6) translate(150,6)"><BoletoConta falso peel={kk(t, 29.4, 30.6, Easing.inOut(Easing.quad))} /></g></Lupa></g> : null}
-      {t >= 30.4 ? <g transform={`translate(${cx},${860})`}><Badge text="nome estranho? PARA TUDO" tone="alerta" appear={pop(t, 30.5)} size={46} /></g> : null}
+      <g transform={`translate(${cx},${660}) scale(${pop(t, 24.0)})`}><BoletoConta falso w={820} peel={kk(t, 29.4, 30.6, Easing.inOut(Easing.quad))} /></g>
+      {t >= 26.6 ? <g transform={`translate(${cx - 223.9},${660 - 63.1})`} opacity={kk(t, 26.7, 27.0)}><Lupa r={150}><g transform="scale(1.6) translate(223.9,63.1)"><BoletoConta falso w={820} peel={kk(t, 29.4, 30.6, Easing.inOut(Easing.quad))} /></g></Lupa></g> : null}
+      {t >= 30.4 ? <g transform={`translate(${cx},${960})`}><Badge text="nome estranho? PARA TUDO" tone="alerta" appear={pop(t, 30.5)} size={46} /></g> : null}
     </g>
   )} />
 );
@@ -146,7 +146,7 @@ const Item3: React.FC<{offset: number}> = ({offset}) => (
             <rect x={-230} y={-50} width={460} height={100} rx={50} fill={press > 0.5 ? '#1E8A5A' : PALETTE.verde} stroke={K} strokeWidth={6} />
             <text y={16} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={44} fill={PALETTE.branco}>Tirar 2ª via</text>
           </g>
-          {t >= 39.4 ? <g transform={`translate(0,${190}) scale(${0.55 * pop(t, 39.5)})`}><BoletoConta /></g> : null}
+          {t >= 39.4 ? <g transform={`translate(0,${185}) scale(${0.4 * pop(t, 39.5)})`}><BoletoConta w={820} /></g> : null}
         </Card>
         {t >= 32.2 && t < 36.0 ? <g transform={`translate(${cx},${620})`}><Badge text="não pague o boleto da mensagem" tone="alerta" appear={pop(t, 34.1)} size={44} /></g> : null}
       </g>
@@ -158,13 +158,13 @@ const Item3: React.FC<{offset: number}> = ({offset}) => (
 const LadoALado: React.FC<{offset: number}> = ({offset}) => (
   <Sala offset={offset} cam={() => ({x: 1560, y: 1060, zoom: 1.0})} ov={(t, cx) => (
     <g>
-      <g transform={`translate(${cx},${380}) scale(${0.85 * pop(t, 40.9)})`}>
-        <g transform="translate(0,-150) scale(0.95)"><BoletoConta /></g>
-        <text x={-250} y={-330} fontFamily={T} fontWeight={800} fontSize={40} fill={PALETTE.verde}>oficial</text>
-        <g transform="translate(0,230) scale(0.95)"><BoletoConta falso peel={1} xis={kk(t, 43.5, 44.2)} /></g>
-        <text x={-250} y={50} fontFamily={T} fontWeight={800} fontSize={40} fill={PALETTE.vermelho}>da mensagem</text>
+      <g transform={`translate(${cx},${560}) scale(${0.85 * pop(t, 40.9)})`}>
+        <g transform="translate(0,-285)"><BoletoConta w={760} /></g>
+        <text x={-380} y={-530} fontFamily={T} fontWeight={800} fontSize={44} fill={PALETTE.verde}>oficial</text>
+        <g transform="translate(0,285)"><BoletoConta w={760} falso peel={1} xis={kk(t, 43.5, 44.2)} /></g>
+        <text x={-380} y={36} fontFamily={T} fontWeight={800} fontSize={44} fill={PALETTE.vermelho}>da mensagem</text>
       </g>
-      {t >= 42.3 ? <g transform={`translate(${cx},${830})`}><Badge text="outro código de barras" tone="alerta" appear={pop(t, 42.4)} size={44} /></g> : null}
+      {t >= 42.3 ? <g transform={`translate(${cx},${1075})`}><Badge text="outro código de barras" tone="alerta" appear={pop(t, 42.4)} size={44} /></g> : null}
     </g>
   )} />
 );
