@@ -10,6 +10,7 @@ import {Brow, Effects, Eye, Mouth} from '../ZeRaiz/Head';
 import {Hand, Pelvis} from '../ZeRaiz/ZeRaiz';
 import {HeadShade, Blush, BodyShade} from '../style/Shading';
 import {shade} from '../../utils/color';
+import {SleeveOutline, SleeveFill} from '../style/Sleeve';
 import {ZE_EXPRESSIONS, type ZeExpression} from '../ZeRaiz/expressions';
 import type {ArmPose, ZePose} from '../ZeRaiz/poses';
 import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from '../ZeRaiz/rig';
@@ -85,25 +86,13 @@ const Leg: React.FC<{leg: LegRig; s: 1 | -1; look: FiguranteLook}> = ({leg, s, l
 
 const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.ReactNode; gripW?: number}> = ({arm, s, look, held, gripW}) => {
   const d = `M${arm.shoulder.x},${arm.shoulder.y} L${arm.elbow.x},${arm.elbow.y} L${arm.wrist.x},${arm.wrist.y}`;
-  const ua = Math.atan2(arm.elbow.x - arm.shoulder.x, arm.elbow.y - arm.shoulder.y);
-  const sEnd = {x: arm.shoulder.x + Math.sin(ua) * 40, y: arm.shoulder.y + Math.cos(ua) * 40};
-  const sleeve = `M${arm.shoulder.x + Math.sin(ua) * 8},${arm.shoulder.y + Math.cos(ua) * 8} L${sEnd.x},${sEnd.y}`;
   const handPos = add(arm.wrist, dir(arm.foreAngle, 12));
   return (
     <g>
       <path d={d} fill="none" stroke={K} strokeWidth={46 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
       <path d={d} fill="none" stroke={look.pele} strokeWidth={46} strokeLinejoin="round" strokeLinecap="round" />
-      {look.social ? (
-        <g>
-          {/* manga comprida (camisa social) até o punho, com punho branco */}
-          <path d={d} fill="none" stroke={K} strokeWidth={46 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
-          <path d={d} fill="none" stroke={look.camisa} strokeWidth={46} strokeLinejoin="round" strokeLinecap="round" />
-          <circle cx={arm.wrist.x} cy={arm.wrist.y} r={24} fill={PALETTE.branco} stroke={K} strokeWidth={W - 2} />
-        </g>
-      ) : null}
-      <path d={sleeve} fill="none" stroke={K} strokeWidth={62 + W * 2} strokeLinecap="round" />
-      <path d={sleeve} fill="none" stroke={look.camisa} strokeWidth={62} strokeLinecap="round" />
-      <path d={sleeve} transform={`translate(${s * 21},6)`} fill="none" stroke={shade(look.camisa, 0.15)} strokeWidth={15} strokeLinecap="round" />
+      <SleeveFill arm={arm} color={look.camisa} s={s} long={look.social} />
+      {look.social ? <circle cx={arm.wrist.x} cy={arm.wrist.y} r={24} fill={PALETTE.branco} stroke={K} strokeWidth={W - 2} /> : null}
       {look.relogio && s < 0 ? (
         <g transform={`translate(${arm.wrist.x - Math.sin(arm.foreAngle * Math.PI / 180) * 18},${arm.wrist.y - Math.cos(arm.foreAngle * Math.PI / 180) * 18})`}>
           <circle r={20} fill="#F2C14E" stroke={K} strokeWidth={5} />
@@ -267,6 +256,8 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       <Leg leg={rig.legs.right} s={1} look={look} />
       <Pelvis rig={rig} layer="fill" width={68} color={look.saia ? look.calca : look.calca} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}><Hair look={look} back turn={rig.faceTurn} /></g>
+      <SleeveOutline arm={rig.arms.left} long={look.social} />
+      <SleeveOutline arm={rig.arms.right} long={look.social} />
       <Body rig={rig} look={look} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
         <circle r={R} fill={look.pele} stroke={K} strokeWidth={W + 2} />

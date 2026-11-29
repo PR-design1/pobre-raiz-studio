@@ -9,6 +9,7 @@ import {add, dir, toWorld, type Placement} from '../../utils/geometry';
 import {ZE_EXPRESSIONS, type ZeExpression} from './expressions';
 import {ZeHead} from './Head';
 import {BodyShade} from '../style/Shading';
+import {SleeveOutline, SleeveFill} from '../style/Sleeve';
 import {shade} from '../../utils/color';
 import type {ArmPose, HandShape, ZePose} from './poses';
 import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from './rig';
@@ -176,19 +177,12 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
 
 const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode; gripW?: number}> = ({arm, s, held, gripW}) => {
   const d = `M${arm.shoulder.x},${arm.shoulder.y} L${arm.elbow.x},${arm.elbow.y} L${arm.wrist.x},${arm.wrist.y}`;
-  // manga curta em "tubo" arredondado (estilo do primeiro vídeo), acompanha o braço
-  const upperAngle = Math.atan2(arm.elbow.x - arm.shoulder.x, arm.elbow.y - arm.shoulder.y);
-  const ux = Math.sin(upperAngle), uy = Math.cos(upperAngle);
-  const sEnd = {x: arm.shoulder.x + ux * 40, y: arm.shoulder.y + uy * 40};
-  const sleeve = `M${arm.shoulder.x + ux * 8},${arm.shoulder.y + uy * 8} L${sEnd.x},${sEnd.y}`;
   const handPos = add(arm.wrist, dir(arm.foreAngle, 12));
   return (
     <g>
       <path d={d} fill="none" stroke={K} strokeWidth={48 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
       <path d={d} fill="none" stroke={C.pele} strokeWidth={48} strokeLinejoin="round" strokeLinecap="round" />
-      <path d={sleeve} fill="none" stroke={K} strokeWidth={64 + W * 2} strokeLinecap="round" />
-      <path d={sleeve} fill="none" stroke={C.camiseta} strokeWidth={64} strokeLinecap="round" />
-      <path d={sleeve} transform={`translate(${s * 22},6)`} fill="none" stroke={shade(C.camiseta, 0.15)} strokeWidth={16} strokeLinecap="round" />
+      <SleeveFill arm={arm} color={C.camiseta} s={s} />
       <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
         <Hand shape={arm.hand} angle={arm.foreAngle * s} gripW={gripW} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
       </g>
@@ -233,6 +227,8 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
         <Leg leg={rig.legs.left} s={-1} />
         <Leg leg={rig.legs.right} s={1} />
         <Pelvis rig={rig} layer="fill" />
+        <SleeveOutline arm={rig.arms.left} />
+        <SleeveOutline arm={rig.arms.right} />
         <Body rig={rig} />
         <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
           <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} hat={p.accessoryState?.hat} t={t} turn={rig.faceTurn} lookOverride={p.look ?? (rig.faceTurn > 0 ? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn, y: face.look.y} : undefined)} />
