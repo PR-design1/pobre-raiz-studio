@@ -69,7 +69,7 @@ const Parede: React.FC<{t: number}> = ({t}) => (
 
 const Piso: React.FC = () => (
   <g>
-    <rect x={-600} y={RESTAURANTE.floorY} width={RESTAURANTE.width + 1200} height={700} fill="#3A2216" />
+    <rect x={-600} y={RESTAURANTE.floorY} width={RESTAURANTE.width + 1200} height={2000} fill="#3A2216" />
     {Array.from({length: 20}).map((_, i) => <path key={i} d={`M${-600 + i * 260},${RESTAURANTE.floorY} l-80,700`} stroke="#2A170D" strokeWidth={5} />)}
     <rect x={500} y={RESTAURANTE.floorY + 40} width={2400} height={500} rx={30} fill="#8A1F2E" opacity={0.75} />
   </g>

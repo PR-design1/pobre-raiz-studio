@@ -115,7 +115,7 @@ const Path: React.FC = () => {
   const {floorY, width} = CALENDARIO;
   return (
     <g>
-      <rect x={-600} y={floorY} width={width + 1200} height={700} fill="#E9DDF7" />
+      <rect x={-600} y={floorY} width={width + 1200} height={2000} fill="#E9DDF7" />
       <rect x={-600} y={floorY + 60} width={width + 1200} height={240} fill="#F7F0FF" stroke={K} strokeWidth={5} />
       {Array.from({length: 40}).map((_, i) => <rect key={i} x={-600 + i * 190} y={floorY + 170} width={90} height={16} rx={8} fill="#D8C8F0" />)}
     </g>

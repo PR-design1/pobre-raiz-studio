@@ -80,7 +80,7 @@ const Moveis: React.FC = () => {
 
 const Piso: React.FC = () => (
   <g>
-    <rect x={-600} y={QUITINETE.floorY} width={QUITINETE.width + 1200} height={700} fill="#C8A675" />
+    <rect x={-600} y={QUITINETE.floorY} width={QUITINETE.width + 1200} height={2000} fill="#C8A675" />
     {Array.from({length: 24}).map((_, i) => <path key={i} d={`M${-600 + i * 200},${QUITINETE.floorY} l-60,700`} stroke="#B08E5E" strokeWidth={4} />)}
     <ellipse cx={1700} cy={QUITINETE.floorY + 240} rx={600} ry={110} fill="#4F86C6" opacity={0.85} />
   </g>

@@ -66,7 +66,7 @@ const Bancada: React.FC = () => (
 
 const Piso: React.FC = () => (
   <g>
-    <rect x={-600} y={COZINHA.floorY} width={COZINHA.width + 1200} height={700} fill="#D9C39A" />
+    <rect x={-600} y={COZINHA.floorY} width={COZINHA.width + 1200} height={2000} fill="#D9C39A" />
     {Array.from({length: 24}).map((_, i) => Array.from({length: 4}).map((__, r) => (
       <rect key={`${i}${r}`} x={-600 + i * 200 + (r % 2) * 100} y={COZINHA.floorY + r * 120} width={196} height={116} fill={(i + r) % 2 ? '#E5D2AC' : '#D2BB8E'} />
     )))}

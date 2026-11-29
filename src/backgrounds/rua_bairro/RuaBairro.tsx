@@ -165,7 +165,7 @@ const Chao: React.FC = () => {
       <rect x={-800} y={y} width={RUA.width + 1600} height={330} fill="#D8CFC4" stroke={K} strokeWidth={O} />
       {Array.from({length: 40}).map((_, i) => <path key={i} d={`M${-800 + i * 180},${y} l-40,330`} stroke="#BDB2A4" strokeWidth={4} />)}
       <rect x={-800} y={y + 330} width={RUA.width + 1600} height={34} fill="#A79C8E" stroke={K} strokeWidth={O} />
-      <rect x={-800} y={y + 364} width={RUA.width + 1600} height={400} fill="#5B5F6B" />
+      <rect x={-800} y={y + 364} width={RUA.width + 1600} height={1800} fill="#5B5F6B" />
       {Array.from({length: 30}).map((_, i) => <rect key={i} x={-800 + i * 260} y={y + 500} width={130} height={14} rx={7} fill="#F2E28A" />)}
     </g>
   );

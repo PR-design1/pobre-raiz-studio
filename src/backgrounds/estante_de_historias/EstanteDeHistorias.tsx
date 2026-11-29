@@ -35,7 +35,7 @@ const Parede: React.FC = () => (
 
 const Piso: React.FC = () => (
   <g>
-    <rect x={-600} y={ESTANTE.floorY} width={ESTANTE.width + 1200} height={700} fill="#B07A4A" />
+    <rect x={-600} y={ESTANTE.floorY} width={ESTANTE.width + 1200} height={2000} fill="#B07A4A" />
     {Array.from({length: 20}).map((_, i) => <path key={i} d={`M${-600 + i * 260},${ESTANTE.floorY} l-120,700`} stroke="#94633A" strokeWidth={5} />)}
     {/* tapete */}
     <ellipse cx={1700} cy={ESTANTE.floorY + 230} rx={1000} ry={170} fill="#B03A48" stroke={K} strokeWidth={O} />
