@@ -101,3 +101,4 @@ Formato de versão conforme o 14.26 (vMAIOR.MENOR.CORREÇÃO).
 ## D19 · padrão de chamadas (29/11/2026)
 - `EndCard`: 3º botão **Siga o canal** (sininho), apertado no quadro 62 depois de Curta (38) e Compartilhe (50); layout em 2 linhas no vertical e 3 lado a lado no horizontal (logo menor).
 - Fala final padrão em todo vídeo: "Curte, compartilha com quem precisa e segue o canal." · longos com chamada curta no primeiro terço. EP006 já atualizado.
+- Celular segurado pela borda lateral (prop `Phone`, `grip` padrão): o punho não cobre mais a tela nem o rosto (pedido do criador, EP006).
