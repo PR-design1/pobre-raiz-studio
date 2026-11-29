@@ -8,6 +8,8 @@ import {CHARACTER_COLORS, OUTLINE, PALETTE} from '../../config/brand';
 import {add, dir, toWorld, type Placement} from '../../utils/geometry';
 import {ZE_EXPRESSIONS, type ZeExpression} from './expressions';
 import {ZeHead} from './Head';
+import {BodyShade} from '../style/Shading';
+import {shade} from '../../utils/color';
 import type {ArmPose, HandShape, ZePose} from './poses';
 import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from './rig';
 
@@ -83,11 +85,13 @@ export const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
   const d = `M${leg.hip.x},${leg.hip.y} L${leg.knee.x},${leg.knee.y} L${leg.ankle.x},${leg.ankle.y + 6}`;
   return (
     <g>
-      <path d={d} fill="none" stroke={K} strokeWidth={62 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
-      <path d={d} fill="none" stroke={C.calca} strokeWidth={62} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={K} strokeWidth={70 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={C.calca} strokeWidth={70} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} transform={`translate(${s * 17},0)`} fill="none" stroke={shade(C.calca, 0.22)} strokeWidth={20} strokeLinejoin="round" strokeLinecap="round" />
       <g transform={`translate(${leg.ankle.x + s * 6},${leg.ankle.y}) rotate(${s * 5})`}>
         <path d="M-52,38 L52,38 Q60,38 60,24 Q60,-2 30,-6 L-30,-6 Q-60,-2 -60,24 Q-60,38 -52,38 Z" fill={C.sapato} stroke={K} strokeWidth={W} strokeLinejoin="round" />
         <rect x={-58} y={26} width={116} height={14} rx={7} fill={C.sola} stroke={K} strokeWidth={W - 1} />
+        <ellipse cx={-22} cy={6} rx={20} ry={7} fill="#FFFFFF" opacity={0.3} />
       </g>
     </g>
   );
@@ -96,7 +100,7 @@ export const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
 // gripW: largura (px, espaço do personagem) do objeto segurado com a mão 'grip' — o objeto fica ao lado do punho.
 export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode; gripW?: number}> = ({shape: requested, angle, held, gripW = 74}) => {
   let shape: HandShape = requested;
-  const fist = <circle r={27} fill={C.pele} stroke={K} strokeWidth={W - 1} />;
+  const fist = <circle r={31} fill={C.pele} stroke={K} strokeWidth={W - 1} />;
   const thumb = (rot: number) => <path d="M-12,-6 Q-2,-14 10,-8" transform={`rotate(${rot})`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />;
   // TRAVA DE GESTOS (regra permanente): um dedo único apontando para CIMA pode ser lido como gesto
   // obsceno, qualquer que seja o desenho. Se o indicador ficaria para cima (±50°), vira mão aberta.
@@ -180,10 +184,11 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode; gripW?: num
   const handPos = add(arm.wrist, dir(arm.foreAngle, 12));
   return (
     <g>
-      <path d={d} fill="none" stroke={K} strokeWidth={40 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
-      <path d={d} fill="none" stroke={C.pele} strokeWidth={40} strokeLinejoin="round" strokeLinecap="round" />
-      <path d={sleeve} fill="none" stroke={K} strokeWidth={54 + W * 2} strokeLinecap="round" />
-      <path d={sleeve} fill="none" stroke={C.camiseta} strokeWidth={54} strokeLinecap="round" />
+      <path d={d} fill="none" stroke={K} strokeWidth={48 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={C.pele} strokeWidth={48} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={sleeve} fill="none" stroke={K} strokeWidth={64 + W * 2} strokeLinecap="round" />
+      <path d={sleeve} fill="none" stroke={C.camiseta} strokeWidth={64} strokeLinecap="round" />
+      <path d={sleeve} transform={`translate(${s * 22},6)`} fill="none" stroke={shade(C.camiseta, 0.15)} strokeWidth={16} strokeLinecap="round" />
       <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
         <Hand shape={arm.hand} angle={arm.foreAngle * s} gripW={gripW} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
       </g>
@@ -199,6 +204,7 @@ const Body: React.FC<{rig: ZeRig}> = ({rig}) => {
     <g transform={`translate(${rig.shakeX + rig.faceTurn * 12},${hem}) scale(${sx * (1 - 0.14 * rig.faceTurn)},${sy}) translate(0,${-ZE_DIM.hemY})`}>
       {/* tronco macio em cápsula: ombros redondos, barriguinha leve e barra arredondada */}
       <path d="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" fill={C.camiseta} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+      <BodyShade torso="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" color={C.camiseta} />
       <path d="M-34,-337 Q0,-300 34,-337 Z" transform={`translate(${rig.faceTurn * 46},0) scale(${1 - 0.3 * rig.faceTurn},1)`} fill={C.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
     </g>
   );

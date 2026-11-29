@@ -7,6 +7,7 @@ import {isBlinking} from '../../animations/cycles';
 import {CHARACTER_COLORS, OUTLINE, PALETTE} from '../../config/brand';
 import {add, dir, toWorld, type Placement} from '../../utils/geometry';
 import {Brow, Effects, Eye, Mouth} from '../ZeRaiz/Head';
+import {HeadShade, Blush} from '../style/Shading';
 import {Hand} from '../ZeRaiz/ZeRaiz';
 import type {ArmPose, ZePose} from '../ZeRaiz/poses';
 import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from '../ZeRaiz/rig';
@@ -166,6 +167,7 @@ const Head: React.FC<{expression: SrJurosExpression; blink: boolean; t: number; 
       <Ear s={1} />
       {/* rosto largo e arredondado, mais cheio nas bochechas */}
       <path d={`M0,${-R} C${R * 0.62},${-R} ${R * 1.04},${-R * 0.62} ${R * 1.04},${-R * 0.05} C${R * 1.04},${R * 0.62} ${R * 0.6},${R * 0.98} 0,${R * 0.98} C${-R * 0.6},${R * 0.98} ${-R * 1.04},${R * 0.62} ${-R * 1.04},${-R * 0.05} C${-R * 1.04},${-R * 0.62} ${-R * 0.62},${-R} 0,${-R} Z`} fill={C.pele} stroke={K} strokeWidth={W + 2} />
+      <HeadShade r={R * 1.0} skin={C.pele} />
       <g transform={`translate(${fx},${fy})`}>
         {/* sobrancelhas grossas e arqueadas (marca do personagem) */}
         <g transform="translate(0,-2) scale(1.1,1)">
@@ -173,6 +175,7 @@ const Head: React.FC<{expression: SrJurosExpression; blink: boolean; t: number; 
           <Brow s={1} inner={face.brows.inner + asym} outer={face.brows.outer + asym} wave={wave} width={15} />
         </g>
         <g transform="scale(1.12,1)">
+          <Blush x={82} y={58} />
           <Eye type={face.eyes} cx={-48} s={-1} look={look} blink={blink} skin={C.pele} />
           <Eye type={face.eyes} cx={48} s={1} look={look} blink={blink} skin={C.pele} />
         </g>

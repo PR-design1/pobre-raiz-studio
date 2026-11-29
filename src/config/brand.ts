@@ -30,7 +30,7 @@ export const SEMANTIC = {
 
 // Espessuras de contorno (2.1: grossos e uniformes), em px na resolução de referência 1080 de largura
 export const OUTLINE = {
-  personagem: 7,
+  personagem: 8, // estilo v3: contorno mais forte
   objeto: 6,
   cenario: 4,
   detalhe: 3,

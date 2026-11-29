@@ -8,6 +8,8 @@ import {OUTLINE, PALETTE} from '../../config/brand';
 import {add, dir, toWorld, type Placement} from '../../utils/geometry';
 import {Brow, Effects, Eye, Mouth} from '../ZeRaiz/Head';
 import {Hand, Pelvis} from '../ZeRaiz/ZeRaiz';
+import {HeadShade, Blush, BodyShade} from '../style/Shading';
+import {shade} from '../../utils/color';
 import {ZE_EXPRESSIONS, type ZeExpression} from '../ZeRaiz/expressions';
 import type {ArmPose, ZePose} from '../ZeRaiz/poses';
 import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from '../ZeRaiz/rig';
@@ -71,8 +73,9 @@ const Leg: React.FC<{leg: LegRig; s: 1 | -1; look: FiguranteLook}> = ({leg, s, l
   const d = `M${leg.hip.x},${leg.hip.y} L${leg.knee.x},${leg.knee.y} L${leg.ankle.x},${leg.ankle.y + 6}`;
   return (
     <g>
-      <path d={d} fill="none" stroke={K} strokeWidth={56 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
-      <path d={d} fill="none" stroke={look.saia ? look.pele : look.calca} strokeWidth={56} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={K} strokeWidth={64 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={look.saia ? look.pele : look.calca} strokeWidth={64} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} transform={`translate(${s * 15},0)`} fill="none" stroke={shade(look.saia ? look.pele : look.calca, 0.22)} strokeWidth={18} strokeLinejoin="round" strokeLinecap="round" />
       <g transform={`translate(${leg.ankle.x + s * 6},${leg.ankle.y}) rotate(${s * 5})`}>
         <path d="M-48,36 L50,36 Q58,36 56,22 Q52,-2 26,-6 L-28,-6 Q-56,-2 -56,22 Q-56,36 -48,36 Z" fill={look.sapato ?? K} stroke={K} strokeWidth={W} strokeLinejoin="round" />
       </g>
@@ -88,8 +91,8 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.R
   const handPos = add(arm.wrist, dir(arm.foreAngle, 12));
   return (
     <g>
-      <path d={d} fill="none" stroke={K} strokeWidth={40 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
-      <path d={d} fill="none" stroke={look.pele} strokeWidth={40} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={K} strokeWidth={46 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={look.pele} strokeWidth={46} strokeLinejoin="round" strokeLinecap="round" />
       {look.social ? (
         <g>
           {/* manga comprida (camisa social) até o punho, com punho branco */}
@@ -98,8 +101,9 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.R
           <circle cx={arm.wrist.x} cy={arm.wrist.y} r={24} fill={PALETTE.branco} stroke={K} strokeWidth={W - 2} />
         </g>
       ) : null}
-      <path d={sleeve} fill="none" stroke={K} strokeWidth={54 + W * 2} strokeLinecap="round" />
-      <path d={sleeve} fill="none" stroke={look.camisa} strokeWidth={54} strokeLinecap="round" />
+      <path d={sleeve} fill="none" stroke={K} strokeWidth={62 + W * 2} strokeLinecap="round" />
+      <path d={sleeve} fill="none" stroke={look.camisa} strokeWidth={62} strokeLinecap="round" />
+      <path d={sleeve} transform={`translate(${s * 21},6)`} fill="none" stroke={shade(look.camisa, 0.15)} strokeWidth={15} strokeLinecap="round" />
       {look.relogio && s < 0 ? (
         <g transform={`translate(${arm.wrist.x - Math.sin(arm.foreAngle * Math.PI / 180) * 18},${arm.wrist.y - Math.cos(arm.foreAngle * Math.PI / 180) * 18})`}>
           <circle r={20} fill="#F2C14E" stroke={K} strokeWidth={5} />
@@ -127,6 +131,7 @@ const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
     <g transform={`translate(${rig.shakeX + rig.faceTurn * 12},${hem}) scale(${(1 + rig.chest * 0.04) * (1 - 0.14 * rig.faceTurn)},${1 + rig.breath * 0.012}) translate(0,${-ZE_DIM.hemY})`}>
       {look.saia ? <path d="M-104,-200 L104,-200 L130,-60 L-130,-60 Z" fill={look.calca} stroke={K} strokeWidth={W} strokeLinejoin="round" /> : null}
       <path d="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" fill={look.camisa} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+      <BodyShade torso="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" color={look.camisa} />
       <path d="M-34,-337 Q0,-300 34,-337 Z" transform={`translate(${rig.faceTurn * 46},0) scale(${1 - 0.3 * rig.faceTurn},1)`} fill={look.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
       {look.social || look.gravataBorboleta ? (
         <g transform={`translate(${rig.faceTurn * 40},0)`}>
@@ -265,11 +270,14 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       <Body rig={rig} look={look} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
         <circle r={R} fill={look.pele} stroke={K} strokeWidth={W + 2} />
+        <HeadShade r={R} skin={look.pele} turn={rig.faceTurn} />
+        <circle r={R} fill="none" stroke={K} strokeWidth={W + 2} />
         <g transform={`translate(${lookX * 10 + rig.faceTurn * 52},${face.look.y * 6}) scale(${1 - 0.2 * rig.faceTurn},1)`}>
           <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} />
           <Brow s={1} inner={face.brows.inner} outer={face.brows.outer} />
           <Eye type={face.eyes} cx={-50} s={-1} look={{x: lookX, y: face.look.y}} blink={blink} skin={look.pele} />
           <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: face.look.y}} blink={blink} skin={look.pele} />
+          <Blush />
           {talk > 0.05 ? <ellipse cx={0} cy={76} rx={26} ry={6 + 22 * talk} fill="#580101" stroke={K} strokeWidth={6} /> : <Mouth type={face.mouth} />}
           {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
           {look.oculosEscuros ? <g><path d="M-96,-10 Q-50,-16 -12,-8 Q-14,44 -54,44 Q-92,40 -96,-10 Z M96,-10 Q50,-16 12,-8 Q14,44 54,44 Q92,40 96,-10 Z" fill="#1B1B1B" stroke={K} strokeWidth={5} /><path d="M-12,-6 L12,-6" stroke={K} strokeWidth={6} /><path d="M-80,2 L-56,-4" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.6} /></g> : null}

@@ -3,6 +3,7 @@
 import React from 'react';
 import {CHARACTER_COLORS, OUTLINE, PALETTE, FONTS, fontFamily} from '../../config/brand';
 import {ZE_DIM} from './rig';
+import {HeadShade, Blush} from '../style/Shading';
 import type {Effect, EyeType, FaceDef, MouthType} from './expressions';
 
 const C = CHARACTER_COLORS.ze_raiz;
@@ -10,6 +11,7 @@ const K = PALETTE.preto;
 const W = OUTLINE.personagem;
 const R = ZE_DIM.headR;
 const MOUTH_IN = '#580101'; // variação (D1)
+const IRIS = '#6B4226'; // íris castanha (estilo v3)
 const TEAR = PALETTE.azulClaro;
 const CAP_SEAM = '#0F6A41'; // variação escura do verde, só para as costuras
 
@@ -21,8 +23,8 @@ export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: numb
   }
   if (type === 'closed_happy') return <path d={`M${cx - 24},${cy + 8} Q${cx},${cy - 18} ${cx + 24},${cy + 8}`} fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />;
   if (type === 'closed_relaxed') return <path d={`M${cx - 22},${cy} Q${cx},${cy + 14} ${cx + 22},${cy}`} fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />;
-  const r = type === 'wide' ? 32 : 26;
-  const pr = type === 'wide' ? 8 : 11;
+  const r = type === 'wide' ? 37 : 31; // v3: olhos maiores
+  const pr = type === 'wide' ? 9 : 12.5;
   const px = cx + look.x * (r - pr - 4);
   const py = cy + look.y * (r - pr - 4);
   let lid: React.ReactNode = null;
@@ -30,11 +32,17 @@ export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: numb
   // raiva: pálpebra inclinada descendo para o centro; tristeza: descendo para fora
   if (type === 'angry') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - 2} L${cx - s * (r + 4)},${cy - r + 6} Z`} fill={skin} />;
   if (type === 'sad') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r + 8} L${cx - s * (r + 4)},${cy - 4} Z`} fill={skin} />;
+  // olho v3: íris colorida, pupila, 2 brilhos, sombra da pálpebra no branco e linha de cílios mais grossa
+  const ir = pr * 1.5;
   return (
     <g>
       <circle cx={cx} cy={cy} r={r} fill={PALETTE.branco} stroke={K} strokeWidth={6} />
-      <circle cx={px} cy={py} r={pr} fill={K} />
-      <circle cx={px + pr * 0.35} cy={py - pr * 0.35} r={pr * 0.32} fill={PALETTE.branco} />
+      <path d={`M${cx - r + 4},${cy - r * 0.35} Q${cx},${cy - r * 0.95} ${cx + r - 4},${cy - r * 0.35} Q${cx},${cy - r * 0.62} ${cx - r + 4},${cy - r * 0.35} Z`} fill="#DCE3EE" />
+      <circle cx={px} cy={py} r={Math.min(ir, r - 5)} fill={IRIS} />
+      <circle cx={px} cy={py} r={pr * 0.92} fill={K} />
+      <circle cx={px + pr * 0.55} cy={py - pr * 0.6} r={pr * 0.42} fill={PALETTE.branco} />
+      <circle cx={px - pr * 0.55} cy={py + pr * 0.55} r={pr * 0.2} fill={PALETTE.branco} opacity={0.9} />
+      <path d={`M${cx - r - 1},${cy - 2} A${r + 1},${r + 1} 0 0 1 ${cx + r + 1},${cy - 2} M${cx + s * (r - 2)},${cy - r * 0.62} l${s * 9},-7`} fill="none" stroke={K} strokeWidth={8} strokeLinecap="round" />
       {type === 'sparkle' ? <path d={`M${px},${py - 9} L${px + 3},${py - 3} L${px + 9},${py} L${px + 3},${py + 3} L${px},${py + 9} L${px - 3},${py + 3} L${px - 9},${py} L${px - 3},${py - 3}Z`} fill={PALETTE.amarelo} /> : null}
       {lid}
       {type === 'angry' || type === 'sad' ? <circle cx={cx} cy={cy} r={r} fill="none" stroke={K} strokeWidth={6} /> : null}
@@ -42,13 +50,18 @@ export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: numb
   );
 };
 
-export const Brow: React.FC<{s: 1 | -1; inner: number; outer: number; wave?: boolean; width?: number}> = ({s, inner, outer, wave, width = 10}) => {
-  const y = -30;
+export const Brow: React.FC<{s: 1 | -1; inner: number; outer: number; wave?: boolean; width?: number}> = ({s, inner, outer, wave, width = 13}) => {
+  const y = -40;
   const ox = s * 78, ix = s * 24;
   const d = wave
     ? `M${ox},${y + outer} q${-s * 14},${-10} ${-s * 27},0 q${-s * 13},${10} ${-s * 27},${inner - outer}`
     : `M${ox},${y + outer} Q${(ox + ix) / 2},${y + (inner + outer) / 2 - 8} ${ix},${y + inner}`;
-  return <path d={d} fill="none" stroke={K} strokeWidth={width} strokeLinecap="round" />;
+  if (wave) return <path d={d} fill="none" stroke={K} strokeWidth={width} strokeLinecap="round" />;
+  // v3: sobrancelha cheia, grossa perto do nariz e fina na ponta
+  const mx = (ox + ix) / 2, my = y + (inner + outer) / 2 - 8;
+  const th = width * 0.95;
+  const shape = `M${ox},${y + outer} Q${mx},${my - th * 0.55} ${ix},${y + inner - th * 0.7} Q${ix - s * 6},${y + inner} ${ix},${y + inner + th * 0.7} Q${mx},${my + th * 0.6} ${ox},${y + outer} Z`;
+  return <path d={shape} fill={K} stroke={K} strokeWidth={3} strokeLinejoin="round" />;
 };
 
 export const Mouth: React.FC<{type: MouthType}> = ({type}) => {
@@ -60,10 +73,17 @@ export const Mouth: React.FC<{type: MouthType}> = ({type}) => {
           <path d="M-58,50 Q0,60 58,50 Q50,120 0,120 Q-50,120 -58,50 Z" fill={MOUTH_IN} stroke={K} strokeWidth={7} strokeLinejoin="round" />
           <path d="M-52,54 Q0,63 52,54 L49,68 Q0,75 -49,68 Z" fill={PALETTE.branco} />
           <path d="M-26,110 Q0,84 26,110 Q0,120 -26,110 Z" fill={PALETTE.vermelho} />
+          <path d="M-30,104 Q0,92 30,104" fill="none" stroke="#B3122E" strokeWidth={3} opacity={0.7} />
+          <path d="M-66,44 q-8,8 -2,16 M66,44 q8,8 2,16" fill="none" stroke={K} strokeWidth={5} strokeLinecap="round" />
         </g>
       );
     case 'smile':
-      return <path d="M-36,60 Q0,90 36,60" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />;
+      return (
+        <g>
+          <path d="M-36,60 Q0,90 36,60" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />
+          <path d="M-42,54 q-6,6 -1,12 M42,54 q6,6 1,12" fill="none" stroke={K} strokeWidth={4.5} strokeLinecap="round" />
+        </g>
+      );
     case 'frown':
       return <path d="M-28,88 Q0,64 28,88" fill="none" stroke={K} strokeWidth={sw} strokeLinecap="round" />;
     case 'o':
@@ -199,6 +219,8 @@ export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookO
   return (
     <g>
       <circle r={R} fill={C.pele} stroke={K} strokeWidth={W + 2} />
+      <HeadShade r={R} skin={C.pele} turn={turn} />
+      <circle r={R} fill="none" stroke={K} strokeWidth={W + 2} />
       {turn > 0.05 ? (
         <g opacity={Math.min(1, turn * 1.5)} transform={`translate(${-R * 0.5 - 6},18)`}>
           <ellipse rx={20} ry={30} fill={C.pele} stroke={K} strokeWidth={W - 1} />
@@ -215,6 +237,7 @@ export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookO
             <Eye type={face.eyes} cx={50} s={1} look={look} blink={blink} />
           </g>
         ) : null}
+        <Blush />
         <Mouth type={face.mouth} />
         {glasses > 0.02 ? (
           <g transform={`translate(0,${(1 - glasses) * -70})`} opacity={Math.min(1, glasses * 1.5)}>
