@@ -16,7 +16,7 @@ const K = PALETTE.preto;
 const W = OUTLINE.personagem;
 const R = ZE_DIM.headR;
 
-export type HairStyle = 'curto' | 'longo' | 'rabo' | 'coque' | 'careca' | 'cacheado';
+export type HairStyle = 'curto' | 'longo' | 'rabo' | 'coque' | 'careca' | 'cacheado' | 'topete';
 export type FiguranteLook = {
   pele: string;
   camisa: string;
@@ -26,6 +26,10 @@ export type FiguranteLook = {
   hair?: HairStyle;
   saia?: boolean; // parte de baixo como saia/vestido na cor da calça
   oculos?: boolean;
+  oculosEscuros?: boolean; // óculos escuros (modo "rico")
+  social?: boolean; // camisa social: colarinho e botões
+  gravataBorboleta?: string; // cor da gravata-borboleta (garçom)
+  relogio?: boolean; // relógio dourado no pulso esquerdo
   gorro?: string; // gorro de Natal ou touca (cor)
   bone?: string; // boné virado para trás (cor)
 };
@@ -85,8 +89,23 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.R
     <g>
       <path d={d} fill="none" stroke={K} strokeWidth={40 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
       <path d={d} fill="none" stroke={look.pele} strokeWidth={40} strokeLinejoin="round" strokeLinecap="round" />
+      {look.social ? (
+        <g>
+          {/* manga comprida (camisa social) até o punho, com punho branco */}
+          <path d={d} fill="none" stroke={K} strokeWidth={46 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
+          <path d={d} fill="none" stroke={look.camisa} strokeWidth={46} strokeLinejoin="round" strokeLinecap="round" />
+          <circle cx={arm.wrist.x} cy={arm.wrist.y} r={24} fill={PALETTE.branco} stroke={K} strokeWidth={W - 2} />
+        </g>
+      ) : null}
       <path d={sleeve} fill="none" stroke={K} strokeWidth={54 + W * 2} strokeLinecap="round" />
       <path d={sleeve} fill="none" stroke={look.camisa} strokeWidth={54} strokeLinecap="round" />
+      {look.relogio && s < 0 ? (
+        <g transform={`translate(${arm.wrist.x - Math.sin(arm.foreAngle * Math.PI / 180) * 18},${arm.wrist.y - Math.cos(arm.foreAngle * Math.PI / 180) * 18})`}>
+          <circle r={20} fill="#F2C14E" stroke={K} strokeWidth={5} />
+          <circle r={11} fill="#FFF6D6" stroke={K} strokeWidth={3} />
+          <path d="M0,0 L0,-7 M0,0 L5,2" stroke={K} strokeWidth={2.5} strokeLinecap="round" />
+        </g>
+      ) : null}
       <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
         <SkinHand shape={arm.hand} angle={arm.foreAngle * s} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} skin={look.pele} />
       </g>
@@ -108,6 +127,13 @@ const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
       {look.saia ? <path d="M-104,-200 L104,-200 L130,-60 L-130,-60 Z" fill={look.calca} stroke={K} strokeWidth={W} strokeLinejoin="round" /> : null}
       <path d="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" fill={look.camisa} stroke={K} strokeWidth={W} strokeLinejoin="round" />
       <path d="M-34,-337 Q0,-300 34,-337 Z" transform={`translate(${rig.faceTurn * 46},0) scale(${1 - 0.3 * rig.faceTurn},1)`} fill={look.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+      {look.social || look.gravataBorboleta ? (
+        <g transform={`translate(${rig.faceTurn * 40},0)`}>
+          <path d="M-40,-338 L-6,-300 L-26,-292 L-52,-326 Z M40,-338 L6,-300 L26,-292 L52,-326 Z" fill={PALETTE.branco} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+          {[-262, -226, -190].map((y) => <circle key={y} cx={0} cy={y} r={6} fill={PALETTE.branco} stroke={K} strokeWidth={2.5} />)}
+          {look.gravataBorboleta ? <g transform="translate(0,-300)"><path d="M0,0 L-36,-18 L-36,18 Z M0,0 L36,-18 L36,18 Z" fill={look.gravataBorboleta} stroke={K} strokeWidth={4} strokeLinejoin="round" /><circle r={8} fill={look.gravataBorboleta} stroke={K} strokeWidth={3} /></g> : null}
+        </g>
+      ) : null}
     </g>
   );
 };
@@ -136,6 +162,12 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
     if (h === 'coque') return <circle cx={sh * 0.8} cy={-R - 30} r={52} fill={c} stroke={K} strokeWidth={W} />;
     return null;
   }
+  if (h === 'topete') return (
+    <g>
+      <path d={`M${-R - 2},-6 C${-R - 10},${-R - 30} ${R + 10},${-R - 30} ${R + 2},-6 C${R - 16},-50 ${R - 60},-74 0,-80 C${-R + 60},-74 ${-R + 14},-50 ${-R - 2},-6 Z`} fill={c} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+      <path d={`M${-50},${-R + 6} C${-60},${-R - 70} ${60},${-R - 90} ${90},${-R - 36} C${60},${-R - 52} ${10},${-R - 40} ${-10},${-R + 4} Z`} fill={c} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+    </g>
+  );
   if (h === 'cacheado') return <g transform={`translate(${sh * 0.4},0)`}>{Array.from({length: 11}).map((_, i) => { const a = Math.PI + (i / 10) * Math.PI; return <circle key={i} cx={Math.cos(a) * (R - 6)} cy={Math.sin(a) * (R - 6) - 10} r={40} fill={c} stroke={K} strokeWidth={W - 1} />; })}</g>;
   if (h === 'longo') {
     // topo = o próprio contorno da cabeça (raio R + 2): encaixa perfeitamente; risca de lado; a linha do cabelo
@@ -187,6 +219,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: face.look.y}} blink={blink} />
           {talk > 0.05 ? <ellipse cx={0} cy={76} rx={26} ry={6 + 22 * talk} fill="#580101" stroke={K} strokeWidth={6} /> : <Mouth type={face.mouth} />}
           {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
+          {look.oculosEscuros ? <g><path d="M-96,-10 Q-50,-16 -12,-8 Q-14,44 -54,44 Q-92,40 -96,-10 Z M96,-10 Q50,-16 12,-8 Q14,44 54,44 Q92,40 96,-10 Z" fill="#1B1B1B" stroke={K} strokeWidth={5} /><path d="M-12,-6 L12,-6" stroke={K} strokeWidth={6} /><path d="M-80,2 L-56,-4" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.6} /></g> : null}
         </g>
         <Hair look={look} turn={rig.faceTurn} />
         {look.bone ? (

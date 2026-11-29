@@ -31,5 +31,6 @@
 - **Thumbnail:** `LONGO01_thumbnail.png` (1280×720): "COMO SAIR DO ROTATIVO", Jureco gigante, "+ de R$ 1.000 economizados"
 - **Legendas:** `subtitles.srt` (enviar como português)
 - **Tela final do YouTube (últimos 5–20 s):** adicionar no YouTube Studio o elemento "Inscrever-se" e um vídeo (o EP002 ou o próximo longo)
-- **Cortes para Shorts/TikTok (prontos):** `LONGO01_corte1_vertical.mp4` "PAGUEI SÓ O MÍNIMO..." (67,8 s, trecho 0:46–1:51) e `LONGO01_corte2_vertical.mp4` "12× OU 3×? FAZ A CONTA" (81,8 s, trecho 2:31–3:50). Os dois passam de 1 min (TikTok), estão em −13,7/−13,8 LUFS e já têm legenda na imagem. Sugestão: postar o corte 1 no sábado, 12/12, às 11h (a véspera do longo) e o corte 2 depois do longo, no lugar de um curto da semana seguinte. No YouTube, ligar cada corte ao longo pelo "Vídeo relacionado".
+- **Cortes:** não publicados (o canal publica só Shorts originais e vídeos longos, D21).
+- **Arquivo final:** `renders/LONGO01/LONGO01_final_horizontal.mp4` (v2 de 29/11: tela final com Siga o canal, celular de costas, mão nova, mixagem D20; 5:07,7; −14,1 LUFS; −1,30 dBTP; sem quadros pretos nem piscadas)
 - **Nota de monetização:** vídeos longos somam horas para o YPP (8.000 h para canais novos a partir de 01/02/2027).
