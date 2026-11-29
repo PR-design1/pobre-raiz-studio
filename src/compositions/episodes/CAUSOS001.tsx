@@ -185,12 +185,12 @@ const Compras: React.FC<{offset: number}> = ({offset}) => {
   const cx = width / 2;
   const rua = ruaBairroLayers({t, lights: 1});
   const carK = kk(t, 17.6, 19.0, Easing.out(Easing.cubic));
-  const carX = lerp(4400, 3110, carK);
+  const carX = lerp(4700, 3330, carK);
   const world: SceneLayer = {
     id: 'cena',
     node: (
       <g>
-        <g transform={`translate(${carX},${RUA.characterY + 30})`}><Carro roll={(4400 - carX) / 1.05} s={1.05} faroisOn={1} /></g>
+        <g transform={`translate(${carX},${RUA.characterY + 30})`}><Carro roll={4700 - carX} s={1.15} faroisOn={1} /></g>
         <Tavinho t={t} x={2550} y={RUA.characterY} rico expression={t < 17.6 ? 'confident' : 'excited'} pose={t < 15.7 ? 'hands_on_hips' : t < 17.6 ? 'standing' : 'presenting'} facing={1} />
       </g>
     ),
@@ -202,7 +202,7 @@ const Compras: React.FC<{offset: number}> = ({offset}) => {
       <Carimbo x={cx - 40} y={510} txt="ALUGADO ATÉ 00h" appear={kk(t, 17.8, 18.05)} rot={-4} color="#5B1F7A" />
     </g>
   );
-  const cam: CameraState = {x: lerp(2650, 2990, kk(t, 17.4, 19.6)), y: lerp(1220, 1160, kk(t, 17.4, 19.6)), zoom: lerp(0.95, 0.84, kk(t, 17.4, 19.6))};
+  const cam: CameraState = {x: lerp(2650, 3150, kk(t, 17.4, 19.6)), y: lerp(1220, 1080, kk(t, 17.4, 19.6)), zoom: lerp(0.95, 0.7, kk(t, 17.4, 19.6))};
   return <SceneView camera={cam} base={{x: cam.x, y: cam.y}} layers={[...rua.background, world, ...rua.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
@@ -271,8 +271,8 @@ const VoltaDeOnibus: React.FC<{offset: number}> = ({offset}) => {
     id: 'cena',
     node: (
       <g>
-        {!leque && carGone < 1 ? <g transform={`translate(2760,${RUA.characterY + 30}) scale(${1 - carGone})`} opacity={1 - carGone}><Carro s={1.05} faroisOn={0} /></g> : null}
-        {!leque && carGone > 0 && carGone < 1 ? <g transform={`translate(2760,${RUA.characterY - 260})`}><SparkleBurst progress={carGone} radius={360} /></g> : null}
+        {!leque && carGone < 1 ? <g transform={`translate(2890,${RUA.characterY + 30}) scale(${1 - carGone})`} opacity={1 - carGone}><Carro s={1.15} faroisOn={0} /></g> : null}
+        {!leque && carGone > 0 && carGone < 1 ? <g transform={`translate(2890,${RUA.characterY - 220})`}><SparkleBurst progress={carGone} radius={360} /></g> : null}
         {!leque ? <Tavinho t={t} x={2120} y={RUA.characterY} rico expression={t < 45.2 ? 'disappointed' : 'surprised'} pose="standing" /> : null}
       </g>
     ),
@@ -296,7 +296,7 @@ const VoltaDeOnibus: React.FC<{offset: number}> = ({offset}) => {
       {!leque && t >= 42.6 && t < 44.4 ? <g transform={`translate(${cx},320)`}><Badge text="Volta… de ônibus" tone="neutro" appear={kk(t, 42.7, 43.0)} size={54} /></g> : null}
     </g>
   );
-  const cam: CameraState = {x: 2620, y: 1180, zoom: 0.74};
+  const cam: CameraState = {x: 2720, y: 1090, zoom: 0.7};
   return <SceneView camera={cam} base={{x: cam.x, y: cam.y}} layers={[...rua.background, world, ...rua.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
