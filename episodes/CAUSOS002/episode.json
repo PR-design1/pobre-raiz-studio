@@ -1,0 +1,15 @@
+{
+  "episodeId": "CAUSOS002",
+  "title": "Tipos de pessoa quando o 13º cai",
+  "series": "Causos do Dinheiro · Comédia",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 30,
+  "duration": 65.3,
+  "durationInFrames": 1959,
+  "narrationFile": "episodes/CAUSOS002/CAUSOS002_narracao_v01.mp3",
+  "wordTimestamps": "CAUSOS002_words.json",
+  "timeline": "timeline.json",
+  "characters": ["tavinho", "papai_noel", "magico", "surpreso_de_janeiro", "dona_cida"],
+  "backgrounds": ["museu_dos_tipos", "quitinete", "shopping", "cozinha"],
+  "voices": {"narrador": "EXCLUSIVA", "tavinho": "Caio – Casual and Relatable", "magico": "Dioke", "dona_cida": "Mariana – Bright and expressive"},
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {}}
+}
