@@ -34,7 +34,7 @@ const Coluna: React.FC<{x: number}> = ({x}) => (
 
 const Parede: React.FC<{t: number}> = ({t}) => (
   <g>
-    <rect x={-700} y={-500} width={MUSEU.width + 1400} height={MUSEU.floorY + 500} fill={PAREDE} />
+    <rect x={-2500} y={-3500} width={MUSEU.width + 5000} height={MUSEU.floorY + 3500} fill={PAREDE} />
     {/* faixas e molduras */}
     <rect x={-700} y={60} width={MUSEU.width + 1400} height={28} fill={LATAO} />
     <rect x={-700} y={MUSEU.floorY - 260} width={MUSEU.width + 1400} height={260} fill={shade(PAREDE, 0.25)} />
@@ -57,9 +57,9 @@ const Piso: React.FC = () => {
   const y0 = MUSEU.floorY;
   return (
     <g>
-      <rect x={-700} y={y0} width={MUSEU.width + 1400} height={2000} fill="#EDE6D6" />
-      {Array.from({length: 40}).map((_, i) => Array.from({length: 22}).map((__, r) => (
-        (i + r) % 2 === 0 ? <rect key={`${i}-${r}`} x={-700 + i * 140 + (r % 2) * 0} y={y0 + r * 90} width={140} height={90} fill="#3C4A57" opacity={0.85} /> : null
+      <rect x={-2500} y={y0} width={MUSEU.width + 5000} height={4500} fill="#EDE6D6" />
+      {Array.from({length: 66}).map((_, i) => Array.from({length: 50}).map((__, r) => (
+        (i + r) % 2 === 0 ? <rect key={`${i}-${r}`} x={-2500 + i * 140} y={y0 + r * 90} width={140} height={90} fill="#3C4A57" opacity={0.85} /> : null
       )))}
       <rect x={-700} y={y0} width={MUSEU.width + 1400} height={10} fill={K} opacity={0.4} />
     </g>
