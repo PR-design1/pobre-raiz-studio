@@ -1,3 +1,5 @@
+> **REVOGADO pelo criador em 29/11/2026.** As thumbnails voltam ao estilo vetorial dos vídeos (feitas por mim no estúdio). Este guia fica só como registro.
+
 # Padrão visual das thumbnails — Pobre Raiz (D23, 29/11/2026)
 
 > Este ambiente de produção **não gera imagens por IA**. Para cada vídeo, entrego um **prompt pronto** para ferramenta de geração de imagens (ChatGPT/DALL·E, Midjourney, Ideogram, Leonardo etc.), montado com os blocos abaixo. Anexe sempre a **imagem de referência de estilo** (enviada pelo criador em 29/11/2026) e a **referência oficial do personagem** na ferramenta.
