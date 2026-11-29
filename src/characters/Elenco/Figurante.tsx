@@ -38,6 +38,12 @@ export type FiguranteLook = {
   cartola?: string; // cartola de mágico (cor; faixa vermelha)
   capa?: string; // capa de festa (cor de fora; forro vermelho)
   avental?: string; // avental de cozinha (cor)
+  estampa?: 'bolinhas' | 'listras' | 'flores'; // estampa da blusa (cor em estampaCor)
+  estampaCor?: string;
+  brincos?: string; // brincos de argola (cor)
+  faixa?: string; // faixa de cabelo (cor)
+  bigode?: string; // bigode (cor)
+  cracha?: string; // crachá de funcionário (texto)
 };
 
 export type FiguranteProps = {
@@ -115,12 +121,33 @@ const SkinHand: React.FC<{shape: ArmPose['hand']; angle: number; held?: React.Re
   <Hand shape={shape} angle={angle} held={held} gripW={gripW} skin={skin} />
 );
 
+// estampa da blusa recortada no tronco (bolinhas, listras ou flores)
+const Estampa: React.FC<{torso: string; tipo: 'bolinhas' | 'listras' | 'flores'; cor: string}> = ({torso, tipo, cor}) => {
+  const id = React.useId().replace(/:/g, '');
+  return (
+    <g>
+      <clipPath id={`es${id}`}><path d={torso} /></clipPath>
+      <g clipPath={`url(#es${id})`} opacity={0.9}>
+        {tipo === 'bolinhas' ? Array.from({length: 6}).map((_, r) => Array.from({length: 7}).map((__, c) => <circle key={`${r}${c}`} cx={-120 + c * 40 + (r % 2) * 20} cy={-330 + r * 34} r={8} fill={cor} />)) : null}
+        {tipo === 'listras' ? Array.from({length: 7}).map((_, r) => <rect key={r} x={-130} y={-336 + r * 28} width={260} height={12} fill={cor} />) : null}
+        {tipo === 'flores' ? Array.from({length: 4}).map((_, r) => Array.from({length: 4}).map((__, c) => (
+          <g key={`${r}${c}`} transform={`translate(${-90 + c * 62 + (r % 2) * 30},${-312 + r * 46})`}>
+            {[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={Math.cos((a * Math.PI) / 180) * 9} cy={Math.sin((a * Math.PI) / 180) * 9} r={7} fill={cor} />)}
+            <circle r={5} fill="#F2B705" />
+          </g>
+        ))) : null}
+      </g>
+    </g>
+  );
+};
+
 const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
   const hem = ZE_DIM.hemY + rig.bodyY;
   return (
     <g transform={`translate(${rig.shakeX + rig.faceTurn * 12},${hem}) scale(${(1 + rig.chest * 0.04) * (1 - 0.14 * rig.faceTurn)},${1 + rig.breath * 0.012}) translate(0,${-ZE_DIM.hemY})`}>
       {look.saia ? <path d="M-104,-200 L104,-200 L130,-60 L-130,-60 Z" fill={look.calca} stroke={K} strokeWidth={W} strokeLinejoin="round" /> : null}
       <path d="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" fill={look.camisa} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+      {look.estampa ? <Estampa torso="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" tipo={look.estampa} cor={look.estampaCor ?? PALETTE.branco} /> : null}
       <BodyShade torso="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" color={look.camisa} />
       <path d="M-34,-337 Q0,-300 34,-337 Z" transform={`translate(${rig.faceTurn * 46},0) scale(${1 - 0.3 * rig.faceTurn},1)`} fill={look.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
       {look.avental ? (
@@ -130,6 +157,13 @@ const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
           <path d="M-100,-222 L100,-222" stroke={shade(look.avental, 0.2)} strokeWidth={9} />
           <path d="M-34,-206 L34,-206 L30,-170 L-30,-170 Z" fill={shade(look.avental, 0.08)} stroke={K} strokeWidth={4} strokeLinejoin="round" />
           <path d="M-62,-296 L62,-296" stroke="#FFFFFF" strokeWidth={6} opacity={0.35} />
+        </g>
+      ) : null}
+      {look.cracha ? (
+        <g transform={`translate(${52 + rig.faceTurn * 30},-262) rotate(-4)`}>
+          <rect x={-36} y={-22} width={72} height={44} rx={6} fill={PALETTE.branco} stroke={K} strokeWidth={4} />
+          <rect x={-36} y={-22} width={72} height={12} rx={4} fill="#2A6FB0" />
+          <text y={14} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={15} fill={K}>{look.cracha}</text>
         </g>
       ) : null}
       {look.social || look.gravataBorboleta ? (
@@ -287,10 +321,14 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: face.look.y}} blink={blink} skin={look.pele} />
           <Blush skin={look.pele} />
           {talk > 0.05 ? <ellipse cx={0} cy={76} rx={26} ry={6 + 22 * talk} fill="#580101" stroke={K} strokeWidth={6} /> : <Mouth type={face.mouth} />}
+          {look.bigode ? <path d="M0,50 Q-26,34 -54,46 Q-62,58 -48,64 Q-22,62 0,56 Q22,62 48,64 Q62,58 54,46 Q26,34 0,50 Z" fill={look.bigode} stroke={K} strokeWidth={4} strokeLinejoin="round" /> : null}
           {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
           {look.oculosEscuros ? <g><path d="M-96,-10 Q-50,-16 -12,-8 Q-14,44 -54,44 Q-92,40 -96,-10 Z M96,-10 Q50,-16 12,-8 Q14,44 54,44 Q92,40 96,-10 Z" fill="#1B1B1B" stroke={K} strokeWidth={5} /><path d="M-12,-6 L12,-6" stroke={K} strokeWidth={6} /><path d="M-80,2 L-56,-4" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.6} /></g> : null}
         </g>
         <Hair look={look} turn={rig.faceTurn} />
+        {look.faixa ? <path d={`M${-R + 8},-62 Q0,${-R - 40} ${R - 8},-62`} fill="none" stroke={look.faixa} strokeWidth={26} strokeLinecap="round" /> : null}
+        {look.faixa ? <path d={`M${-R + 8},-62 Q0,${-R - 40} ${R - 8},-62`} fill="none" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={0.35} transform="translate(0,-6)" /> : null}
+        {look.brincos ? [-1, 1].map((d) => <circle key={d} cx={d * (R - 4) - rig.faceTurn * 30} cy={44} r={18} fill="none" stroke={look.brincos} strokeWidth={6} />) : null}
         {look.cartola ? (
           // cartola apoiada no alto da cabeça (aba encaixada na curva do crânio), levemente inclinada
           <g transform="translate(4,-118) rotate(-6)">
