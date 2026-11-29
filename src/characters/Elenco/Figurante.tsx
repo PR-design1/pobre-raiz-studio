@@ -35,6 +35,9 @@ export type FiguranteLook = {
   relogio?: boolean; // relógio dourado no pulso esquerdo
   gorro?: string; // gorro de Natal ou touca (cor)
   bone?: string; // boné virado para trás (cor)
+  cartola?: string; // cartola de mágico (cor; faixa vermelha)
+  capa?: string; // capa de festa (cor de fora; forro vermelho)
+  avental?: string; // avental de cozinha (cor)
 };
 
 export type FiguranteProps = {
@@ -120,6 +123,15 @@ const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
       <path d="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" fill={look.camisa} stroke={K} strokeWidth={W} strokeLinejoin="round" />
       <BodyShade torso="M-56,-334 Q0,-342 56,-334 C92,-328 106,-306 106,-276 C108,-240 120,-210 116,-190 C112,-164 92,-154 66,-154 L-66,-154 C-92,-154 -112,-164 -116,-190 C-120,-210 -108,-240 -106,-276 C-106,-306 -92,-328 -56,-334 Z" color={look.camisa} />
       <path d="M-34,-337 Q0,-300 34,-337 Z" transform={`translate(${rig.faceTurn * 46},0) scale(${1 - 0.3 * rig.faceTurn},1)`} fill={look.pele} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+      {look.avental ? (
+        <g transform={`translate(${rig.faceTurn * 36},0)`}>
+          <path d="M-46,-300 L-32,-334 M46,-300 L32,-334" stroke={look.avental} strokeWidth={10} strokeLinecap="round" />
+          <path d="M-62,-302 L62,-302 L80,-150 L-80,-150 Z" fill={look.avental} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+          <path d="M-100,-222 L100,-222" stroke={shade(look.avental, 0.2)} strokeWidth={9} />
+          <path d="M-34,-206 L34,-206 L30,-170 L-30,-170 Z" fill={shade(look.avental, 0.08)} stroke={K} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M-62,-296 L62,-296" stroke="#FFFFFF" strokeWidth={6} opacity={0.35} />
+        </g>
+      ) : null}
       {look.social || look.gravataBorboleta ? (
         <g transform={`translate(${rig.faceTurn * 40},0)`}>
           <path d="M-40,-338 L-6,-300 L-26,-292 L-52,-326 Z M40,-338 L6,-300 L26,-292 L52,-326 Z" fill={PALETTE.branco} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
@@ -253,6 +265,14 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       <Leg leg={rig.legs.right} s={1} look={look} />
       <Pelvis rig={rig} layer="fill" width={68} color={look.saia ? look.calca : look.calca} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}><Hair look={look} back turn={rig.faceTurn} /></g>
+      {look.capa ? (
+        <g transform={`translate(${rig.shakeX},${ZE_DIM.hemY + rig.bodyY}) translate(0,${-ZE_DIM.hemY})`}>
+          <path d="M-112,-332 Q0,-350 112,-332 L196,-30 Q0,0 -196,-30 Z" fill={look.capa} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+          <path d="M-188,-40 Q0,-12 188,-40 L196,-30 Q0,0 -196,-30 Z" fill="#C0392B" />
+          <path d="M150,-300 Q176,-180 186,-50" stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.18} fill="none" />
+          <path d="M-62,-336 L-118,-396 L-30,-344 Z M62,-336 L118,-396 L30,-344 Z" fill="#C0392B" stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+        </g>
+      ) : null}
       <SleeveOutline arm={rig.arms.left} long={look.social} />
       <SleeveOutline arm={rig.arms.right} long={look.social} />
       <Body rig={rig} look={look} />
@@ -271,6 +291,15 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           {look.oculosEscuros ? <g><path d="M-96,-10 Q-50,-16 -12,-8 Q-14,44 -54,44 Q-92,40 -96,-10 Z M96,-10 Q50,-16 12,-8 Q14,44 54,44 Q92,40 96,-10 Z" fill="#1B1B1B" stroke={K} strokeWidth={5} /><path d="M-12,-6 L12,-6" stroke={K} strokeWidth={6} /><path d="M-80,2 L-56,-4" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.6} /></g> : null}
         </g>
         <Hair look={look} turn={rig.faceTurn} />
+        {look.cartola ? (
+          <g transform="translate(0,-86) rotate(-8)">
+            <ellipse cx={0} cy={0} rx={R * 0.86} ry={22} fill={look.cartola} stroke={K} strokeWidth={W} />
+            <path d="M-78,-4 L-70,-190 Q0,-202 70,-190 L78,-4 Q0,12 -78,-4 Z" fill={look.cartola} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+            <path d="M-77,-30 Q0,-16 77,-30 L76,-66 Q0,-52 -76,-66 Z" fill="#C0392B" stroke={K} strokeWidth={4} strokeLinejoin="round" />
+            <path d="M-50,-170 L-46,-90" stroke="#FFFFFF" strokeWidth={9} strokeLinecap="round" opacity={0.3} />
+            <ellipse cx={0} cy={-192} rx={70} ry={12} fill={shade(look.cartola, -0.15)} stroke={K} strokeWidth={W - 2} />
+          </g>
+        ) : null}
         {look.bone ? (
           <g>
             <path d={`M${-R - 2},-30 C${-R - 6},${-R - 22} ${R + 6},${-R - 22} ${R + 2},-30 Q0,-52 ${-R - 2},-30 Z`} fill={look.bone} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />

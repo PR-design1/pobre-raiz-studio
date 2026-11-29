@@ -59,7 +59,7 @@ const mouth = (t: number, who: 'tavinho' | 'garcom') => {
 };
 
 // ---- elenco ----
-const TAVINHO_CASUAL: FiguranteLook = {pele: '#D9A07A', camisa: '#4F86C6', calca: '#3A3F4B', cabelo: '#2A1A12', hair: 'topete', sapato: '#5A3A22'};
+export const TAVINHO_CASUAL: FiguranteLook = {pele: '#D9A07A', camisa: '#4F86C6', calca: '#3A3F4B', cabelo: '#2A1A12', hair: 'topete', sapato: '#5A3A22'};
 export const TAVINHO_RICO: FiguranteLook = {...TAVINHO_CASUAL, camisa: '#F7F7F2', calca: '#1F2A44', social: true, relogio: true, oculosEscuros: true, sapato: '#111'};
 const GARCOM: FiguranteLook = {pele: '#8D5A3B', camisa: '#F7F7F2', calca: '#151515', cabelo: '#161616', hair: 'curto', social: true, gravataBorboleta: '#151515'};
 const TURMA: FiguranteLook[] = [
