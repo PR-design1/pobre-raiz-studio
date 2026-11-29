@@ -1,0 +1,14 @@
+{
+  "episodeId": "CAUSOS001",
+  "title": "Dublê de rico",
+  "series": "Causos do Dinheiro · Comédia",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 30,
+  "duration": 68.6,
+  "durationInFrames": 2058,
+  "narrationFile": "episodes/CAUSOS001/CAUSOS001_narracao_v01.mp3",
+  "wordTimestamps": "CAUSOS001_words.json",
+  "timeline": "timeline.json",
+  "characters": ["tavinho", "garcom", "turma"],
+  "backgrounds": ["quitinete", "rua_bairro", "restaurante"],
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {"frescura,": "frescura!"}}
+}
