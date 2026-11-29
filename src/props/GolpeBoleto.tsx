@@ -108,12 +108,23 @@ export const BoletoConta: React.FC<{w?: number; falso?: boolean; peel?: number; 
     <g>
       {/* sombra de papel e folha */}
       <rect x={L + 6} y={Tp + 8} width={w} height={h} rx={8} fill={K} opacity={0.12} />
-      <rect x={L} y={Tp} width={w} height={h} rx={8} fill="#FFFEF8" stroke={K} strokeWidth={O} />
+      <rect x={L} y={Tp} width={w} height={h} rx={8} fill={falso ? '#F1EFE8' : '#FFFEF8'} stroke={K} strokeWidth={O} />
+      {falso ? (
+        <g>
+          {/* cara de cópia mal impressa: faixa de toner, borrões e marca d'água "cópia" */}
+          <rect x={L + 2} y={Tp + 2} width={w - 4} height={h - 4} rx={6} fill="none" stroke="#B9B4A8" strokeWidth={1.5 * k} strokeDasharray={`${3 * k} ${4 * k}`} />
+          <rect x={L + w * 0.62} y={Tp + 4} width={10 * k} height={h - 8} fill="#8E8A82" opacity={0.12} />
+          <ellipse cx={L + w * 0.36} cy={Tp + h * 0.58} rx={34 * k} ry={14 * k} fill="#6E6A62" opacity={0.12} transform={`rotate(-12 ${L + w * 0.36} ${Tp + h * 0.58})`} />
+          <circle cx={L + w * 0.9} cy={Tp + h * 0.22} r={7 * k} fill="#6E6A62" opacity={0.18} />
+          <circle cx={L + w * 0.86} cy={Tp + h * 0.26} r={4 * k} fill="#6E6A62" opacity={0.15} />
+        </g>
+      ) : null}
       {/* cabeçalho: logo genérico do banco | código | linha digitável */}
-      <g transform={`translate(${L + 14 * k},${Tp + 12 * k})`}>
-        <rect width={30 * k} height={30 * k} rx={6 * k} fill="#2A6FB0" stroke={K} strokeWidth={2.5 * k} />
+      <g transform={`translate(${L + 14 * k},${Tp + 12 * k}) ${falso ? `rotate(-3) translate(${2 * k},${2 * k})` : ''}`}>
+        <rect width={30 * k} height={30 * k} rx={6 * k} fill={falso ? '#3B7FC2' : '#2A6FB0'} stroke={K} strokeWidth={2.5 * k} />
         <path d={`M${7 * k},${21 * k} L${15 * k},${9 * k} L${23 * k},${21 * k}`} fill="none" stroke="#FFFFFF" strokeWidth={4 * k} strokeLinejoin="round" />
-        <text x={38 * k} y={22 * k} fontFamily={T} fontWeight={800} fontSize={17 * k} fill={K}>Banco</text>
+        {falso ? <rect x={1 * k} y={1 * k} width={30 * k} height={30 * k} rx={6 * k} fill="none" stroke="#3B7FC2" strokeWidth={2 * k} opacity={0.5} transform={`translate(${2.5 * k},${1.5 * k})`} /> : null}
+        <text x={38 * k} y={22 * k} fontFamily={T} fontWeight={800} fontSize={17 * k} fill={falso ? '#2C2C2C' : K}>{falso ? 'Bamco' : 'Banco'}</text>
       </g>
       {col(L + 112 * k, Tp + 8 * k, y1)}
       {val(L + 122 * k, Tp + 36 * k, '999-9', 20)}
@@ -123,7 +134,7 @@ export const BoletoConta: React.FC<{w?: number; falso?: boolean; peel?: number; 
       {/* local de pagamento | vencimento */}
       {col(xv, y1, y5)}
       {lbl(L + 10 * k, y1 + 13 * k, 'Local de pagamento')}
-      {val(L + 10 * k, y1 + 31 * k, 'Pagável em qualquer banco', 14)}
+      {val(L + 10 * k, y1 + 31 * k, falso ? 'Pagavel em qualqer banco' : 'Pagável em qualquer banco', 14)}
       {lbl(xv + 8 * k, y1 + 13 * k, 'Vencimento')}
       {val(-L - 10 * k, y1 + 32 * k, falso ? 'HOJE!' : '10/12', 18, falso ? PALETTE.vermelho : K, 'end')}
       {linha(y2)}
@@ -153,11 +164,15 @@ export const BoletoConta: React.FC<{w?: number; falso?: boolean; peel?: number; 
       {linha(y4)}
       {/* pagador */}
       {lbl(L + 10 * k, y4 + 13 * k, 'Pagador')}
-      {val(L + 10 * k, y4 + 30 * k, 'ZÉ RAIZ', 15)}
+      {val(L + 10 * k, y4 + 30 * k, falso ? 'CLIENTE' : 'ZÉ RAIZ', 15)}
       {lbl(xv + 8 * k, y4 + 13 * k, 'Autenticação')}
       {linha(y5)}
       {/* código de barras */}
-      {Array.from({length: 58}).map((_, i) => <rect key={i} x={L + 12 * k + i * 8.4 * k} y={y5 + 8 * k} width={((i * 7) % 3 ? 2.4 : 5) * k} height={h / 2 - (y5 - 0) - 30 * k} fill={K} />)}
+      {Array.from({length: 58}).map((_, i) => {
+        const hh = h / 2 - y5 - 30 * k;
+        const falha = falso && (i % 11 === 4 || i % 17 === 9);
+        return <rect key={i} x={L + 12 * k + i * 8.4 * k + (falso && i > 30 ? 1.5 * k : 0)} y={y5 + 8 * k + (falha ? hh * 0.35 : 0)} width={((i * 7) % 3 ? 2.4 : 5) * k} height={falha ? hh * 0.65 : hh} fill={falso ? '#2A2A2A' : K} opacity={falso && i % 5 === 2 ? 0.55 : 1} />;
+      })}
       {/* picote do recibo */}
       <path d={`M${L},${Tp + h - 18 * k} L${-L},${Tp + h - 18 * k}`} stroke="#9AA4AE" strokeWidth={2 * k} strokeDasharray={`${6 * k} ${5 * k}`} />
       <text x={-L - 10 * k} y={Tp + h - 5 * k} textAnchor="end" fontFamily={T} fontWeight={700} fontSize={10 * k} fill="#9AA4AE">✂ recibo do pagador</text>
