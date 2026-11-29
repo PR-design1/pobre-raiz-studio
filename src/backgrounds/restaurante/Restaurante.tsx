@@ -93,7 +93,7 @@ export const MesaRestaurante: React.FC<{t: number; pratos?: number; sobremesa?: 
       <path d={`M${x - w / 2},${top} L${x + w / 2},${top} L${x + w / 2 + 60},${top + 300} L${x - w / 2 - 60},${top + 300} Z`} fill="#FBF8F1" stroke={K} strokeWidth={O} strokeLinejoin="round" />
       {Array.from({length: 9}).map((_, i) => <path key={i} d={`M${x - w / 2 - 50 + i * ((w + 100) / 8)},${top + 300} q20,-30 40,0`} fill="none" stroke="#E6DFCF" strokeWidth={6} />)}
       {/* velas */}
-      {[-300, 300].map((dx) => (
+      {[-175, 175].map((dx) => (
         <g key={dx} transform={`translate(${x + dx},${top - 10})`}>
           <rect x={-10} y={-110} width={20} height={110} fill="#F2E2B6" stroke={K} strokeWidth={3} />
           <ellipse cx={0} cy={-122 + Math.sin(t * 9 + dx) * 2} rx={10} ry={18} fill="#FFB347" />
@@ -116,7 +116,7 @@ export const MesaRestaurante: React.FC<{t: number; pratos?: number; sobremesa?: 
         </g>
       )) : null}
       {/* taças */}
-      {[-380, 0, 380].map((dx) => <path key={dx} transform={`translate(${x + dx},${top - 8})`} d="M-22,-90 Q0,-30 22,-90 Z M0,-58 L0,-4 M-18,0 L18,0" fill="#DDEFFF" stroke="#7FA6C9" strokeWidth={4} />)}
+      {[-500, 500].map((dx) => <path key={dx} transform={`translate(${x + dx},${top - 8}) scale(0.8)`} d="M-22,-90 Q0,-30 22,-90 Z M0,-58 L0,-4 M-18,0 L18,0" fill="#DDEFFF" stroke="#7FA6C9" strokeWidth={4} />)}
     </g>
   );
 };

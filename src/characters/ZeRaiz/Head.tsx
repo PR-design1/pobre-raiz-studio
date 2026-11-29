@@ -13,7 +13,8 @@ const MOUTH_IN = '#580101'; // variação (D1)
 const TEAR = PALETTE.azulClaro;
 const CAP_SEAM = '#0F6A41'; // variação escura do verde, só para as costuras
 
-export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: number; y: number}; blink: boolean}> = ({type, cx, s, look, blink}) => {
+// skin: cor da pálpebra = cor da pele de QUEM pisca (antes era sempre a do Zé e aparecia como um quadrado em outras peles)
+export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: number; y: number}; blink: boolean; skin?: string}> = ({type, cx, s, look, blink, skin = C.pele}) => {
   const cy = 12;
   if (blink && type !== 'closed_happy' && type !== 'closed_relaxed') {
     return <path d={`M${cx - 24},${cy} L${cx + 24},${cy}`} stroke={K} strokeWidth={7} strokeLinecap="round" />;
@@ -25,10 +26,10 @@ export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: numb
   const px = cx + look.x * (r - pr - 4);
   const py = cy + look.y * (r - pr - 4);
   let lid: React.ReactNode = null;
-  if (type === 'half') lid = <path d={`M${cx - r - 2},${cy} A${r + 2},${r + 2} 0 0 1 ${cx + r + 2},${cy} Z`} fill={C.pele} stroke={K} strokeWidth={5} strokeLinejoin="round" />;
+  if (type === 'half') lid = <path d={`M${cx - r - 2},${cy} A${r + 2},${r + 2} 0 0 1 ${cx + r + 2},${cy} Z`} fill={skin} stroke={K} strokeWidth={5} strokeLinejoin="round" />;
   // raiva: pálpebra inclinada descendo para o centro; tristeza: descendo para fora
-  if (type === 'angry') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - 2} L${cx - s * (r + 4)},${cy - r + 6} Z`} fill={C.pele} />;
-  if (type === 'sad') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r + 8} L${cx - s * (r + 4)},${cy - 4} Z`} fill={C.pele} />;
+  if (type === 'angry') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - 2} L${cx - s * (r + 4)},${cy - r + 6} Z`} fill={skin} />;
+  if (type === 'sad') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r + 8} L${cx - s * (r + 4)},${cy - 4} Z`} fill={skin} />;
   return (
     <g>
       <circle cx={cx} cy={cy} r={r} fill={PALETTE.branco} stroke={K} strokeWidth={6} />

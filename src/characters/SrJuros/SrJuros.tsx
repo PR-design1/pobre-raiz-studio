@@ -173,8 +173,8 @@ const Head: React.FC<{expression: SrJurosExpression; blink: boolean; t: number; 
           <Brow s={1} inner={face.brows.inner + asym} outer={face.brows.outer + asym} wave={wave} width={15} />
         </g>
         <g transform="scale(1.12,1)">
-          <Eye type={face.eyes} cx={-48} s={-1} look={look} blink={blink} />
-          <Eye type={face.eyes} cx={48} s={1} look={look} blink={blink} />
+          <Eye type={face.eyes} cx={-48} s={-1} look={look} blink={blink} skin={C.pele} />
+          <Eye type={face.eyes} cx={48} s={1} look={look} blink={blink} skin={C.pele} />
         </g>
         <g transform="translate(0,-2) scale(1.18,1.05)">
           <Mouth type={face.mouth} />
