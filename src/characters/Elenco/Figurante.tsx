@@ -95,9 +95,9 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.R
 };
 
 // a mão do Zé usa a pele do Zé; aqui recolorimos trocando o preenchimento via filtro simples de grupo
-const SkinHand: React.FC<{shape: ArmPose['hand']; angle: number; held?: React.ReactNode; skin: string}> = ({shape, angle, held, skin}) => (
+const SkinHand: React.FC<{shape: ArmPose['hand']; angle: number; held?: React.ReactNode; skin: string; gripW?: number}> = ({shape, angle, held, skin, gripW}) => (
   <g style={{['--pele' as string]: skin}}>
-    <g className="mao-figurante"><Hand shape={shape} angle={angle} held={held} /></g>
+    <g className="mao-figurante"><Hand shape={shape} angle={angle} held={held} gripW={gripW} /></g>
   </g>
 );
 

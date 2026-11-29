@@ -143,7 +143,7 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
     id: 'personagens',
     node: (
       <g>
-        <ZeRaiz positionX={ZE_X} positionY={Y} scale={S} expression={z.expression} pose={z.pose} held={{right: held}} armOverride={z.held === 'card' && z.pose === 'holding_phone' ? {right: {hand: 'hold'}} : undefined} animation={t >= 42.4 && t < 46.2 ? 'jump' : t >= 2.7 && t < 5.3 ? 'shake' : 'idle'} />
+        <ZeRaiz positionX={ZE_X} positionY={Y} scale={S} expression={z.expression} pose={z.pose} held={{right: held}} heldSize={{right: z.held === 'card' ? 110 : 74}} animation={t >= 42.4 && t < 46.2 ? 'jump' : t >= 2.7 && t < 5.3 ? 'shake' : 'idle'} />
         {j ? <Jureco positionX={JU_X} positionY={Y} scale={S} debtState={j.state} squash={j.squash} spawn={j.spawn} disappear={j.disappear} expression={j.expression} animation={j.animation} /> : null}
         {cardFly}
         {percents}
@@ -438,7 +438,7 @@ const Banco: React.FC<{offset: number}> = ({offset}) => {
     node: (
       <g>
         {t >= 159.5 && t < 169 ? <g transform={`translate(${SJ.x - 330},${SJ.y + 10}) scale(1.6)`}><ContractScroll length={scroll / 1.6} /></g> : null}
-        {zeIn ? <ZeRaiz positionX={1450} positionY={SALA.characterY} scale={1.05} expression={t < 166.9 ? 'thinking' : 'determined'} pose={t < 168.5 ? 'thinking' : 'holding_phone'} armOverride={t >= 168.5 ? {right: {hand: 'hold'}} : undefined} held={{right: t >= 168.5 ? <Calculator width={90} display="12×279" /> : undefined}} /> : null}
+        {zeIn ? <ZeRaiz positionX={1450} positionY={SALA.characterY} scale={1.05} expression={t < 166.9 ? 'thinking' : 'determined'} pose={t < 168.5 ? 'thinking' : 'holding_phone'} heldSize={{right: 90}} held={{right: t >= 168.5 ? <Calculator width={90} display="12×279" /> : undefined}} /> : null}
         <SrJuros positionX={SJ.x} positionY={SJ.y} scale={1.05} facing={-1} expression={sj.expression} pose={sj.pose}
           armOverride={sign ? {right: {raise: 128, bend: 8, hand: 'hold'}} : undefined}
           held={{right: sign ? <g transform={`scale(${-pop(t, 159.89)},${pop(t, 159.89)})`}><PriceSign lines={['12×', brl(V.parcela12)]} width={250} /></g> : undefined}} />

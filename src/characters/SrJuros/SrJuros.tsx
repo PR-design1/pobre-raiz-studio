@@ -87,7 +87,7 @@ const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
   );
 };
 
-const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode}> = ({arm, s, held}) => {
+const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode; gripW?: number}> = ({arm, s, held, gripW}) => {
   const d = `M${arm.shoulder.x},${arm.shoulder.y} L${arm.elbow.x},${arm.elbow.y} L${arm.wrist.x},${arm.wrist.y}`;
   // manga comprida do paletó + punho branco da camisa (referência oficial)
   const back = dir(arm.foreAngle, -16);
@@ -101,7 +101,7 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode}> = ({arm, s
       <path d={cuff} fill="none" stroke={K} strokeWidth={44 + W * 2} strokeLinecap="butt" />
       <path d={cuff} fill="none" stroke={C.camisa} strokeWidth={44} strokeLinecap="butt" />
       <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
-        <Hand shape={arm.hand} angle={arm.foreAngle * s} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
+        <Hand shape={arm.hand} angle={arm.foreAngle * s} gripW={gripW} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
       </g>
     </g>
   );

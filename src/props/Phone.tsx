@@ -6,7 +6,7 @@ import {OUTLINE, PALETTE} from '../config/brand';
 // side: 'back' (padrão quando não há conteúdo de tela) = o personagem olha a tela e o público vê o VERSO do aparelho.
 export type PhoneProps = {width?: number; screen?: React.ReactNode; screenColor?: string; rotation?: number; grip?: boolean; side?: 'front' | 'back'; caseColor?: string};
 
-export const Phone: React.FC<PhoneProps> = ({width = 74, screen, screenColor = PALETTE.azulEscuro, rotation = 0, grip = true, side, caseColor = '#2F6F8F'}) => {
+export const Phone: React.FC<PhoneProps> = ({width = 74, screen, screenColor = PALETTE.azulEscuro, rotation = 0, grip = false, side, caseColor = '#2F6F8F'}) => {
   const h = width * 1.9;
   const back = (side ?? (screen ? 'front' : 'back')) === 'back';
   return (

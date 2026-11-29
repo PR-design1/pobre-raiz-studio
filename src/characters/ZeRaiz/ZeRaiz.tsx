@@ -34,6 +34,7 @@ export type ZeRaizProps = {
   look?: {x: number; y: number};
   armOverride?: {left?: Partial<ArmPose>; right?: Partial<ArmPose>};
   held?: {left?: React.ReactNode; right?: React.ReactNode}; // objeto desenhado sob os dedos (13.15)
+  heldSize?: {left?: number; right?: number}; // largura do objeto segurado com a mão 'grip' (padrão 74 = celular)
   startFrame?: number;
   endFrame?: number;
   seed?: number;
@@ -92,7 +93,8 @@ export const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
   );
 };
 
-export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode}> = ({shape: requested, angle, held}) => {
+// gripW: largura (px, espaço do personagem) do objeto segurado com a mão 'grip' — o objeto fica ao lado do punho.
+export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode; gripW?: number}> = ({shape: requested, angle, held, gripW = 74}) => {
   let shape: HandShape = requested;
   const fist = <circle r={27} fill={C.pele} stroke={K} strokeWidth={W - 1} />;
   const thumb = (rot: number) => <path d="M-12,-6 Q-2,-14 10,-8" transform={`rotate(${rot})`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />;
@@ -147,7 +149,7 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
             <ellipse cx={-6} cy={6} rx={25} ry={29} fill={C.pele} stroke={K} strokeWidth={W - 1} />
             <g transform="translate(6,-10) rotate(-28)"><rect x={-10} y={-32} width={20} height={44} rx={10} fill={C.pele} stroke={K} strokeWidth={W - 2} /></g>
           </g>
-          {held}
+          <g transform={`translate(${-gripW / 2 + 4},${Math.min(14, gripW * 0.15)})`}>{held}</g>
           <g transform="scale(-1,1)">
             {[-24, -8, 8, 24].map((y, i) => (
               <g key={i} transform={`translate(${-3 + i * 1.5},${y})`}>
@@ -168,7 +170,7 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
   }
 };
 
-const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode}> = ({arm, s, held}) => {
+const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode; gripW?: number}> = ({arm, s, held, gripW}) => {
   const d = `M${arm.shoulder.x},${arm.shoulder.y} L${arm.elbow.x},${arm.elbow.y} L${arm.wrist.x},${arm.wrist.y}`;
   // manga curta em "tubo" arredondado (estilo do primeiro vídeo), acompanha o braço
   const upperAngle = Math.atan2(arm.elbow.x - arm.shoulder.x, arm.elbow.y - arm.shoulder.y);
@@ -183,7 +185,7 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode}> = ({arm, s
       <path d={sleeve} fill="none" stroke={K} strokeWidth={54 + W * 2} strokeLinecap="round" />
       <path d={sleeve} fill="none" stroke={C.camiseta} strokeWidth={54} strokeLinecap="round" />
       <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
-        <Hand shape={arm.hand} angle={arm.foreAngle * s} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
+        <Hand shape={arm.hand} angle={arm.foreAngle * s} gripW={gripW} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
       </g>
     </g>
   );
@@ -219,8 +221,8 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
     <g transform={`translate(${placement.x},${placement.y}) rotate(${placement.rotation}) scale(${s * placement.facing},${s})`} opacity={p.opacity ?? 1}>
       {p.shadow !== false ? <ellipse cx={0} cy={2} rx={128} ry={18} fill={K} opacity={0.18} /> : null}
       <g transform={rig.lean ? `rotate(${rig.lean})` : undefined}>
-        {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} /> : null}
-        {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} /> : null}
+        {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
+        {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} gripW={p.heldSize?.right} /> : null}
         <Pelvis rig={rig} layer="outline" />
         <Leg leg={rig.legs.left} s={-1} />
         <Leg leg={rig.legs.right} s={1} />
@@ -229,8 +231,8 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
         <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
           <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} hat={p.accessoryState?.hat} t={t} turn={rig.faceTurn} lookOverride={p.look ?? (rig.faceTurn > 0 ? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn, y: face.look.y} : undefined)} />
         </g>
-        {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} /> : null}
-        {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} /> : null}
+        {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
+        {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} gripW={p.heldSize?.right} /> : null}
       </g>
     </g>
   );

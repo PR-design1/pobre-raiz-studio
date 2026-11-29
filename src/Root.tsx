@@ -25,6 +25,7 @@ import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJ
 import {HandSheet} from './compositions/tests/HandSheet';
 import {ShoppingTest} from './compositions/tests/ShoppingTest';
 import {WalkSheet} from './compositions/tests/WalkSheet';
+import {GripSheet} from './compositions/tests/GripSheet';
 import {RuaTest, RuaOverview} from './compositions/tests/RuaTest';
 import {EndCard} from './scenes/EndCard';
 import {EstanteTest} from './compositions/tests/EstanteTest';
@@ -82,6 +83,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EndCardH" component={EndCard} durationInFrames={110} fps={FPS} width={1920} height={1080} />
       <Composition id="RuaOverview" component={RuaOverview} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="RuaTest" component={RuaTest} durationInFrames={360} fps={FPS} width={1920} height={1080} />
+      <Composition id="GripSheet" component={GripSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="WalkSheet" component={WalkSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="ShoppingTest" component={ShoppingTest} durationInFrames={360} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="HandSheet" component={HandSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
