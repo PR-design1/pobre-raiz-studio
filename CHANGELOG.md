@@ -1,6 +1,13 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
+### studio-0.14.0 — 29/11/2026 · CAUSOS002 (✅ aprovado pelo criador; vídeo final entregue)
+- Cenário novo `museu_dos_tipos` (vitrines com spot, plaquinhas de latão que giram, cordão de veludo).
+- Elenco novo: o Mágico (cartola + capa; voz "Dioke") e a Dona Cida (coque, óculos, avental; voz "Mariana – Bright and expressive").
+- Animações novas: dinheiro que vira fumaça, pilha de presentes, chuva de boletos, coelho da cartola, guarda-chuva pequeno, envelopes com destino.
+- Figurantes: toca de Natal igual à do Zé; acessórios cartola, capa e avental.
+- CAUSOS002 final masterizado (−14,2 LUFS / −1,4 dBTP), SRT com falas, thumbnails (Papai Noel com barba só na thumbnail) e pacote de publicação.
+- BOASVINDAS: calendário semanal atualizado para a agenda D21 (trecho emendado no final aprovado).
 ### studio-0.13.0 — 29/11/2026 · Estilo v3 dos personagens + CAUSOS001 (✅ aprovado pelo criador; vídeo final entregue)
 - Estilo v3 (pedido do criador, referência enviada): sombreamento suave, brilho e bochechas; olhos com íris, dois brilhos e sem o tracinho de cílio; bochecha acompanha o tom de pele.
 - Camisas em peça única (manga integrada ao tronco, sem ombro sobreposto); terno do Sr. Juros em peça única com sombreado e lenço; Jureco com volume.
