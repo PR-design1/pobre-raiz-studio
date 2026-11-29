@@ -1,6 +1,6 @@
 # EP005 — Pacote de publicação (15.25)
 
-- **Data:** sábado, 05/12/2026, 11h · YouTube Shorts + TikTok (conta pessoal)
+- **Data:** quarta, 02/12/2026, 12h · YouTube Shorts + TikTok
 - **Título:** Natal em 10 vezes
 - **Alternativos:** "Seu Natal vai até outubro?" · "Sem juros não é sem dívida"
 - **Descrição:**

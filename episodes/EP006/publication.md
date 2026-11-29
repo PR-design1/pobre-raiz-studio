@@ -1,6 +1,6 @@
 # EP006 — Pacote de publicação (15.25)
 
-- **Data:** terça, 08/12/2026, 12h · YouTube Shorts + TikTok
+- **Data:** sexta, 04/12/2026, 12h · YouTube Shorts + TikTok
 - **Título:** O primeiro tijolo
 - **Alternativos:** "Reserva de emergência não é coisa de rico" · "A geladeira quebrou e o Zé não chamou o Sr. Juros"
 - **Descrição:**

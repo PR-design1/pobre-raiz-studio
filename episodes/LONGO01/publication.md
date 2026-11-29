@@ -1,6 +1,6 @@
 # LONGO 01 — Pacote de publicação (15.25)
 
-- **Data:** domingo, 06/12/2026, 10h (adiantado de 13/12 a pedido do criador) · **só YouTube** (vídeo normal, 16:9)
+- **Data:** quarta, 02/12/2026, 19h · **só YouTube** (vídeo normal, 16:9) · cortes: qui 03/12 e sáb 05/12, 12h (Shorts + TikTok)
 - **Título:** Como o Zé saiu do rotativo (e economizou mais de mil reais)
 - **Alternativos:** "Paguei o mínimo e a dívida cresceu: o que ninguém explica sobre o rotativo" · "12× ou 3×? A conta que muda tudo no rotativo"
 - **Descrição:**

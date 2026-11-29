@@ -1,6 +1,6 @@
 # EP003 — Pacote de publicação (15.25)
 
-- **Data:** terça, 01/12/2026, 12h · YouTube Shorts + TikTok (conta pessoal)
+- **Data:** segunda, 30/11/2026, 12h · YouTube Shorts + TikTok (no prazo da 1ª parcela do 13º)
 - **Título:** O 13º do Zé
 - **Alternativos:** "O Zé não gastou o 13º (e foi a melhor decisão)" · "13º não é dinheiro sobrando"
 - **Descrição (YouTube e TikTok):**

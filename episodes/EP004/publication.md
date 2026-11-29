@@ -1,6 +1,6 @@
 # EP004 — Pacote de publicação (15.25)
 
-- **Data:** quinta, 03/12/2026, 19h · YouTube Shorts + TikTok (conta pessoal)
+- **Data:** terça, 01/12/2026, 12h · YouTube Shorts + TikTok
 - **Título:** O limite que não era do Zé
 - **Alternativos:** "Saldo disponível: disponível pra quem?" · "Esse dinheiro na sua conta é seu?"
 - **Descrição:**
