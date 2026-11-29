@@ -1,7 +1,7 @@
 # EP006 — Roteiro oficial
 
 > Versão 1 · 28/11/2026 · modelo 11.20 · formato de monetização: **61–75 s**
-> Status: **📝 aguardando aprovação do criador** · Publicação: **terça 08/12, 12h** (YouTube Shorts + TikTok) · narração até **sábado 05/12**
+> Status: **✅ roteiro aprovado pelo criador (29/11/2026) → aguardando a narração** · Publicação: **terça 08/12, 12h** (YouTube Shorts + TikTok) · narração até **sábado 05/12**
 
 ## IDENTIFICAÇÃO
 | Campo | Definição |
