@@ -265,7 +265,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           <Brow s={1} inner={face.brows.inner} outer={face.brows.outer} />
           <Eye type={face.eyes} cx={-50} s={-1} look={{x: lookX, y: face.look.y}} blink={blink} skin={look.pele} />
           <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: face.look.y}} blink={blink} skin={look.pele} />
-          <Blush />
+          <Blush skin={look.pele} />
           {talk > 0.05 ? <ellipse cx={0} cy={76} rx={26} ry={6 + 22 * talk} fill="#580101" stroke={K} strokeWidth={6} /> : <Mouth type={face.mouth} />}
           {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
           {look.oculosEscuros ? <g><path d="M-96,-10 Q-50,-16 -12,-8 Q-14,44 -54,44 Q-92,40 -96,-10 Z M96,-10 Q50,-16 12,-8 Q14,44 54,44 Q92,40 96,-10 Z" fill="#1B1B1B" stroke={K} strokeWidth={5} /><path d="M-12,-6 L12,-6" stroke={K} strokeWidth={6} /><path d="M-80,2 L-56,-4" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.6} /></g> : null}

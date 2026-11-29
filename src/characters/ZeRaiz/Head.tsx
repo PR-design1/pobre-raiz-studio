@@ -32,7 +32,7 @@ export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: numb
   // raiva: pálpebra inclinada descendo para o centro; tristeza: descendo para fora
   if (type === 'angry') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - 2} L${cx - s * (r + 4)},${cy - r + 6} Z`} fill={skin} />;
   if (type === 'sad') lid = <path d={`M${cx - s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r - 4} L${cx + s * (r + 4)},${cy - r + 8} L${cx - s * (r + 4)},${cy - 4} Z`} fill={skin} />;
-  // olho v3: íris colorida, pupila, 2 brilhos, sombra da pálpebra no branco e linha de cílios mais grossa
+  // olho v3: íris colorida, pupila, 2 brilhos, sombra da pálpebra no branco e linha superior mais grossa
   const ir = pr * 1.5;
   return (
     <g>
@@ -42,7 +42,8 @@ export const Eye: React.FC<{type: EyeType; cx: number; s: 1 | -1; look: {x: numb
       <circle cx={px} cy={py} r={pr * 0.92} fill={K} />
       <circle cx={px + pr * 0.55} cy={py - pr * 0.6} r={pr * 0.42} fill={PALETTE.branco} />
       <circle cx={px - pr * 0.55} cy={py + pr * 0.55} r={pr * 0.2} fill={PALETTE.branco} opacity={0.9} />
-      <path d={`M${cx - r - 1},${cy - 2} A${r + 1},${r + 1} 0 0 1 ${cx + r + 1},${cy - 2} M${cx + s * (r - 2)},${cy - r * 0.62} l${s * 9},-7`} fill="none" stroke={K} strokeWidth={8} strokeLinecap="round" />
+      {/* linha superior mais grossa, SEM o tracinho de cílio no canto (pedido do criador) */}
+      <path d={`M${cx - r - 1},${cy - 2} A${r + 1},${r + 1} 0 0 1 ${cx + r + 1},${cy - 2}`} fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />
       {type === 'sparkle' ? <path d={`M${px},${py - 9} L${px + 3},${py - 3} L${px + 9},${py} L${px + 3},${py + 3} L${px},${py + 9} L${px - 3},${py + 3} L${px - 9},${py} L${px - 3},${py - 3}Z`} fill={PALETTE.amarelo} /> : null}
       {lid}
       {type === 'angry' || type === 'sad' ? <circle cx={cx} cy={cy} r={r} fill="none" stroke={K} strokeWidth={6} /> : null}

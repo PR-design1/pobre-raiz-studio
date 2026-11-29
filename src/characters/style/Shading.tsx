@@ -1,7 +1,7 @@
 // Estilo v3 (pedido do criador, 29/11/2026): sombreamento suave tipo cel-shading, brilho e bochechas.
 // Peças compartilhadas por todos os personagens que usam o esqueleto do Zé.
 import React from 'react';
-import {shade} from '../../utils/color';
+import {blushFor, shade} from '../../utils/color';
 
 /** Sombra em meia-lua embaixo/à direita + brilho em cima/à esquerda, recortados no círculo da cabeça. */
 export const HeadShade: React.FC<{r: number; skin: string; turn?: number}> = ({r, skin, turn = 0}) => {
@@ -17,12 +17,15 @@ export const HeadShade: React.FC<{r: number; skin: string; turn?: number}> = ({r
   );
 };
 
-export const Blush: React.FC<{x?: number; y?: number; turn?: number}> = ({x = 84, y = 56, turn = 0}) => (
-  <g fill="#F2828C" opacity={0.42}>
+export const Blush: React.FC<{x?: number; y?: number; turn?: number; skin?: string}> = ({x = 84, y = 56, turn = 0, skin}) => {
+  const b = skin ? blushFor(skin) : {color: '#F2828C', opacity: 0.42};
+  return (
+  <g fill={b.color} opacity={b.opacity}>
     <ellipse cx={-x + turn * 40} cy={y} rx={22 * (1 - turn * 0.3)} ry={12} />
     <ellipse cx={x + turn * 20} cy={y} rx={22} ry={12} />
   </g>
-);
+  );
+};
 
 /** Sombra lateral + barra escurecida + dobras, recortadas no contorno do tronco (path em coordenadas do tronco). */
 export const BodyShade: React.FC<{torso: string; color: string}> = ({torso, color}) => {
