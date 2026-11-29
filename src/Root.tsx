@@ -12,6 +12,7 @@ import {EP006, EP006_FRAMES} from './compositions/episodes/EP006';
 import {CAUSOS001, CAUSOS001_FRAMES} from './compositions/episodes/CAUSOS001';
 import {CAUSOS002, CAUSOS002_FRAMES} from './compositions/episodes/CAUSOS002';
 import {HISTORIA01, HISTORIA01_FRAMES} from './compositions/episodes/HISTORIA01';
+import {EP009, EP009_FRAMES} from './compositions/episodes/EP009';
 import {BOASVINDAS, BOASVINDAS_FRAMES} from './compositions/episodes/BOASVINDAS';
 import {BoasVindasTrailer, TRAILER_FRAMES} from './compositions/episodes/BoasVindasTrailer';
 import {LONGO01, LONGO01_FRAMES} from './compositions/episodes/LONGO01';
@@ -63,6 +64,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="CAUSOS001" component={CAUSOS001} durationInFrames={CAUSOS001_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="CAUSOS002" component={CAUSOS002} durationInFrames={CAUSOS002_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="HISTORIA01" component={HISTORIA01} durationInFrames={HISTORIA01_FRAMES} fps={FPS} width={1920} height={1080} />
+      <Composition id="EP009" component={EP009} durationInFrames={EP009_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP006" component={EP006} durationInFrames={EP006_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP005" component={EP005} durationInFrames={EP005_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP003" component={EP003} durationInFrames={EP003_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />

@@ -1,0 +1,952 @@
+[
+ {
+  "w": "O",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "w": "Zé",
+  "start": 0.24,
+  "end": 0.62
+ },
+ {
+  "w": "recebeu",
+  "start": 0.62,
+  "end": 0.96
+ },
+ {
+  "w": "uma",
+  "start": 0.96,
+  "end": 1.06
+ },
+ {
+  "w": "mensagem.",
+  "start": 1.06,
+  "end": 2.1
+ },
+ {
+  "w": "Sua",
+  "start": 2.1,
+  "end": 2.36
+ },
+ {
+  "w": "conta",
+  "start": 2.36,
+  "end": 2.62
+ },
+ {
+  "w": "de",
+  "start": 2.62,
+  "end": 2.84
+ },
+ {
+  "w": "luz",
+  "start": 2.84,
+  "end": 3.02
+ },
+ {
+  "w": "está",
+  "start": 3.02,
+  "end": 3.3
+ },
+ {
+  "w": "atrasada.",
+  "start": 3.3,
+  "end": 3.94
+ },
+ {
+  "w": "Pague",
+  "start": 4.16,
+  "end": 4.44
+ },
+ {
+  "w": "hoje",
+  "start": 4.44,
+  "end": 4.74
+ },
+ {
+  "w": "para",
+  "start": 4.74,
+  "end": 4.94
+ },
+ {
+  "w": "evitar",
+  "start": 4.94,
+  "end": 5.22
+ },
+ {
+  "w": "o",
+  "start": 5.22,
+  "end": 5.46
+ },
+ {
+  "w": "corte.",
+  "start": 5.46,
+  "end": 5.96
+ },
+ {
+  "w": "E",
+  "start": 6.06,
+  "end": 6.24
+ },
+ {
+  "w": "veio",
+  "start": 6.24,
+  "end": 6.4
+ },
+ {
+  "w": "junto",
+  "start": 6.4,
+  "end": 6.74
+ },
+ {
+  "w": "um",
+  "start": 6.74,
+  "end": 6.96
+ },
+ {
+  "w": "boleto.",
+  "start": 6.96,
+  "end": 7.38
+ },
+ {
+  "w": "O",
+  "start": 7.74,
+  "end": 7.88
+ },
+ {
+  "w": "valor",
+  "start": 7.88,
+  "end": 8.1
+ },
+ {
+  "w": "parecia",
+  "start": 8.1,
+  "end": 8.58
+ },
+ {
+  "w": "certo.",
+  "start": 8.58,
+  "end": 9.0
+ },
+ {
+  "w": "O",
+  "start": 9.34,
+  "end": 9.46
+ },
+ {
+  "w": "logotipo",
+  "start": 9.46,
+  "end": 10.02
+ },
+ {
+  "w": "parecia",
+  "start": 10.02,
+  "end": 10.54
+ },
+ {
+  "w": "certo.",
+  "start": 10.54,
+  "end": 10.9
+ },
+ {
+  "w": "Mas",
+  "start": 11.28,
+  "end": 11.42
+ },
+ {
+  "w": "o",
+  "start": 11.42,
+  "end": 11.56
+ },
+ {
+  "w": "Zé",
+  "start": 11.56,
+  "end": 11.78
+ },
+ {
+  "w": "lembrou",
+  "start": 11.78,
+  "end": 12.06
+ },
+ {
+  "w": "de",
+  "start": 12.06,
+  "end": 12.22
+ },
+ {
+  "w": "uma",
+  "start": 12.22,
+  "end": 12.46
+ },
+ {
+  "w": "coisa.",
+  "start": 12.46,
+  "end": 12.76
+ },
+ {
+  "w": "Boleto",
+  "start": 13.16,
+  "end": 13.7
+ },
+ {
+  "w": "também",
+  "start": 13.7,
+  "end": 14.18
+ },
+ {
+  "w": "tem",
+  "start": 14.18,
+  "end": 14.4
+ },
+ {
+  "w": "golpe.",
+  "start": 14.4,
+  "end": 14.78
+ },
+ {
+  "w": "Antes",
+  "start": 15.18,
+  "end": 15.42
+ },
+ {
+  "w": "de",
+  "start": 15.42,
+  "end": 15.64
+ },
+ {
+  "w": "pagar,",
+  "start": 15.64,
+  "end": 15.96
+ },
+ {
+  "w": "ele",
+  "start": 16.1,
+  "end": 16.34
+ },
+ {
+  "w": "conferiu",
+  "start": 16.34,
+  "end": 16.7
+ },
+ {
+  "w": "três",
+  "start": 16.7,
+  "end": 17.06
+ },
+ {
+  "w": "coisas.",
+  "start": 17.06,
+  "end": 17.56
+ },
+ {
+  "w": "Primeira,",
+  "start": 17.94,
+  "end": 18.48
+ },
+ {
+  "w": "de",
+  "start": 18.58,
+  "end": 18.74
+ },
+ {
+  "w": "onde",
+  "start": 18.74,
+  "end": 18.98
+ },
+ {
+  "w": "veio?",
+  "start": 18.98,
+  "end": 19.32
+ },
+ {
+  "w": "Empresa",
+  "start": 19.68,
+  "end": 20.14
+ },
+ {
+  "w": "séria",
+  "start": 20.14,
+  "end": 20.4
+ },
+ {
+  "w": "não",
+  "start": 20.4,
+  "end": 20.66
+ },
+ {
+  "w": "cobra",
+  "start": 20.66,
+  "end": 20.92
+ },
+ {
+  "w": "com",
+  "start": 20.92,
+  "end": 21.28
+ },
+ {
+  "w": "pressa,",
+  "start": 21.28,
+  "end": 21.7
+ },
+ {
+  "w": "ameaça",
+  "start": 21.88,
+  "end": 22.34
+ },
+ {
+  "w": "e",
+  "start": 22.34,
+  "end": 22.48
+ },
+ {
+  "w": "número",
+  "start": 22.48,
+  "end": 22.78
+ },
+ {
+  "w": "desconhecido.",
+  "start": 22.78,
+  "end": 23.52
+ },
+ {
+  "w": "Segunda,",
+  "start": 23.94,
+  "end": 24.4
+ },
+ {
+  "w": "quem",
+  "start": 24.66,
+  "end": 24.88
+ },
+ {
+  "w": "vai",
+  "start": 24.88,
+  "end": 25.12
+ },
+ {
+  "w": "receber?",
+  "start": 25.12,
+  "end": 25.56
+ },
+ {
+  "w": "Na",
+  "start": 25.84,
+  "end": 26.0
+ },
+ {
+  "w": "hora",
+  "start": 26.0,
+  "end": 26.16
+ },
+ {
+  "w": "de",
+  "start": 26.16,
+  "end": 26.36
+ },
+ {
+  "w": "pagar,",
+  "start": 26.36,
+  "end": 26.66
+ },
+ {
+  "w": "o",
+  "start": 26.84,
+  "end": 26.98
+ },
+ {
+  "w": "aplicativo",
+  "start": 26.98,
+  "end": 27.38
+ },
+ {
+  "w": "do",
+  "start": 27.38,
+  "end": 27.54
+ },
+ {
+  "w": "banco",
+  "start": 27.54,
+  "end": 27.8
+ },
+ {
+  "w": "mostra",
+  "start": 27.8,
+  "end": 28.16
+ },
+ {
+  "w": "o",
+  "start": 28.16,
+  "end": 28.36
+ },
+ {
+  "w": "nome",
+  "start": 28.36,
+  "end": 28.52
+ },
+ {
+  "w": "do",
+  "start": 28.52,
+  "end": 28.76
+ },
+ {
+  "w": "beneficiário.",
+  "start": 28.76,
+  "end": 29.32
+ },
+ {
+  "w": "Se",
+  "start": 29.32,
+  "end": 29.68
+ },
+ {
+  "w": "aparecer",
+  "start": 29.68,
+  "end": 30.12
+ },
+ {
+  "w": "um",
+  "start": 30.12,
+  "end": 30.22
+ },
+ {
+  "w": "nome",
+  "start": 30.22,
+  "end": 30.42
+ },
+ {
+  "w": "estranho,",
+  "start": 30.42,
+  "end": 31.08
+ },
+ {
+  "w": "para",
+  "start": 31.24,
+  "end": 31.4
+ },
+ {
+  "w": "tudo.",
+  "start": 31.4,
+  "end": 31.84
+ },
+ {
+  "w": "E",
+  "start": 32.2,
+  "end": 32.3
+ },
+ {
+  "w": "terceira,",
+  "start": 32.3,
+  "end": 32.94
+ },
+ {
+  "w": "a",
+  "start": 33.06,
+  "end": 33.34
+ },
+ {
+  "w": "fonte.",
+  "start": 33.34,
+  "end": 33.86
+ },
+ {
+  "w": "Em",
+  "start": 34.14,
+  "end": 34.14
+ },
+ {
+  "w": "vez",
+  "start": 34.14,
+  "end": 34.28
+ },
+ {
+  "w": "de",
+  "start": 34.28,
+  "end": 34.44
+ },
+ {
+  "w": "pagar",
+  "start": 34.44,
+  "end": 34.64
+ },
+ {
+  "w": "o",
+  "start": 34.64,
+  "end": 34.84
+ },
+ {
+  "w": "boleto",
+  "start": 34.84,
+  "end": 35.06
+ },
+ {
+  "w": "da",
+  "start": 35.06,
+  "end": 35.24
+ },
+ {
+  "w": "mensagem,",
+  "start": 35.24,
+  "end": 35.8
+ },
+ {
+  "w": "o",
+  "start": 35.98,
+  "end": 36.1
+ },
+ {
+  "w": "Zé",
+  "start": 36.1,
+  "end": 36.26
+ },
+ {
+  "w": "entrou",
+  "start": 36.26,
+  "end": 36.48
+ },
+ {
+  "w": "no",
+  "start": 36.48,
+  "end": 36.62
+ },
+ {
+  "w": "site",
+  "start": 36.62,
+  "end": 36.9
+ },
+ {
+  "w": "oficial",
+  "start": 36.9,
+  "end": 37.42
+ },
+ {
+  "w": "da",
+  "start": 37.42,
+  "end": 37.62
+ },
+ {
+  "w": "companhia",
+  "start": 37.62,
+  "end": 37.98
+ },
+ {
+  "w": "de",
+  "start": 37.98,
+  "end": 38.16
+ },
+ {
+  "w": "energia",
+  "start": 38.16,
+  "end": 38.54
+ },
+ {
+  "w": "e",
+  "start": 38.54,
+  "end": 38.86
+ },
+ {
+  "w": "tirou",
+  "start": 38.86,
+  "end": 39.18
+ },
+ {
+  "w": "a",
+  "start": 39.18,
+  "end": 39.36
+ },
+ {
+  "w": "segunda",
+  "start": 39.36,
+  "end": 39.64
+ },
+ {
+  "w": "via",
+  "start": 39.64,
+  "end": 39.82
+ },
+ {
+  "w": "direto",
+  "start": 39.82,
+  "end": 40.34
+ },
+ {
+  "w": "de",
+  "start": 40.34,
+  "end": 40.5
+ },
+ {
+  "w": "lá.",
+  "start": 40.5,
+  "end": 40.68
+ },
+ {
+  "w": "O",
+  "start": 40.92,
+  "end": 41.02
+ },
+ {
+  "w": "boleto",
+  "start": 41.02,
+  "end": 41.3
+ },
+ {
+  "w": "oficial",
+  "start": 41.3,
+  "end": 41.74
+ },
+ {
+  "w": "tinha",
+  "start": 41.74,
+  "end": 42.04
+ },
+ {
+  "w": "outro",
+  "start": 42.04,
+  "end": 42.4
+ },
+ {
+  "w": "código",
+  "start": 42.4,
+  "end": 42.7
+ },
+ {
+  "w": "de",
+  "start": 42.7,
+  "end": 43.0
+ },
+ {
+  "w": "barras.",
+  "start": 43.0,
+  "end": 43.44
+ },
+ {
+  "w": "O",
+  "start": 43.5,
+  "end": 43.62
+ },
+ {
+  "w": "da",
+  "start": 43.62,
+  "end": 43.74
+ },
+ {
+  "w": "mensagem",
+  "start": 43.74,
+  "end": 44.34
+ },
+ {
+  "w": "ia",
+  "start": 44.34,
+  "end": 44.58
+ },
+ {
+  "w": "para",
+  "start": 44.58,
+  "end": 44.78
+ },
+ {
+  "w": "a",
+  "start": 44.78,
+  "end": 44.92
+ },
+ {
+  "w": "conta",
+  "start": 44.92,
+  "end": 44.98
+ },
+ {
+  "w": "de",
+  "start": 44.98,
+  "end": 45.16
+ },
+ {
+  "w": "um",
+  "start": 45.16,
+  "end": 45.28
+ },
+ {
+  "w": "golpista.",
+  "start": 45.28,
+  "end": 45.9
+ },
+ {
+  "w": "Lição",
+  "start": 46.24,
+  "end": 46.56
+ },
+ {
+  "w": "do",
+  "start": 46.56,
+  "end": 46.76
+ },
+ {
+  "w": "dia.",
+  "start": 46.76,
+  "end": 47.04
+ },
+ {
+  "w": "Boleto",
+  "start": 47.36,
+  "end": 47.78
+ },
+ {
+  "w": "se",
+  "start": 47.78,
+  "end": 48.08
+ },
+ {
+  "w": "confere",
+  "start": 48.08,
+  "end": 48.46
+ },
+ {
+  "w": "antes",
+  "start": 48.46,
+  "end": 48.88
+ },
+ {
+  "w": "de",
+  "start": 48.88,
+  "end": 49.12
+ },
+ {
+  "w": "pagar.",
+  "start": 49.12,
+  "end": 49.44
+ },
+ {
+  "w": "De",
+  "start": 49.66,
+  "end": 49.82
+ },
+ {
+  "w": "onde",
+  "start": 49.82,
+  "end": 50.02
+ },
+ {
+  "w": "veio,",
+  "start": 50.02,
+  "end": 50.38
+ },
+ {
+  "w": "quem",
+  "start": 50.66,
+  "end": 50.86
+ },
+ {
+  "w": "recebe",
+  "start": 50.86,
+  "end": 51.42
+ },
+ {
+  "w": "e",
+  "start": 51.42,
+  "end": 51.72
+ },
+ {
+  "w": "se",
+  "start": 51.72,
+  "end": 51.96
+ },
+ {
+  "w": "bate",
+  "start": 51.96,
+  "end": 52.14
+ },
+ {
+  "w": "com",
+  "start": 52.14,
+  "end": 52.36
+ },
+ {
+  "w": "o",
+  "start": 52.36,
+  "end": 52.48
+ },
+ {
+  "w": "oficial.",
+  "start": 52.48,
+  "end": 52.84
+ },
+ {
+  "w": "Porque,",
+  "start": 53.12,
+  "end": 53.56
+ },
+ {
+  "w": "depois",
+  "start": 53.68,
+  "end": 54.0
+ },
+ {
+  "w": "de",
+  "start": 54.0,
+  "end": 54.26
+ },
+ {
+  "w": "pago,",
+  "start": 54.26,
+  "end": 54.56
+ },
+ {
+  "w": "recuperar",
+  "start": 54.82,
+  "end": 55.22
+ },
+ {
+  "w": "o",
+  "start": 55.22,
+  "end": 55.38
+ },
+ {
+  "w": "dinheiro",
+  "start": 55.38,
+  "end": 55.62
+ },
+ {
+  "w": "é",
+  "start": 55.62,
+  "end": 55.9
+ },
+ {
+  "w": "muito",
+  "start": 55.9,
+  "end": 56.22
+ },
+ {
+  "w": "difícil.",
+  "start": 56.22,
+  "end": 56.74
+ },
+ {
+  "w": "E",
+  "start": 56.74,
+  "end": 57.12
+ },
+ {
+  "w": "você,",
+  "start": 57.12,
+  "end": 57.6
+ },
+ {
+  "w": "já",
+  "start": 57.78,
+  "end": 57.98
+ },
+ {
+  "w": "recebeu",
+  "start": 57.98,
+  "end": 58.34
+ },
+ {
+  "w": "uma",
+  "start": 58.34,
+  "end": 58.48
+ },
+ {
+  "w": "cobrança",
+  "start": 58.48,
+  "end": 58.86
+ },
+ {
+  "w": "estranha",
+  "start": 58.86,
+  "end": 59.28
+ },
+ {
+  "w": "assim?",
+  "start": 59.28,
+  "end": 59.56
+ },
+ {
+  "w": "Conta",
+  "start": 59.86,
+  "end": 60.1
+ },
+ {
+  "w": "aqui",
+  "start": 60.1,
+  "end": 60.22
+ },
+ {
+  "w": "nos",
+  "start": 60.22,
+  "end": 60.4
+ },
+ {
+  "w": "comentários.",
+  "start": 60.4,
+  "end": 60.98
+ },
+ {
+  "w": "Pobre",
+  "start": 61.36,
+  "end": 61.6
+ },
+ {
+  "w": "Raiz.",
+  "start": 61.6,
+  "end": 62.04
+ },
+ {
+  "w": "Finanças",
+  "start": 62.36,
+  "end": 62.86
+ },
+ {
+  "w": "sem",
+  "start": 62.86,
+  "end": 63.08
+ },
+ {
+  "w": "frescura!",
+  "start": 63.08,
+  "end": 63.64
+ },
+ {
+  "w": "Curte,",
+  "start": 64.02,
+  "end": 64.3
+ },
+ {
+  "w": "compartilha",
+  "start": 64.54,
+  "end": 64.94
+ },
+ {
+  "w": "com",
+  "start": 64.94,
+  "end": 65.06
+ },
+ {
+  "w": "quem",
+  "start": 65.06,
+  "end": 65.3
+ },
+ {
+  "w": "precisa",
+  "start": 65.3,
+  "end": 65.7
+ },
+ {
+  "w": "e",
+  "start": 65.7,
+  "end": 66.04
+ },
+ {
+  "w": "segue",
+  "start": 66.04,
+  "end": 66.3
+ },
+ {
+  "w": "o",
+  "start": 66.3,
+  "end": 66.44
+ },
+ {
+  "w": "canal.",
+  "start": 66.44,
+  "end": 66.66
+ }
+]

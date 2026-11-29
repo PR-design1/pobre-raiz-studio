@@ -99,7 +99,7 @@ const Structure: React.FC<{t: number}> = ({t}) => {
       <path fillRule="evenodd" d={`M-400,-300 H3800 V1320 H-400 Z M760,400 H1240 V920 H760 Z`} fill={WALL} />
       {Array.from({length: 36}).map((_, i) => <rect key={i} x={-400 + i * 120} y={-300} width={46} height={1620} fill={WALL_STRIPE} opacity={0.6} />)}
       {/* chão */}
-      <rect x={-400} y={1320} width={4200} height={900} fill={FLOOR} />
+      <rect x={-400} y={1320} width={4200} height={2400} fill={FLOOR} />
       {[1380, 1460, 1560, 1690, 1850].map((y) => <line key={y} x1={-400} y1={y} x2={3800} y2={y} stroke={WOOD} strokeWidth={4} opacity={0.35} />)}
       <rect x={-400} y={1290} width={4200} height={34} fill={PALETTE.branco} stroke={K} strokeWidth={O} />
       {/* porta */}
