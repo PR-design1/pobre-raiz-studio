@@ -20,6 +20,7 @@ import {Bill} from '../../props/Bill';
 import {Badge} from '../../graphics/Financial';
 import {SparkleBurst, Confetti} from '../../effects/Effects';
 import {Flash} from '../../transitions/Transitions';
+import {Carro} from '../../props/Carro';
 import {SoundCue} from '../../audio/SoundCue';
 import {EndCard} from '../../scenes/EndCard';
 import {buildCaptionTokens, type WordStamp} from '../../subtitles/captions';
@@ -89,24 +90,6 @@ const Carimbo: React.FC<{x: number; y: number; txt: string; appear: number; rot?
       <text y={16} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={48} fill={color}>{txt}</text>
     </g>
   );
-
-// carro alugado (genérico, conversível vermelho)
-const Carro: React.FC<{t: number; s?: number; faroisOn?: number}> = ({t, s = 1, faroisOn = 1}) => (
-  <g transform={`scale(${s})`}>
-    {faroisOn > 0 ? <path d="M360,-60 L760,-150 L760,40 Z" fill="#FFF1B8" opacity={0.35 * faroisOn} /> : null}
-    <path d="M-380,-40 Q-370,-120 -240,-130 L-120,-200 Q-20,-240 120,-200 L260,-130 Q370,-120 380,-40 L380,40 L-380,40 Z" fill="#D62828" stroke={K} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M-110,-190 L-40,-188 L-30,-132 L-200,-132 Z M10,-188 L110,-190 L230,-132 L20,-132 Z" fill="#BFE3F5" stroke={K} strokeWidth={6} strokeLinejoin="round" />
-    <path d="M-380,-20 L380,-20" stroke="#A01C1C" strokeWidth={8} />
-    <ellipse cx={360} cy={-60} rx={22} ry={14} fill="#FFF1B8" stroke={K} strokeWidth={4} />
-    {[-230, 230].map((x) => (
-      <g key={x} transform={`translate(${x},40) rotate(${t * 400})`}>
-        <circle r={62} fill="#1B1B1B" stroke={K} strokeWidth={6} />
-        <circle r={30} fill="#C9C9C9" stroke={K} strokeWidth={4} />
-        <path d="M-26,0 L26,0 M0,-26 L0,26" stroke={K} strokeWidth={4} />
-      </g>
-    ))}
-  </g>
-);
 
 // bolhas de curtida / coração / comentário subindo
 const Bolhas: React.FC<{t: number; t0: number; x: number; y: number}> = ({t, t0, x, y}) => (
@@ -202,12 +185,12 @@ const Compras: React.FC<{offset: number}> = ({offset}) => {
   const cx = width / 2;
   const rua = ruaBairroLayers({t, lights: 1});
   const carK = kk(t, 17.6, 19.0, Easing.out(Easing.cubic));
-  const carX = lerp(4200, 3150, carK);
+  const carX = lerp(4400, 3110, carK);
   const world: SceneLayer = {
     id: 'cena',
     node: (
       <g>
-        <g transform={`translate(${carX},${RUA.characterY - 20})`}><Carro t={t * (1 - carK)} s={0.95} faroisOn={1} /></g>
+        <g transform={`translate(${carX},${RUA.characterY + 30})`}><Carro roll={(4400 - carX) / 1.05} s={1.05} faroisOn={1} /></g>
         <Tavinho t={t} x={2550} y={RUA.characterY} rico expression={t < 17.6 ? 'confident' : 'excited'} pose={t < 15.7 ? 'hands_on_hips' : t < 17.6 ? 'standing' : 'presenting'} facing={1} />
       </g>
     ),
@@ -219,7 +202,7 @@ const Compras: React.FC<{offset: number}> = ({offset}) => {
       <Carimbo x={cx - 40} y={510} txt="ALUGADO ATÉ 00h" appear={kk(t, 17.8, 18.05)} rot={-4} color="#5B1F7A" />
     </g>
   );
-  const cam: CameraState = {x: lerp(2650, 2850, kk(t, 17.4, 19.6)), y: 1220, zoom: 0.95};
+  const cam: CameraState = {x: lerp(2650, 2990, kk(t, 17.4, 19.6)), y: lerp(1220, 1160, kk(t, 17.4, 19.6)), zoom: lerp(0.95, 0.84, kk(t, 17.4, 19.6))};
   return <SceneView camera={cam} base={{x: cam.x, y: cam.y}} layers={[...rua.background, world, ...rua.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
@@ -288,9 +271,9 @@ const VoltaDeOnibus: React.FC<{offset: number}> = ({offset}) => {
     id: 'cena',
     node: (
       <g>
-        {!leque && carGone < 1 ? <g transform={`translate(2900,${RUA.characterY - 20}) scale(${1 - carGone})`} opacity={1 - carGone}><Carro t={0} s={0.95} faroisOn={0} /></g> : null}
-        {!leque && carGone > 0 && carGone < 1 ? <g transform={`translate(2900,${RUA.characterY - 160})`}><SparkleBurst progress={carGone} radius={360} /></g> : null}
-        {!leque ? <Tavinho t={t} x={2250} y={RUA.characterY} rico expression={t < 45.2 ? 'disappointed' : 'surprised'} pose="standing" /> : null}
+        {!leque && carGone < 1 ? <g transform={`translate(2760,${RUA.characterY + 30}) scale(${1 - carGone})`} opacity={1 - carGone}><Carro s={1.05} faroisOn={0} /></g> : null}
+        {!leque && carGone > 0 && carGone < 1 ? <g transform={`translate(2760,${RUA.characterY - 260})`}><SparkleBurst progress={carGone} radius={360} /></g> : null}
+        {!leque ? <Tavinho t={t} x={2120} y={RUA.characterY} rico expression={t < 45.2 ? 'disappointed' : 'surprised'} pose="standing" /> : null}
       </g>
     ),
   };
@@ -313,7 +296,7 @@ const VoltaDeOnibus: React.FC<{offset: number}> = ({offset}) => {
       {!leque && t >= 42.6 && t < 44.4 ? <g transform={`translate(${cx},320)`}><Badge text="Volta… de ônibus" tone="neutro" appear={kk(t, 42.7, 43.0)} size={54} /></g> : null}
     </g>
   );
-  const cam: CameraState = {x: 2500, y: 1220, zoom: 0.95};
+  const cam: CameraState = {x: 2620, y: 1180, zoom: 0.74};
   return <SceneView camera={cam} base={{x: cam.x, y: cam.y}} layers={[...rua.background, world, ...rua.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
