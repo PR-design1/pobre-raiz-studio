@@ -192,10 +192,10 @@ const Grafico1993: React.FC<{offset: number}> = ({offset}) => {
         node: <Figurante look={DONA_LURDES} positionX={2550} positionY={EY} scale={0.95} expression={t < 47 ? 'neutral' : 'surprised'} pose={t < 47 ? 'standing' : 'hands_on_head'} seed={81} />,
         ov: (
           <g>
-            <g transform={`translate(${cx - 120},${520}) scale(${pop(t, 44.9)})`}><Badge text="1993: preços subiram mais de 2.400% no ano" tone="alerta" appear={1} size={50} /></g>
+            <g transform={`translate(${cx - 120},${130}) scale(${pop(t, 44.9)})`}><Badge text="1993: preços subiram mais de 2.400% no ano" tone="alerta" appear={1} size={50} /></g>
             {t >= 51.5 ? (
-              <g transform={`translate(${cx - 200},${900})`}>
-                <BarChart frame={F(t)} startFrame={F(53.0)} stagger={F(1.9)} width={760} height={360} data={[{label: 'janeiro', value: 100, tone: 'neutro'}, {label: 'dezembro', value: 2577, tone: 'alerta'}]} format={(v) => (v >= 1000 ? `mais de ${fmt(2500)}` : fmt(v))} />
+              <g transform={`translate(${cx - 200},${760})`}>
+                <BarChart frame={F(t)} startFrame={F(53.0)} stagger={F(1.9)} width={760} height={460} data={[{label: 'janeiro', value: 100, tone: 'neutro'}, {label: 'dezembro', value: 2577, tone: 'alerta'}]} format={(v) => (v >= 1000 ? `mais de ${fmt(2500)}` : fmt(v))} />
               </g>
             ) : null}
             <SourceNote text="Fonte: IBGE · IPCA de 1993: 2.477% · o que custava 100 passou a custar mais de 2.500" width={width} y={1040} appear={kk(t, 52, 52.6)} />
@@ -459,8 +459,8 @@ const Depois: React.FC<{offset: number}> = ({offset}) => {
       {(t) => ({
         ov: (
           <g>
-            <g transform={`translate(${cx},${900})`}>
-              <BarChart frame={F(t)} startFrame={F(232.8)} stagger={F(1.2)} width={1040} height={560} data={[{label: '1993', value: 2477, tone: 'alerta'}, {label: '1994', value: 916, tone: 'atencao'}, {label: '1995', value: 22, tone: 'progresso'}]} format={(v) => `${fmt(v)}%`} />
+            <g transform={`translate(${cx},${770})`}>
+              <BarChart frame={F(t)} startFrame={F(232.8)} stagger={F(1.2)} width={1040} height={480} data={[{label: '1993', value: 2477, tone: 'alerta'}, {label: '1994', value: 916, tone: 'atencao'}, {label: '1995', value: 22, tone: 'progresso'}]} format={(v) => `${fmt(v)}%`} />
             </g>
             {t >= 234.6 ? <g transform={`translate(${cx},${150})`}><Badge text="a inflação despencou" tone="progresso" appear={pop(t, 234.7)} size={56} /></g> : null}
             <SourceNote text="Fonte: IBGE · IPCA anual: 1993: 2.477% · 1994: 916% · 1995: 22,4%" width={width} y={1040} appear={kk(t, 236, 236.6)} />
