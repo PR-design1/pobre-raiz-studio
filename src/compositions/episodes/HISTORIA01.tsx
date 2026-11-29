@@ -11,13 +11,13 @@ import {SceneView, type CameraState, type SceneLayer} from '../../camera/Camera'
 import {super90Layers, SUPER90, CarrinhoFerro, EtiquetaPapel} from '../../backgrounds/supermercado_anos90/Supermercado90';
 import {coz93Layers, COZ93, MesaXadrez, EnvelopeSalario} from '../../backgrounds/cozinha_1993/Cozinha1993';
 import {estudioFinanceiroLayers, ESTUDIO} from '../../backgrounds/estudio_financeiro/EstudioFinanceiro';
+import {varandaLayers, VARANDA, CadeiraBalanco} from '../../backgrounds/varanda/Varanda';
 import {Figurante, type FiguranteLook} from '../../characters/Elenco/Figurante';
 import {Etiquetadora, PilhaEtiquetas} from '../../props/Etiquetadora';
 import {NotasTrocandoNome, EtiquetaURV, SalarioDerretendo, BolaDeNeve, CofreBloqueado, ReguaURV, Cedula} from '../../props/HistoriaReal';
 import {ShoppingBag} from '../../props/Envelope';
 import {Calendar} from '../../props/Calendar';
 import {Badge, BarChart, SourceNote} from '../../graphics/Financial';
-import {Confetti} from '../../effects/Effects';
 import {Flash} from '../../transitions/Transitions';
 import {SoundCue} from '../../audio/SoundCue';
 import {EndCard} from '../../scenes/EndCard';
@@ -43,7 +43,7 @@ const K = PALETTE.preto;
 export const DONA_LURDES: FiguranteLook = {pele: '#B97A57', camisa: '#E76F51', estampa: 'bolinhas', estampaCor: '#FFF3E0', calca: '#3D5A80', saia: true, cabelo: '#2B1A12', hair: 'cacheado', faixa: '#F2B705', brincos: '#E9C46A', sapato: '#6B3E26'};
 export const REMARCADOR: FiguranteLook = {pele: '#E3B58C', camisa: '#F7F7F2', calca: '#2F3E4E', cabelo: '#5A3A22', hair: 'curto', bigode: '#5A3A22', avental: '#1E8A5A', cracha: 'REPOSIÇÃO', sapato: '#222'};
 const CLIENTE_A: FiguranteLook = {pele: '#F2C9A0', camisa: '#4F86C6', estampa: 'listras', estampaCor: '#FFFFFF', calca: '#4A3B2A', cabelo: '#7A4A20', hair: 'curto', sapato: '#3A2A1A'};
-const CLIENTE_B: FiguranteLook = {pele: '#8D5A3B', camisa: '#7FB069', calca: '#2C3E50', cabelo: '#161616', hair: 'rabo', saia: true, sapato: '#222'};
+const CLIENTE_B: FiguranteLook = {pele: '#8D5A3B', camisa: '#7FB069', calca: '#2C3E50', cabelo: '#161616', hair: 'coque', saia: true, brincos: '#E9C46A', sapato: '#222'};
 
 type Fala = {name: string; at: number; dur: number; env: number[]};
 const FALAS = timeline.falas as Fala[];
@@ -103,7 +103,20 @@ const Abertura: React.FC<{offset: number}> = ({offset}) => {
           <g transform={`scale(${1.5 - 0.5 * pop(t, 2.2)})`} opacity={kk(t, 2.2, 2.4)}>
             <PilhaEtiquetas precos={['1.250', '1.480']} n={1 + remarca} w={300} />
           </g>
-          <text x={0} y={-150} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={44} fill={PALETTE.azulEscuro}>{t < 5.4 ? 'de manhã' : 'à tarde'}</text>
+          {(() => {
+            const tarde2 = t >= 5.4;
+            const a = tarde2 ? pop(t, 5.4) : pop(t, 2.0);
+            return (
+              <g transform={`translate(0,-215) scale(${a}) rotate(${tarde2 ? 4 : -4})`}>
+                <path d="M-190,-55 L190,-55 Q215,-55 215,-30 L215,30 Q215,55 190,55 L30,55 L0,95 L-30,55 L-190,55 Q-215,55 -215,30 L-215,-30 Q-215,-55 -190,-55 Z" fill={tarde2 ? '#F4A261' : PALETTE.amarelo} stroke={K} strokeWidth={7} strokeLinejoin="round" />
+                <g transform="translate(-150,0)">
+                  {tarde2 ? <g><circle r={26} fill="#FF7B3A" stroke={K} strokeWidth={4} /><rect x={-36} y={2} width={72} height={30} fill={tarde2 ? '#F4A261' : PALETTE.amarelo} /><path d="M-36,4 L36,4" stroke={K} strokeWidth={4} /></g>
+                    : <g>{Array.from({length: 8}).map((_, i) => <path key={i} d="M0,-30 L0,-40" stroke={K} strokeWidth={5} strokeLinecap="round" transform={`rotate(${i * 45})`} />)}<circle r={22} fill="#FFD23F" stroke={K} strokeWidth={4} /></g>}
+                </g>
+                <text x={30} y={18} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={54} fill={K}>{tarde2 ? 'À TARDE' : 'DE MANHÃ'}</text>
+              </g>
+            );
+          })()}
         </g>
       ) : null}
       {titulo > 0 ? (
@@ -223,6 +236,7 @@ const Remarcador: React.FC<{offset: number}> = ({offset}) => {
         {t >= 73.4 ? <Figurante look={CLIENTE_A} positionX={lerp(1900, 400, runK)} positionY={SY + 20} scale={1} facing={-1} expression="excited" pose="standing" animation="walk" animationSpeed={2.2} walkDistance={runK * 1500} seed={72} /> : null}
         {t >= 73.8 ? <Figurante look={CLIENTE_B} positionX={lerp(2100, 600, kk(t, 73.8, 77.6, Easing.linear))} positionY={SY + 40} scale={1} facing={-1} expression="excited" pose="standing" animation="walk" animationSpeed={2.2} walkDistance={kk(t, 73.8, 77.6) * 1500} seed={73} /> : null}
         <Figurante look={REMARCADOR} positionX={rx} positionY={SY} scale={1} expression={t < 70.4 ? 'confident' : 'happy'} pose="holding_phone" animation={t >= 61.8 && t < 64.2 ? 'walk' : 'idle'} walkDistance={t >= 61.8 && t < 64.2 ? rx - 200 : undefined} talking={mouth(t, 'remarcador')}
+          armOverride={{right: {raise: 22, bend: -92, hand: 'grip'}}}
           held={{right: <Etiquetadora s={0.85} aperto={aperto} />}} heldSize={{right: 60}} seed={91} />
       </g>
     ),
@@ -265,8 +279,8 @@ const PorQue: React.FC<{offset: number}> = ({offset}) => {
                 <Txt y={100} size={34} color="#6B7A8C">{t >= 85.5 ? 'um pouco é normal…' : ''}</Txt>
               </Card>
               {ball ? (
-                <g transform={`translate(${lerp(-200, cx - 120, kk(t, 87.1, 90.0))},${620})`}>
-                  <BolaDeNeve k={kk(t, 87.6, 102.7, Easing.linear)} rot={(t - 87.1) * 120} rotulos={[{txt: 'aluguel', on: pop(t, 94.3)}, {txt: 'salário', on: pop(t, 95.2)}, {txt: 'preço', on: pop(t, 95.7)}]} />
+                <g transform={`translate(${cx},${560})`} opacity={kk(t, 87.1, 87.5)}>
+                  <BolaDeNeve k={kk(t, 87.6, 103.2, Easing.in(Easing.quad))} rot={Math.pow(Math.max(0, t - 87.6), 1.6) * 70} w={1500} h={560} rotulos={[{txt: 'aluguel', on: pop(t, 94.3)}, {txt: 'salário', on: pop(t, 95.2)}, {txt: 'preço', on: pop(t, 95.7)}]} />
                 </g>
               ) : null}
               {t >= 100.7 && t < 108.8 ? (
@@ -509,14 +523,80 @@ const Moral: React.FC<{offset: number}> = ({offset}) => {
             </Card>
             {t >= 268.4 && t < 275.6 ? <g transform={`translate(${cx - 200},${560})`}><Badge text="hoje é bem menor, mas não acabou" tone="neutro" appear={pop(t, 268.5)} size={44} /></g> : null}
             {t >= 270.8 && t < 275.6 ? <g transform={`translate(${cx - 200},${760}) scale(0.7)`}><SalarioDerretendo k={kk(t, 271.0, 275.0, Easing.linear) * 0.35} /></g> : null}
-            {t >= 275.6 ? <g transform={`translate(${cx - 200},${300})`}><Badge text="E você? Alguém da família contava como era?" tone="atencao" appear={pop(t, 275.7)} size={44} /></g> : null}
-            {t >= 282.4 ? <g transform={`translate(${cx - 200},${430})`}><Badge text="Pobre Raiz · Finanças sem frescura!" tone="neutro" appear={pop(t, 282.5)} size={46} /></g> : null}
-            {t >= 275.6 ? <g transform={`translate(${cx - 200},${700})`}><Confetti progress={kk(t, 275.7, 278.5, Easing.linear)} count={22} spread={520} /></g> : null}
           </g>
         ),
       })}
     </Estudio>
   );
+};
+
+// ===================== S14 · encerramento na varanda: a vó conta como era (novo fundo, animações novas) =====================
+const VO_LURDES: FiguranteLook = {...DONA_LURDES, cabelo: '#CFC9C2', faixa: '#7FB069', camisa: '#8E7CC3', estampa: 'flores', estampaCor: '#F6E7A8', oculos: true};
+const NETA: FiguranteLook = {pele: '#A86B48', camisa: '#2A9D8F', calca: '#3D5A80', cabelo: '#2B1A12', hair: 'rabo', sapato: '#E63946'};
+const COMENTARIOS = [
+  {txt: 'Minha mãe corria na frente do remarcador!', at: 279.9, x: -430},
+  {txt: 'Meu avô fazia a compra do mês no dia do salário', at: 281.0, x: 380},
+  {txt: 'Lá em casa o arroz subia toda semana', at: 282.2, x: -300},
+];
+/** balão de lembrança (sépia): dentro, a mesma etiqueta remarcada várias vezes */
+const BalaoLembranca: React.FC<{t: number; t0: number}> = ({t, t0}) => {
+  const a = kk(t, t0, t0 + 0.5, Easing.out(Easing.back(1.4)));
+  if (a <= 0) return null;
+  const n = interpolate(t, [t0 + 0.5, t0 + 3.4], [1, 5], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <g transform={`scale(${a})`}>
+      {[[-180, 250, 18], [-120, 190, 26]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#F6EBD2" stroke={K} strokeWidth={5} />)}
+      <path d="M-300,40 Q-340,-90 -200,-140 Q-150,-250 0,-220 Q140,-270 220,-160 Q350,-130 320,0 Q360,120 220,150 Q120,220 0,170 Q-140,220 -220,150 Q-340,150 -300,40 Z" fill="#F6EBD2" stroke={K} strokeWidth={7} strokeLinejoin="round" />
+      <g opacity={0.85} filter="url(#sepia)">
+        <text y={-150} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={34} fill="#7A5A30">1993</text>
+        <g transform="translate(0,10)"><PilhaEtiquetas precos={['1.250', '1.480', '1.730', '2.040', '2.390']} n={n} w={240} /></g>
+      </g>
+    </g>
+  );
+};
+/** comentário que sobe como balão de rede social */
+const ComentarioBolha: React.FC<{txt: string; k: number}> = ({txt, k}) => {
+  if (k <= 0 || k >= 1) return null;
+  const w = Math.max(420, txt.length * 19 + 120);
+  return (
+    <g transform={`translate(0,${-k * 380}) scale(${Math.min(1, k * 5)})`} opacity={k > 0.8 ? (1 - k) * 5 : 1}>
+      <rect x={-w / 2} y={-46} width={w} height={92} rx={46} fill={PALETTE.branco} stroke={K} strokeWidth={5} />
+      <circle cx={-w / 2 + 46} cy={0} r={28} fill="#8ECAE6" stroke={K} strokeWidth={4} />
+      <path d={`M${-w / 2 + 34},${-4} a12,12 0 1 1 24,0 a12,12 0 1 1 -24,0 M${-w / 2 + 26},${20} q20,-18 40,0`} fill="#FFFFFF" />
+      <text x={-w / 2 + 90} y={12} fontFamily={T} fontWeight={800} fontSize={32} fill={PALETTE.azulEscuro}>{txt}</text>
+      <g transform={`translate(${w / 2 - 36},-36)`}><path d="M0,10 C-18,-8 -30,10 0,28 C30,10 18,-8 0,10 Z" fill={PALETTE.vermelho} stroke={K} strokeWidth={3} /></g>
+    </g>
+  );
+};
+const Varanda: React.FC<{offset: number}> = ({offset}) => {
+  const frame = useGlobalFrame(offset);
+  const t = frame / FPS;
+  const {width} = useVideoConfig();
+  const cx = width / 2;
+  const l = varandaLayers({t: t - 275.6});
+  const bal = Math.sin(t * 1.6) * 3;
+  const VY = VARANDA.characterY;
+  const world: SceneLayer = {
+    id: 'cena',
+    node: (
+      <g>
+        <CadeiraBalanco x={1400} y={VY} balanco={bal} />
+        <Figurante look={VO_LURDES} positionX={1420} positionY={VY - 120} scale={0.95} expression={t < 279.6 ? 'happy' : 'laughing'} pose="presenting" seed={81} />
+        <Figurante look={NETA} positionX={1950} positionY={VY} scale={0.72} facing={-1} expression={t < 277.2 ? 'surprised' : 'excited'} pose={t < 281.0 ? 'standing' : 'celebrating'} animation={t >= 281.0 ? 'jump' : 'idle'} seed={95} />
+      </g>
+    ),
+  };
+  const ov = (
+    <g>
+      <defs><filter id="sepia"><feColorMatrix type="matrix" values="0.39 0.77 0.19 0 0  0.35 0.69 0.17 0 0  0.27 0.53 0.13 0 0  0 0 0 1 0" /></filter></defs>
+      <g transform={`translate(${cx - 120},${330})`}><BalaoLembranca t={t} t0={275.8} /></g>
+      {t >= 279.8 ? COMENTARIOS.map((c) => <g key={c.txt} transform={`translate(${cx + c.x},${940})`}><ComentarioBolha txt={c.txt} k={kk(t, c.at, c.at + 3.2, Easing.linear)} /></g>) : null}
+      {t < 282.4 ? <g transform={`translate(${cx + 470},${130})`}><Badge text="E você? Conta nos comentários!" tone="atencao" appear={pop(t, 279.9)} size={44} /></g> : null}
+      {t >= 282.4 ? <g transform={`translate(${cx},${130})`}><Badge text="Pobre Raiz · Finanças sem frescura!" tone="neutro" appear={pop(t, 282.5)} size={50} /></g> : null}
+    </g>
+  );
+  const cam: CameraState = {x: lerp(1650, 1600, kk(t, 275.6, 284, Easing.linear)), y: 1150, zoom: lerp(0.78, 0.86, kk(t, 275.6, 284, Easing.linear))};
+  return <SceneView camera={cam} base={{x: cam.x, y: cam.y}} layers={[...l.background, world, ...l.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
 // legenda das FALAS (D13), versão horizontal
@@ -553,7 +633,8 @@ const SCENES: {from: number; to: number; node: (o: number) => React.ReactNode}[]
   {from: 213.75, to: 232.5, node: (o) => <NasceReal offset={o} />},
   {from: 232.5, to: 245.8, node: (o) => <Depois offset={o} />},
   {from: 245.8, to: 262.3, node: (o) => <CompararPreco offset={o} />},
-  {from: 262.3, to: END_CARD_AT, node: (o) => <Moral offset={o} />},
+  {from: 262.3, to: 275.6, node: (o) => <Moral offset={o} />},
+  {from: 275.6, to: END_CARD_AT, node: (o) => <Varanda offset={o} />},
 ];
 
 type Narr = {src: string; from: number; to: number; at: number};

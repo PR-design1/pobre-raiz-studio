@@ -110,27 +110,58 @@ export const SalarioDerretendo: React.FC<{k: number; w?: number}> = ({k, w = 260
   );
 };
 
-/** bola de neve rolando com etiquetas grudando nela (aluguel, salário, preço…); k 0..1 cresce, rot gira */
-export const BolaDeNeve: React.FC<{k: number; rot: number; rotulos: {txt: string; on: number}[]}> = ({k, rot, rotulos}) => {
-  const r = 90 + 140 * clamp01(k);
+/** ladeira nevada com a bola de neve descendo: k 0..1 = posição na ladeira (cresce ao descer), w/h = tamanho da cena,
+ *  rotulos: etiquetas que grudam na bola (on 0..1). Linhas de velocidade e espirro de neve atrás da bola. */
+export const BolaDeNeve: React.FC<{k: number; rot: number; rotulos: {txt: string; on: number}[]; w?: number; h?: number}> = ({k, rot, rotulos, w = 1600, h = 620}) => {
+  const kk2 = clamp01(k);
+  const r = 60 + 190 * kk2;
+  // ladeira: de (−w/2, −h/2) até (w/2, h/2)
+  const sx = -w / 2 + kk2 * w * 0.82, sy = -h / 2 + kk2 * h * 0.82;
+  const ang = Math.atan2(h, w);
+  const nx = Math.sin(ang), ny = -Math.cos(ang); // normal "para cima" da ladeira
+  const cx = sx + nx * r, cy = sy + ny * r;
   return (
     <g>
-      <ellipse cx={0} cy={r + 6} rx={r * 0.9} ry={r * 0.12} fill={K} opacity={0.15} />
-      <g transform={`rotate(${rot})`}>
-        <circle r={r} fill="#F4F8FB" stroke={K} strokeWidth={O} />
-        <circle cx={-r * 0.3} cy={-r * 0.35} r={r * 0.25} fill="#FFFFFF" />
-        {[0.2, 0.5, 0.8].map((a, i) => <circle key={i} cx={Math.cos(a * 7) * r * 0.55} cy={Math.sin(a * 7) * r * 0.55} r={r * 0.08} fill="#DCE6EE" />)}
-        {rotulos.map((l, i) => {
-          const s = clamp01(l.on);
-          if (s <= 0) return null;
-          const a = (i * 115 + 30) * (Math.PI / 180);
-          return (
-            <g key={i} transform={`translate(${Math.cos(a) * r * 0.78},${Math.sin(a) * r * 0.78}) rotate(${(a * 180) / Math.PI + 90}) scale(${s})`}>
-              <rect x={-80} y={-28} width={160} height={56} rx={8} fill="#FFF3C4" stroke={K} strokeWidth={4} />
-              <text y={12} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={30} fill={PALETTE.vermelho}>{l.txt}</text>
-            </g>
-          );
-        })}
+      {/* morro nevado */}
+      <path d={`M${-w / 2 - 200},${-h / 2} L${w / 2 + 200},${h / 2 + 80} L${w / 2 + 200},${h / 2 + 600} L${-w / 2 - 200},${h / 2 + 600} Z`} fill="#F4F8FB" stroke={K} strokeWidth={O} strokeLinejoin="round" />
+      <path d={`M${-w / 2 - 200},${-h / 2 + 30} L${w / 2 + 200},${h / 2 + 110}`} stroke="#DCE6EE" strokeWidth={18} />
+      {[[-0.6, 0.35], [-0.1, 0.55], [0.35, 0.8]].map(([fx, fy], i) => (
+        <g key={i} transform={`translate(${fx * w},${fy * h + 160})`}>
+          <path d="M0,-150 L60,0 L-60,0 Z M0,-100 L46,10 L-46,10 Z" fill="#2E7D5B" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M0,-150 L22,-96 L-22,-96 Z" fill="#FFFFFF" />
+          <rect x={-10} y={10} width={20} height={30} fill="#6B3E26" />
+        </g>
+      ))}
+      {/* trilha que a bola deixa */}
+      <path d={`M${-w / 2},${-h / 2} L${sx},${sy}`} stroke="#CBD9E4" strokeWidth={r * 0.9} strokeLinecap="round" opacity={0.6} />
+      {/* linhas de velocidade e espirro de neve */}
+      {kk2 > 0.02 && kk2 < 0.99 ? [0, 1, 2].map((i) => (
+        <path key={i} d={`M${cx - Math.cos(ang) * (r + 40 + i * 30) + nx * (i - 1) * r * 0.5},${cy - Math.sin(ang) * (r + 40 + i * 30) + ny * (i - 1) * r * 0.5} l${-Math.cos(ang) * 120},${-Math.sin(ang) * 120}`} stroke={K} strokeWidth={6} strokeLinecap="round" opacity={0.35} />
+      )) : null}
+      {kk2 > 0.02 && kk2 < 0.99 ? Array.from({length: 6}).map((_, i) => {
+        const ph = (rot / 90 + i / 6) % 1;
+        return <circle key={i} cx={cx - Math.cos(ang) * r * 0.7 - ph * 80} cy={cy + r * 0.8 - ph * 90 - i * 6} r={10 + (1 - ph) * 12} fill="#FFFFFF" stroke="#DCE6EE" strokeWidth={3} opacity={1 - ph} />;
+      }) : null}
+      {/* sombra e bola */}
+      <ellipse cx={sx + 10} cy={sy + 18} rx={r * 0.9} ry={r * 0.16} fill={K} opacity={0.15} transform={`rotate(${(ang * 180) / Math.PI} ${sx} ${sy})`} />
+      <g transform={`translate(${cx},${cy})`}>
+        <g transform={`rotate(${rot})`}>
+          <circle r={r} fill="#F7FAFC" stroke={K} strokeWidth={O} />
+          {[0.3, 1.4, 2.6, 3.9, 5.1].map((a, i) => <circle key={i} cx={Math.cos(a) * r * 0.55} cy={Math.sin(a) * r * 0.55} r={r * (0.08 + (i % 2) * 0.04)} fill="#DCE6EE" />)}
+          <path d={`M${-r * 0.7},${r * 0.1} Q0,${r * 0.5} ${r * 0.7},${r * 0.1}`} fill="none" stroke="#DCE6EE" strokeWidth={r * 0.06} />
+          {rotulos.map((l, i) => {
+            const sc = clamp01(l.on);
+            if (sc <= 0) return null;
+            const a = (i * 120 + 20) * (Math.PI / 180);
+            return (
+              <g key={i} transform={`translate(${Math.cos(a) * r * 0.62},${Math.sin(a) * r * 0.62}) rotate(${(a * 180) / Math.PI + 90}) scale(${sc * Math.max(0.6, r / 220)})`}>
+                <rect x={-90} y={-32} width={180} height={64} rx={8} fill="#FFF3C4" stroke={K} strokeWidth={5} />
+                <text y={14} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={36} fill={PALETTE.vermelho}>{l.txt}</text>
+              </g>
+            );
+          })}
+        </g>
+        <path d={`M${-r * 0.55},${-r * 0.45} Q${-r * 0.3},${-r * 0.75} ${r * 0.05},${-r * 0.78}`} fill="none" stroke="#FFFFFF" strokeWidth={r * 0.1} strokeLinecap="round" opacity={0.9} />
       </g>
     </g>
   );
