@@ -139,9 +139,10 @@ export const EP007Thumbnail: React.FC = () => {
       titulo={[{txt: 'ANTES DE'}, {txt: 'COMPRAR…', cor: PALETTE.amarelo, faixa: true}]}
       mundo={(
         <g>
-          <ZeRaiz positionX={2550} positionY={Y + 20} scale={1.05} expression="surprised" pose="hands_on_head" animation="none" />
-          <DonaRaiz positionX={1800} positionY={Y + 40} scale={1.15} expression="happy" pose="presenting" animation="none" seed={51} />
-          <g transform="translate(2050,640) rotate(4)"><ListaPapel abre={1} itens={1} s={1.0} /></g>
+          {/* lista acima das cabeças (antes cobria o rosto da Dona Raiz) */}
+          <g transform="translate(2230,560) rotate(4)"><ListaPapel abre={1} itens={1} s={0.8} /></g>
+          <ZeRaiz positionX={2465} positionY={Y + 190} scale={1.05} expression="surprised" pose="hands_on_head" animation="none" />
+          <DonaRaiz positionX={1890} positionY={Y + 200} scale={1.15} expression="happy" pose="presenting" animation="none" seed={51} />
         </g>
       )} />
   );
