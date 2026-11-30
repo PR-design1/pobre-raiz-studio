@@ -131,13 +131,41 @@ const Cafe: React.FC<{t: number}> = ({t}) => {
 /** Lousa de cotação das ações da "Companhia dos Mares do Sul" (o nome aparece só na narração): o preço sobe e cai.
  *  `valor` em libras (ex.: 128 → 1000 → 150). */
 export const LousaAcoes: React.FC<{valor: number; subindo?: boolean; s?: number}> = ({valor, subindo = true, s = 1}) => {
+  // lousa de cavalete detalhada: moldura de madeira com veios, giz com manchas, gráfico de giz (sobe ou sobe-e-despenca),
+  // bandeja com giz e apagador. Cores com contorno escuro (padrão v3).
+  const giz = '#F5F1E6';
+  const cor = subindo ? '#9BE3B0' : '#FF8A80';
+  const linha = subindo ? 'M-170,60 L-110,30 L-60,40 L0,0 L60,-10 L120,-50 L170,-70' : 'M-170,60 L-110,30 L-60,0 L-10,-40 L40,-70 L80,-80 L110,40 L170,70';
   return (
     <g transform={`scale(${s})`}>
-      <path d="M-180,320 L-140,-10 M180,320 L140,-10" stroke="#3B2A20" strokeWidth={18} strokeLinecap="round" />
-      <rect x={-230} y={-290} width={460} height={380} rx={12} fill="#2F3B33" stroke="#8E6136" strokeWidth={22} />
-      <text y={-210} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={40} fill="#F5F1E6">AÇÃO · MARES DO SUL</text>
-      <text y={-80} textAnchor="middle" fontFamily={T} fontWeight={900} fontSize={110} fill={subindo ? '#9BE3B0' : '#FF8A80'}>£ {Math.round(valor)}</text>
-      <text y={30} textAnchor="middle" fontSize={80}>{subindo ? '▲' : '▼'}</text>
+      {/* cavalete */}
+      <path d="M-180,330 L-140,-10 M180,330 L140,-10 M0,330 L0,120" stroke={K} strokeWidth={30} strokeLinecap="round" />
+      <path d="M-180,330 L-140,-10 M180,330 L140,-10 M0,330 L0,120" stroke="#6B4528" strokeWidth={18} strokeLinecap="round" />
+      <path d="M-165,230 L165,230" stroke={K} strokeWidth={22} strokeLinecap="round" />
+      <path d="M-165,230 L165,230" stroke="#6B4528" strokeWidth={12} strokeLinecap="round" />
+      {/* moldura */}
+      <rect x={-262} y={-322} width={524} height={460} rx={16} fill="#8E6136" stroke={K} strokeWidth={9} />
+      <path d="M-245,-300 Q-120,-310 0,-302 Q120,-296 245,-304 M-248,118 Q-100,110 0,118 Q120,124 248,114" fill="none" stroke="#6B4528" strokeWidth={5} opacity={0.7} />
+      <rect x={-236} y={-296} width={472} height={408} rx={8} fill="#2F3B33" stroke={K} strokeWidth={6} />
+      {/* manchas de giz apagado */}
+      <ellipse cx={-120} cy={-40} rx={90} ry={30} fill={giz} opacity={0.06} transform="rotate(-12,-120,-40)" />
+      <ellipse cx={130} cy={70} rx={80} ry={24} fill={giz} opacity={0.06} transform="rotate(8,130,70)" />
+      <text y={-246} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={38} fill={giz}>AÇÃO · MARES DO SUL</text>
+      <path d="M-190,-230 L190,-230" stroke={giz} strokeWidth={3} opacity={0.5} strokeDasharray="10 8" />
+      <text y={-128} textAnchor="middle" fontFamily={T} fontWeight={900} fontSize={112} fill={cor}>£ {Math.round(valor)}</text>
+      {/* gráfico de giz */}
+      <g transform="translate(0,-14)">
+        <path d="M-180,90 L-180,-90 M-180,90 L190,90" stroke={giz} strokeWidth={4} opacity={0.6} />
+        <path d={linha} fill="none" stroke={cor} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+        {subindo
+          ? <path d="M150,-82 L174,-72 L158,-52" fill="none" stroke={cor} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+          : <path d="M150,52 L172,72 L146,82" fill="none" stroke={cor} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />}
+      </g>
+      {/* bandeja com giz e apagador */}
+      <rect x={-250} y={128} width={500} height={26} rx={6} fill="#7A5232" stroke={K} strokeWidth={6} />
+      <rect x={-170} y={112} width={60} height={18} rx={8} fill={giz} stroke={K} strokeWidth={4} />
+      <rect x={-90} y={116} width={40} height={14} rx={6} fill="#F7D6D0" stroke={K} strokeWidth={4} />
+      <g transform="translate(120,112)"><rect x={-50} y={-14} width={100} height={30} rx={6} fill="#C9A47A" stroke={K} strokeWidth={5} /><rect x={-50} y={6} width={100} height={10} fill="#5A5A60" /></g>
     </g>
   );
 };

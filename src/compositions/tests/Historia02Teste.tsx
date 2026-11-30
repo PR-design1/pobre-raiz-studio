@@ -53,39 +53,75 @@ const LONDRINO: FiguranteLook = {pele: '#E3B58C', camisa: '#2B3A67', calca: '#3A
 const DAMA: FiguranteLook = {pele: '#F5D7B8', camisa: '#4E8C6E', calca: '#4E8C6E', saia: true, cabelo: '#C98A4B', hair: 'coque', sapato: '#2B1B12'};
 const ENTREGADOR: FiguranteLook = {pele: '#8D5A3B', camisa: '#C9B48F', calca: '#5A3A22', cabelo: '#161616', hair: 'curto', chapeuAba: '#5A3A22', sapato: '#2B1B12'};
 
-/** Newton: visto DE COSTAS (sem rosto — regra de pessoas reais): peruca longa cacheada, casaco de época com abas,
- *  meias brancas, sapatos de fivela e a luneta na mão; cores sóbrias com contorno, para ler como pessoa. */
+/** Newton: visto DE COSTAS (sem rosto — regra de pessoas reais). Versão detalhada: peruca longa de cachos com
+ *  sombra e brilho, casaca de época com pregas, fenda, bolsos e botões dourados, punhos largos com renda, calções,
+ *  meias brancas com sombra, sapatos de fivela e a luneta de latão na mão direita. */
 export const NewtonCostas: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => {
   const K2 = '#1E1E1E';
+  const CAS = '#3B3F5C', CAS_S = '#2C2F47', CAS_L = '#4C5175';
+  const PELE = '#EAC39B', PERUCA = '#EDEAE2', PER_S = '#CFC9BB', OURO = '#D4AF37';
+  const cacho = (cx: number, cy: number, rx = 34, ry = 28, k = 0) => (
+    <g key={`${cx},${cy},${k}`}>
+      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={PERUCA} stroke={K2} strokeWidth={6} />
+      <path d={`M${cx - rx * 0.5},${cy} q${rx * 0.5},${ry * 0.55} ${rx},0`} fill="none" stroke={PER_S} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  );
   return (
     <g transform={`translate(${x},${y}) scale(${s})`}>
-      <ellipse cx={20} cy={6} rx={140} ry={16} fill="#000" opacity={0.18} />
-      {/* pernas com meias brancas e sapatos */}
-      {[-34, 34].map((dx) => (
+      <ellipse cx={20} cy={6} rx={150} ry={18} fill="#000" opacity={0.2} />
+      {/* pernas: meias brancas + sapatos de fivela */}
+      {[-36, 36].map((dx) => (
         <g key={dx}>
-          <rect x={dx - 22} y={-170} width={44} height={150} rx={18} fill="#F3EFE6" stroke={K2} strokeWidth={7} />
-          <path d={`M${dx - 32},-20 L${dx + 30},-20 Q${dx + 40},0 ${dx + 20},6 L${dx - 34},6 Z`} fill="#2B1B14" stroke={K2} strokeWidth={6} />
-          <rect x={dx - 10} y={-18} width={20} height={12} fill="#C9A24B" stroke={K2} strokeWidth={3} />
+          <rect x={dx - 22} y={-175} width={44} height={160} rx={18} fill="#F3EFE6" stroke={K2} strokeWidth={7} />
+          <rect x={dx + 4} y={-170} width={12} height={150} rx={6} fill="#D9D3C6" />
+          <path d={`M${dx - 34},-18 L${dx + 32},-18 Q${dx + 44},2 ${dx + 22},8 L${dx - 36},8 Z`} fill="#2B1B14" stroke={K2} strokeWidth={6} strokeLinejoin="round" />
+          <rect x={dx - 13} y={-20} width={26} height={16} rx={3} fill={OURO} stroke={K2} strokeWidth={4} />
+          <rect x={dx - 6} y={-15} width={12} height={6} fill="#2B1B14" />
         </g>
       ))}
-      {/* casaco longo com abas (costas) */}
-      <path d="M-100,-150 L-80,-400 Q0,-430 80,-400 L100,-150 Q60,-120 0,-150 Q-60,-120 -100,-150 Z" fill="#3B3F5C" stroke={K2} strokeWidth={8} strokeLinejoin="round" />
-      <path d="M0,-150 L0,-300" stroke={K2} strokeWidth={5} />
-      {[-20, 20].map((dx) => <circle key={dx} cx={dx} cy={-290} r={8} fill="#C9A24B" stroke={K2} strokeWidth={3} />)}
-      {/* braço esquerdo solto, braço direito erguendo a luneta */}
-      <path d="M-80,-380 Q-120,-300 -110,-220" fill="none" stroke={K2} strokeWidth={50} strokeLinecap="round" />
-      <path d="M-80,-380 Q-120,-300 -110,-220" fill="none" stroke="#3B3F5C" strokeWidth={36} strokeLinecap="round" />
-      <path d="M80,-380 Q150,-380 170,-440" fill="none" stroke={K2} strokeWidth={50} strokeLinecap="round" />
-      <path d="M80,-380 Q150,-380 170,-440" fill="none" stroke="#3B3F5C" strokeWidth={36} strokeLinecap="round" />
-      <g transform="translate(176,-456) rotate(-35)">
-        <rect x={-20} y={-14} width={150} height={28} rx={8} fill="#C9A24B" stroke={K2} strokeWidth={6} />
-        <rect x={110} y={-20} width={40} height={40} rx={8} fill="#8E6136" stroke={K2} strokeWidth={6} />
+      {/* calções (aparecem sob a casaca) */}
+      <path d="M-66,-215 L66,-215 L62,-165 L-62,-165 Z" fill="#2B2B33" stroke={K2} strokeWidth={6} />
+      {/* braço esquerdo solto (atrás do corpo) */}
+      <path d="M-82,-385 Q-126,-300 -116,-210" fill="none" stroke={K2} strokeWidth={54} strokeLinecap="round" />
+      <path d="M-82,-385 Q-126,-300 -116,-210" fill="none" stroke={CAS} strokeWidth={40} strokeLinecap="round" />
+      <g transform="translate(-116,-214) rotate(8)">
+        <rect x={-34} y={-30} width={68} height={42} rx={10} fill={CAS_L} stroke={K2} strokeWidth={6} />
+        <path d="M-26,12 q8,16 16,0 q8,16 16,0 q8,16 16,0" fill="#FFFFFF" stroke={K2} strokeWidth={4} />
+        <ellipse cx={0} cy={34} rx={18} ry={20} fill={PELE} stroke={K2} strokeWidth={5} />
       </g>
-      {/* cabeça de costas com peruca longa cacheada */}
-      <circle cx={0} cy={-470} r={80} fill="#EDEAE2" stroke={K2} strokeWidth={8} />
-      {[-1, 1].map((d) => [0, 1, 2].map((k) => <ellipse key={`${d}${k}`} cx={d * 62} cy={-450 + k * 46} rx={34} ry={28} fill="#EDEAE2" stroke={K2} strokeWidth={6} />))}
-      <path d="M-30,-430 Q0,-400 30,-430" fill="none" stroke="#C9C3B5" strokeWidth={6} />
-      <path d="M-50,-520 Q0,-545 50,-520" fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={0.6} strokeLinecap="round" />
+      {/* casaca longa com saia rodada */}
+      <path d="M-104,-150 Q-116,-260 -84,-405 Q0,-438 84,-405 Q116,-260 104,-150 Q70,-128 30,-142 L0,-150 L-30,-142 Q-70,-128 -104,-150 Z" fill={CAS} stroke={K2} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M40,-400 Q70,-300 66,-150" fill="none" stroke={CAS_S} strokeWidth={14} opacity={0.7} />
+      <path d="M-60,-395 Q-80,-300 -70,-160" fill="none" stroke={CAS_L} strokeWidth={8} opacity={0.6} />
+      {/* fenda e pregas das costas */}
+      <path d="M0,-150 L0,-262" stroke={K2} strokeWidth={6} />
+      <path d="M-34,-145 Q-28,-200 -18,-262 M34,-145 Q28,-200 18,-262" fill="none" stroke={CAS_S} strokeWidth={6} />
+      {[-200, -232].map((yy) => [-10, 10].map((dx) => <circle key={`${yy}${dx}`} cx={dx} cy={yy} r={6} fill={OURO} stroke={K2} strokeWidth={3} />))}
+      {[-22, 22].map((dx) => <circle key={dx} cx={dx} cy={-272} r={10} fill={OURO} stroke={K2} strokeWidth={4} />)}
+      {/* abas dos bolsos (laterais) */}
+      {[-1, 1].map((d) => <path key={d} transform={`scale(${d},1)`} d="M58,-250 L110,-255 L106,-222 Q84,-214 62,-222 Z" fill={CAS_L} stroke={K2} strokeWidth={6} strokeLinejoin="round" />)}
+      {/* braço direito erguendo a luneta */}
+      <path d="M82,-385 Q150,-386 172,-446" fill="none" stroke={K2} strokeWidth={54} strokeLinecap="round" />
+      <path d="M82,-385 Q150,-386 172,-446" fill="none" stroke={CAS} strokeWidth={40} strokeLinecap="round" />
+      <g transform="translate(170,-440) rotate(-30)">
+        <rect x={-34} y={-24} width={66} height={46} rx={10} fill={CAS_L} stroke={K2} strokeWidth={6} />
+        <path d="M30,-20 q14,8 0,14 q14,8 0,14 q14,8 0,14" fill="#FFFFFF" stroke={K2} strokeWidth={4} />
+      </g>
+      <g transform="translate(190,-466) rotate(-35)">
+        <rect x={-24} y={-16} width={168} height={32} rx={8} fill={OURO} stroke={K2} strokeWidth={6} />
+        <rect x={40} y={-19} width={8} height={38} fill="#A8862A" />
+        <rect x={130} y={-22} width={46} height={44} rx={8} fill="#8E6136" stroke={K2} strokeWidth={6} />
+        <ellipse cx={0} cy={6} rx={22} ry={20} fill={PELE} stroke={K2} strokeWidth={5} />
+      </g>
+      {/* gola branca (gravata) aparecendo dos lados */}
+      <path d="M-58,-410 Q0,-394 58,-410 L52,-392 Q0,-380 -52,-392 Z" fill="#FFFFFF" stroke={K2} strokeWidth={5} />
+      {/* peruca longa cacheada, caindo nos ombros */}
+      <path d="M-92,-430 Q-110,-360 -96,-330 L96,-330 Q110,-360 92,-430 Z" fill={PERUCA} stroke={K2} strokeWidth={7} strokeLinejoin="round" />
+      <circle cx={0} cy={-478} r={84} fill={PERUCA} stroke={K2} strokeWidth={8} />
+      {[-1, 1].map((d) => [0, 1, 2, 3].map((k) => cacho(d * (64 + (k % 2) * 8), -456 + k * 40, 34, 26, k)))}
+      {[-40, 0, 40].map((dx, k) => cacho(dx, -350 + Math.abs(dx) * 0.2, 30, 24, 10 + k))}
+      <path d="M-50,-500 Q-20,-470 -40,-440 M10,-520 Q40,-490 20,-450 M50,-505 Q70,-480 56,-450" fill="none" stroke={PER_S} strokeWidth={6} strokeLinecap="round" />
+      <path d="M-46,-536 Q0,-560 46,-536" fill="none" stroke="#FFFFFF" strokeWidth={9} opacity={0.75} strokeLinecap="round" />
     </g>
   );
 };
