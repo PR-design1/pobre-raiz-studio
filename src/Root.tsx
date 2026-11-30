@@ -33,6 +33,7 @@ import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJ
 import {HandSheet} from './compositions/tests/HandSheet';
 import {MaosTeste} from './compositions/tests/MaosTeste';
 import {MaosZoom} from './compositions/tests/MaosZoom';
+import {BochechaTeste} from './compositions/tests/BochechaTeste';
 import {ShoppingTest} from './compositions/tests/ShoppingTest';
 import {WalkSheet} from './compositions/tests/WalkSheet';
 import {GripSheet} from './compositions/tests/GripSheet';
@@ -162,6 +163,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GripSheet" component={GripSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="WalkSheet" component={WalkSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="ShoppingTest" component={ShoppingTest} durationInFrames={360} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="BochechaTeste" component={BochechaTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="MaosZoom" component={MaosZoom} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="MaosTeste" component={MaosTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="HandSheet" component={HandSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />

@@ -2,6 +2,7 @@
 // ponto de ônibus ao entardecer (desfocado), título "ESSE BOLETO ERA GOLPE!" com faixa vermelha, o Zé apavorado,
 // o boleto falso gigante com a lupa revelando o beneficiário estranho, seta vermelha, a mensagem "PAGUE HOJE!" e o
 // golpista em silhueta ao fundo. Canto inferior direito livre (duração do YouTube). Tudo fictício, sem marcas.
+import {MAOS_NO_ROSTO} from './poses';
 import React from 'react';
 import {AbsoluteFill, useVideoConfig} from 'remotion';
 import {ZeRaiz} from '../../characters/ZeRaiz';
@@ -83,7 +84,7 @@ export const EP009Thumbnail: React.FC = () => {
           <Fundo w={width} h={height} s={0.6} ox={-480} oy={420} />
           <g transform="translate(850,1830) scale(0.72)" opacity={0.97}><Golpista t={0.3} rub={1} /></g>
           <BoletoLupa x={540} y={880} s={1.0} />
-          <ZeRaiz positionX={330} positionY={2060} scale={1.55} expression="scared" pose="hands_on_head" animation="none" shadow={false} />
+          <ZeRaiz positionX={330} positionY={2060} scale={1.55} expression="scared" pose="hands_on_head" armOverride={MAOS_NO_ROSTO} animation="none" shadow={false} />
           <BalaoPressao x={770} y={1290} s={0.85} />
           <Titulo x={540} y={220} s={1.0} />
           <Alerta x={930} y={170} s={0.8} />
@@ -97,7 +98,7 @@ export const EP009Thumbnail: React.FC = () => {
         <Fundo w={width} h={height} s={0.42} ox={-180} oy={50} />
         <g transform="translate(1135,335) scale(0.46)" opacity={0.97}><Golpista t={0.3} rub={1} /></g>
         <BoletoLupa x={720} y={400} s={0.55} />
-        <ZeRaiz positionX={215} positionY={930} scale={0.72} expression="scared" pose="hands_on_head" animation="none" shadow={false} />
+        <ZeRaiz positionX={215} positionY={930} scale={0.72} expression="scared" pose="hands_on_head" armOverride={MAOS_NO_ROSTO} animation="none" shadow={false} />
         <BalaoPressao x={560} y={640} s={0.5} />
         <Titulo x={330} y={110} s={0.62} />
         <Alerta x={600} y={90} s={0.5} />

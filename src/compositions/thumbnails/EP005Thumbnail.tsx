@@ -2,6 +2,7 @@
 // um presente de onde sai a fita de parcelas JAN → OUT (OUT em destaque), o Jureco sentado no presente e o selo
 // "10× SEM JUROS". Fundo azul de noite de Natal (raios dourados + neve) para a touca vermelha não se perder.
 // Texto: "NATAL ATÉ OUTUBRO?".
+import {MAOS_NO_ROSTO} from './poses';
 import React from 'react';
 import {AbsoluteFill, useVideoConfig} from 'remotion';
 import {ZeRaiz} from '../../characters/ZeRaiz';
@@ -79,7 +80,7 @@ const Selo: React.FC<{s?: number}> = ({s = 1}) => (
   </g>
 );
 
-const ZE = {expression: 'scared', pose: 'hands_on_head', animation: 'none', accessoryState: {hat: 'natal'}} as const;
+const ZE = {expression: 'scared', pose: 'hands_on_head', animation: 'none', accessoryState: {hat: 'natal'}, armOverride: MAOS_NO_ROSTO} as const;
 
 export const EP005Thumbnail: React.FC = () => {
   const {width, height} = useVideoConfig();
