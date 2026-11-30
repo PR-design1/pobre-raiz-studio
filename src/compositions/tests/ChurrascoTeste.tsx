@@ -23,7 +23,9 @@ export const PastaNegocios: React.FC<{s?: number}> = ({s = 1}) => (
 );
 
 export const ChurrascoTeste: React.FC = () => {
-  const t = useCurrentFrame() / useVideoConfig().fps;
+  const {fps, width, height} = useVideoConfig();
+  const t = useCurrentFrame() / fps;
+  const vertical = height > width;
   const world: SceneLayer = {
     id: 'cena',
     node: (
@@ -37,7 +39,7 @@ export const ChurrascoTeste: React.FC = () => {
   const l = churrascoLayers({t});
   return (
     <AbsoluteFill>
-      <SceneView camera={{x: 1700, y: 1150, zoom: 0.62}} base={{x: 1700, y: 1150}} layers={[...l.background, world, ...l.foreground]} />
+      <SceneView camera={vertical ? {x: 1640, y: 1180, zoom: 0.8} : {x: 1700, y: 1150, zoom: 0.62}} base={{x: 1700, y: 1150}} layers={[...l.background, world, ...l.foreground]} />
     </AbsoluteFill>
   );
 };
