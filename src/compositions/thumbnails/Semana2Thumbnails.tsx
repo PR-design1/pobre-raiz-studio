@@ -340,7 +340,7 @@ export const EP011Thumbnail: React.FC = () => {
     <Thumb layers={casaRaizSalaLayers({t: 1, variant: 'dia', calendar: {month: 'DEZ'}})}
       camH={{x: 1900, y: 1150, zoom: 0.62}} camV={{x: 2380, y: Y - 520, zoom: 1.2}}
       titulo={[{txt: 'CONFERE'}, {txt: 'O NOME!', cor: PALETTE.amarelo, faixa: true}]}
-      mundo={<ZeRaiz positionX={2160} positionY={Y + 40} scale={1.15} expression="thinking" pose="thinking" animation="none" />}
+      mundo={<ZeRaiz positionX={2160} positionY={Y + 40} scale={1.15} expression="confident" look={{x: 0.8, y: -0.35}} pose="thinking" animation="none" />}
       frente={(v) => (
         <g>
           <g transform={v ? 'translate(790,920) rotate(5)' : 'translate(1060,290) rotate(5)'}><TelaPix dados={PIX_THUMB} t={0} alerta={1} errados={['nome']} s={v ? 0.52 : 0.42} /></g>
@@ -354,6 +354,14 @@ export const EP011Thumbnail: React.FC = () => {
                     <text x={0} y={20} textAnchor="middle" fontFamily={T} fontWeight={900} fontSize={54} fill={PALETTE.vermelho}>Fulana?</text>
                   </g>
                 </Lupa>
+              </g>
+              {/* símbolo de alerta */}
+              <g transform="translate(930,560) rotate(8)">
+                <circle r={120} fill="#FFE9A8" opacity={0.35} />
+                <path d="M0,-100 L98,72 Q104,86 88,86 L-88,86 Q-104,86 -98,72 Z" fill="#FFD23F" stroke={K} strokeWidth={10} strokeLinejoin="round" />
+                <path d="M0,-68 L72,58 L-72,58 Z" fill="none" stroke={PALETTE.vermelho} strokeWidth={8} strokeLinejoin="round" />
+                <rect x={-11} y={-36} width={22} height={60} rx={10} fill={K} />
+                <circle cx={0} cy={44} r={12} fill={K} />
               </g>
               {/* interrogações do Zé desconfiado */}
               {[[175, 760, 150, -14], [80, 640, 105, 12]].map(([x, y, f, r], i) => (
