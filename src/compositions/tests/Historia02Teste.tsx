@@ -4,6 +4,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remoti
 import {SceneView, type SceneLayer} from '../../camera/Camera';
 import {londresLayers, LONDRES, LousaAcoes} from '../../backgrounds/londres_1720/Londres1720';
 import {novaYorkLayers, NOVA_YORK} from '../../backgrounds/nova_york_1929/NovaYork1929';
+import {BolhaSabao, BulboCasa, MontanhaRussa} from '../../props/Bolhas';
 import {holandaLayers, HOLANDA, QuadroPrecos} from '../../backgrounds/holanda_1637/Holanda1637';
 import {Figurante, type FiguranteLook} from '../../characters/Elenco/Figurante';
 
@@ -167,4 +168,18 @@ export const NovaYorkTeste: React.FC = () => {
   const u = Math.min(1, t / 6);
   const cam = vertical ? {x: 2050, y: 1180, zoom: 0.78} : {x: 1700 + u * 200, y: 980, zoom: 0.55};
   return <AbsoluteFill><SceneView camera={cam} base={{x: 1700, y: 1100}} layers={[...l.background, world, ...l.foreground]} /></AbsoluteFill>;
+};
+
+/* ───────── props: bolha, bulbo-casa, montanha-russa ───────── */
+export const BolhasPropsTeste: React.FC = () => {
+  const t = useCurrentFrame() / useVideoConfig().fps;
+  return (
+    <AbsoluteFill style={{backgroundColor: '#FFF4E0'}}>
+      <svg width={1920} height={1080}>
+        <g transform="translate(330,330)"><BolhaSabao cresce={interpolate(t, [0, 2.5], [0, 1], c)} estoura={interpolate(t, [3, 3.6], [0, 1], c)} t={t} r={230} rotulo="SÓ SOBE" /></g>
+        <g transform="translate(330,960) scale(0.55)"><BulboCasa cresce={interpolate(t, [0, 2.5], [0, 1], c)} murcha={interpolate(t, [3.2, 4.4], [0, 1], c)} /></g>
+        <g transform="translate(800,240) scale(0.68)"><MontanhaRussa p={interpolate(t, [0.3, 4.5], [0, 1], c)} /></g>
+      </svg>
+    </AbsoluteFill>
+  );
 };
