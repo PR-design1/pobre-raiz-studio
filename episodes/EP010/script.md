@@ -14,7 +14,7 @@
 | Formato | Vertical 9:16 · ~70 s (~165 palavras) |
 | Lição (D11) | **Renda que varia: planeje pelo mês fraco.** Tirar antes os custos do carro, fazer o orçamento com o valor dos meses ruins e guardar a sobra dos meses bons num colchão para os meses fracos |
 | Personagens | **Zé** (faz corridas de aplicativo nos fins de semana para complementar a renda) · Universo: **ninguém fala** |
-| Cenários (D17) | **NOVO: `carro_ze_interior`** (vista do banco do motorista: volante, celular no suporte com o mapa, cidade passando na janela, dia e noite) · reaproveitado `casa_raiz_sala` (mesa com o caderno) |
+| Cenários (D17) | **Carro do Zé de lado na `rua_bairro`** (o Zé dirigindo e uma passageira vistos pela janela, adesivo "APP", pedestres na calçada; dia e noite com chuva) — o interior do carro foi reprovado pelo criador em 30/11 · reaproveitado `casa_raiz_sala` (mesa com o caderno) |
 | Animações novas (D17) | **gráfico de barras semanal** subindo e descendo (semanas boas e fracas) · **bomba de combustível** "bebendo" uma parte da barra · **colchão** (um colchão de verdade, fofinho) que recebe moedas nas semanas boas e "amortece" o Zé nas fracas |
 
 ## ROTEIRO DE NARRAÇÃO
@@ -48,8 +48,8 @@ Pobre Raiz. Finanças sem frescura! Curte, compartilha com quem precisa e segue 
 
 | # | Trecho | Visual |
 |---|---|---|
-| 1 | O Zé começou… | Interior do carro de dia; celular no suporte com "nova corrida"; barra da semana 1 sobe até R$ 900; balões de planos (TV, viagem) |
-| 2 | Choveu… trezentos | Mesma vista à noite, chuva no vidro, limpador indo e vindo; barra da semana 2 só até R$ 300; balões de planos estouram |
+| 1 | O Zé começou… | Carro do Zé passando pela rua de dia, com passageira; balão do celular com "nova corrida"; barra da semana 1 sobe até R$ 900; balões de planos (TV, viagem) |
+| 2 | Choveu… trezentos | O carro passando à noite, com chuva e faróis acesos; barra da semana 2 só até R$ 300; balões de planos estouram |
 | 3 | Um mês bom não é todo mês | Gráfico de barras sobe e desce (semanas variadas) |
 | 4 | Três regras | Mesa da sala; caderno com 3 itens |
 | 5 | Primeira regra | **Bomba de combustível** "bebe" uma parte da barra; ícones de pneu, óleo e chave inglesa levam mais um pedaço; selo "isso é do carro" |
