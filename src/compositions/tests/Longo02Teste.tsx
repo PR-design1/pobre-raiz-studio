@@ -1,12 +1,14 @@
 // Teste (LONGO02): rodoviária cheia no Natal — Zé e Dona Raiz com malas, fila no guichê, gente andando cada um no
 // seu trecho (vai e volta, sem sobrepor), e a calculadora da viagem.
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {CalculadoraViagem, EnvelopesDecimo} from '../../props/NatalSemDivida';
+import {casaMaeLayers, CASA_MAE, MesaCeia} from '../../backgrounds/casa_mae_ze/CasaMaeZe';
 import {SceneView, type SceneLayer} from '../../camera/Camera';
 import {rodoviariaLayers, RODOVIARIA} from '../../backgrounds/rodoviaria/Rodoviaria';
 import {Figurante, type FiguranteLook} from '../../characters/Elenco/Figurante';
 import {ZeRaiz} from '../../characters/ZeRaiz';
-import {DonaRaiz} from '../../characters/Elenco/FamiliaRaiz';
+import {DonaRaiz, Juninho} from '../../characters/Elenco/FamiliaRaiz';
 import {PALETTE} from '../../config/brand';
 
 const K = PALETTE.preto;
@@ -70,4 +72,53 @@ export const RodoviariaTeste: React.FC = () => {
   const u = Math.min(1, t / 6);
   const cam = vertical ? {x: 1550, y: 1180, zoom: 0.8} : {x: 1650 + u * 200, y: 930, zoom: 0.5};
   return <AbsoluteFill><SceneView camera={cam} base={{x: 1700, y: 1100}} layers={[...l.background, world, ...l.foreground]} /></AbsoluteFill>;
+};
+
+/* ───────── ceia na casa da mãe do Zé ───────── */
+
+const MAE_ZE: FiguranteLook = {pele: '#F2DCC4', camisa: '#2E8B57', calca: '#5A3A6E', saia: true, cabelo: '#D9D9D9', hair: 'coque', oculos: true, avental: '#F4A6B7', sapato: '#3A2A1A'};
+const TIA: FiguranteLook = {pele: '#C98B5E', camisa: '#E76F51', calca: '#2C3E50', saia: true, cabelo: '#2A1A12', hair: 'longo', brincos: '#E9C46A', sapato: '#222'};
+const PRIMO: FiguranteLook = {pele: '#D9A57C', camisa: '#3A86FF', calca: '#2B2B2E', cabelo: '#2A1A12', hair: 'topete', gorro: '#C0392B', sapato: '#222'};
+const PRIMA: FiguranteLook = {pele: '#8D5A3B', camisa: '#F2C14E', calca: '#7B4F9E', saia: true, cabelo: '#161616', hair: 'puffs', elastico: '#E63946', sapato: '#222'};
+
+export const CeiaTeste: React.FC = () => {
+  const {fps, width, height} = useVideoConfig();
+  const t = useCurrentFrame() / fps;
+  const vertical = height > width;
+  const Y = CASA_MAE.characterY;
+  // quem traz prato anda no SEU trecho (da porta até a mesa) e volta; ninguém cruza com ninguém
+  const traz = vaiVolta(t, 2350, 2650, 70, 0);
+  const world: SceneLayer = {
+    id: 'cena',
+    node: (
+      <g>
+        <Figurante look={TIA} positionX={traz.x} positionY={Y - 300} scale={0.56} facing={traz.facing} expression="happy" pose="holding_phone" animation="walk" walkDistance={traz.dist / 0.62} seed={171} />
+        <Figurante look={PRIMA} positionX={950} positionY={Y - 260} scale={0.5} expression="excited" pose="celebrating" seed={172} />
+        <Figurante look={MAE_ZE} positionX={1300} positionY={Y - 250} scale={0.66} expression="happy" pose="presenting" seed={170} />
+        <Figurante look={PRIMO} positionX={2050} positionY={Y - 250} scale={0.64} expression="happy" pose="standing" seed={173} />
+        <MesaCeia montagem={interpolate(t, [0.3, 4.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+        <ZeRaiz positionX={500} positionY={Y + 80} scale={0.95} expression="happy" pose="standing" />
+        <DonaRaiz positionX={2950} positionY={Y + 80} scale={0.95} expression="happy" pose="hands_on_hips" seed={51} />
+        <Juninho positionX={3350} positionY={Y + 60} scale={0.9} facing={-1} expression="excited" pose="standing" seed={71} />
+      </g>
+    ),
+  };
+  const l = casaMaeLayers({t});
+  const u = Math.min(1, t / 6);
+  const cam = vertical ? {x: 1700, y: 1250, zoom: 0.72} : {x: 1750 + u * 150, y: 1060, zoom: 0.5};
+  return <AbsoluteFill><SceneView camera={cam} base={{x: 1700, y: 1100}} layers={[...l.background, world, ...l.foreground]} /></AbsoluteFill>;
+};
+
+/* ───────── envelopes do 13º + calculadora da viagem ───────── */
+export const NatalPropsTeste: React.FC = () => {
+  const t = useCurrentFrame() / useVideoConfig().fps;
+  const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+  return (
+    <AbsoluteFill style={{backgroundColor: '#FFF4E0'}}>
+      <svg width={1920} height={1080}>
+        <g transform="translate(700,470) scale(0.72)"><EnvelopesDecimo p={interpolate(t, [0, 4.5], [0, 1], cl)} t={t} /></g>
+        <g transform="translate(1560,540) scale(0.68)"><CalculadoraViagem p={interpolate(t, [0.5, 4.5], [0, 1], cl)} /></g>
+      </svg>
+    </AbsoluteFill>
+  );
 };

@@ -33,7 +33,7 @@ import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJ
 import {HandSheet} from './compositions/tests/HandSheet';
 import {MaosTeste} from './compositions/tests/MaosTeste';
 import {MaosZoom} from './compositions/tests/MaosZoom';
-import {RodoviariaTeste} from './compositions/tests/Longo02Teste';
+import {RodoviariaTeste, CeiaTeste, NatalPropsTeste} from './compositions/tests/Longo02Teste';
 import {HolandaTeste, LondresTeste, NovaYorkTeste, BolhasPropsTeste} from './compositions/tests/Historia02Teste';
 import {PixSalaTeste, PixTelaTeste} from './compositions/tests/PixTeste';
 import {MuseuNatalTeste} from './compositions/tests/MuseuNatalTeste';
@@ -198,6 +198,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="NovaYorkTeste" component={NovaYorkTeste} durationInFrames={360} fps={60} width={1920} height={1080} />
       <Composition id="BolhasPropsTeste" component={BolhasPropsTeste} durationInFrames={300} fps={60} width={1920} height={1080} />
       <Composition id="HolandaTeste" component={HolandaTeste} durationInFrames={360} fps={60} width={1920} height={1080} />
+      <Composition id="NatalPropsTeste" component={NatalPropsTeste} durationInFrames={330} fps={60} width={1920} height={1080} />
+      <Composition id="CeiaTeste" component={CeiaTeste} durationInFrames={360} fps={60} width={1920} height={1080} />
       <Composition id="RodoviariaTeste" component={RodoviariaTeste} durationInFrames={360} fps={60} width={1920} height={1080} />
       <Composition id="MaosZoom" component={MaosZoom} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="MaosTeste" component={MaosTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
