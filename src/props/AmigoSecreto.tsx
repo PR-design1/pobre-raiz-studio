@@ -85,17 +85,19 @@ export const ParDeMeias: React.FC<{s?: number}> = ({s = 1}) => (
  *  `total` parcelas; cada balão mostra "k/total · R$ valor"; os mais antigos ficam para trás e somem. */
 export const FilaParcelas: React.FC<{pagas: number; total?: number; valor?: number; t: number; s?: number}> = ({pagas, total = 12, valor = 50, t, s = 1}) => {
   const vis = Math.min(total, Math.max(1, Math.ceil(pagas)));
-  const items = Array.from({length: Math.min(5, total - vis + 1)}).map((_, k) => vis + k);
+  const items = Array.from({length: Math.min(4, total - vis + 1)}).map((_, k) => vis + k);
   return (
     <g transform={`scale(${s})`}>
       {items.map((n, k) => {
-        const x = 40 - k * 165, y = -1010 + Math.sin(t * 2 + k) * 14 + k * 30;
+        const x = 60 - k * 270, y = -1080 + Math.sin(t * 2 + k) * 16 + k * 40;
+        const atual = n === vis;
         return (
-          <g key={n} transform={`translate(${x},${y})`} opacity={1 - k * 0.15}>
-            <path d={`M0,46 Q${20 + k * 30},90 ${40 + k * 80},${130 - k * 30}`} fill="none" stroke={K} strokeWidth={3} />
-            <rect x={-74} y={-46} width={148} height={92} rx={18} fill={n === vis ? '#FFE1E1' : '#FFFFFF'} stroke={K} strokeWidth={6} />
-            <text y={-6} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={34} fill={PALETTE.vermelho}>{n}/{total}</text>
-            <text y={30} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={26} fill={K}>R$ {valor}</text>
+          <g key={n} transform={`translate(${x},${y}) scale(${atual ? 1.08 : 1})`} opacity={1 - k * 0.12}>
+            <path d={`M0,78 Q${30 + k * 40},150 ${60 + k * 110},${210 - k * 40}`} fill="none" stroke={K} strokeWidth={4} />
+            <rect x={-118} y={-78} width={236} height={156} rx={30} fill={atual ? '#FFE1E1' : '#FFFFFF'} stroke={K} strokeWidth={9} />
+            <path d="M-12,78 L0,96 L12,78 Z" fill={atual ? '#FFE1E1' : '#FFFFFF'} stroke={K} strokeWidth={5} strokeLinejoin="round" />
+            <text y={-6} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={60} fill={PALETTE.vermelho} stroke={K} strokeWidth={2} paintOrder="stroke">{n}/{total}</text>
+            <text y={52} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={42} fill={K}>R$ {valor}</text>
           </g>
         );
       })}
