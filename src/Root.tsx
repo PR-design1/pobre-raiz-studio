@@ -33,6 +33,7 @@ import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJ
 import {HandSheet} from './compositions/tests/HandSheet';
 import {MaosTeste} from './compositions/tests/MaosTeste';
 import {MaosZoom} from './compositions/tests/MaosZoom';
+import {LojaNatalTeste} from './compositions/tests/LojaNatalTeste';
 import {ChurrascoTeste, PrimoPropsTeste} from './compositions/tests/ChurrascoTeste';
 import {FamiliaRaizTeste} from './compositions/tests/FamiliaRaizTeste';
 import {BochechaTeste} from './compositions/tests/BochechaTeste';
@@ -170,6 +171,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ChurrascoTeste" component={ChurrascoTeste} durationInFrames={120} fps={60} width={1080} height={1920} />
       <Composition id="ChurrascoTeste16x9" component={ChurrascoTeste} durationInFrames={240} fps={60} width={1920} height={1080} />
       <Composition id="PrimoPropsTeste" component={PrimoPropsTeste} durationInFrames={1} fps={60} width={1920} height={1080} />
+      <Composition id="LojaNatalTeste" component={LojaNatalTeste} durationInFrames={240} fps={60} width={1920} height={1080} />
+      <Composition id="LojaNatalTesteVertical" component={LojaNatalTeste} durationInFrames={240} fps={60} width={1080} height={1920} />
       <Composition id="MaosZoom" component={MaosZoom} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="MaosTeste" component={MaosTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="HandSheet" component={HandSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
