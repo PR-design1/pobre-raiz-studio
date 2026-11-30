@@ -167,7 +167,7 @@ export const EP010Thumbnail: React.FC = () => {
   const Y = RUA.characterY;
   return (
     <Thumb layers={ruaBairroLayers({t: 1, lights: 0.4})}
-      camH={{x: 2900, y: Y - 330, zoom: 0.62}} camV={{x: 3080, y: Y - 280, zoom: 0.88}}
+      camH={{x: 2900, y: Y - 330, zoom: 0.62}} camV={{x: 3180, y: Y - 120, zoom: 0.82}}
       titulo={[{txt: 'MÊS BOM'}, {txt: '≠ TODO MÊS', cor: PALETTE.amarelo, faixa: true}]}
       mundo={<g transform={`translate(3150,${Y + 230})`}><CarroApp roll={0} t={0} s={1.25} expressao="worried" passageiro={false} /></g>}
       frente={(v) => (
