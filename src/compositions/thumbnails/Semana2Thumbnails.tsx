@@ -1,0 +1,256 @@
+// Thumbnails da semana 2 (07–13/12/2026): vetoriais, no estilo dos vídeos (D23 revogada), com o cenário de cada episódio
+// levemente desfocado e escurecido, personagens grandes com expressão forte, o objeto-chave em destaque e o texto da
+// thumbnail (do roteiro, D24) em letras grossas. Canto inferior direito livre (duração do YouTube). Horizontal 1280×720
+// e vertical (capa do Shorts/TikTok) no mesmo componente.
+import React from 'react';
+import {AbsoluteFill, useVideoConfig} from 'remotion';
+import {SceneView, type SceneLayer} from '../../camera/Camera';
+import {FONTS, PALETTE, fontFamily} from '../../config/brand';
+import {ZeRaiz} from '../../characters/ZeRaiz';
+import {Figurante} from '../../characters/Elenco/Figurante';
+import {DonaRaiz, Juninho} from '../../characters/Elenco/FamiliaRaiz';
+import {churrascoLayers, CHURRASCO} from '../../backgrounds/churrasco_familia/ChurrascoFamilia';
+import {lojaNatalLayers, LOJA_NATAL} from '../../backgrounds/loja_natal/LojaNatal';
+import {pontoLayers, PONTO} from '../../backgrounds/ponto_onibus/PontoOnibus';
+import {holandaLayers} from '../../backgrounds/holanda_1637/Holanda1637';
+import {ruaBairroLayers, RUA} from '../../backgrounds/rua_bairro/RuaBairro';
+import {firmaLayers, FIRMA} from '../../backgrounds/firma_confraternizacao/FirmaConfraternizacao';
+import {museuLayers, MUSEU} from '../../backgrounds/museu_dos_tipos/MuseuDosTipos';
+import {casaMaeLayers, CASA_MAE} from '../../backgrounds/casa_mae_ze/CasaMaeZe';
+import {casaRaizSalaLayers, SALA} from '../../backgrounds/casa_raiz_sala/CasaRaizSala';
+import {PRIMO_NANDO, PastaNegocios} from '../tests/ChurrascoTeste';
+import {CartazNegocio} from '../../props/PrimoNegocios';
+import {DONA_CIDA} from '../episodes/CAUSOS002';
+import {TAVINHO_CASUAL} from '../episodes/CAUSOS001';
+import {BETO, CalendarioFolheia} from '../../props/DepoisEuTePago';
+import {ListaPapel} from '../../props/ListaTeto';
+import {BolhaSabao} from '../../props/Bolhas';
+import {PIETER} from '../tests/Historia02Teste';
+import {CarroApp} from '../../props/CarroApp';
+import {PresenteGigante, FilaParcelas} from '../../props/AmigoSecreto';
+import {QrGigante, MOCA_DO_PIX} from '../../props/AmigoSecretoTipos';
+import {TelaPix, PIX_ERRADO} from '../../props/PixConfere';
+
+const K = PALETTE.preto;
+const TulipaGrande: React.FC = () => (
+  <g transform="scale(1.6)">
+    <path d="M0,40 L0,-60" stroke="#2E8B57" strokeWidth={10} />
+    <path d="M0,0 Q30,-10 36,-40" fill="none" stroke="#2E8B57" strokeWidth={10} />
+    <path d="M-34,-60 Q-40,-110 -14,-100 L0,-130 L14,-100 Q40,-110 34,-60 Q0,-40 -34,-60 Z" fill="#E63946" stroke="#1E1E1E" strokeWidth={6} />
+    <path d="M-10,-104 L-6,-60 M10,-104 L6,-60" stroke="#FFFFFF" strokeWidth={6} />
+  </g>
+);
+const T = fontFamily(FONTS.titulo);
+
+/** Texto da thumbnail: linhas grossas com contorno e sombra; a linha de destaque em amarelo sobre faixa vermelha. */
+const Titulo: React.FC<{linhas: {txt: string; cor?: string; faixa?: boolean}[]; x: number; y: number; s: number; rot?: number}> = ({linhas, x, y, s, rot = -3}) => (
+  <g transform={`translate(${x},${y}) scale(${s}) rotate(${rot})`}>
+    {linhas.map((l, i) => {
+      const yy = i * 128, size = 112;
+      const w = l.txt.length * size * 0.62 + 60;
+      return (
+        <g key={i} transform={`translate(0,${yy})`}>
+          {l.faixa ? <path d={`M-30,${-size * 0.95} L${w},${-size * 1.02} L${w + 14},${size * 0.28} L-20,${size * 0.32} Z`} fill={PALETTE.vermelho} stroke={K} strokeWidth={8} strokeLinejoin="round" /> : null}
+          <text x={6} y={8} fontFamily={T} fontWeight={800} fontSize={size} fill={K} stroke={K} strokeWidth={26} strokeLinejoin="round">{l.txt}</text>
+          <text fontFamily={T} fontWeight={800} fontSize={size} fill={l.cor ?? PALETTE.branco} stroke={K} strokeWidth={18} strokeLinejoin="round" paintOrder="stroke">{l.txt}</text>
+        </g>
+      );
+    })}
+  </g>
+);
+
+/** Moldura comum: cenário (desfocado e um pouco escurecido à esquerda, onde fica o texto) + mundo + texto. */
+const Thumb: React.FC<{
+  layers: {background: SceneLayer[]; foreground: SceneLayer[]};
+  mundo: React.ReactNode;
+  camH: {x: number; y: number; zoom: number};
+  camV: {x: number; y: number; zoom: number};
+  titulo: {txt: string; cor?: string; faixa?: boolean}[];
+  frente?: (v: boolean) => React.ReactNode;
+}> = ({layers, mundo, camH, camV, titulo, frente}) => {
+  const {width, height} = useVideoConfig();
+  const v = height > width;
+  const bg: SceneLayer = {id: 'th-blur', screenSpace: true, node: <g />};
+  return (
+    <AbsoluteFill style={{backgroundColor: '#222'}}>
+      <div style={{position: 'absolute', inset: 0, filter: 'blur(3px) saturate(1.15)'}}>
+        <SceneView camera={v ? camV : camH} base={v ? camV : camH} layers={[...layers.background, bg]} />
+      </div>
+      <SceneView camera={v ? camV : camH} base={v ? camV : camH} layers={[{id: 'th-mundo', parallax: 1, node: mundo}, ...layers.foreground.filter((l) => !/frente|guirlanda|papeis|fita/.test(l.id))]} />
+      <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
+        <defs>
+          <linearGradient id="th-esq" x1={v ? '0' : '0'} y1="0" x2={v ? '0' : '1'} y2={v ? '1' : '0'}>
+            <stop offset="0" stopColor="#000" stopOpacity={0.45} />
+            <stop offset="0.45" stopColor="#000" stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <rect width={width} height={height} fill="url(#th-esq)" />
+        {frente ? frente(v) : null}
+        {v ? <Titulo linhas={titulo} x={70} y={260} s={0.95} /> : <Titulo linhas={titulo} x={48} y={150} s={0.78} />}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/* ───── CAUSOS003 · Todo mundo tem um primo assim — "LUCRO GARANTIDO?" ───── */
+export const CAUSOS003Thumbnail: React.FC = () => {
+  const Y = CHURRASCO.characterY;
+  return (
+    <Thumb layers={churrascoLayers({t: 1})}
+      camH={{x: 1500, y: 1180, zoom: 0.62}} camV={{x: 2100, y: Y - 540, zoom: 1.2}}
+      titulo={[{txt: 'LUCRO'}, {txt: 'GARANTIDO?', cor: PALETTE.amarelo, faixa: true}]}
+      mundo={(
+        <g>
+          <Figurante look={TAVINHO_CASUAL} positionX={2280} positionY={Y - 20} scale={0.9} facing={-1} expression="surprised" pose="hands_on_head" animation="none" seed={13} />
+          <g transform={`translate(1550,${Y - 330}) rotate(-6)`}><CartazNegocio n="moeda" s={1.15} /></g>
+          <Figurante look={PRIMO_NANDO} positionX={1950} positionY={Y + 60} scale={1.15} expression="excited" pose="presenting" animation="none" held={{left: <g transform="translate(0,70)"><PastaNegocios s={0.75} /></g>}} armOverride={{left: {raise: 8, bend: 4, hand: 'hold'}}} heldSize={{left: 80}} seed={41} />
+        </g>
+      )} />
+  );
+};
+
+/* ───── EP007 · A lista que salvou o Natal do Zé — "ANTES DE COMPRAR…" ───── */
+export const EP007Thumbnail: React.FC = () => {
+  const Y = LOJA_NATAL.characterY;
+  return (
+    <Thumb layers={lojaNatalLayers({t: 1})}
+      camH={{x: 1700, y: 1150, zoom: 0.6}} camV={{x: 2175, y: Y - 600, zoom: 0.95}}
+      titulo={[{txt: 'ANTES DE'}, {txt: 'COMPRAR…', cor: PALETTE.amarelo, faixa: true}]}
+      mundo={(
+        <g>
+          <ZeRaiz positionX={2550} positionY={Y + 20} scale={1.05} expression="surprised" pose="hands_on_head" animation="none" />
+          <DonaRaiz positionX={1800} positionY={Y + 40} scale={1.15} expression="happy" pose="presenting" animation="none" seed={51} />
+          <g transform="translate(2050,640) rotate(4)"><ListaPapel abre={1} itens={1} s={1.0} /></g>
+        </g>
+      )} />
+  );
+};
+
+/* ───── CAUSOS004 · "Depois eu te pago" — "SEMANA QUE VEM…" ───── */
+export const CAUSOS004Thumbnail: React.FC = () => {
+  const Y = PONTO.characterY;
+  return (
+    <Thumb layers={pontoLayers({t: 1})}
+      camH={{x: 1750, y: 1150, zoom: 0.62}} camV={{x: 2210, y: Y - 560, zoom: 1.05}}
+      titulo={[{txt: 'SEMANA'}, {txt: 'QUE VEM…', cor: PALETTE.amarelo, faixa: true}]}
+      mundo={(
+        <g>
+          <Figurante look={TAVINHO_CASUAL} positionX={2520} positionY={Y - 10} scale={0.95} facing={-1} expression="angry" pose="arms_crossed" animation="none" seed={13} />
+          <Figurante look={BETO} positionX={1900} positionY={Y + 60} scale={1.15} expression="happy" pose="presenting" animation="none" seed={61} />
+          <g transform="translate(2280,860) rotate(5)"><CalendarioFolheia p={0.4} s={0.95} /></g>
+        </g>
+      )} />
+  );
+};
+
+/* ───── HISTORIA02 · As bolhas — "SÓ SOBE?" ───── */
+export const HISTORIA02Thumbnail: React.FC = () => {
+  const Y = 1700;
+  return (
+    <Thumb layers={holandaLayers({t: 1})}
+      camH={{x: 1750, y: 1100, zoom: 0.6}} camV={{x: 2200, y: Y - 560, zoom: 1.1}}
+      titulo={[{txt: 'SÓ SOBE?', cor: PALETTE.amarelo, faixa: true}]}
+      mundo={(
+        <g>
+          <g transform="translate(2230,1080)"><BolhaSabao cresce={1} t={0.5} r={380} rotulo="" /></g>
+          <Figurante look={PIETER} positionX={2150} positionY={Y + 40} scale={1.2} expression="excited" pose="presenting" animation="none" armOverride={{right: {raise: 130, bend: 20, hand: 'hold'}}} held={{right: <TulipaGrande />}} heldSize={{right: 60}} seed={110} />
+          {/* rachadura na bolha */}
+          <path d="M2470,800 l-40,60 l30,20 l-50,70" fill="none" stroke={K} strokeWidth={10} strokeLinecap="round" />
+        </g>
+      )}
+      />
+  );
+};
+
+/* ───── EP010 · Quando a renda muda todo mês — "MÊS BOM ≠ TODO MÊS" ───── */
+export const EP010Thumbnail: React.FC = () => {
+  const Y = RUA.characterY;
+  return (
+    <Thumb layers={ruaBairroLayers({t: 1, lights: 0.4})}
+      camH={{x: 2900, y: Y - 330, zoom: 0.62}} camV={{x: 3080, y: Y - 280, zoom: 0.88}}
+      titulo={[{txt: 'MÊS BOM'}, {txt: '≠ TODO MÊS', cor: PALETTE.amarelo, faixa: true}]}
+      mundo={<g transform={`translate(3150,${Y + 230})`}><CarroApp roll={0} t={0} s={1.25} expressao="worried" passageiro={false} /></g>}
+      frente={(v) => (
+        <g transform={v ? 'translate(120,820) scale(1.3)' : 'translate(840,300)'}>
+          {[{h: 230, c: PALETTE.verde, l: '900'}, {h: 80, c: '#F4A261', l: '300'}].map((b, i) => (
+            <g key={i} transform={`translate(${i * 150},0)`}>
+              <rect x={0} y={-b.h} width={110} height={b.h} rx={10} fill={b.c} stroke={K} strokeWidth={7} />
+              <text x={55} y={-b.h - 16} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={44} fill="#FFFFFF" stroke={K} strokeWidth={7} paintOrder="stroke">{b.l}</text>
+            </g>
+          ))}
+        </g>
+      )} />
+  );
+};
+
+/* ───── EP008 · Amigo secreto de R$ 50… — "12x PRA IMPRESSIONAR" ───── */
+export const EP008Thumbnail: React.FC = () => {
+  const Y = FIRMA.characterY;
+  return (
+    <Thumb layers={firmaLayers({t: 1})}
+      camH={{x: 2000, y: 1150, zoom: 0.6}} camV={{x: 2450, y: Y - 560, zoom: 1.0}}
+      titulo={[{txt: '12x PRA'}, {txt: 'IMPRESSIONAR', cor: PALETTE.amarelo, faixa: true}]}
+      mundo={(
+        <g>
+          <g transform={`translate(2780,${Y + 200})`}><FilaParcelas pagas={3} t={0.4} s={0.95} /></g>
+          <g transform={`translate(2680,${Y - 20})`}><PresenteGigante peso={1} t={0.5} s={0.8} /></g>
+          <Juninho positionX={2180} positionY={Y + 60} scale={1.2} expression="excited" pose="hands_on_hips" animation="none" seed={71} />
+        </g>
+      )} />
+  );
+};
+
+/* ───── CAUSOS005 · Amigo secreto: qual desses é você? — "O 4º É O PIOR" ───── */
+export const CAUSOS005Thumbnail: React.FC = () => {
+  const Y = MUSEU.characterY;
+  return (
+    <Thumb layers={museuLayers({t: 1})}
+      camH={{x: MUSEU.vitrines[3] - 200, y: Y - 330, zoom: 0.95}} camV={{x: MUSEU.vitrines[3] + 20, y: Y - 330, zoom: 1.3}}
+      titulo={[{txt: 'O 4º É'}, {txt: 'O PIOR', cor: PALETTE.amarelo, faixa: true}]}
+      mundo={(
+        <g>
+          <Figurante look={MOCA_DO_PIX} positionX={MUSEU.vitrines[3] - 60} positionY={Y + 60} scale={0.95} expression="excited" pose="presenting" animation="none" seed={100} />
+          <g transform={`translate(${MUSEU.vitrines[3] + 280},${Y - 300}) scale(0.72)`}><QrGigante t={0} /></g>
+          <Figurante look={DONA_CIDA} positionX={MUSEU.vitrines[3] + 620} positionY={Y + 40} scale={0.75} facing={-1} expression="surprised" pose="hands_on_head" animation="none" seed={31} />
+        </g>
+      )} />
+  );
+};
+
+/* ───── LONGO02 · O Natal da família Raiz — "NATAL SEM DÍVIDA" ───── */
+export const LONGO02Thumbnail: React.FC = () => {
+  const Y = CASA_MAE.characterY;
+  return (
+    <Thumb layers={casaMaeLayers({t: 1})}
+      camH={{x: 1900, y: 1150, zoom: 0.6}} camV={{x: 2125, y: Y - 520, zoom: 1.1}}
+      titulo={[{txt: 'NATAL'}, {txt: 'SEM DÍVIDA', cor: PALETTE.amarelo, faixa: true}]}
+      frente={(v) => (
+        <g transform={v ? 'translate(800,680) rotate(6) scale(0.95)' : 'translate(1040,190) rotate(6) scale(0.8)'}>
+          <rect x={-170} y={-110} width={340} height={230} rx={16} fill="#FFF7E0" stroke={K} strokeWidth={8} />
+          <path d="M-170,-110 L0,20 L170,-110" fill="none" stroke={K} strokeWidth={7} strokeLinejoin="round" />
+          <rect x={-170} y={-190} width={340} height={70} rx={14} fill={PALETTE.vermelho} stroke={K} strokeWidth={7} />
+          <text y={-140} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={46} fill="#FFFFFF">NATAL</text>
+          <text y={86} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={58} fill={K}>R$ 1.000</text>
+          <g transform="translate(110,150) rotate(-10)"><rect x={-110} y={-36} width={220} height={72} rx={12} fill={PALETTE.verde} stroke={K} strokeWidth={6} /><text y={16} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={40} fill="#FFFFFF">À VISTA ✔</text></g>
+        </g>
+      )}
+      mundo={(
+        <g>
+          <ZeRaiz positionX={1850} positionY={Y + 60} scale={1.1} expression="excited" pose="thumbs_up" animation="none" />
+          <DonaRaiz positionX={2400} positionY={Y + 60} scale={1.1} expression="happy" pose="presenting" animation="none" seed={51} />
+        </g>
+      )} />
+  );
+};
+
+/* ───── EP011 · Confere isso antes de mandar o Pix — "CONFERE O NOME!" ───── */
+export const EP011Thumbnail: React.FC = () => {
+  const Y = SALA.characterY;
+  return (
+    <Thumb layers={casaRaizSalaLayers({t: 1, variant: 'dia', calendar: {month: 'DEZ'}})}
+      camH={{x: 1900, y: 1150, zoom: 0.62}} camV={{x: 2380, y: Y - 520, zoom: 1.2}}
+      titulo={[{txt: 'CONFERE'}, {txt: 'O NOME!', cor: PALETTE.amarelo, faixa: true}]}
+      mundo={<ZeRaiz positionX={2180} positionY={Y + 40} scale={1.15} expression="scared" pose="hands_on_head" animation="none" />}
+      frente={(v) => <g transform={v ? 'translate(790,920) rotate(5)' : 'translate(1060,290) rotate(5)'}><TelaPix dados={PIX_ERRADO} t={0} alerta={1} errados={['nome']} s={v ? 0.5 : 0.42} /></g>} />
+  );
+};
