@@ -14,7 +14,7 @@ const SOMBRA = '#2A1E1A';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 /** Seu Benedito, o eletricista: macacão azul (camisa e calça da mesma cor), crachá, bigode grisalho. */
-export const SEU_BENEDITO: FiguranteLook = {pele: '#8D5A3B', camisa: '#2F5D9E', calca: '#2F5D9E', cabelo: '#BDBDBD', hair: 'curto', bigode: '#D9D9D9', cracha: 'ELETRICISTA', sapato: '#3A2A1A'};
+export const SEU_BENEDITO: FiguranteLook = {pele: '#8D5A3B', camisa: '#2F5D9E', calca: '#2F5D9E', cabelo: '#BDBDBD', hair: 'curto', bigode: '#D9D9D9', cracha: 'BENÊ', sapato: '#3A2A1A'};
 
 export type DadosPix = {nome: string; valor: string; chave: string};
 export const PIX_ERRADO: DadosPix = {nome: 'Fulana de Tal', valor: 'R$ 1.500,00', chave: '(11) 9 8765-4312'};

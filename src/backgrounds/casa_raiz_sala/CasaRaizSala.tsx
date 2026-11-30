@@ -24,6 +24,7 @@ export const SALA = {
 export type SalaVariant = 'dia' | 'tarde' | 'noite' | 'chuva';
 
 export type CasaRaizSalaProps = {
+  detalhes?: boolean; // v3 (30/11/2026): ventilador, gato, prateleira, enfeites etc. (padrão: ligado)
   variant?: SalaVariant;
   t?: number; // segundos (relógio, cortinas, chuva, planta)
   tvOn?: number;
@@ -241,9 +242,207 @@ export const casaRaizSalaLayers = (p: CasaRaizSalaProps): {background: SceneLaye
           </g>
         ),
       },
+      ...(p.detalhes === false ? [] : salaDetalhesLayers({t, variant: v}).background),
     ],
     foreground: [
+      ...(p.detalhes === false ? [] : salaDetalhesLayers({t, variant: v}).foreground),
       {id: 'sala-07-luz', parallax: 1, node: dark > 0 ? <rect x={-400} y={-300} width={4200} height={2500} fill={v === 'noite' ? PALETTE.azulEscuro : '#4B6070'} opacity={dark} /> : v === 'tarde' ? <rect x={-400} y={-300} width={4200} height={2500} fill={PALETTE.laranja} opacity={0.08} /> : <g />},
     ],
+  };
+};
+
+// ───────── detalhes v3 (pedido do criador em 30/11/2026: "melhore a sala, preencha mais o cenário") ─────────
+// Camada própria (não altera os móveis base): ventilador de teto, almofadas e manta de crochê, gato dormindo,
+// prateleira com livros, enfeites do rack, paninho de crochê e fruteira, porta-chaves, guarda-chuva e chinelos,
+// abajur, sombras quentes de contato e uma costela-de-adão em primeiro plano.
+const SOMBRA_Q = '#5A2E1A';
+
+const VentiladorTeto: React.FC<{t: number}> = ({t}) => (
+  <g transform="translate(1750,-40)">
+    <path d="M0,-200 L0,40" stroke={K} strokeWidth={10} />
+    <g transform={`scale(1,0.22) rotate(${(t * 420) % 360})`}>
+      {[0, 120, 240].map((a) => <path key={a} transform={`rotate(${a})`} d="M0,-20 Q190,-60 330,-10 Q190,40 0,20 Z" fill={WOOD} stroke={K} strokeWidth={O * 2} />)}
+    </g>
+    <ellipse cx={0} cy={50} rx={60} ry={30} fill={PALETTE.branco} stroke={K} strokeWidth={O} />
+    <ellipse cx={0} cy={76} rx={40} ry={20} fill="#FFF3C4" stroke={K} strokeWidth={5} />
+  </g>
+);
+
+const Livro: React.FC<{x: number; y: number; h: number; w: number; cor: string; tomb?: boolean}> = ({x, y, h, w, cor, tomb}) => (
+  <g transform={tomb ? `rotate(-12,${x},${y})` : undefined}>
+    <rect x={x} y={y - h} width={w} height={h} rx={4} fill={cor} stroke={K} strokeWidth={4} />
+    <path d={`M${x + 6},${y - h + 16} L${x + w - 6},${y - h + 16}`} stroke="#FFFFFF" strokeWidth={4} opacity={0.6} />
+  </g>
+);
+
+const PrateleiraSofa: React.FC = () => (
+  <g>
+    <rect x={2500} y={770} width={560} height={26} rx={6} fill={WOOD} stroke={K} strokeWidth={O} />
+    <path d="M2540,796 L2540,830 L2570,796 M3020,796 L3020,830 L2990,796" fill="none" stroke={WOOD_DARK} strokeWidth={8} />
+    <rect x={2500} y={796} width={560} height={16} fill={SOMBRA_Q} opacity={0.12} />
+    {[[2530, 120, 34, '#E63946'], [2566, 140, 30, '#3A86FF'], [2598, 110, 38, '#F2C14E'], [2638, 132, 28, '#2E8B57']].map(([x, h, w, c], i) => <Livro key={i} x={x as number} y={770} h={h as number} w={w as number} cor={c as string} />)}
+    <Livro x={2672} y={770} h={124} w={30} cor="#9B5DE5" tomb />
+    {/* porta-retrato da família */}
+    <g transform="translate(2790,770)">
+      <rect x={-70} y={-150} width={140} height={150} rx={8} fill={WOOD_DARK} stroke={K} strokeWidth={5} />
+      <rect x={-56} y={-136} width={112} height={122} fill="#CFEAF6" />
+      <circle cx={-20} cy={-70} r={18} fill="#F6E7D2" stroke={K} strokeWidth={3} />
+      <circle cx={22} cy={-70} r={18} fill="#F8DCC4" stroke={K} strokeWidth={3} />
+      <path d="M-34,-14 Q-20,-46 -6,-14 Z M8,-14 Q22,-46 36,-14 Z" fill={PALETTE.laranja} stroke={K} strokeWidth={3} />
+      <path d="M-38,-88 Q-20,-110 -2,-88" fill={PALETTE.verde} stroke={K} strokeWidth={3} />
+      <path d="M4,-80 Q22,-106 40,-82" fill="#6B3A1E" stroke={K} strokeWidth={3} />
+    </g>
+    {/* vasinho com planta pendente */}
+    <g transform="translate(2960,770)">
+      <path d="M-44,-80 L44,-80 L34,0 L-34,0 Z" fill="#E9E1CF" stroke={K} strokeWidth={5} />
+      {[-30, -10, 10, 30].map((dx, i) => <path key={dx} d={`M${dx},-80 Q${dx + 20},${-20 + i * 10} ${dx + 10 - i * 10},${60 + i * 30}`} fill="none" stroke={PALETTE.verde} strokeWidth={10} strokeLinecap="round" />)}
+      {[-60, -20, 20, 60].map((dx) => <ellipse key={dx} cx={dx * 0.5} cy={-100} rx={18} ry={26} fill={PALETTE.verde} stroke={K} strokeWidth={4} />)}
+    </g>
+  </g>
+);
+
+const DetalhesSofa: React.FC = () => (
+  <g>
+    {/* sombra de contato do sofá (luz vem da janela, à esquerda) */}
+    <ellipse cx={2810} cy={1325} rx={480} ry={24} fill={SOMBRA_Q} opacity={0.16} />
+    {/* almofadas */}
+    <g transform="translate(2500,1070) rotate(-10)">
+      <rect x={-80} y={-80} width={160} height={150} rx={40} fill={PALETTE.amarelo} stroke={K} strokeWidth={O} />
+      <circle r={12} fill={PALETTE.laranja} stroke={K} strokeWidth={4} />
+    </g>
+    <g transform="translate(3060,1070) rotate(9)">
+      <rect x={-80} y={-80} width={160} height={150} rx={40} fill="#E76F51" stroke={K} strokeWidth={O} />
+      {[-40, 0, 40].map((x) => <path key={x} d={`M${x},-70 L${x},60`} stroke="#F6C28B" strokeWidth={8} />)}
+    </g>
+    {/* manta de crochê no encosto */}
+    <path d="M2820,975 L3000,970 L3010,1150 L2950,1180 L2890,1150 L2830,1180 Z" fill="#F4A6B7" stroke={K} strokeWidth={O - 2} strokeLinejoin="round" />
+    {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <circle key={`${r}${c}`} cx={2860 + c * 56} cy={1010 + r * 50} r={14} fill="none" stroke="#FFFFFF" strokeWidth={5} />))}
+  </g>
+);
+
+/** Gato dormindo enroladinho no braço do sofá (respira devagar). */
+const GatoDormindo: React.FC<{t: number}> = ({t}) => {
+  const r = 1 + Math.sin(t * 1.6) * 0.03;
+  return (
+    <g transform="translate(3175,1052)">
+      <g transform={`scale(1,${r})`}>
+        <path d="M-80,10 Q-90,-60 0,-62 Q90,-60 82,10 Z" fill="#9E9E9E" stroke={K} strokeWidth={O - 2} />
+        <path d="M-40,-50 Q0,-30 40,-50" fill="none" stroke="#7A7A7A" strokeWidth={8} />
+      </g>
+      <path d="M70,0 Q120,-10 100,-60" fill="none" stroke={K} strokeWidth={22} strokeLinecap="round" />
+      <path d="M70,0 Q120,-10 100,-60" fill="none" stroke="#9E9E9E" strokeWidth={14} strokeLinecap="round" />
+      <g transform="translate(-62,-30)">
+        <circle r={34} fill="#9E9E9E" stroke={K} strokeWidth={O - 2} />
+        <path d="M-28,-18 L-24,-52 L-6,-30 Z M6,-30 L24,-52 L28,-18 Z" fill="#9E9E9E" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+        <path d="M-18,0 q6,6 12,0 M6,0 q6,6 12,0" fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />
+        <path d="M-2,10 l4,0 l-2,4 Z" fill="#F4A6B7" />
+      </g>
+      <text x={-20} y={-110 - ((t * 20) % 40)} fontSize={36} fontWeight={800} fill="#2B3A67" opacity={1 - ((t * 20) % 40) / 40}>z</text>
+    </g>
+  );
+};
+
+const EnfeitesRack: React.FC = () => {
+  const r = SALA.rack;
+  return (
+    <g>
+      <ellipse cx={r.x + r.w / 2 + 20} cy={1322} rx={r.w / 2 + 40} ry={18} fill={SOMBRA_Q} opacity={0.15} />
+      {/* vasinho de suculenta (esquerda) e porta-retrato (direita) em cima do rack */}
+      <g transform={`translate(${r.x + 40},${r.top})`}>
+        <path d="M-30,-60 L30,-60 L22,0 L-22,0 Z" fill={PALETTE.laranja} stroke={K} strokeWidth={5} />
+        {[-18, 0, 18].map((dx) => <ellipse key={dx} cx={dx} cy={-74} rx={13} ry={20} fill="#6FB067" stroke={K} strokeWidth={4} />)}
+      </g>
+      <g transform={`translate(${r.x + r.w - 40},${r.top})`}>
+        <rect x={-36} y={-90} width={72} height={90} rx={6} fill={PALETTE.amarelo} stroke={K} strokeWidth={5} />
+        <rect x={-26} y={-80} width={52} height={70} fill="#CFEAF6" />
+        <path d="M-26,-10 L-6,-40 L8,-24 L26,-46 L26,-10 Z" fill={PALETTE.verde} />
+      </g>
+    </g>
+  );
+};
+
+const DetalhesMesa: React.FC = () => (
+  <g>
+    {/* paninho de crochê + fruteira + controle remoto */}
+    <ellipse cx={1750} cy={1424} rx={130} ry={16} fill="#FFFFFF" stroke={K} strokeWidth={4} />
+    {Array.from({length: 12}).map((_, i) => <circle key={i} cx={1750 + Math.cos((i / 12) * Math.PI * 2) * 130} cy={1424 + Math.sin((i / 12) * Math.PI * 2) * 16} r={8} fill="#FFFFFF" stroke={K} strokeWidth={2} />)}
+    <path d="M1680,1420 Q1750,1450 1820,1420 L1810,1400 L1690,1400 Z" fill="#C8925A" stroke={K} strokeWidth={5} />
+    <circle cx={1715} cy={1392} r={22} fill={PALETTE.vermelho} stroke={K} strokeWidth={4} />
+    <circle cx={1755} cy={1384} r={22} fill={PALETTE.laranja} stroke={K} strokeWidth={4} />
+    <path d="M1775,1400 Q1800,1350 1820,1395" fill={PALETTE.amarelo} stroke={K} strokeWidth={4} />
+    <rect x={1560} y={1408} width={70} height={18} rx={8} fill="#2B2B2E" stroke={K} strokeWidth={3} />
+  </g>
+);
+
+const Entrada: React.FC = () => (
+  <g>
+    {/* porta-chaves de madeira ao lado da porta */}
+    <g transform="translate(620,700)">
+      <rect x={-70} y={-30} width={140} height={60} rx={10} fill={WOOD} stroke={K} strokeWidth={5} />
+      {[-40, 0, 40].map((x) => <circle key={x} cx={x} cy={14} r={5} fill={K} />)}
+      <path d="M-40,14 L-40,60 M0,14 L0,54" stroke="#C9A24B" strokeWidth={5} />
+      <circle cx={-40} cy={70} r={12} fill="none" stroke="#C9A24B" strokeWidth={5} />
+      <rect x={-8} y={54} width={16} height={26} rx={4} fill={PALETTE.vermelho} stroke={K} strokeWidth={3} />
+    </g>
+    {/* guarda-chuva encostado */}
+    <g transform="translate(610,1320) rotate(-8)">
+      <path d="M0,0 L0,-300" stroke={K} strokeWidth={8} />
+      <path d="M0,-300 q-30,0 -30,24" fill="none" stroke={K} strokeWidth={8} strokeLinecap="round" />
+      <path d="M-50,-40 Q0,-320 50,-40 Q25,-60 0,-40 Q-25,-60 -50,-40 Z" fill={PALETTE.azulClaro} stroke={K} strokeWidth={5} />
+    </g>
+    {/* chinelos */}
+    {[0, 1].map((i) => (
+      <g key={i} transform={`translate(${720 + i * 60},1360) rotate(${i ? 12 : -6})`}>
+        <ellipse rx={26} ry={52} fill="#FFFFFF" stroke={K} strokeWidth={4} transform="scale(1,0.45)" />
+        <ellipse rx={20} ry={44} fill={PALETTE.verde} transform="scale(1,0.45)" />
+      </g>
+    ))}
+  </g>
+);
+
+const Abajur: React.FC<{lit: number}> = ({lit}) => (
+  <g transform="translate(1260,1320)">
+    <ellipse cx={20} cy={4} rx={110} ry={14} fill={SOMBRA_Q} opacity={0.15} />
+    <rect x={-80} y={-200} width={160} height={200} rx={8} fill={WOOD_DARK} stroke={K} strokeWidth={O} />
+    <rect x={-60} y={-140} width={120} height={70} rx={6} fill={WOOD} stroke={K} strokeWidth={4} />
+    <circle cx={0} cy={-105} r={8} fill={PALETTE.amarelo} stroke={K} strokeWidth={3} />
+    <path d="M0,-200 L0,-300" stroke={K} strokeWidth={8} />
+    {lit > 0 ? <circle cx={0} cy={-330} r={120} fill="#FFE9A8" opacity={0.25 * lit} /> : null}
+    <path d="M-70,-300 L70,-300 L46,-400 L-46,-400 Z" fill="#FFF0C9" stroke={K} strokeWidth={O - 1} strokeLinejoin="round" />
+  </g>
+);
+
+const CostelaAdao: React.FC<{t: number}> = ({t}) => (
+  <g transform="translate(3420,1980) scale(1.25)">
+    {[-70, -35, 0, 35, 70].map((a, i) => (
+      <g key={i} transform={`rotate(${a - 20 + Math.sin(t * 1.1 + i) * 2})`}>
+        <path d="M0,-60 Q-90,-210 0,-360 Q90,-210 0,-60 Z" fill={i % 2 ? '#3E9A52' : '#2E8B57'} stroke={K} strokeWidth={6} />
+        <path d="M0,-80 L0,-330" stroke="#8FD18F" strokeWidth={4} opacity={0.7} />
+      </g>
+    ))}
+    <path d="M-90,-60 L90,-60 L70,50 L-70,50 Z" fill="#C0583B" stroke={K} strokeWidth={O} strokeLinejoin="round" />
+  </g>
+);
+
+/** Camadas extras da sala v3 (use junto com casaRaizSalaLayers). */
+export const salaDetalhesLayers = (p: {t?: number; variant?: SalaVariant}): {background: SceneLayer[]; foreground: SceneLayer[]} => {
+  const t = p.t ?? 0;
+  const noite = p.variant === 'noite' || p.variant === 'chuva';
+  return {
+    background: [
+      {id: 'sala-05-detalhes', parallax: 0.96, node: (
+        <g>
+          <VentiladorTeto t={t} />
+          <PrateleiraSofa />
+          <Entrada />
+          <Abajur lit={noite ? 1 : 0} />
+          <EnfeitesRack />
+          <DetalhesSofa />
+          <DetalhesMesa />
+          <GatoDormindo t={t} />
+        </g>
+      )},
+    ],
+    foreground: [{id: 'sala-08-planta', parallax: 1.12, node: <CostelaAdao t={t} />}],
   };
 };

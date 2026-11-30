@@ -161,7 +161,7 @@ const Estampa: React.FC<{torso: string; tipo: 'bolinhas' | 'listras' | 'flores';
   );
 };
 
-const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig: rig0, look}) => {
+const Body: React.FC<{rig: ZeRig; look: FiguranteLook; facing?: number}> = ({rig: rig0, look, facing = 1}) => {
   const rig = {...rig0, faceTurn: Math.min(1, rig0.faceTurn)}; // o tronco já está de lado no 3/4
   const hem = ZE_DIM.hemY + rig.bodyY;
   return (
@@ -184,7 +184,7 @@ const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig: rig0, look}) =>
         <g transform={`translate(${52 + rig.faceTurn * 30},-262) rotate(-4)`}>
           <rect x={-36} y={-22} width={72} height={44} rx={6} fill={PALETTE.branco} stroke={K} strokeWidth={4} />
           <rect x={-36} y={-22} width={72} height={12} rx={4} fill="#2A6FB0" />
-          <text y={14} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={15} fill={K}>{look.cracha}</text>
+          <text y={14} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={15} fill={K} transform={facing < 0 ? 'scale(-1,1)' : undefined}>{look.cracha}</text>
         </g>
       ) : null}
       {look.corrente ? (
@@ -481,7 +481,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       ) : null}
       <SleeveOutline arm={rig.arms.left} long={look.social} />
       <SleeveOutline arm={rig.arms.right} long={look.social} />
-      <Body rig={rig} look={look} />
+      <Body rig={rig} look={look} facing={placement.facing} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
         <circle r={R} fill={look.pele} stroke={K} strokeWidth={W + 2} />
         <HeadShade r={R} skin={look.pele} turn={ft} />
