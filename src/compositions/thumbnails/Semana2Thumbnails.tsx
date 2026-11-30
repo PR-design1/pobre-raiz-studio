@@ -101,6 +101,21 @@ export const CAUSOS003Thumbnail: React.FC = () => {
       titulo={[{txt: 'LUCRO'}, {txt: 'GARANTIDO?', cor: PALETTE.amarelo, faixa: true}]}
       mundo={(
         <g>
+          {/* moedas de ouro com $ voando (o tema é "lucro") */}
+          {([[1900, Y - 875, 78, -12, 1], [2045, Y - 790, 48, 18, 0.75], [1765, Y - 735, 44, -25, 0.8]] as const).map(([x, y, r, rot, sx], i) => (
+            <g key={i} transform={`translate(${x},${y}) rotate(${rot}) scale(${sx},1)`}>
+              <circle r={r} fill="#F2B63A" stroke={K} strokeWidth={7} />
+              <circle r={r * 0.74} fill="#FFD54F" stroke="#C98A1B" strokeWidth={4} />
+              <text y={r * 0.36} textAnchor="middle" fontFamily={fontFamily(FONTS.titulo)} fontWeight={800} fontSize={r * 1.05} fill="#C98A1B">$</text>
+              <path d={`M${-r * 0.5},${-r * 0.35} Q${-r * 0.3},${-r * 0.6} 0,${-r * 0.62}`} fill="none" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
+            </g>
+          ))}
+          {/* pilha de moedas no chão */}
+          <g transform={`translate(2140,${Y + 30})`}>
+            {[0, 1, 2, 3].map((k) => <g key={k} transform={`translate(${k === 3 ? 8 : 0},${-k * 18})`}><ellipse rx={52} ry={18} fill="#F2B63A" stroke={K} strokeWidth={5} /><path d="M-52,0 L-52,-6 M52,0 L52,-6" stroke={K} strokeWidth={5} /></g>)}
+            <ellipse cy={-60} rx={52} ry={18} fill="#FFD54F" stroke={K} strokeWidth={5} />
+            <text y={-50} textAnchor="middle" fontFamily={fontFamily(FONTS.titulo)} fontWeight={800} fontSize={26} fill="#C98A1B">$</text>
+          </g>
           {/* cartaz pendurado na parede (cordão + prego; sem o poste, que parecia sair da cabeça do Tavinho) */}
           <g transform={`translate(2330,${Y - 830}) rotate(5) scale(0.95)`}>
             <clipPath id="c3-cartaz"><rect x={-200} y={-160} width={400} height={215} /></clipPath>
