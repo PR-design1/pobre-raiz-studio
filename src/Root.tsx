@@ -51,12 +51,24 @@ import {GiroTeste, GiroAnim} from './compositions/tests/GiroTeste';
 import {GiroElencoTeste} from './compositions/tests/GiroElencoTeste';
 import {RuaTest, RuaOverview} from './compositions/tests/RuaTest';
 import {EndCard} from './scenes/EndCard';
+import {sub60} from './scenes/Sub60';
 import {EstanteTest} from './compositions/tests/EstanteTest';
 import {CalendarioTest} from './compositions/tests/CalendarioTest';
 import {NarrativeKitTest, KIT_DURATION} from './compositions/tests/NarrativeKitTest';
 import {JurecoCharacterTest, JurecoSheet, JURECO_TEST_DURATION} from './compositions/tests/JurecoCharacterTest';
 import {SetsTest, SetsTestHorizontal, SETS_TEST_DURATION} from './compositions/tests/SetsTest';
 import {ZeRaizCharacterTest, ZeRaizExpressionSheet, ZeRaizPoseSheet, ZE_TEST_DURATION} from './compositions/tests/ZeRaizCharacterTest';
+
+const EP003_S60 = sub60(EP003);
+const EP004_S60 = sub60(EP004);
+const EP005_S60 = sub60(EP005);
+const EP006_S60 = sub60(EP006);
+const EP009_S60 = sub60(EP009);
+const LONGO01_S60 = sub60(LONGO01);
+const CAUSOS001_S60 = sub60(CAUSOS001);
+const CAUSOS002_S60 = sub60(CAUSOS002);
+const HISTORIA01_S60 = sub60(HISTORIA01);
+const BOASVINDAS_S60 = sub60(BOASVINDAS);
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -132,6 +144,16 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="MotionTesteAntes" component={MotionTesteAntes} durationInFrames={300} fps={30} width={1920} height={1080} />
       <Composition id="MotionTesteDepois" component={MotionTesteDepois} durationInFrames={600} fps={60} width={1920} height={1080} />
       <Composition id="GiroAnim" component={GiroAnim} durationInFrames={360} fps={60} width={1920} height={1080} />
+      <Composition id="EP003S60" component={EP003_S60} durationInFrames={EP003_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
+      <Composition id="EP004S60" component={EP004_S60} durationInFrames={EP004_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
+      <Composition id="EP005S60" component={EP005_S60} durationInFrames={EP005_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
+      <Composition id="EP006S60" component={EP006_S60} durationInFrames={EP006_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
+      <Composition id="EP009S60" component={EP009_S60} durationInFrames={EP009_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
+      <Composition id="LONGO01S60" component={LONGO01_S60} durationInFrames={LONGO01_FRAMES} fps={FPS} width={FORMATS.horizontal.width} height={FORMATS.horizontal.height} defaultProps={{off: 0, captions: true}} />
+      <Composition id="CAUSOS001S60" component={CAUSOS001_S60} durationInFrames={CAUSOS001_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
+      <Composition id="CAUSOS002S60" component={CAUSOS002_S60} durationInFrames={CAUSOS002_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
+      <Composition id="HISTORIA01S60" component={HISTORIA01_S60} durationInFrames={HISTORIA01_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{off: 0}} />
+      <Composition id="BOASVINDASS60" component={BOASVINDAS_S60} durationInFrames={BOASVINDAS_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{off: 0}} />
       <Composition id="GiroElencoTeste" component={GiroElencoTeste} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="GiroTeste" component={GiroTeste} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="HairSheet" component={HairSheet} durationInFrames={1} fps={FPS} width={1920} height={1080} />
