@@ -10,7 +10,7 @@ import {add, dir, toWorld, type Placement} from '../../utils/geometry';
 import {ZE_EXPRESSIONS, type ZeExpression} from './expressions';
 import {ZeHead} from './Head';
 import {BodyShade} from '../style/Shading';
-import {SleeveOutline, SleeveFill} from '../style/Sleeve';
+import {SleeveOutline, SleeveFill, ForearmOver} from '../style/Sleeve';
 import {shade} from '../../utils/color';
 import type {ArmPose, HandShape, ZePose} from './poses';
 import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from './rig';
@@ -218,6 +218,7 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; held?: React.ReactNode; gripW?: num
       <path d={d} fill="none" stroke={K} strokeWidth={48 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
       <path d={d} fill="none" stroke={C.pele} strokeWidth={48} strokeLinejoin="round" strokeLinecap="round" />
       <SleeveFill arm={arm} color={C.camiseta} s={s} />
+      <ForearmOver arm={arm} skin={C.pele} width={48} />
       <g transform={`translate(${handPos.x},${handPos.y}) scale(${s},1)`}>
         <Hand shape={arm.hand} angle={arm.foreAngle * s} gripW={gripW} held={held ? <g transform={`scale(${s},1)`}>{held}</g> : undefined} />
       </g>

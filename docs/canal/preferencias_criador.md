@@ -33,6 +33,7 @@
 | Objeto não pode **cobrir o rosto/boca** do personagem (ex.: etiquetadora) | HISTORIA01 |
 | Representações claras e bem desenhadas (ex.: bola de neve rolando na ladeira, boleto real × falso com sinais visíveis) | HISTORIA01, EP009 |
 | Nada de piscar/estroboscópio; giros e viradas suaves | CAUSOS001, museu |
+| Thumbnail: **elementos chamativos e detalhados** contando a história (ex.: nota com asinhas fugindo, folhas de semanas riscadas); brancos por cima do filtro de luz do cenário para não ficarem cinza | CAUSOS004 (30/11) |
 | Thumbnail: **placa/texto inteiro dentro da capa e legível**; poste ou haste de objeto nunca pode parecer sair da cabeça de personagem (prefira placa pendurada) | CAUSOS003 A (30/11) |
 | Quando o criador mandar uma **imagem de referência**, ela é só referência: adaptar ao estilo da série (ex.: carro de lado, não na diagonal) | carro do CAUSOS001 |
 
@@ -44,6 +45,7 @@
 | **Bochecha** em pele escura: tom que combina com a pele, nunca rosa | correção do garçom |
 | **Mãos v4 (D26)**: punho com anatomia; **polegar estilo "luva"** (só um vinco; nada de "salsicha" nem círculo) | correções das mãos |
 | **Gestos**: nunca um dedo único apontando para cima | regra permanente |
+| **Braços cruzados/dobrados**: o antebraço passa **na frente** da manga, nunca a manga por cima do antebraço (corrigido no rig) | CAUSOS004 (30/11) |
 | Cabelo e acessórios **não cobrem o rosto** ao andar/girar (brincos, cachos, rabo) | Dona Lurdes, neta |
 | Cabelos crespos/cacheados **bonitos e bem resolvidos** (puffs, coque, volume atrás) | personagem do 1:13, neta |
 | Chapéus/toucas **bem encaixados** na cabeça | toca de Natal, cartola |

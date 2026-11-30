@@ -12,7 +12,7 @@ import {Brow, Effects, Eye, Mouth, TocaNatal} from '../ZeRaiz/Head';
 import {Hand, Pelvis} from '../ZeRaiz/ZeRaiz';
 import {HeadShade, Blush, BodyShade} from '../style/Shading';
 import {shade} from '../../utils/color';
-import {SleeveOutline, SleeveFill} from '../style/Sleeve';
+import {SleeveOutline, SleeveFill, ForearmOver} from '../style/Sleeve';
 import {ZE_EXPRESSIONS, type ZeExpression} from '../ZeRaiz/expressions';
 import type {ArmPose, ZePose} from '../ZeRaiz/poses';
 import {computeZeRig, zeAnchors, ZE_DIM, type ArmRig, type LegRig, type ZeAnimation, type ZeRig} from '../ZeRaiz/rig';
@@ -124,6 +124,7 @@ const Arm: React.FC<{arm: ArmRig; s: 1 | -1; look: FiguranteLook; held?: React.R
       <path d={d} fill="none" stroke={K} strokeWidth={46 + W * 2} strokeLinejoin="round" strokeLinecap="round" />
       <path d={d} fill="none" stroke={look.pele} strokeWidth={46} strokeLinejoin="round" strokeLinecap="round" />
       <SleeveFill arm={arm} color={look.camisa} s={s} long={look.social} />
+      {look.social ? null : <ForearmOver arm={arm} skin={look.pele} width={46} />}
       {look.social ? <circle cx={arm.wrist.x} cy={arm.wrist.y} r={24} fill={PALETTE.branco} stroke={K} strokeWidth={W - 2} /> : null}
       {look.relogio && s < 0 ? (
         <g transform={`translate(${arm.wrist.x - Math.sin(arm.foreAngle * Math.PI / 180) * 18},${arm.wrist.y - Math.cos(arm.foreAngle * Math.PI / 180) * 18})`}>

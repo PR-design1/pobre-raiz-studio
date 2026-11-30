@@ -158,11 +158,40 @@ export const CAUSOS004Thumbnail: React.FC = () => {
       titulo={[{txt: 'SEMANA'}, {txt: 'QUE VEM…', cor: PALETTE.amarelo, faixa: true}]}
       mundo={(
         <g>
-          <Figurante look={TAVINHO_CASUAL} positionX={2520} positionY={Y - 10} scale={0.95} facing={-1} expression="angry" pose="arms_crossed" animation="none" seed={13} />
-          <Figurante look={BETO} positionX={1900} positionY={Y + 60} scale={1.15} expression="happy" pose="presenting" animation="none" seed={61} />
-          <g transform="translate(2280,860) rotate(5)"><CalendarioFolheia p={0.4} s={0.95} /></g>
+          {/* brilho atrás do calendário (fica no mundo, atrás dos personagens) */}
+          <ellipse cx={2290} cy={Y - 760} rx={330} ry={290} fill="#FFF3C4" opacity={0.3} />
+          <Figurante look={TAVINHO_CASUAL} positionX={2550} positionY={Y - 10} scale={0.95} facing={-1} expression="angry" pose="arms_crossed" animation="none" seed={13} />
+          <Figurante look={BETO} positionX={1975} positionY={Y + 60} scale={1.15} expression="happy" pose="presenting" animation="none" seed={61} />
         </g>
-      )} />
+      )}
+      frente={(v) => (v ? (
+        // por cima do filtro de entardecer do cenário (senão o branco fica cinza); mesma posição do mundo
+        <g transform={`translate(540,960) scale(1.05) translate(-2210,${-(Y - 560)})`}>
+          {/* folhas de semanas passadas voando (o "semana que vem" que nunca chega) */}
+          {([[1880, Y - 950, -18, 'SEMANA 1'], [2590, Y - 900, 16, 'SEMANA 2']] as const).map(([x, y, r, txt]) => (
+            <g key={txt} transform={`translate(${x},${y}) rotate(${r})`}>
+              <rect x={-120} y={-80} width={240} height={170} rx={10} fill="#FBF6EC" stroke={K} strokeWidth={7} />
+              <rect x={-120} y={-80} width={240} height={42} rx={10} fill="#D63B3B" stroke={K} strokeWidth={7} />
+              <text y={10} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={36} fill={K}>{txt}</text>
+              <path d="M-70,30 L70,70 M70,30 L-70,70" stroke="#D63B3B" strokeWidth={10} strokeLinecap="round" />
+            </g>
+          ))}
+          <g transform={`translate(2280,${Y - 780}) rotate(5)`}><CalendarioFolheia p={0.4} s={0.95} /></g>
+          {/* nota de R$ 100 com asinhas fugindo */}
+          <g transform={`translate(2522,${Y - 1130}) rotate(-8) scale(0.58)`}>
+            {[-1, 1].map((k) => (
+              <g key={k} transform={`scale(${k},1)`}>
+                <path d="M130,-10 Q170,-130 320,-140 Q300,-108 318,-90 Q272,-80 290,-56 Q246,-48 258,-26 Q200,-16 130,24 Z" fill="#FFFFFF" stroke={K} strokeWidth={7} strokeLinejoin="round" />
+                <path d="M170,-40 Q230,-90 300,-112 M175,-20 Q230,-60 272,-66 M180,0 Q220,-24 246,-34" fill="none" stroke="#9FB8D6" strokeWidth={5} strokeLinecap="round" />
+              </g>
+            ))}
+            <rect x={-150} y={-75} width={300} height={150} rx={14} fill="#7CC48A" stroke={K} strokeWidth={8} />
+            <rect x={-130} y={-56} width={260} height={112} rx={10} fill="none" stroke="#2E7D4F" strokeWidth={5} />
+            <circle cx={-80} cy={0} r={34} fill="#A8DDB3" stroke="#2E7D4F" strokeWidth={5} />
+            <text x={30} y={20} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={60} fill="#1E5E38">R$100</text>
+          </g>
+        </g>
+      ) : null)} />
   );
 };
 

@@ -49,3 +49,22 @@ export const SleeveFill: React.FC<{arm: ArmRig; color: string; s: 1 | -1; long?:
     </g>
   );
 };
+
+/** Braço muito dobrado (ex.: braços cruzados): o antebraço passa NA FRENTE da manga. Redesenha o antebraço por cima
+ *  da manga só nesses casos (correção do criador 30/11: "manga passando por cima do antebraço"). */
+export const isFolded = (arm: ArmRig) => {
+  const ax = arm.elbow.x - arm.shoulder.x, ay = arm.elbow.y - arm.shoulder.y;
+  const bx = arm.wrist.x - arm.elbow.x, by = arm.wrist.y - arm.elbow.y;
+  const c = (ax * bx + ay * by) / ((Math.hypot(ax, ay) || 1) * (Math.hypot(bx, by) || 1));
+  return c < -0.35; // dobra maior que ~110°
+};
+export const ForearmOver: React.FC<{arm: ArmRig; skin: string; width: number}> = ({arm, skin, width}) => {
+  if (!isFolded(arm)) return null;
+  const d = `M${arm.elbow.x},${arm.elbow.y} L${arm.wrist.x},${arm.wrist.y}`;
+  return (
+    <g>
+      <path d={d} fill="none" stroke={K} strokeWidth={width + W * 2} strokeLinecap="round" />
+      <path d={d} fill="none" stroke={skin} strokeWidth={width} strokeLinecap="round" />
+    </g>
+  );
+};
