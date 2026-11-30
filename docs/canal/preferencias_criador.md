@@ -33,6 +33,7 @@
 | Objeto não pode **cobrir o rosto/boca** do personagem (ex.: etiquetadora) | HISTORIA01 |
 | Representações claras e bem desenhadas (ex.: bola de neve rolando na ladeira, boleto real × falso com sinais visíveis) | HISTORIA01, EP009 |
 | Nada de piscar/estroboscópio; giros e viradas suaves | CAUSOS001, museu |
+| Thumbnail: **placa/texto inteiro dentro da capa e legível**; poste ou haste de objeto nunca pode parecer sair da cabeça de personagem (prefira placa pendurada) | CAUSOS003 A (30/11) |
 | Quando o criador mandar uma **imagem de referência**, ela é só referência: adaptar ao estilo da série (ex.: carro de lado, não na diagonal) | carro do CAUSOS001 |
 
 ## 3. Personagens

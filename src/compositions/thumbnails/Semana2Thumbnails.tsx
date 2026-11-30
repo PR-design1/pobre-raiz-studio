@@ -101,9 +101,15 @@ export const CAUSOS003Thumbnail: React.FC = () => {
       titulo={[{txt: 'LUCRO'}, {txt: 'GARANTIDO?', cor: PALETTE.amarelo, faixa: true}]}
       mundo={(
         <g>
-          <Figurante look={TAVINHO_CASUAL} positionX={2280} positionY={Y - 20} scale={0.9} facing={-1} expression="surprised" pose="hands_on_head" animation="none" seed={13} />
-          <g transform={`translate(1550,${Y - 330}) rotate(-6)`}><CartazNegocio n="moeda" s={1.15} /></g>
-          <Figurante look={PRIMO_NANDO} positionX={1950} positionY={Y + 60} scale={1.15} expression="excited" pose="presenting" animation="none" held={{left: <g transform="translate(0,70)"><PastaNegocios s={0.75} /></g>}} armOverride={{left: {raise: 8, bend: 4, hand: 'hold'}}} heldSize={{left: 80}} seed={41} />
+          {/* cartaz pendurado na parede (cordão + prego; sem o poste, que parecia sair da cabeça do Tavinho) */}
+          <g transform={`translate(2330,${Y - 830}) rotate(5) scale(0.95)`}>
+            <clipPath id="c3-cartaz"><rect x={-200} y={-160} width={400} height={215} /></clipPath>
+            <path d="M-150,-148 L0,-250 L150,-148" fill="none" stroke="#5A3A1E" strokeWidth={7} strokeLinejoin="round" />
+            <circle cx={0} cy={-252} r={13} fill="#9E9E9E" stroke={K} strokeWidth={5} />
+            <g clipPath="url(#c3-cartaz)"><CartazNegocio n="moeda" s={1} /></g>
+          </g>
+          <Figurante look={TAVINHO_CASUAL} positionX={2360} positionY={Y - 20} scale={0.9} facing={-1} expression="surprised" pose="hands_on_head" animation="none" seed={13} />
+          <Figurante look={PRIMO_NANDO} positionX={1925} positionY={Y + 60} scale={1.15} expression="excited" pose="presenting" animation="none" held={{left: <g transform="translate(0,70)"><PastaNegocios s={0.75} /></g>}} armOverride={{left: {raise: 8, bend: 4, hand: 'hold'}}} heldSize={{left: 80}} seed={41} />
         </g>
       )} />
   );
