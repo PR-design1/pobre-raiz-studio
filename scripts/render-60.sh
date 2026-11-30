@@ -9,7 +9,8 @@ TMP=${TMP60:-/tmp/render60}; mkdir -p "$TMP"
 BUNDLE="$TMP/bundle"
 npx remotion bundle --out-dir="$BUNDLE" >/dev/null
 for ID in "$@"; do
-  SRC=$(ls renders/$ID/${ID}_final_vertical.mp4 renders/$ID/${ID}_final_horizontal.mp4 2>/dev/null | head -1)
+  SRC=""
+  for c in renders/$ID/${ID}_final_vertical.mp4 renders/$ID/${ID}_final_horizontal.mp4; do [ -f "$c" ] && { SRC=$c; break; }; done
   [ -n "$SRC" ] || { echo "[$ID] sem final de 30 qps"; continue; }
   OUT="${SRC%.mp4}_60fps.mp4"
   echo "[$ID] início $(date +%H:%M:%S)"
