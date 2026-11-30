@@ -140,7 +140,6 @@ export const NovaYorkTeste: React.FC = () => {
     {look: {...EXECUTIVO, gravataBorboleta: undefined}, trecho: [560, 780], y: Y - 290, s: 0.44, anda: true, seed: 141},
     {look: MOCA20, trecho: [1020, 1020], y: Y - 290, s: 0.44, anda: false, seed: 142},
     {look: SENHOR20, trecho: [1600, 1840], y: Y - 290, s: 0.44, anda: true, seed: 143},
-    {look: {...JOE, bone: '#2B3A67', camisa: '#E9E1CF'}, trecho: [2480, 2480], y: Y - 290, s: 0.44, anda: false, seed: 144},
     {look: {...EXECUTIVO, chapeuAba: '#6B5E44', camisa: '#6B5E44', calca: '#6B5E44'}, trecho: [2760, 3000], y: Y - 290, s: 0.44, anda: true, seed: 145},
   ];
   const meio = [

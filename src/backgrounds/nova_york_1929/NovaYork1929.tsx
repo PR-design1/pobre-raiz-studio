@@ -121,22 +121,59 @@ const Calcada: React.FC = () => (
   </g>
 );
 
-/** Cadeira de engraxate (alta, com apoio de pés e caixa de graxa). */
-export const CadeiraEngraxate: React.FC = () => (
-  <g transform={`translate(${NOVA_YORK.engraxate.x},0)`}>
-    <ellipse cx={40} cy={1384} rx={220} ry={20} fill={SOMBRA} opacity={0.2} />
-    <rect x={-150} y={1180} width={300} height={200} fill="#6B4226" stroke={K} strokeWidth={O} />
-    <rect x={-120} y={980} width={240} height={200} rx={14} fill="#7A2E3A" stroke={K} strokeWidth={O} />
-    <rect x={-150} y={1170} width={300} height={30} fill="#5A3A22" stroke={K} strokeWidth={6} />
-    {[-60, 60].map((x) => <path key={x} d={`M${x},1200 L${x + (x < 0 ? -30 : 30)},1260 L${x + (x < 0 ? -60 : 60)},1260`} fill="none" stroke="#C9A24B" strokeWidth={12} strokeLinecap="round" />)}
-    <g transform="translate(-230,1330)">
-      <rect x={-60} y={-50} width={120} height={50} fill="#5A3A22" stroke={K} strokeWidth={5} />
-      <circle cx={-26} cy={-62} r={16} fill="#1E1E22" stroke={K} strokeWidth={4} />
-      <rect x={10} y={-80} width={40} height={30} rx={6} fill="#C9A24B" stroke={K} strokeWidth={4} />
+/** Banca de engraxate bem reconhecível: placa "ENGRAXATE" com sapato brilhando, cadeira alta de couro com braços
+ *  sobre tablado com degrau, apoios de pé de metal em forma de sola, e a caixa de engraxar com escova, latas de
+ *  graxa e flanela. */
+export const CadeiraEngraxate: React.FC = () => {
+  const Sapato: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+    <g transform={`translate(${x},${y}) scale(${s})`}>
+      <path d="M-70,10 L-70,-30 Q-70,-50 -40,-50 L0,-50 Q20,-24 60,-20 Q84,-16 84,4 L84,10 Z" fill="#2B1B14" stroke={K} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-74,10 L88,10" stroke={K} strokeWidth={10} strokeLinecap="round" />
+      <path d="M-30,-40 Q0,-44 20,-30" stroke="#FFFFFF" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.8} />
     </g>
-    <text x={0} y={1090} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={36} fill="#F3E7CC">GRAXA</text>
-  </g>
-);
+  );
+  return (
+    <g transform={`translate(${NOVA_YORK.engraxate.x},0)`}>
+      <ellipse cx={40} cy={1386} rx={300} ry={22} fill={SOMBRA} opacity={0.2} />
+      {/* placa */}
+      <path d="M-200,1010 L-200,760 M200,1010 L200,760" stroke="#5A3A22" strokeWidth={16} />
+      <rect x={-250} y={640} width={500} height={150} rx={16} fill="#F3E7CC" stroke={K} strokeWidth={O} />
+      <rect x={-236} y={654} width={472} height={122} rx={10} fill="none" stroke="#C9A24B" strokeWidth={5} />
+      <text x={60} y={736} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={58} fill="#7A2E3A">ENGRAXATE</text>
+      <Sapato x={-192} y={735} s={0.45} />
+      {[[-205, 680], [-170, 668]].map(([x, y], k) => <path key={k} transform={`translate(${x},${y})`} d="M0,-12 Q2,-2 12,0 Q2,2 0,12 Q-2,2 -12,0 Q-2,-2 0,-12Z" fill="#F2C14E" stroke={K} strokeWidth={2} />)}
+      {/* tablado com degrau */}
+      <rect x={-200} y={1240} width={400} height={140} fill="#8B5A2B" stroke={K} strokeWidth={O} />
+      <rect x={-250} y={1310} width={500} height={70} fill="#9C6B3E" stroke={K} strokeWidth={O} />
+      {/* cadeira alta de couro */}
+      <rect x={-130} y={1010} width={260} height={200} rx={26} fill="#7A2E3A" stroke={K} strokeWidth={O} />
+      {[[-80, 1040], [0, 1040], [80, 1040], [-80, 1110], [0, 1110], [80, 1110]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={8} fill="#C9A24B" stroke={K} strokeWidth={3} />)}
+      <rect x={-150} y={1190} width={300} height={56} rx={18} fill="#8E3A48" stroke={K} strokeWidth={O} />
+      {[-1, 1].map((d) => <path key={d} d={`M${d * 150},1200 L${d * 175},1120 L${d * 130},1110`} fill="none" stroke="#C9A24B" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />)}
+      {/* apoios de pé em forma de sola */}
+      {[-70, 70].map((x) => (
+        <g key={x}>
+          <path d={`M${x},1246 L${x},1290`} stroke="#9E9E9E" strokeWidth={12} />
+          <path d={`M${x - 46},1300 Q${x - 50},1278 ${x - 20},1276 L${x + 40},1278 Q${x + 56},1290 ${x + 40},1304 Z`} fill="#C9C9C9" stroke={K} strokeWidth={5} />
+        </g>
+      ))}
+      {/* caixa de engraxar com escova, latas e flanela */}
+      <g transform="translate(-380,1384)">
+        <path d="M-90,0 L-90,-90 L90,-90 L90,0 Z" fill="#6B4226" stroke={K} strokeWidth={6} />
+        <path d="M-90,-90 L0,-150 L90,-90" fill="none" stroke="#5A3A22" strokeWidth={10} />
+        <rect x={-70} y={-130} width={70} height={26} rx={6} fill="#8B5A2B" stroke={K} strokeWidth={4} />
+        {[-60, -46, -32, -18].map((x) => <path key={x} d={`M${x},-130 l0,-16`} stroke="#2B1B14" strokeWidth={4} />)}
+        {[30, 66].map((x, k) => (
+          <g key={x}>
+            <ellipse cx={x} cy={-104} rx={20} ry={8} fill={k ? '#2B1B14' : '#7A2E3A'} stroke={K} strokeWidth={3} />
+            <rect x={x - 20} y={-104} width={40} height={14} fill={k ? '#2B1B14' : '#7A2E3A'} stroke={K} strokeWidth={3} />
+          </g>
+        ))}
+        <path d="M60,-50 Q110,-40 100,10 L80,10 Q90,-20 50,-30 Z" fill="#F4F1E6" stroke={K} strokeWidth={4} />
+      </g>
+    </g>
+  );
+};
 
 /** Calçada larga de pedra (praça em frente à bolsa) em perspectiva, onde ficam as pessoas. */
 const Rua: React.FC<{t: number}> = () => {
