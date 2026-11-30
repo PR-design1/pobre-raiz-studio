@@ -1,7 +1,7 @@
 # EP008 — Roteiro oficial
 
 > Versão 1 · 30/11/2026 · Universo Pobre Raiz · **estreia do Juninho Ostentação** · formato de monetização: **61–75 s**
-> Status: **📝 aguardando aprovação do criador** · Publicação: **sexta 11/12, 12h** (YouTube Shorts + TikTok) · narração até **segunda 07/12**
+> Status: **✅ roteiro aprovado pelo criador (30/11/2026) → aguardando narração** · Publicação: **sexta 11/12, 12h** (YouTube Shorts + TikTok) · narração até **segunda 07/12**
 
 ## IDENTIFICAÇÃO
 

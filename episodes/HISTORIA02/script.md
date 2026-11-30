@@ -1,7 +1,7 @@
 # HISTORIA02 — Roteiro oficial
 
 > Versão 1 · 30/11/2026 · Causos do Dinheiro · playlist **Causos: Dinheiro na História** (D15) · vídeo longo 16:9 · **6–8 min**
-> Status: **📝 aguardando aprovação do criador** · Publicação: **quarta 09/12, 19h** (YouTube) · narração e falas até **sexta 04/12**
+> Status: **✅ roteiro aprovado pelo criador (30/11/2026) → aguardando narração** · Publicação: **quarta 09/12, 19h** (YouTube) · narração e falas até **sexta 04/12**
 
 ## IDENTIFICAÇÃO
 

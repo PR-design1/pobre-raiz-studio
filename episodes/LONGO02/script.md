@@ -1,7 +1,7 @@
 # LONGO02 — Roteiro oficial
 
 > Versão 1 · 30/11/2026 · Universo Pobre Raiz · vídeo longo 16:9 · **6–8 min**
-> Status: **📝 aguardando aprovação do criador** · Publicação: **domingo 13/12, 10h** (YouTube) · narração até **terça 08/12**
+> Status: **✅ roteiro aprovado pelo criador (30/11/2026) → aguardando narração** · Publicação: **domingo 13/12, 10h** (YouTube) · narração até **terça 08/12**
 
 ## IDENTIFICAÇÃO
 

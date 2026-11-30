@@ -1,7 +1,7 @@
 # CAUSOS 004 — Roteiro oficial
 
 > Versão 1 · 30/11/2026 · Causos do Dinheiro · playlist **Causos: Comédia** · formato de monetização: **61–75 s**
-> Status: **📝 aguardando aprovação do criador** · Publicação: **quarta 09/12, 12h** (YouTube Shorts + TikTok) · narração e falas até **sexta 04/12**
+> Status: **✅ roteiro aprovado pelo criador (30/11/2026) → aguardando narração** · Publicação: **quarta 09/12, 12h** (YouTube Shorts + TikTok) · narração e falas até **sexta 04/12**
 
 ## IDENTIFICAÇÃO
 
