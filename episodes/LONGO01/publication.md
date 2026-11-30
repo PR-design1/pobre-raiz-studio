@@ -32,5 +32,6 @@
 - **Legendas:** `subtitles.srt` (enviar como português)
 - **Tela final do YouTube (últimos 5–20 s):** adicionar no YouTube Studio o elemento "Inscrever-se" e um vídeo (o EP002 ou o próximo longo)
 - **Cortes:** não publicados (o canal publica só Shorts originais e vídeos longos, D21).
-- **Arquivo final:** `renders/LONGO01/LONGO01_final_horizontal.mp4` (v2 de 29/11: tela final com Siga o canal, celular de costas, mão nova, mixagem D20; 5:07,7; −14,1 LUFS; −1,30 dBTP; sem quadros pretos nem piscadas)
+- **Arquivo final (D25, aprovado em 30/11/2026):** `renders/LONGO01/LONGO01_final_horizontal_60fps.mp4` (60 qps com desfoque de movimento, mãos v4; mesmo áudio masterizado e mesma duração)
+- **Versão anterior (30 qps, reserva):** `renders/LONGO01/LONGO01_final_horizontal.mp4` (v2 de 29/11: tela final com Siga o canal, celular de costas, mão nova, mixagem D20; 5:07,7; −14,1 LUFS; −1,30 dBTP; sem quadros pretos nem piscadas)
 - **Nota de monetização:** vídeos longos somam horas para o YPP (8.000 h para canais novos a partir de 01/02/2027).

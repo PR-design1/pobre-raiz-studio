@@ -14,7 +14,8 @@
 - **Playlist:** Comece por aqui · Zé Raiz
 - **Thumbnail:** `EP006_thumbnail.png` (1280×720) e `EP006_thumbnail_vertical.png`
 - **Legendas:** `subtitles.srt`
-- **Arquivo final:** `renders/EP006/EP006_final_vertical.mp4` (1080×1920, 30 fps, 75,1 s; −14,1 LUFS; −1,44 dBTP · QA: sem quadros pretos nem piscadas)
+- **Arquivo final (D25, aprovado em 30/11/2026):** `renders/EP006/EP006_final_vertical_60fps.mp4` (60 qps com desfoque de movimento, mãos v4; mesmo áudio masterizado e mesma duração)
+- **Versão anterior (30 qps, reserva):** `renders/EP006/EP006_final_vertical.mp4` (1080×1920, 30 fps, 75,1 s; −14,1 LUFS; −1,44 dBTP · QA: sem quadros pretos nem piscadas)
 
 ## Desempenho (15.29), a preencher
 | Indicador | 48 h | 7 dias |

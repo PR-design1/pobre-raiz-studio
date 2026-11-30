@@ -14,7 +14,8 @@
 - **Playlist:** As Armadilhas de Sr. Juros
 - **Thumbnail:** `EP004_thumbnail.png` (1280×720) e `EP004_thumbnail_vertical.png`
 - **Legendas:** `subtitles.srt`
-- **Arquivo final:** `renders/EP004/EP004_final_vertical.mp4` (1080×1920, 72,0 s; −14,0 LUFS; −1,41 dBTP)
+- **Arquivo final (D25, aprovado em 30/11/2026):** `renders/EP004/EP004_final_vertical_60fps.mp4` (60 qps com desfoque de movimento, mãos v4; mesmo áudio masterizado e mesma duração)
+- **Versão anterior (30 qps, reserva):** `renders/EP004/EP004_final_vertical.mp4` (1080×1920, 72,0 s; −14,0 LUFS; −1,41 dBTP)
 
 ## Desempenho (15.29), a preencher
 | Indicador | 48 h | 7 dias |

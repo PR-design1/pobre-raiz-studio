@@ -14,7 +14,8 @@
 - **Playlist:** As Aventuras de Zé Raiz
 - **Thumbnail:** `EP003_thumbnail.png` (1280×720) e `EP003_thumbnail_vertical.png` (capa do Shorts/TikTok)
 - **Legendas:** `subtitles.srt` (32 blocos)
-- **Arquivo final:** `renders/EP003/EP003_final_vertical.mp4` (1080×1920, 62,1 s: passa de 1 min para valer no TikTok; −14,0 LUFS, −1,43 dBTP)
+- **Arquivo final (D25, aprovado em 30/11/2026):** `renders/EP003/EP003_final_vertical_60fps.mp4` (60 qps com desfoque de movimento, mãos v4; mesmo áudio masterizado e mesma duração)
+- **Versão anterior (30 qps, reserva):** `renders/EP003/EP003_final_vertical.mp4` (1080×1920, 62,1 s: passa de 1 min para valer no TikTok; −14,0 LUFS, −1,43 dBTP)
 - **Fontes:** Lei 4.749/1965 (prazos do 13º); reportagens de 2026 sobre a 2ª parcela
 
 ## Desempenho (15.29), a preencher

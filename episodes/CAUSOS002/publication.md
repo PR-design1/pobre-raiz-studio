@@ -18,7 +18,8 @@
 - **Thumbnail:** `CAUSOS002_thumbnail.png` (1280×720) e `CAUSOS002_thumbnail_vertical.png` (1080×1920) · destaque: o Papai Noel com barba branca (só na thumbnail, pedido do criador)
 - **Legendas:** `subtitles.srt`
 - **Vozes:** narrador EXCLUSIVA · Tavinho "Caio – Casual and Relatable" · Mágico "Dioke" · Dona Cida "Mariana – Bright and expressive"
-- **Arquivo final:** `renders/CAUSOS002/CAUSOS002_final_vertical.mp4` (1080×1920, 30 fps, 65,3 s; −14,2 LUFS; −1,4 dBTP · QA: sem quadros pretos nem piscadas)
+- **Arquivo final (D25, aprovado em 30/11/2026):** `renders/CAUSOS002/CAUSOS002_final_vertical_60fps.mp4` (60 qps com desfoque de movimento, mãos v4; mesmo áudio masterizado e mesma duração)
+- **Versão anterior (30 qps, reserva):** `renders/CAUSOS002/CAUSOS002_final_vertical.mp4` (1080×1920, 30 fps, 65,3 s; −14,2 LUFS; −1,4 dBTP · QA: sem quadros pretos nem piscadas)
 
 ## Desempenho (15.29), a preencher
 | Indicador | 48 h | 7 dias |
