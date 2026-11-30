@@ -3,6 +3,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {SceneView, type SceneLayer} from '../../camera/Camera';
 import {londresLayers, LONDRES, LousaAcoes} from '../../backgrounds/londres_1720/Londres1720';
+import {novaYorkLayers, NOVA_YORK} from '../../backgrounds/nova_york_1929/NovaYork1929';
 import {holandaLayers, HOLANDA, QuadroPrecos} from '../../backgrounds/holanda_1637/Holanda1637';
 import {Figurante, type FiguranteLook} from '../../characters/Elenco/Figurante';
 
@@ -84,5 +85,47 @@ export const LondresTeste: React.FC = () => {
   const l = londresLayers({t});
   const u = Math.min(1, t / 6);
   const cam = vertical ? {x: 2050, y: 1180, zoom: 0.78} : {x: 1700 + u * 250, y: 1000, zoom: 0.56};
+  return <AbsoluteFill><SceneView camera={cam} base={{x: 1700, y: 1100}} layers={[...l.background, world, ...l.foreground]} /></AbsoluteFill>;
+};
+
+/* ───────── Nova York 1929 ───────── */
+export const JOE: FiguranteLook = {pele: '#7A4E2D', camisa: '#C9B48F', calca: '#4A3B2A', cabelo: '#161616', hair: 'curto', bone: '#5A4A3A', sapato: '#2B1B12'};
+const EXECUTIVO: FiguranteLook = {pele: '#F2C9A0', camisa: '#2B2B33', calca: '#2B2B33', cabelo: '#3B2A1E', hair: 'curto', chapeuAba: '#3B3B44', social: true, gravataBorboleta: '#7A2E3A', sapato: '#111'};
+const MOCA20: FiguranteLook = {pele: '#E3B58C', camisa: '#2E8B8B', calca: '#2E8B8B', saia: true, cabelo: '#1E1512', hair: 'curto', brincos: '#E9C46A', sapato: '#7A2E3A'};
+const SENHOR20: FiguranteLook = {pele: '#C98B5E', camisa: '#6E5A3A', calca: '#3A3A2A', cabelo: '#BDBDBD', hair: 'careca', chapeuAba: '#4A3B2A', bigode: '#BDBDBD', social: true, sapato: '#111'};
+
+export const NovaYorkTeste: React.FC = () => {
+  const {fps, width, height} = useVideoConfig();
+  const t = useCurrentFrame() / fps;
+  const vertical = height > width;
+  const Y = NOVA_YORK.characterY;
+  const crash = interpolate(t, [3.2, 3.6], [0, 1], c);
+  const panico = crash > 0.5;
+  const world: SceneLayer = {
+    id: 'cena',
+    node: (
+      <g>
+        <Figurante look={MOCA20} positionX={400 + ((t * (panico ? 260 : 110)) % 2600)} positionY={Y - 150} scale={0.6} facing={1} expression={panico ? 'scared' : 'happy'} pose={panico ? 'hands_on_head' : 'standing'} animation="walk" walkDistance={(t * 110) / 0.6} seed={131} />
+        <Figurante look={SENHOR20} positionX={3000 - ((t * (panico ? 240 : 90)) % 2600)} positionY={Y - 140} scale={0.6} facing={-1} expression={panico ? 'scared' : 'neutral'} pose="holding_phone" animation="walk" walkDistance={(t * 90) / 0.6} seed={132} />
+        {[
+          {x: 700, y: Y - 260, s: 0.46, look: {...EXECUTIVO, gravataBorboleta: undefined}, f: 1 as const, seed: 141},
+          {x: 980, y: Y - 280, s: 0.44, look: MOCA20, f: -1 as const, seed: 142},
+          {x: 1750, y: Y - 290, s: 0.44, look: SENHOR20, f: 1 as const, seed: 143},
+          {x: 2650, y: Y - 270, s: 0.45, look: {...JOE, bone: '#2B3A67', camisa: '#E9E1CF'}, f: -1 as const, seed: 144},
+          {x: 2950, y: Y - 250, s: 0.46, look: {...EXECUTIVO, chapeuAba: '#6B5E44', camisa: '#6B5E44', calca: '#6B5E44'}, f: -1 as const, seed: 145},
+        ].map((p, i) => {
+          const anda = i % 2 === 0;
+          const v = panico ? 180 : 60;
+          const x = anda ? p.x + p.f * ((t * v) % 900) : p.x;
+          return <Figurante key={p.seed} look={p.look} positionX={x} positionY={p.y} scale={p.s} facing={p.f} expression={panico ? 'scared' : 'happy'} pose={panico ? 'hands_on_head' : 'standing'} animation={anda ? 'walk' : 'idle'} walkDistance={anda ? (t * v) / p.s : undefined} seed={p.seed} />;
+        })}
+        <Figurante look={EXECUTIVO} positionX={1300} positionY={Y - 60} scale={0.8} expression={panico ? 'scared' : 'excited'} pose={panico ? 'hands_on_head' : 'celebrating'} seed={133} />
+        <Figurante look={JOE} positionX={2150} positionY={Y} scale={1} facing={-1} expression={panico ? 'surprised' : 'excited'} pose={panico ? 'standing' : 'pointing'} seed={130} />
+      </g>
+    ),
+  };
+  const l = novaYorkLayers({t, crash});
+  const u = Math.min(1, t / 6);
+  const cam = vertical ? {x: 2050, y: 1180, zoom: 0.78} : {x: 1700 + u * 200, y: 980, zoom: 0.55};
   return <AbsoluteFill><SceneView camera={cam} base={{x: 1700, y: 1100}} layers={[...l.background, world, ...l.foreground]} /></AbsoluteFill>;
 };
