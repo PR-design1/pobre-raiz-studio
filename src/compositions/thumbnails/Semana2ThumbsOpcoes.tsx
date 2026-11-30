@@ -26,7 +26,6 @@ import {LORDE_ASHBY} from '../tests/Historia02Teste';
 import {CarroApp} from '../../props/CarroApp';
 import {Colchao} from '../../props/RendaVaria';
 import {ParDeMeias, PresenteGigante} from '../../props/AmigoSecreto';
-import {PresenteEtiquetaEstica} from '../../props/AmigoSecretoTipos';
 import {TelaPix, PIX_ERRADO, SemDesfazer} from '../../props/PixConfere';
 import {CalculadoraViagem} from '../../props/NatalSemDivida';
 import {FilaParcelas} from '../../props/AmigoSecreto';
@@ -182,10 +181,54 @@ export const CAUSOS005ThumbB: React.FC = () => {
       titulo={[{txt: 'ESTOUROU'}, {txt: 'O VALOR!', cor: A, faixa: true}]}
       mundo={(
         <g>
-          <Figurante look={TAVINHO_CASUAL} positionX={MUSEU.vitrines[1] - 230} positionY={Y + 40} scale={0.8} expression="confident" pose="presenting" animation="none" seed={13} />
-          <g transform={`translate(${MUSEU.vitrines[1] - 120},${Y + 40}) scale(0.62)`}><PresenteEtiquetaEstica estica={1} t={0.3} /></g>
+          <Figurante look={TAVINHO_CASUAL} positionX={MUSEU.vitrines[1] + 160} positionY={Y + 60} scale={0.7} facing={-1} expression="scared" pose="hands_on_head" animation="none" seed={13} />
         </g>
-      )} />
+      )}
+      frente={(v) => (v ? <PresenteEstourou /> : null)} />
+  );
+};
+/** Presente "estourando" (tampa voando, explosão) com a etiqueta esticada: R$ 50 riscado → R$ 150 em 3x. Coordenadas de tela 1080×1920. */
+const PresenteEstourou: React.FC = () => {
+  const raios = Array.from({length: 16}).map((_, i) => {
+    const a0 = (i / 16) * Math.PI * 2, r = i % 2 ? 210 : 330;
+    return `${Math.cos(a0) * r},${Math.sin(a0) * r}`;
+  });
+  return (
+    <g>
+      {/* explosão atrás da etiqueta */}
+      <g transform="translate(560,700) rotate(8) scale(0.88)">
+        <polygon points={raios.join(' ')} fill="#FFD23F" stroke={K} strokeWidth={9} strokeLinejoin="round" />
+        <polygon points={raios.map((p) => p.split(',').map((n) => Number(n) * 0.72).join(',')).join(' ')} fill="#FF8C42" />
+      </g>
+      {/* cordão do presente até a etiqueta */}
+      <path d="M330,1150 Q360,980 300,800" fill="none" stroke="#F4A6B7" strokeWidth={12} strokeLinecap="round" />
+      {/* etiqueta grande */}
+      <g transform="translate(540,700) rotate(-6) scale(0.95)">
+        <path d="M-250,-135 L230,-135 Q260,-135 260,-105 L260,95 Q260,125 230,125 L-250,125 L-330,-5 Z" fill="#FFFFFF" stroke={K} strokeWidth={10} strokeLinejoin="round" />
+        <circle cx={-262} cy={0} r={20} fill="#F4A6B7" stroke={K} strokeWidth={6} />
+        <text x={-10} y={-48} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={66} fill="#8A8A90">R$ 50</text>
+        <path d="M-110,-70 L90,-62" stroke={PALETTE.vermelho} strokeWidth={12} strokeLinecap="round" />
+        <text x={-10} y={82} textAnchor="middle" fontFamily={fontFamily(FONTS.numeros)} fontWeight={900} fontSize={120} fill={PALETTE.vermelho} stroke={K} strokeWidth={4} paintOrder="stroke">R$ 150</text>
+      </g>
+      <g transform="translate(880,470) rotate(12) scale(0.9)">
+        <rect x={-95} y={-60} width={190} height={120} rx={20} fill={PALETTE.vermelho} stroke={K} strokeWidth={9} />
+        <text y={34} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={88} fill="#FFFFFF">3x</text>
+      </g>
+      {/* presente com a tampa pulando */}
+      <g transform="translate(300,1540)">
+        <ellipse cx={20} cy={8} rx={250} ry={26} fill="#000" opacity={0.18} />
+        <rect x={-200} y={-330} width={400} height={330} rx={14} fill="#F2C14E" stroke={K} strokeWidth={10} />
+        <rect x={-30} y={-330} width={60} height={330} fill="#E63946" stroke={K} strokeWidth={7} />
+        <path d="M-200,-200 L200,-200" stroke="#D9A93C" strokeWidth={10} opacity={0.6} />
+        <g transform="translate(20,-420) rotate(-16)">
+          <rect x={-225} y={-50} width={450} height={90} rx={14} fill="#F2C14E" stroke={K} strokeWidth={10} />
+          <rect x={-30} y={-50} width={60} height={90} fill="#E63946" stroke={K} strokeWidth={7} />
+          <path d="M0,-50 q-90,-100 -130,-20 q20,40 130,20 q90,-100 130,-20 q-20,40 -130,20" fill="#E63946" stroke={K} strokeWidth={7} strokeLinejoin="round" />
+        </g>
+        {/* tracinhos de estouro */}
+        <path d="M-230,-360 l-60,-40 M-240,-300 l-80,-6 M240,-380 l60,-50 M250,-320 l80,-14" stroke={K} strokeWidth={10} strokeLinecap="round" />
+      </g>
+    </g>
   );
 };
 export const CAUSOS005ThumbC: React.FC = () => {
