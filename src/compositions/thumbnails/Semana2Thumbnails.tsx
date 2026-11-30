@@ -30,6 +30,7 @@ import {PIETER} from '../tests/Historia02Teste';
 import {CarroApp} from '../../props/CarroApp';
 import {PresenteGigante, FilaParcelas} from '../../props/AmigoSecreto';
 import {QrGigante, MOCA_DO_PIX} from '../../props/AmigoSecretoTipos';
+import {Lupa} from '../../props/GolpeBoleto';
 import {TelaPix, PIX_ERRADO} from '../../props/PixConfere';
 
 const K = PALETTE.preto;
@@ -329,6 +330,9 @@ export const LONGO02Thumbnail: React.FC = () => {
   );
 };
 
+/** Dados do Pix na capa: últimos 2 dígitos da chave escondidos (pedido do criador). */
+const PIX_THUMB = {...PIX_ERRADO, chave: '(11) 9 8765-43xx'};
+
 /* ───── EP011 · Confere isso antes de mandar o Pix — "CONFERE O NOME!" ───── */
 export const EP011Thumbnail: React.FC = () => {
   const Y = SALA.characterY;
@@ -336,7 +340,28 @@ export const EP011Thumbnail: React.FC = () => {
     <Thumb layers={casaRaizSalaLayers({t: 1, variant: 'dia', calendar: {month: 'DEZ'}})}
       camH={{x: 1900, y: 1150, zoom: 0.62}} camV={{x: 2380, y: Y - 520, zoom: 1.2}}
       titulo={[{txt: 'CONFERE'}, {txt: 'O NOME!', cor: PALETTE.amarelo, faixa: true}]}
-      mundo={<ZeRaiz positionX={2180} positionY={Y + 40} scale={1.15} expression="scared" pose="hands_on_head" animation="none" />}
-      frente={(v) => <g transform={v ? 'translate(790,920) rotate(5)' : 'translate(1060,290) rotate(5)'}><TelaPix dados={PIX_ERRADO} t={0} alerta={1} errados={['nome']} s={v ? 0.5 : 0.42} /></g>} />
+      mundo={<ZeRaiz positionX={2160} positionY={Y + 40} scale={1.15} expression="thinking" pose="thinking" animation="none" />}
+      frente={(v) => (
+        <g>
+          <g transform={v ? 'translate(790,920) rotate(5)' : 'translate(1060,290) rotate(5)'}><TelaPix dados={PIX_THUMB} t={0} alerta={1} errados={['nome']} s={v ? 0.52 : 0.42} /></g>
+          {v ? (
+            <g>
+              {/* lupa em cima do nome (o detalhe que tem que conferir) */}
+              <g transform="translate(470,590)">
+                <Lupa r={130} rot={-52}>
+                  <g transform="rotate(-4)">
+                    <rect x={-150} y={-50} width={300} height={96} rx={16} fill="#FFECEC" stroke={PALETTE.vermelho} strokeWidth={8} />
+                    <text x={0} y={20} textAnchor="middle" fontFamily={T} fontWeight={900} fontSize={54} fill={PALETTE.vermelho}>Fulana?</text>
+                  </g>
+                </Lupa>
+              </g>
+              {/* interrogações do Zé desconfiado */}
+              {[[175, 760, 150, -14], [80, 640, 105, 12]].map(([x, y, f, r], i) => (
+                <text key={i} x={x} y={y} transform={`rotate(${r},${x},${y})`} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={f} fill={PALETTE.amarelo} stroke={K} strokeWidth={8} paintOrder="stroke">?</text>
+              ))}
+            </g>
+          ) : null}
+        </g>
+      )} />
   );
 };
