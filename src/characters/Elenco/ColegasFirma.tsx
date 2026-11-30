@@ -46,6 +46,7 @@ const L = {
   leo: {pele: '#5E3A24', camisa: '#3A86FF', estampa: 'listras', estampaCor: '#FFFFFF', calca: '#2B2B2E', cabelo: '#161616', hair: 'curto', sapato: '#111'},
   mari: {pele: '#F5D7B8', camisa: '#F2C14E', calca: '#6E4BB0', cabelo: '#3B2A1E', hair: 'coque', oculos: true, saia: true, sapato: '#5A3A22'},
   dani: {pele: '#B07A55', camisa: '#E8A0B4', calca: '#243B53', cabelo: '#2A1A12', hair: 'puffs', elastico: '#F2C14E', sapato: '#3A3A3A'},
+  tiago: {pele: '#7A4E2D', camisa: '#4CC38A', calca: '#2B2B2E', cabelo: '#161616', hair: 'topete', sapato: '#222'},
   ze2: {pele: '#D9A57C', camisa: '#7A3F2B', calca: '#2F3E4E', cabelo: '#2A1A12', hair: 'topete', sapato: '#222'},
 } satisfies Record<string, FiguranteLook>;
 
@@ -53,16 +54,58 @@ const L = {
 export const COLEGAS_FIRMA: Colega[] = [
   {look: L.seu, x: 420, y: 1500, s: 0.62, facing: 1, pose: 'holding_phone', expression: 'happy', held: 'copo', seed: 81},
   {look: L.ana, x: 640, y: 1515, s: 0.64, facing: -1, pose: 'holding_phone', expression: 'excited', held: 'copo', seed: 82},
-  {look: L.mari, x: 1000, y: 1460, s: 0.58, facing: 1, pose: 'holding_phone', expression: 'happy', held: 'salgado', seed: 83},
-  {look: L.rui, x: 1300, y: 1470, s: 0.6, facing: -1, pose: 'standing', expression: 'happy', seed: 84},
   {look: L.bia, x: 2050, y: 1460, s: 0.58, facing: 1, pose: 'holding_phone', expression: 'surprised', held: 'celular', seed: 85},
   {look: L.leo, x: 2640, y: 1480, s: 0.6, facing: -1, pose: 'holding_phone', expression: 'excited', held: 'copo', seed: 86},
   {look: L.dani, x: 3080, y: 1500, s: 0.62, facing: -1, pose: 'celebrating', expression: 'excited', seed: 87},
   {look: L.ze2, x: 3330, y: 1520, s: 0.64, facing: -1, pose: 'holding_phone', expression: 'happy', held: 'copo', seed: 88},
 ];
 
-export const ColegasFirma: React.FC<{colegas?: Colega[]}> = ({colegas = COLEGAS_FIRMA}) => (
+/** Colegas que ANDAM em alguns momentos: cada um percorre trechos (ida/volta) num ciclo de `periodo` segundos e
+ *  fica parado conversando entre um trecho e outro. Passam no plano de trás (y menor = mais longe). */
+type Trecho = {t0: number; t1: number; x0: number; x1: number};
+type Andante = {look: FiguranteLook; y: number; s: number; trechos: Trecho[]; periodo: number; held?: 'copo' | 'salgado'; seed: number};
+
+export const ANDANTES_FIRMA: Andante[] = [
+  {look: L.rui, y: 1430, s: 0.56, periodo: 10, held: 'copo', seed: 91, trechos: [{t0: 0.8, t1: 4.2, x0: 900, x1: 2250}, {t0: 6.5, t1: 9.6, x0: 2250, x1: 900}]},
+  {look: L.mari, y: 1415, s: 0.54, periodo: 12, held: 'salgado', seed: 92, trechos: [{t0: 2.2, t1: 5.6, x0: 3300, x1: 2000}, {t0: 8.0, t1: 11.4, x0: 2000, x1: 3300}]},
+  {look: L.tiago, y: 1400, s: 0.52, periodo: 9, seed: 93, trechos: [{t0: 4.0, t1: 7.6, x0: 200, x1: 1500}]},
+];
+
+const posAndante = (a: Andante, t: number): {x: number; andando: boolean; facing: 1 | -1; dist: number} => {
+  const tc = ((t % a.periodo) + a.periodo) % a.periodo;
+  let x = a.trechos[0].x0, facing: 1 | -1 = a.trechos[0].x1 >= a.trechos[0].x0 ? 1 : -1, andando = false, dist = 0;
+  for (const tr of a.trechos) {
+    const dir: 1 | -1 = tr.x1 >= tr.x0 ? 1 : -1;
+    if (tc >= tr.t1) { x = tr.x1; facing = dir; }
+    else if (tc >= tr.t0) {
+      const u = (tc - tr.t0) / (tr.t1 - tr.t0);
+      x = tr.x0 + (tr.x1 - tr.x0) * u; facing = dir; andando = true; dist = Math.abs(x - tr.x0);
+      break;
+    }
+  }
+  return {x, andando, facing, dist};
+};
+
+const heldDe = (h: 'copo' | 'salgado' | 'celular' | undefined, seed: number) =>
+  h === 'copo' ? <Copinho s={0.8} cor={seed % 2 ? '#8E3B2A' : '#F2C14E'} /> : h === 'salgado' ? <Salgadinho s={0.8} /> : h === 'celular' ? <CelularFoto s={0.9} /> : undefined;
+
+export const ColegasAndando: React.FC<{t: number; andantes?: Andante[]}> = ({t, andantes = ANDANTES_FIRMA}) => (
   <g>
+    {[...andantes].sort((a, b) => a.y - b.y).map((a) => {
+      const p = posAndante(a, t);
+      const held = heldDe(a.held, a.seed);
+      return (
+        <Figurante key={a.seed} look={a.look} positionX={p.x} positionY={a.y} scale={a.s} facing={p.facing}
+          pose={held ? 'holding_phone' : 'standing'} expression="happy" animation={p.andando ? 'walk' : 'idle'}
+          walkDistance={p.andando ? p.dist : undefined} held={held ? {right: held} : undefined} heldSize={held ? {right: 50} : undefined} seed={a.seed} />
+      );
+    })}
+  </g>
+);
+
+export const ColegasFirma: React.FC<{colegas?: Colega[]; t?: number}> = ({colegas = COLEGAS_FIRMA, t}) => (
+  <g>
+    {t !== undefined ? <ColegasAndando t={t} /> : null}
     {[...colegas].sort((a, b) => a.y - b.y).map((c) => {
       const held = c.held === 'copo' ? <Copinho s={0.8} cor={c.seed % 2 ? '#8E3B2A' : '#F2C14E'} /> : c.held === 'salgado' ? <Salgadinho s={0.8} /> : c.held === 'celular' ? <CelularFoto s={0.9} /> : undefined;
       return (
