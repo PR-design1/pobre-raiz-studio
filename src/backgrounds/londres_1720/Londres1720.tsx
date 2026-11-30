@@ -130,8 +130,7 @@ const Cafe: React.FC<{t: number}> = ({t}) => {
 
 /** Lousa de cotação das ações da "Companhia dos Mares do Sul" (o nome aparece só na narração): o preço sobe e cai.
  *  `valor` em libras (ex.: 128 → 1000 → 150). */
-export const LousaAcoes: React.FC<{valor: number; s?: number}> = ({valor, s = 1}) => {
-  const subindo = valor >= 500;
+export const LousaAcoes: React.FC<{valor: number; subindo?: boolean; s?: number}> = ({valor, subindo = true, s = 1}) => {
   return (
     <g transform={`scale(${s})`}>
       <path d="M-180,320 L-140,-10 M180,320 L140,-10" stroke="#3B2A20" strokeWidth={18} strokeLinecap="round" />
