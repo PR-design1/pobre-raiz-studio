@@ -120,6 +120,13 @@ const EXECUTIVO: FiguranteLook = {pele: '#F2C9A0', camisa: '#2B2B33', calca: '#2
 const MOCA20: FiguranteLook = {pele: '#E3B58C', camisa: '#2E8B8B', calca: '#2E8B8B', saia: true, cabelo: '#1E1512', hair: 'curto', brincos: '#E9C46A', sapato: '#7A2E3A'};
 const SENHOR20: FiguranteLook = {pele: '#C98B5E', camisa: '#6E5A3A', calca: '#3A3A2A', cabelo: '#BDBDBD', hair: 'careca', chapeuAba: '#4A3B2A', bigode: '#BDBDBD', social: true, sapato: '#111'};
 
+/** Vai e volta dentro de um trecho [a,b] (sem atravessar a cena): posição, sentido e distância andada. */
+const vaiVolta = (t: number, a: number, b: number, v: number, fase = 0) => {
+  const L = b - a, d = (t * v + fase * L) % (2 * L);
+  const ida = d < L;
+  return {x: ida ? a + d : b - (d - L), facing: (ida ? 1 : -1) as 1 | -1, dist: t * v};
+};
+
 export const NovaYorkTeste: React.FC = () => {
   const {fps, width, height} = useVideoConfig();
   const t = useCurrentFrame() / fps;
@@ -127,25 +134,32 @@ export const NovaYorkTeste: React.FC = () => {
   const Y = NOVA_YORK.characterY;
   const crash = interpolate(t, [3.2, 3.6], [0, 1], c);
   const panico = crash > 0.5;
+  const v = panico ? 2.2 : 1;
+  // cada pessoa no SEU trecho e na SUA faixa de profundidade (ninguém passa por cima de ninguém)
+  const fundo = [
+    {look: {...EXECUTIVO, gravataBorboleta: undefined}, trecho: [560, 780], y: Y - 290, s: 0.44, anda: true, seed: 141},
+    {look: MOCA20, trecho: [1020, 1020], y: Y - 290, s: 0.44, anda: false, seed: 142},
+    {look: SENHOR20, trecho: [1600, 1840], y: Y - 290, s: 0.44, anda: true, seed: 143},
+    {look: {...JOE, bone: '#2B3A67', camisa: '#E9E1CF'}, trecho: [2480, 2480], y: Y - 290, s: 0.44, anda: false, seed: 144},
+    {look: {...EXECUTIVO, chapeuAba: '#6B5E44', camisa: '#6B5E44', calca: '#6B5E44'}, trecho: [2760, 3000], y: Y - 290, s: 0.44, anda: true, seed: 145},
+  ];
+  const meio = [
+    {look: MOCA20, trecho: [140, 400], y: Y - 160, s: 0.58, seed: 131, fase: 0},
+    {look: SENHOR20, trecho: [3260, 3260], y: Y - 160, s: 0.58, seed: 132, fase: 0.5},
+  ];
   const world: SceneLayer = {
     id: 'cena',
     node: (
       <g>
-        <Figurante look={MOCA20} positionX={400 + ((t * (panico ? 260 : 110)) % 2600)} positionY={Y - 150} scale={0.6} facing={1} expression={panico ? 'scared' : 'happy'} pose={panico ? 'hands_on_head' : 'standing'} animation="walk" walkDistance={(t * 110) / 0.6} seed={131} />
-        <Figurante look={SENHOR20} positionX={3000 - ((t * (panico ? 240 : 90)) % 2600)} positionY={Y - 140} scale={0.6} facing={-1} expression={panico ? 'scared' : 'neutral'} pose="holding_phone" animation="walk" walkDistance={(t * 90) / 0.6} seed={132} />
-        {[
-          {x: 700, y: Y - 260, s: 0.46, look: {...EXECUTIVO, gravataBorboleta: undefined}, f: 1 as const, seed: 141},
-          {x: 980, y: Y - 280, s: 0.44, look: MOCA20, f: -1 as const, seed: 142},
-          {x: 1750, y: Y - 290, s: 0.44, look: SENHOR20, f: 1 as const, seed: 143},
-          {x: 2650, y: Y - 270, s: 0.45, look: {...JOE, bone: '#2B3A67', camisa: '#E9E1CF'}, f: -1 as const, seed: 144},
-          {x: 2950, y: Y - 250, s: 0.46, look: {...EXECUTIVO, chapeuAba: '#6B5E44', camisa: '#6B5E44', calca: '#6B5E44'}, f: -1 as const, seed: 145},
-        ].map((p, i) => {
-          const anda = i % 2 === 0;
-          const v = panico ? 180 : 60;
-          const x = anda ? p.x + p.f * ((t * v) % 900) : p.x;
-          return <Figurante key={p.seed} look={p.look} positionX={x} positionY={p.y} scale={p.s} facing={p.f} expression={panico ? 'scared' : 'happy'} pose={panico ? 'hands_on_head' : 'standing'} animation={anda ? 'walk' : 'idle'} walkDistance={anda ? (t * v) / p.s : undefined} seed={p.seed} />;
+        {fundo.map((p, i) => {
+          const m = p.anda ? vaiVolta(t * v, p.trecho[0], p.trecho[1], 70, i * 0.3) : {x: p.trecho[0], facing: (i % 2 ? -1 : 1) as 1 | -1, dist: 0};
+          return <Figurante key={p.seed} look={p.look} positionX={m.x} positionY={p.y} scale={p.s} facing={m.facing} expression={panico ? 'scared' : 'happy'} pose={panico ? 'hands_on_head' : 'standing'} animation={p.anda ? 'walk' : 'idle'} walkDistance={p.anda ? m.dist / p.s : undefined} seed={p.seed} />;
         })}
-        <Figurante look={EXECUTIVO} positionX={1300} positionY={Y - 60} scale={0.8} expression={panico ? 'scared' : 'excited'} pose={panico ? 'hands_on_head' : 'celebrating'} seed={133} />
+        {meio.map((p) => {
+          const m = vaiVolta(t * v, p.trecho[0], p.trecho[1], 110, p.fase);
+          return <Figurante key={p.seed} look={p.look} positionX={m.x} positionY={p.y} scale={p.s} facing={m.facing} expression={panico ? 'scared' : 'happy'} pose={panico ? 'hands_on_head' : 'standing'} animation="walk" walkDistance={m.dist / p.s} seed={p.seed} />;
+        })}
+        <Figurante look={EXECUTIVO} positionX={1350} positionY={Y - 60} scale={0.8} expression={panico ? 'scared' : 'excited'} pose={panico ? 'hands_on_head' : 'celebrating'} seed={133} />
         <Figurante look={JOE} positionX={2150} positionY={Y} scale={1} facing={-1} expression={panico ? 'surprised' : 'excited'} pose={panico ? 'standing' : 'pointing'} seed={130} />
       </g>
     ),
