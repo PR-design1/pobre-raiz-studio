@@ -299,7 +299,7 @@ export const LONGO02ThumbB: React.FC = () => {
   const Y = CASA_MAE.characterY;
   return (
     <Thumb layers={casaMaeLayers({t: 1})} camH={{x: 1900, y: 1150, zoom: 0.6}} camV={{x: 0, y: 0, zoom: 1}}
-      titulo={[{txt: 'PRESENTE, CEIA'}, {txt: 'E VIAGEM', cor: A, faixa: true}]}
+      titulo={[{txt: 'COMO COUBE'}, {txt: 'EM R$ 300?', cor: A, faixa: true}]}
       mundo={<DonaRaiz positionX={2080} positionY={Y + 60} scale={1.15} expression="happy" pose="presenting" animation="none" seed={51} />}
       frente={() => <g transform="translate(1080,360) rotate(4) scale(0.42)"><CalculadoraViagem p={1} /></g>} />
   );
@@ -308,7 +308,7 @@ export const LONGO02ThumbC: React.FC = () => {
   const Y = CASA_MAE.characterY;
   return (
     <Thumb layers={casaMaeLayers({t: 1})} camH={{x: 2050, y: 1150, zoom: 0.6}} camV={{x: 0, y: 0, zoom: 1}}
-      titulo={[{txt: 'SEM PARCELAR'}, {txt: 'NADA!', cor: A, faixa: true}]}
+      titulo={[{txt: 'AINDA PAGANDO O'}, {txt: 'NATAL PASSADO?', cor: A, faixa: true}]}
       mundo={(
         <g>
           <ZeRaiz positionX={1900} positionY={Y + 60} scale={1.05} expression="excited" pose="celebrating" animation="none" />

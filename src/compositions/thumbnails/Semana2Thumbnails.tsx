@@ -310,7 +310,7 @@ export const LONGO02Thumbnail: React.FC = () => {
   return (
     <Thumb layers={casaMaeLayers({t: 1})}
       camH={{x: 1900, y: 1150, zoom: 0.6}} camV={{x: 2125, y: Y - 520, zoom: 1.1}}
-      titulo={[{txt: 'NATAL'}, {txt: 'SEM DÍVIDA', cor: PALETTE.amarelo, faixa: true}]}
+      titulo={[{txt: 'O TRUQUE'}, {txt: 'DO ENVELOPE', cor: PALETTE.amarelo, faixa: true}]}
       frente={(v) => (
         <g transform={v ? 'translate(800,680) rotate(6) scale(0.95)' : 'translate(1040,190) rotate(6) scale(0.8)'}>
           <rect x={-170} y={-110} width={340} height={230} rx={16} fill="#FFF7E0" stroke={K} strokeWidth={8} />
