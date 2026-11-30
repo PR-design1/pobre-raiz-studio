@@ -41,15 +41,36 @@ export const CalendarioFolheia: React.FC<{p: number; semanas?: number; s?: numbe
   );
 };
 
-/** Celular com barras de sinal: `sinal` 0..1 (barras sumindo); com 0 mostra "SEM SINAL" piscando. */
+/** Celular com barras de sinal: `sinal` 0..1 (barras sumindo); com 0 mostra um X vermelho e "SEM SINAL" piscando.
+ *  Feito para se destacar do cenário: halo claro atrás, capinha colorida, tela clara e contorno grosso. */
 export const CelularSinal: React.FC<{sinal: number; t: number; s?: number}> = ({sinal, t, s = 1}) => {
   const barras = Math.round(sinal * 4);
+  const semSinal = barras === 0;
+  const tremor = semSinal ? Math.sin(t * 40) * 3 : 0;
   return (
-    <g transform={`scale(${s})`}>
-      <rect x={-70} y={-130} width={140} height={260} rx={22} fill="#2B2B2E" stroke={K} strokeWidth={6} />
-      <rect x={-56} y={-110} width={112} height={210} rx={10} fill="#DDF3FF" />
-      {[0, 1, 2, 3].map((i) => <rect key={i} x={-40 + i * 22} y={-40 - i * 16} width={16} height={40 + i * 16} rx={3} fill={i < barras ? PALETTE.verde : '#B8C4CC'} stroke={K} strokeWidth={2} />)}
-      {barras === 0 && Math.floor(t * 3) % 2 === 0 ? <text y={50} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={22} fill={PALETTE.vermelho}>SEM SINAL</text> : null}
+    <g transform={`scale(${s}) translate(${tremor},0)`}>
+      {/* halo para separar do fundo */}
+      <circle r={230} fill="#FFFFFF" opacity={0.22} />
+      <circle r={175} fill="#FFFFFF" opacity={0.35} />
+      <rect x={-92} y={-162} width={200} height={340} rx={34} fill={SOMBRA} opacity={0.25} />
+      {/* capinha e aparelho */}
+      <rect x={-104} y={-178} width={208} height={356} rx={38} fill="#9BC53D" stroke={K} strokeWidth={9} />
+      <rect x={-84} y={-158} width={168} height={316} rx={22} fill="#1E1E22" stroke={K} strokeWidth={5} />
+      <rect x={-72} y={-140} width={144} height={276} rx={14} fill="#FFFFFF" />
+      <rect x={-20} y={-152} width={40} height={8} rx={4} fill="#444" />
+      {/* barra de status */}
+      <rect x={-72} y={-140} width={144} height={34} rx={14} fill="#E9EEF3" />
+      {/* barras de sinal grandes */}
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={-52 + i * 28} y={-10 - i * 22} width={22} height={40 + i * 22} rx={4} fill={i < barras ? PALETTE.verde : '#D5DCE2'} stroke={K} strokeWidth={4} />
+      ))}
+      {semSinal ? (
+        <g>
+          <path d="M-46,-70 L46,22 M46,-70 L-46,22" stroke={PALETTE.vermelho} strokeWidth={16} strokeLinecap="round" />
+          {Math.floor(t * 3) % 2 === 0 ? <text y={92} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={25} fill={PALETTE.vermelho}>SEM SINAL</text> : null}
+        </g>
+      ) : <text y={92} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={26} fill="#2B3A67">chamando…</text>}
+      <path d="M-62,-100 L-30,-130" stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.6} />
     </g>
   );
 };

@@ -28,7 +28,7 @@ export const BetoTeste: React.FC = () => {
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
         <rect width={1920} height={1080} fill={PALETTE.creme} opacity={0} />
         <g transform="translate(300,330)"><CalendarioFolheia p={interpolate(t, [0, 4], [0, 1], c)} s={0.75} /></g>
-        <g transform="translate(1660,300)"><CelularSinal sinal={interpolate(t, [0.5, 2.5], [1, 0], c)} t={t} s={0.9} /></g>
+        <g transform="translate(1380,420)"><CelularSinal sinal={interpolate(t, [0.5, 2.5], [1, 0], c)} t={t} s={1.1} /></g>
         <g transform="translate(1480,880)"><MensagemCombinado ok={interpolate(t, [2.5, 3.2], [0, 1], c)} s={0.65} /></g>
         <g transform="translate(960,120)"><NotificacaoPix p={interpolate(t, [3.5, 4.2], [0, 1], c)} s={0.8} /></g>
       </svg>
