@@ -36,7 +36,7 @@ export type RigInput = {
   armOverride?: {left?: Partial<ArmPose>; right?: Partial<ArmPose>};
   walkDistance?: number; // distância andada (unidades locais): sincroniza os passos com o deslocamento (pé não patina)
   v4?: boolean; // motor de movimento v4 (padrão: ligado)
-  turn?: number; // giro 3/4 do rosto e do tronco fora da caminhada (0..1)
+  turn?: number; // giro do rosto e do tronco: 0 frente, 1 = 3/4, 2 = perfil
 };
 
 export type ArmRig = {shoulder: Vec; elbow: Vec; wrist: Vec; foreAngle: number; hand: HandShape; behind?: boolean};
@@ -115,7 +115,9 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     lean = WALK.lean * I + Math.sin(q * Math.PI * 4) * 0.8 * I;
   }
   // -1..1: + = braço à frente (oposto à perna do mesmo lado)
-  const turn = walking ? Math.min(1, I) : clamp01(inp.turn ?? 0); // giro 3/4 do tronco e do rosto
+  // giro: 0 = frente, 1 = 3/4, 2 = perfil (o rosto usa o valor inteiro; corpo, braços e pernas usam até 3/4)
+  const turnFull = inp.turn !== undefined ? Math.max(0, Math.min(2, inp.turn)) : walking ? Math.min(1, I) : 0;
+  const turn = Math.min(1, turnFull);
   const swingOf = (s: 1 | -1) => (walking ? (-(s > 0 ? feet.right.dx : feet.left.dx) / Math.max(1, WA)) * Math.min(1, I) : 0);
   if (inp.animation === 'jump') {
     const c = (f / inp.fps) * 1.25; // pulos por segundo
@@ -184,7 +186,7 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     headTilt: pose.headTilt + (walking ? Math.sin(q * Math.PI * 4 + 0.6) * 1.6 * I : 0) + ws.tilt,
     shakeX: shakeX + ws.x * 0.35,
     lean,
-    faceTurn: turn,
+    faceTurn: turnFull,
     gaze: idleLife ? gaze(f, inp.fps, inp.seed) : {x: 0, y: 0},
     arms: {left: mkArm(-1, pose.left), right: mkArm(1, pose.right)},
     legs: {left: mkLeg(-1), right: mkLeg(1)},

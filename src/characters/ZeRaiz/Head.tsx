@@ -179,7 +179,13 @@ const Glasses: React.FC = () => (
   </g>
 );
 
-export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) => (
+export const Effects: React.FC<{effects: Effect[]; t: number; turn?: number}> = ({effects, t, turn = 0}) => {
+  // giro (0 frente → 2 perfil): efeitos do rosto acompanham os traços; o lado de lá some atrás da cabeça
+  const t1 = Math.min(1, turn), t2 = Math.max(0, turn - 1);
+  const dx = t1 * 30 - t2 * 8, sx = 1 - 0.15 * t1 - 0.35 * t2;
+  const farO = (side: number) => (side < 0 ? Math.max(0, 1 - t2 * 1.6) : 1);
+  const rosto = `translate(${dx},0) scale(${sx},1)`;
+  return (
   <g>
     {effects.map((e) => {
       switch (e) {
@@ -188,7 +194,7 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
           return (
             <g key={e} fill={TEAR} stroke={K} strokeWidth={4}>
               {[-1, 1].map((s) => (
-                <g key={s}>
+                <g key={s} transform={rosto} opacity={farO(s)}>
                   <path d={`M${s * 50 - 12},38 Q${s * 50 - 16},70 ${s * 50 - 8},96 Q${s * 50 + 2},70 ${s * 50 + 2},38 Z`} />
                   <path d={`M${s * 50 - 6},${100 + k * 50} q-9,14 0,20 q9,-6 0,-20Z`} opacity={1 - k} />
                 </g>
@@ -203,7 +209,7 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
           return (
             <g key={e}>
               {sides.map((s) => (
-                <g key={s} transform={`translate(${s * 128},${-20 + k * 24})`} opacity={1 - k * 0.6}>
+                <g key={s} transform={`translate(${s * 128 + (s < 0 ? t2 * 40 : -t2 * 14)},${-20 + k * 24})`} opacity={(1 - k * 0.6) * farO(s)}>
                   <path d="M0,-28 Q16,-2 0,14 Q-16,-2 0,-28Z" fill={TEAR} stroke={K} strokeWidth={4} />
                   <path d="M-4,-10 Q-6,-2 -2,4" fill="none" stroke="#FFFFFF" strokeWidth={3.5} strokeLinecap="round" />
                 </g>
@@ -214,7 +220,7 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
         case 'gloom':
           // linhas de pavor (mangá) descendo pela testa
           return (
-            <g key={e} opacity={0.5}>
+            <g key={e} opacity={0.5} transform={rosto}>
               {/* sombra azulada na testa + linhas verticais entre olhos e testa */}
               <path d="M-90,-30 Q0,-70 90,-30 L90,-12 Q0,-46 -90,-12 Z" fill="#5B6FB5" opacity={0.35} />
               <g stroke="#3F4F94" strokeWidth={4} strokeLinecap="round">
@@ -225,7 +231,7 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
         case 'forehead':
           // rugas de tensão na testa
           return (
-            <g key={e} fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.4}>
+            <g key={e} fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.4} transform={rosto}>
               <path d="M-26,-50 Q0,-58 26,-50" />
               <path d="M-16,-38 Q0,-43 16,-38" />
             </g>
@@ -262,7 +268,8 @@ export const Effects: React.FC<{effects: Effect[]; t: number}> = ({effects, t}) 
       }
     })}
   </g>
-);
+  );
+};
 
 // Touca de Natal (acessório sazonal, substitui o boné). Silhueta ÚNICA e lisa (cúpula + ponta caída num só
 // contorno), faixa branca curva acompanhando a testa com pontas arredondadas (sem quinas), pompom na ponta.
@@ -296,30 +303,47 @@ export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookO
       <circle r={R} fill={C.pele} stroke={K} strokeWidth={W + 2} />
       <HeadShade r={R} skin={C.pele} turn={turn} />
       <circle r={R} fill="none" stroke={K} strokeWidth={W + 2} />
-      {turn > 0.05 ? (
-        <g opacity={Math.min(1, turn * 1.5)} transform={`translate(${-R * 0.5 - 6},18)`}>
-          <ellipse rx={20} ry={30} fill={C.pele} stroke={K} strokeWidth={W - 1} />
-          <path d="M-4,-14 Q8,0 -4,14" fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />
-        </g>
-      ) : null}
-      {/* giro 3/4 (turn 0..1): os traços deslizam para a frente e se estreitam, como numa esfera */}
-      <g transform={`translate(${fx + turn * 52},${fy}) scale(${1 - 0.2 * turn},1)`}>
-        <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} wave={face.brows.wave} />
-        <Brow s={1} inner={face.brows.inner + asym} outer={face.brows.outer + asym} wave={face.brows.wave} />
-        {glasses < 0.98 ? (
-          <g opacity={1 - glasses}>
-            <Eye type={face.eyes} cx={-50} s={-1} look={look} blink={blink} />
-            <Eye type={face.eyes} cx={50} s={1} look={look} blink={blink} />
+      {(() => {
+        // giro contínuo: 0 frente → 1 (3/4) → 2 (perfil). Os traços deslizam para a frente da esfera; o olho e a
+        // sobrancelha do lado de lá encolhem e somem atrás da curva; a orelha vem para o meio da cabeça.
+        const t1 = Math.min(1, turn), t2 = Math.max(0, turn - 1);
+        const off = fx + t1 * 30 - t2 * 8;
+        const farS = Math.max(0.05, 1 - 0.3 * t1 - 0.7 * t2), farO = Math.max(0, 1 - t2 * 1.6), farDx = t2 * 30;
+        const nearS = 1 - 0.08 * t1 - 0.3 * t2;
+        const at = (cx: number, sx: number) => `translate(${cx},0) scale(${sx},1) translate(${-cx},0)`;
+        const earX = -R + 6 + t2 * R * 0.72; // 3/4: orelha do lado de lá na borda; perfil: orelha no meio da cabeça
+        return (
+          <g>
+            {turn > 0.05 ? (
+              <g opacity={Math.min(1, Math.max(0, turn - 0.35) * 2)} transform={`translate(${earX},18)`}>
+                <ellipse rx={20 + t2 * 6} ry={30 + t2 * 4} fill={C.pele} stroke={K} strokeWidth={W - 1} />
+                <path d="M-4,-14 Q8,0 -4,14" fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />
+                <path d="M4,-8 Q-6,0 4,8" fill="none" stroke={K} strokeWidth={3} strokeLinecap="round" opacity={0.5} />
+              </g>
+            ) : null}
+            <clipPath id="ze-rosto"><circle r={R - 2} /></clipPath>
+            <g clipPath="url(#ze-rosto)">
+              <g transform={`translate(${off},${fy})`}>
+                <g transform={`translate(${farDx},0) ${at(-50, farS)}`} opacity={farO}>
+                  <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} wave={face.brows.wave} />
+                  {glasses < 0.98 ? <g opacity={1 - glasses}><Eye type={face.eyes} cx={-50} s={-1} look={look} blink={blink} /></g> : null}
+                </g>
+                <g transform={`translate(${-t2 * 22},0) ${at(50, nearS)}`}>
+                  <Brow s={1} inner={face.brows.inner + asym} outer={face.brows.outer + asym} wave={face.brows.wave} />
+                  {glasses < 0.98 ? <g opacity={1 - glasses}><Eye type={face.eyes} cx={50} s={1} look={look} blink={blink} /></g> : null}
+                </g>
+                <Blush turn={turn} />
+                <g transform={`translate(${t1 * 6 + t2 * 30},0) ${at(0, 1 - 0.22 * t1 - 0.3 * t2)}`}><Mouth type={face.mouth} /></g>
+                {glasses > 0.02 ? (
+                  <g transform={`translate(${t2 * 20},${(1 - glasses) * -70}) ${at(0, 1 - 0.2 * t1 - 0.3 * t2)}`} opacity={Math.min(1, glasses * 1.5)}>
+                    <Glasses />
+                  </g>
+                ) : null}
+              </g>
+            </g>
           </g>
-        ) : null}
-        <Blush />
-        <Mouth type={face.mouth} />
-        {glasses > 0.02 ? (
-          <g transform={`translate(0,${(1 - glasses) * -70})`} opacity={Math.min(1, glasses * 1.5)}>
-            <Glasses />
-          </g>
-        ) : null}
-      </g>
+        );
+      })()}
       {hat === 'natal' ? <TocaNatal t={t} turn={turn} /> : cap ? (
         <g>
           <path d="M-146,-30 C-150,-122 -92,-174 0,-174 C92,-174 150,-122 146,-30 Q0,-52 -146,-30 Z" fill={C.bone} stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
@@ -328,7 +352,7 @@ export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookO
           <path d="M44,-44 Q150,-84 232,-38 Q160,-18 56,-28 Z" transform={`translate(${turn * 22},${-turn * 4}) rotate(${aba},56,-36)`} fill={C.bone} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
         </g>
       ) : null}
-      <Effects effects={face.effects} t={t} />
+      <Effects effects={face.effects} t={t} turn={turn} />
     </g>
   );
 };

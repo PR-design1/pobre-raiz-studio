@@ -1,6 +1,10 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
+### studio-0.16.0 — 30/11/2026 · D25: 60 qps + Zé de 3/4 e de perfil
+- `Episodio60`: envelope dos episódios novos (motor de movimento v4 + desfoque de movimento); `FPS_V4 = 60`.
+- Zé com giro contínuo de 0 (frente) a 1 (3/4) e 2 (perfil): olho e sobrancelha do lado de lá encolhem e somem, orelha vai para o meio da cabeça, boca e bochechas acompanham, e os efeitos do rosto (suor, lágrimas, pavor, rugas) seguem o giro.
+- Testes: `GiroTeste` (folha 5 ângulos × 3 expressões) e `GiroAnim` (60 qps).
 ### studio-0.15.0 — 29/11/2026 · HISTORIA01 + EP009 (✅ aprovados pelo criador; vídeos finais entregues)
 - HISTORIA01 "Quando o preço mudava todo dia" (longo, Dinheiro na História): cenários novos `supermercado_anos90` (setores organizados, entrada, ilha de promoção, refrigerador, hortifrúti, caixa), `cozinha_1993` (mesa detalhada) e `varanda`; Dona Lurdes, remarcador, vó e neta; etiquetadora, cédulas que trocam de nome, CR$ × URV, bola de neve na ladeira, cofre bloqueado, régua URV, balão de lembrança e comentários subindo. Final −14,2 LUFS / −1,2 dBTP; thumbnail a partir da referência do criador.
 - EP009 "O boleto que não era do banco": cenário novo `ponto_onibus`; golpista (silhueta), lupa, checklist, boleto com layout real e boleto falso com sinais de golpe. Final −14,2 LUFS / −1,4 dBTP.
