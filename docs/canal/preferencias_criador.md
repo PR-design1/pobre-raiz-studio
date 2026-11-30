@@ -18,6 +18,8 @@
 | Conferir **os dois formatos** (16:9 e 9:16): nada importante cortado; no vertical, espaço livre embaixo para a legenda | revisões de enquadramento |
 | Elemento que não acha lugar sem cobrir personagem → **tirar** (não forçar) | cesta da loja, pipa do churrasco |
 | Objeto de **primeiro plano só entra se aparecer inteiro e reconhecível** (nada de coisa cortada no canto que não se entende); elemento de fundo não pode "flutuar" (ex.: pás de moinho sem o moinho) | HISTORIA02 (30/11): hidrante/carroça cortados, moinho e canal confusos |
+| Vasos de planta **caprichados** (vaso com borda, faixa, brilho; planta cheia) — usar `props/VasoPlanta` | LONGO02 (30/11) |
+| Elemento de fundo pequeno precisa **dizer o que é** (casa vizinha com porta, janelas acesas, cerca); se não der para entender, aumentar ou tirar | LONGO02 (30/11) |
 | Água/canal precisa ser **reconhecível**: borda (mureta), reflexo, ondinhas e um barco à vista | canal da Holanda |
 | **Não usar cena vista de dentro do carro**; carro aparece **de lado, na rua**, com quem está dentro visível pela janela | EP010 (30/11): "essa ideia de interior do carro não vai ficar legal" |
 
@@ -43,6 +45,7 @@
 | Cabelo e acessórios **não cobrem o rosto** ao andar/girar (brincos, cachos, rabo) | Dona Lurdes, neta |
 | Cabelos crespos/cacheados **bonitos e bem resolvidos** (puffs, coque, volume atrás) | personagem do 1:13, neta |
 | Chapéus/toucas **bem encaixados** na cabeça | toca de Natal, cartola |
+| **Gorro de Papai Noel só em vídeo cujo assunto é o Natal** (e com moderação); nunca como enfeite em cena comum | LONGO02 (30/11) |
 | Expressões **detalhadas e com acabamento** | "melhore as expressões" |
 | Juninho e outros "exagerados": humor **sem humilhar** | regra do canal |
 

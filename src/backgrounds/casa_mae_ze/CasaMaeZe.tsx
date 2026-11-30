@@ -7,6 +7,7 @@ import React from 'react';
 import {Easing, interpolate} from 'remotion';
 import {OUTLINE, PALETTE} from '../../config/brand';
 import type {SceneLayer} from '../../camera/Camera';
+import {VasoPlanta} from '../../props/VasoPlanta';
 
 export const CASA_MAE = {width: 3400, height: 1920, floorY: 1380, characterY: 1700, mesa: {x: 1700, y: 1560}} as const;
 
@@ -33,16 +34,28 @@ const Ceu: React.FC<{t: number}> = ({t}) => (
   </g>
 );
 
-const Morros: React.FC = () => (
+/** Morros ao longe + CASAS DOS VIZINHOS (bem reconhecíveis: telhado, porta com luz, janelas acesas, cerca,
+ *  luzinhas de Natal no beiral). */
+const Vizinha: React.FC<{x: number; y: number; s: number; cor: string; t: number}> = ({x, y, s, cor, t}) => (
+  <g transform={`translate(${x},${y}) scale(${s})`}>
+    <rect x={-170} y={-200} width={340} height={200} fill={cor} stroke={K} strokeWidth={6} />
+    <path d="M-200,-200 L0,-320 L200,-200 Z" fill="#8E3A24" stroke={K} strokeWidth={6} strokeLinejoin="round" />
+    <rect x={-30} y={-110} width={60} height={110} fill="#FFD86B" stroke={K} strokeWidth={5} />
+    {[-110, 110].map((wx) => <g key={wx}><rect x={wx - 36} y={-160} width={72} height={60} fill="#FFD86B" stroke={K} strokeWidth={5} /><path d={`M${wx},-160 l0,60 M${wx - 36},-130 l72,0`} stroke={K} strokeWidth={3} /></g>)}
+    <path d="M-170,-196 Q0,-170 170,-196" fill="none" stroke={K} strokeWidth={3} />
+    {Array.from({length: 8}).map((_, i) => <circle key={i} cx={-150 + i * 43} cy={-188 + Math.sin((i / 7) * Math.PI) * 12} r={7} fill={['#E63946', '#F2C14E', '#2E8B57', '#3A86FF'][i % 4]} opacity={Math.floor(t * 2 + i) % 3 ? 1 : 0.4} />)}
+    <ellipse cx={0} cy={10} rx={150} ry={20} fill="#FFE9A8" opacity={0.25} />
+    {/* cerca */}
+    {Array.from({length: 9}).map((_, i) => <rect key={i} x={-220 + i * 55} y={-50} width={14} height={60} fill="#C8925A" stroke={K} strokeWidth={3} />)}
+    <path d="M-220,-30 L230,-30" stroke="#C8925A" strokeWidth={8} />
+  </g>
+);
+
+const Morros: React.FC<{t: number}> = ({t}) => (
   <g>
     <path d="M-1200,800 Q-300,620 600,760 Q1500,600 2400,740 Q3300,620 4600,780 L4600,1400 L-1200,1400 Z" fill="#2E3A5E" stroke={K} strokeWidth={O - 2} />
-    {[[-400, 780], [400, 740], [2300, 720], [3300, 760]].map(([x, y], i) => (
-      <g key={i}>
-        <rect x={x} y={y} width={140} height={100} fill="#4A4F7A" stroke={K} strokeWidth={4} />
-        <path d={`M${x - 14},${y} L${x + 70},${y - 50} L${x + 154},${y} Z`} fill="#3A3F66" stroke={K} strokeWidth={4} />
-        <rect x={x + 50} y={y + 30} width={40} height={36} fill="#FFD86B" />
-      </g>
-    ))}
+    <Vizinha x={-420} y={1010} s={0.85} cor="#E8C6D6" t={t} />
+    <Vizinha x={3450} y={1000} s={0.8} cor="#CFE3C2" t={t} />
   </g>
 );
 
@@ -164,12 +177,8 @@ const VagaLumes: React.FC<{t: number}> = ({t}) => (
   </g>
 );
 
-const PrimeiroPlano: React.FC = () => (
-  <g transform="translate(260,1860) scale(0.9)">
-    <ellipse cx={30} cy={40} rx={130} ry={16} fill={SOMBRA} opacity={0.3} />
-    {[-60, -25, 15, 50].map((a, i) => <path key={i} transform={`rotate(${a})`} d="M0,-40 Q-60,-170 0,-300 Q60,-170 0,-40 Z" fill={i % 2 ? '#2E7A45' : '#24693A'} stroke={K} strokeWidth={6} />)}
-    <path d="M-80,-40 L80,-40 L62,40 L-62,40 Z" fill="#B5523B" stroke={K} strokeWidth={O} strokeLinejoin="round" />
-  </g>
+const PrimeiroPlano: React.FC<{t: number}> = ({t}) => (
+  <g transform="translate(240,1880)"><VasoPlanta tipo="flores" cor="#B5523B" faixa="#F2E3C6" t={t} s={1.2} /></g>
 );
 
 export const casaMaeLayers = (p: {t?: number}): {background: SceneLayer[]; foreground: SceneLayer[]} => {
@@ -177,13 +186,13 @@ export const casaMaeLayers = (p: {t?: number}): {background: SceneLayer[]; foreg
   return {
     background: [
       {id: 'cm-00-ceu', parallax: 0.25, node: <Ceu t={t} />},
-      {id: 'cm-01-morros', parallax: 0.45, node: <Morros />},
+      {id: 'cm-01-morros', parallax: 0.45, node: <Morros t={t} />},
       {id: 'cm-02-casa', parallax: 0.85, node: <Casa t={t} />},
       {id: 'cm-03-quintal', parallax: 1, node: <Quintal />},
     ],
     foreground: [
       {id: 'cm-07-vagalumes', parallax: 1.03, node: <VagaLumes t={t} />},
-      {id: 'cm-08-frente', parallax: 1.12, node: <PrimeiroPlano />},
+      {id: 'cm-08-frente', parallax: 1.12, node: <PrimeiroPlano t={t} />},
       {id: 'cm-09-luz', parallax: 1, node: <rect x={-1200} y={-800} width={5800} height={3800} fill="#FFB86B" opacity={0.06} />},
     ],
   };

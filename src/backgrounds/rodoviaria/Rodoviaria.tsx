@@ -6,6 +6,7 @@
 import React from 'react';
 import {FONTS, OUTLINE, PALETTE, fontFamily} from '../../config/brand';
 import type {SceneLayer} from '../../camera/Camera';
+import {VasoPlanta} from '../../props/VasoPlanta';
 
 export const RODOVIARIA = {width: 3400, height: 1920, floorY: 1380, characterY: 1700, guiche: {x: 2550}, horizonte: 980, fugaX: 1700} as const;
 
@@ -127,14 +128,8 @@ const Bancos: React.FC = () => (
   </g>
 );
 
-const PrimeiroPlano: React.FC = () => (
-  <g>
-    <g transform="translate(380,1830) scale(0.9)">
-      <ellipse cx={30} cy={40} rx={120} ry={16} fill={SOMBRA} opacity={0.2} />
-      {[-60, -25, 15, 50].map((a, i) => <path key={i} transform={`rotate(${a})`} d="M0,-40 Q-60,-160 0,-280 Q60,-160 0,-40 Z" fill={i % 2 ? '#3E9A52' : '#2E8B57'} stroke={K} strokeWidth={6} />)}
-      <path d="M-80,-40 L80,-40 L62,40 L-62,40 Z" fill="#E9E1CF" stroke={K} strokeWidth={O} strokeLinejoin="round" />
-    </g>
-  </g>
+const PrimeiroPlano: React.FC<{t: number}> = ({t}) => (
+  <g transform="translate(380,1840)"><VasoPlanta tipo="espada" cor="#E9E1CF" faixa="#2E6B4E" t={t} s={1.05} /></g>
 );
 
 export const rodoviariaLayers = (p: {t?: number}): {background: SceneLayer[]; foreground: SceneLayer[]} => {
@@ -146,7 +141,7 @@ export const rodoviariaLayers = (p: {t?: number}): {background: SceneLayer[]; fo
       {id: 'rd-02-area', parallax: 1, node: <g><Piso /><Guiches /><Bancos /></g>},
     ],
     foreground: [
-      {id: 'rd-08-frente', parallax: 1.12, node: <PrimeiroPlano />},
+      {id: 'rd-08-frente', parallax: 1.12, node: <PrimeiroPlano t={t} />},
       {id: 'rd-09-luz', parallax: 1, node: <rect x={-1200} y={-800} width={5800} height={3800} fill="#FFD58A" opacity={0.07} />},
     ],
   };

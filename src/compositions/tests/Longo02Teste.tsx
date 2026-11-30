@@ -32,7 +32,7 @@ const POVO: FiguranteLook[] = [
   {pele: '#8D5A3B', camisa: '#E76F51', calca: '#2C3E50', cabelo: '#161616', hair: 'cacheado', saia: true, sapato: '#222'},
   {pele: '#F2C9A0', camisa: '#3A86FF', calca: '#4A3B2A', cabelo: '#7A4A20', hair: 'curto', bone: '#F2C14E', sapato: '#3A2A1A'},
   {pele: '#C98B5E', camisa: '#F4A6B7', calca: '#7B4F9E', cabelo: '#C9C3BA', hair: 'coque', oculos: true, saia: true, sapato: '#5A3A22'},
-  {pele: '#5E3A24', camisa: '#2E8B57', calca: '#2B2B2E', cabelo: '#161616', hair: 'curto', gorro: '#C0392B', sapato: '#111'},
+  {pele: '#5E3A24', camisa: '#2E8B57', calca: '#2B2B2E', cabelo: '#161616', hair: 'curto', bone: '#2E8B57', sapato: '#111'},
   {pele: '#E3B58C', camisa: '#9B5DE5', calca: '#1F2A44', cabelo: '#C9A24B', hair: 'longo', sapato: '#5A3A22'},
   {pele: '#B07A55', camisa: '#F2C14E', calca: '#3A3F4B', cabelo: '#2A1A12', hair: 'puffs', elastico: '#E63946', sapato: '#222'},
 ];
@@ -78,7 +78,7 @@ export const RodoviariaTeste: React.FC = () => {
 
 const MAE_ZE: FiguranteLook = {pele: '#F2DCC4', camisa: '#2E8B57', calca: '#5A3A6E', saia: true, cabelo: '#D9D9D9', hair: 'coque', oculos: true, avental: '#F4A6B7', sapato: '#3A2A1A'};
 const TIA: FiguranteLook = {pele: '#C98B5E', camisa: '#E76F51', calca: '#2C3E50', saia: true, cabelo: '#2A1A12', hair: 'longo', brincos: '#E9C46A', sapato: '#222'};
-const PRIMO: FiguranteLook = {pele: '#D9A57C', camisa: '#3A86FF', calca: '#2B2B2E', cabelo: '#2A1A12', hair: 'topete', gorro: '#C0392B', sapato: '#222'};
+const PRIMO: FiguranteLook = {pele: '#D9A57C', camisa: '#3A86FF', calca: '#2B2B2E', cabelo: '#2A1A12', hair: 'topete', sapato: '#222'};
 const PRIMA: FiguranteLook = {pele: '#8D5A3B', camisa: '#F2C14E', calca: '#7B4F9E', saia: true, cabelo: '#161616', hair: 'puffs', elastico: '#E63946', sapato: '#222'};
 
 export const CeiaTeste: React.FC = () => {
