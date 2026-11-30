@@ -6,7 +6,7 @@ export const isBlinking = (frame: number, fps: number, seed = 0): boolean => {
   let t = Math.floor(fps * (0.6 + hash(seed) * 1.2));
   let i = 0;
   while (t <= frame) {
-    if (frame < t + 3) return true;
+    if (frame < t + Math.max(3, Math.round(fps * 0.1))) return true; // ≈ 0,1 s em qualquer fps
     t += Math.floor(fps * (2.6 + hash(seed * 13 + i) * 1.4));
     i++;
   }

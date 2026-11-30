@@ -1,7 +1,8 @@
 // Componente oficial de Zé Raiz (13.5–13.7). Retorna um <g> SVG; use dentro de um <svg>.
 // Parâmetros universais: positionX, positionY, scale, rotation, opacity, facing, expression, pose,
 // animation, animationSpeed, animationIntensity, visible, accessoryState, startFrame, endFrame.
-import React from 'react';
+import React, {useContext} from 'react';
+import {MotionContext} from '../../animations/life';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {isBlinking} from '../../animations/cycles';
 import {CHARACTER_COLORS, OUTLINE, PALETTE} from '../../config/brand';
@@ -43,9 +44,10 @@ export type ZeRaizProps = {
   seed?: number;
   shadow?: boolean;
   walkDistance?: number; // deslocamento já percorrido (unidades do quadro): passos sincronizados, sem patinar
+  turn?: number; // giro 3/4 do rosto/tronco parado (0..1), ex.: olhar para quem está ao lado
 };
 
-const resolve = (p: ZeRaizProps, frame: number, fps: number) => {
+const resolve = (p: ZeRaizProps, frame: number, fps: number, v4 = true) => {
   const local = frame - (p.startFrame ?? 0);
   const rig = computeZeRig({
     pose: p.pose ?? 'standing',
@@ -59,6 +61,8 @@ const resolve = (p: ZeRaizProps, frame: number, fps: number) => {
     seed: p.seed ?? 3,
     armOverride: p.armOverride,
     walkDistance: p.walkDistance !== undefined ? p.walkDistance / (p.scale ?? 1) : undefined,
+    v4,
+    turn: p.turn,
   });
   const placement: Placement = {x: p.positionX, y: p.positionY, scale: p.scale ?? 1, facing: p.facing ?? 1, rotation: p.rotation ?? 0};
   return {rig, local, placement};
@@ -222,7 +226,12 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
   if (p.visible === false) return null;
   if (p.startFrame !== undefined && frame < p.startFrame) return null;
   if (p.endFrame !== undefined && frame > p.endFrame) return null;
-  const {rig, local, placement} = resolve(p, frame, fps);
+  const {v4} = useContext(MotionContext);
+  const {rig, local, placement} = resolve(p, frame, fps, v4);
+  // movimento secundário: o boné "atrasa" em relação à cabeça (velocidade dos últimos quadros)
+  const prev = v4 ? resolve(p, Math.max(0, frame - Math.max(2, Math.round(fps / 15))), fps, v4).rig : rig;
+  const walkDrag = v4 && (p.animation ?? 'idle') === 'walk' ? -6 : 0;
+  const lag = {x: Math.max(-20, Math.min(20, -(rig.headCenter.x - prev.headCenter.x) * 1.6 + walkDrag)), y: Math.max(-20, Math.min(20, -(rig.headCenter.y - prev.headCenter.y) * 1.6))};
   const face = ZE_EXPRESSIONS[p.expression ?? 'neutral'];
   const g = p.accessoryState?.glasses;
   const glasses = typeof g === 'number' ? g : g ? 1 : 0;
@@ -243,7 +252,7 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
         <SleeveOutline arm={rig.arms.right} />
         <Body rig={rig} />
         <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
-          <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} hat={p.accessoryState?.hat} t={t} turn={rig.faceTurn} lookOverride={p.look ?? (rig.faceTurn > 0 ? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn, y: face.look.y} : undefined)} />
+          <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} hat={p.accessoryState?.hat} t={t} turn={rig.faceTurn} lag={lag} lookOverride={p.look ?? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn + rig.gaze.x, y: face.look.y + rig.gaze.y}} />
         </g>
         {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
         {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} gripW={p.heldSize?.right} /> : null}

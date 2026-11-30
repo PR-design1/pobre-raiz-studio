@@ -2,6 +2,7 @@
 // quadril, joelhos e tornozelos (13.6). Coordenadas locais: origem no chão,
 // entre os pés; y negativo para cima. Altura total ≈ 650 unidades.
 import {breath} from '../../animations/cycles';
+import {easeOutBack, easeOutCubic, anticipate, gaze, weightShift, clamp01} from '../../animations/life';
 import {add, dir, lerp, type Vec} from '../../utils/geometry';
 import {ZE_POSES, type ArmPose, type HandShape, type PoseDef, type ZePose} from './poses';
 
@@ -34,6 +35,8 @@ export type RigInput = {
   seed: number;
   armOverride?: {left?: Partial<ArmPose>; right?: Partial<ArmPose>};
   walkDistance?: number; // distância andada (unidades locais): sincroniza os passos com o deslocamento (pé não patina)
+  v4?: boolean; // motor de movimento v4 (padrão: ligado)
+  turn?: number; // giro 3/4 do rosto e do tronco fora da caminhada (0..1)
 };
 
 export type ArmRig = {shoulder: Vec; elbow: Vec; wrist: Vec; foreAngle: number; hand: HandShape; behind?: boolean};
@@ -47,6 +50,7 @@ export type ZeRig = {
   shakeX: number;
   lean: number; // inclinação do corpo (graus, + = para a frente)
   faceTurn: number; // 0..1 rosto virado para a frente da caminhada (3/4)
+  gaze: {x: number; y: number}; // olhar que passeia (v4)
   arms: {left: ArmRig; right: ArmRig};
   legs: {left: LegRig; right: LegRig};
 };
@@ -63,15 +67,20 @@ const blendArm = (a: ArmPose, b: ArmPose, t: number): ArmPose => ({
 
 export const computeZeRig = (inp: RigInput): ZeRig => {
   const t = Math.max(0, Math.min(1, inp.poseTransition ?? 1));
+  const v4 = inp.v4 !== false;
   const table: Record<string, PoseDef> = {...ZE_POSES, ...(inp.poseTable ?? {})};
   const to = table[inp.pose] ?? ZE_POSES.standing;
   const from = table[inp.previousPose ?? inp.pose] ?? to;
+  // v4: corpo/cabeça lideram (saída suave), braços vêm logo depois e passam um pouco do ponto (ação sobreposta + exagero)
+  const changing = (inp.previousPose ?? inp.pose) !== inp.pose && t > 0 && t < 1;
+  const tBody = v4 ? easeOutCubic(t / 0.75) : t;
+  const tArm = v4 ? easeOutBack(clamp01((t - 0.12) / 0.88), 1.4) : t;
   const pose = {
-    left: blendArm(from.left, to.left, t),
-    right: blendArm(from.right, to.right, t),
-    chest: lerp(('chest' in from ? from.chest : 0) ?? 0, ('chest' in to ? to.chest : 0) ?? 0, t),
-    headTilt: lerp(('headTilt' in from ? from.headTilt : 0) ?? 0, ('headTilt' in to ? to.headTilt : 0) ?? 0, t),
-    crouch: lerp(('crouch' in from ? from.crouch : 0) ?? 0, ('crouch' in to ? to.crouch : 0) ?? 0, t),
+    left: blendArm(from.left, to.left, tArm),
+    right: blendArm(from.right, to.right, tArm),
+    chest: lerp(('chest' in from ? from.chest : 0) ?? 0, ('chest' in to ? to.chest : 0) ?? 0, tBody),
+    headTilt: lerp(('headTilt' in from ? from.headTilt : 0) ?? 0, ('headTilt' in to ? to.headTilt : 0) ?? 0, tBody),
+    crouch: lerp(('crouch' in from ? from.crouch : 0) ?? 0, ('crouch' in to ? to.crouch : 0) ?? 0, tBody),
   };
   const I = inp.intensity;
   const f = inp.frame * inp.speed;
@@ -79,6 +88,10 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
 
   let bodyY = pose.crouch;
   let shakeX = 0;
+  // v4: antecipação (agacha um pouco antes de mudar de pose) e vida em pose parada
+  if (v4 && changing) bodyY += -anticipate(t, 1) * 10;
+  const idleLife = v4 && inp.animation === 'idle';
+  const ws = idleLife ? weightShift(f, inp.fps, inp.seed) : {x: 0, tilt: 0};
   // ---- caminhada (v2): passada sincronizada, pé plantado no chão, joelho dobrando, braços frente/trás ----
   const walking = inp.animation === 'walk';
   const WA = WALK.stride * I; // meia passada
@@ -102,7 +115,7 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     lean = WALK.lean * I + Math.sin(q * Math.PI * 4) * 0.8 * I;
   }
   // -1..1: + = braço à frente (oposto à perna do mesmo lado)
-  const turn = walking ? Math.min(1, I) : 0; // giro 3/4 do tronco e do rosto para o lado da caminhada
+  const turn = walking ? Math.min(1, I) : clamp01(inp.turn ?? 0); // giro 3/4 do tronco e do rosto
   const swingOf = (s: 1 | -1) => (walking ? (-(s > 0 ? feet.right.dx : feet.left.dx) / Math.max(1, WA)) * Math.min(1, I) : 0);
   if (inp.animation === 'jump') {
     const c = (f / inp.fps) * 1.25; // pulos por segundo
@@ -167,11 +180,12 @@ export const computeZeRig = (inp: RigInput): ZeRig => {
     bodyY,
     breath: br,
     chest: pose.chest,
-    headCenter: {x: D.headCenter.x + shakeX + turn * 16, y: D.headCenter.y + bodyY - br * 3},
-    headTilt: pose.headTilt + (walking ? Math.sin(q * Math.PI * 4 + 0.6) * 1.6 * I : 0),
-    shakeX,
+    headCenter: {x: D.headCenter.x + shakeX + turn * 16 + ws.x * 0.6, y: D.headCenter.y + bodyY - br * 3},
+    headTilt: pose.headTilt + (walking ? Math.sin(q * Math.PI * 4 + 0.6) * 1.6 * I : 0) + ws.tilt,
+    shakeX: shakeX + ws.x * 0.35,
     lean,
     faceTurn: turn,
+    gaze: idleLife ? gaze(f, inp.fps, inp.seed) : {x: 0, y: 0},
     arms: {left: mkArm(-1, pose.left), right: mkArm(1, pose.right)},
     legs: {left: mkLeg(-1), right: mkLeg(1)},
   };

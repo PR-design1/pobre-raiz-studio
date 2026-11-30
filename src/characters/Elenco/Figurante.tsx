@@ -1,7 +1,9 @@
 // Elenco de apoio (D17): figurantes configuráveis no esqueleto do Zé (rig compartilhado, 13.6).
 // Pele, roupa, cabelo e acessórios por parâmetro; expressões e poses do Zé; mãos com a trava de gestos.
 // Universo Pobre Raiz: NÃO falam. Causos: podem ter falas curtas (D13), animadas por fora (boca).
-import React from 'react';
+import React, {useContext} from 'react';
+import {MotionContext} from '../../animations/life';
+import type {Viseme} from '../../animations/visemes';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {isBlinking} from '../../animations/cycles';
 import {OUTLINE, PALETTE} from '../../config/brand';
@@ -57,6 +59,10 @@ export type FiguranteProps = {
   opacity?: number;
   expression?: ZeExpression;
   pose?: ZePose;
+  previousPose?: ZePose;
+  poseTransition?: number;
+  turn?: number; // giro 3/4 parado (0..1)
+  viseme?: Viseme; // formato da boca na fala (D13); com talking = abertura
   animation?: ZeAnimation;
   animationSpeed?: number;
   armOverride?: {left?: Partial<ArmPose>; right?: Partial<ArmPose>};
@@ -68,8 +74,8 @@ export type FiguranteProps = {
   walkDistance?: number;
 };
 
-const resolve = (p: FiguranteProps, frame: number, fps: number) => {
-  const rig = computeZeRig({pose: p.pose ?? 'standing', animation: p.animation ?? 'idle', frame, fps, speed: p.animationSpeed ?? 1, intensity: 1, seed: p.seed ?? 11, armOverride: p.armOverride, walkDistance: p.walkDistance !== undefined ? p.walkDistance / (p.scale ?? 1) : undefined});
+const resolve = (p: FiguranteProps, frame: number, fps: number, v4 = true) => {
+  const rig = computeZeRig({pose: p.pose ?? 'standing', previousPose: p.previousPose, poseTransition: p.poseTransition, animation: p.animation ?? 'idle', frame, fps, speed: p.animationSpeed ?? 1, intensity: 1, seed: p.seed ?? 11, armOverride: p.armOverride, walkDistance: p.walkDistance !== undefined ? p.walkDistance / (p.scale ?? 1) : undefined, v4, turn: p.turn});
   const placement: Placement = {x: p.positionX, y: p.positionY, scale: p.scale ?? 1, facing: p.facing ?? 1, rotation: p.rotation ?? 0};
   return {rig, placement};
 };
@@ -344,17 +350,63 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
   return <path d={`M${-R - 4},-10 C${-R - 10},${-R - 20} ${R + 10},${-R - 20} ${R + 4},-10 C${R - 10},-60 ${R - 60},-86 0,-90 C${-R + 60},-86 ${-R + 10},-60 ${-R - 4},-10 Z`} fill={c} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />;
 };
 
+// boca falando por visema: A (aberta), E (larga), O (redonda), U (biquinho), M (lábios fechados), F (dente no lábio)
+const BocaFala: React.FC<{v: Viseme; amp: number}> = ({v, amp}) => {
+  const a = Math.max(0, Math.min(1, amp));
+  const IN = '#580101', TG = '#E5484D';
+  switch (v) {
+    case 'M':
+      return <path d="M-24,76 Q0,82 24,76" fill="none" stroke={K} strokeWidth={8} strokeLinecap="round" />;
+    case 'F':
+      return (
+        <g>
+          <path d="M-26,72 Q0,66 26,72 Q24,90 0,92 Q-24,90 -26,72 Z" fill={IN} stroke={K} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M-20,72 L20,72 L18,82 L-18,82 Z" fill={PALETTE.branco} />
+        </g>
+      );
+    case 'O':
+      return (
+        <g>
+          <ellipse cx={0} cy={78} rx={18} ry={14 + 12 * a} fill={IN} stroke={K} strokeWidth={6} />
+          <ellipse cx={0} cy={86 + 6 * a} rx={9} ry={5} fill={TG} />
+        </g>
+      );
+    case 'U':
+      return <ellipse cx={0} cy={78} rx={12} ry={11 + 5 * a} fill={IN} stroke={K} strokeWidth={6} />;
+    case 'E':
+      return (
+        <g>
+          <path d={`M-36,72 Q0,66 36,72 Q30,${84 + 12 * a} 0,${86 + 12 * a} Q-30,${84 + 12 * a} -36,72 Z`} fill={IN} stroke={K} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M-30,72 Q0,67 30,72 L28,79 Q0,75 -28,79 Z" fill={PALETTE.branco} />
+        </g>
+      );
+    default: // A
+      return (
+        <g>
+          <path d={`M-28,68 Q0,62 28,68 Q26,${92 + 22 * a} 0,${96 + 22 * a} Q-26,${92 + 22 * a} -28,68 Z`} fill={IN} stroke={K} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M-24,68 Q0,63 24,68 L22,75 Q0,71 -22,75 Z" fill={PALETTE.branco} />
+          <ellipse cx={0} cy={86 + 18 * a} rx={14} ry={6} fill={TG} />
+        </g>
+      );
+  }
+};
+
 export const Figurante: React.FC<FiguranteProps> = (p) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const {rig, placement} = resolve(p, frame, fps);
+  const {v4} = useContext(MotionContext);
+  const {rig, placement} = resolve(p, frame, fps, v4);
+  const prev = v4 ? resolve(p, Math.max(0, frame - Math.max(2, Math.round(fps / 15))), fps, v4).rig : rig;
+  const walkDrag = v4 && (p.animation ?? 'idle') === 'walk' ? -8 : 0;
+  const lag = {x: Math.max(-22, Math.min(22, -(rig.headCenter.x - prev.headCenter.x) * 1.8 + walkDrag)), y: Math.max(-22, Math.min(22, -(rig.headCenter.y - prev.headCenter.y) * 1.8))};
   const face = ZE_EXPRESSIONS[p.expression ?? 'neutral'];
   const blink = (p.animation ?? 'idle') !== 'none' && isBlinking(frame, fps, p.seed ?? 11);
   const t = frame / fps;
   const look = p.look;
   const s = placement.scale;
   const talk = p.talking ?? 0;
-  const lookX = face.look.x + (0.65 - face.look.x) * rig.faceTurn;
+  const lookX = face.look.x + (0.65 - face.look.x) * rig.faceTurn + rig.gaze.x;
+  const lookY = face.look.y + rig.gaze.y;
   return (
     <g transform={`translate(${placement.x},${placement.y}) rotate(${placement.rotation}) scale(${s * placement.facing},${s})`} opacity={p.opacity ?? 1}>
       {p.shadow !== false ? <ellipse cx={0} cy={2} rx={120} ry={17} fill={K} opacity={0.18} /> : null}
@@ -365,7 +417,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       <Leg leg={rig.legs.left} s={-1} look={look} />
       <Leg leg={rig.legs.right} s={1} look={look} />
       <Pelvis rig={rig} layer="fill" width={68} color={look.saia ? look.calca : look.calca} />
-      <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}><Hair look={look} back turn={rig.faceTurn} /></g>
+      <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}><g transform={`translate(${lag.x * 0.5},${lag.y * 0.6})`}><Hair look={look} back turn={rig.faceTurn} /></g></g>
       {look.capa ? (
         <g transform={`translate(${rig.shakeX},${ZE_DIM.hemY + rig.bodyY}) translate(0,${-ZE_DIM.hemY})`}>
           <path d="M-112,-332 Q0,-350 112,-332 L196,-30 Q0,0 -196,-30 Z" fill={look.capa} stroke={K} strokeWidth={W} strokeLinejoin="round" />
@@ -384,10 +436,10 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
         <g transform={`translate(${lookX * 10 + rig.faceTurn * 52},${face.look.y * 6}) scale(${1 - 0.2 * rig.faceTurn},1)`}>
           <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} />
           <Brow s={1} inner={face.brows.inner} outer={face.brows.outer} />
-          <Eye type={face.eyes} cx={-50} s={-1} look={{x: lookX, y: face.look.y}} blink={blink} skin={look.pele} />
-          <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: face.look.y}} blink={blink} skin={look.pele} />
+          <Eye type={face.eyes} cx={-50} s={-1} look={{x: lookX, y: lookY}} blink={blink} skin={look.pele} />
+          <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: lookY}} blink={blink} skin={look.pele} />
           <Blush skin={look.pele} />
-          {talk > 0.05 ? <ellipse cx={0} cy={76} rx={26} ry={6 + 22 * talk} fill="#580101" stroke={K} strokeWidth={6} /> : <Mouth type={face.mouth} />}
+          {talk > 0.05 || (p.viseme && p.viseme !== 'rest') ? <BocaFala v={p.viseme ?? 'A'} amp={Math.max(talk, p.viseme && p.viseme !== 'rest' ? 0.5 : 0)} /> : <Mouth type={face.mouth} />}
           {look.bigode ? <path d="M0,50 Q-26,34 -54,46 Q-62,58 -48,64 Q-22,62 0,56 Q22,62 48,64 Q62,58 54,46 Q26,34 0,50 Z" fill={look.bigode} stroke={K} strokeWidth={4} strokeLinejoin="round" /> : null}
           {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
           {look.oculosEscuros ? <g><path d="M-96,-10 Q-50,-16 -12,-8 Q-14,44 -54,44 Q-92,40 -96,-10 Z M96,-10 Q50,-16 12,-8 Q14,44 54,44 Q92,40 96,-10 Z" fill="#1B1B1B" stroke={K} strokeWidth={5} /><path d="M-12,-6 L12,-6" stroke={K} strokeWidth={6} /><path d="M-80,2 L-56,-4" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.6} /></g> : null}
@@ -409,7 +461,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           const tr = rig.faceTurn;
           const cx = d < 0 ? -(R - 4) + tr * R * 0.42 : R - 4;
           const op = d < 0 ? 1 : Math.max(0, 1 - tr * 3);
-          return op > 0 ? <circle key={d} cx={cx} cy={44} r={18} fill="none" stroke={look.brincos} strokeWidth={6} opacity={op} /> : null;
+          return op > 0 ? <circle key={d} cx={cx + lag.x * 0.7} cy={44 + Math.abs(lag.y) * 0.3} r={18} fill="none" stroke={look.brincos} strokeWidth={6} opacity={op} /> : null;
         }) : null}
         {look.cartola ? (
           // cartola apoiada no alto da cabeça (aba encaixada na curva do crânio), levemente inclinada
