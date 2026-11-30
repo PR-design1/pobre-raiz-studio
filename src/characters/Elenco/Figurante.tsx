@@ -21,7 +21,7 @@ const K = PALETTE.preto;
 const W = OUTLINE.personagem;
 const R = ZE_DIM.headR;
 
-export type HairStyle = 'curto' | 'longo' | 'rabo' | 'coque' | 'careca' | 'cacheado' | 'topete' | 'puffs';
+export type HairStyle = 'curto' | 'longo' | 'rabo' | 'rabo_alto' | 'coque' | 'careca' | 'cacheado' | 'topete' | 'puffs';
 export type FiguranteLook = {
   pele: string;
   camisa: string;
@@ -47,6 +47,12 @@ export type FiguranteLook = {
   bigode?: string; // bigode (cor)
   cracha?: string; // crachá de funcionário (texto)
   elastico?: string; // cor dos elásticos dos puffs
+  prendedor?: string; // cor do prendedor do rabo de cavalo (rabo / rabo_alto)
+  brincoTipo?: 'argola' | 'bolinha'; // formato dos brincos (padrão: argola)
+  cilios?: boolean; // dois cílios curtos no canto de fora de cada olho
+  corrente?: string; // corrente grossa no pescoço (cor)
+  sola?: string; // tênis: cor da sola e da biqueira (o sapato vira tênis com cadarço)
+  boneAbertura?: boolean; // boné virado para trás mostrando a abertura da tira na testa, com o cabelo saindo
 };
 
 export type FiguranteProps = {
@@ -95,6 +101,13 @@ const Leg: React.FC<{leg: LegRig; s: 1 | -1; look: FiguranteLook}> = ({leg, s, l
       <path d={d} transform={`translate(${s * 15},0)`} fill="none" stroke={shade(look.saia ? look.pele : look.calca, 0.22)} strokeWidth={18} strokeLinejoin="round" strokeLinecap="round" />
       <g transform={`translate(${leg.ankle.x + s * 6},${leg.ankle.y}) rotate(${s * 5})`}>
         <path d="M-48,36 L50,36 Q58,36 56,22 Q52,-2 26,-6 L-28,-6 Q-56,-2 -56,22 Q-56,36 -48,36 Z" fill={look.sapato ?? K} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+        {look.sola ? (
+          <g>
+            {/* tênis: sola grossa + biqueira na cor da sola, cadarço */}
+            <path d="M-55,22 L57,22 Q58,36 50,36 L-48,36 Q-57,36 -55,22 Z" fill={look.sola} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+            <path d="M-14,2 L6,-2 M-16,10 L8,6" stroke={look.sola} strokeWidth={5} strokeLinecap="round" />
+          </g>
+        ) : null}
       </g>
     </g>
   );
@@ -174,6 +187,15 @@ const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig: rig0, look}) =>
           <text y={14} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={15} fill={K}>{look.cracha}</text>
         </g>
       ) : null}
+      {look.corrente ? (
+        <g transform={`translate(${rig.faceTurn * 40},0)`}>
+          {Array.from({length: 11}).map((_, i) => {
+            const a = Math.PI * (0.08 + (i / 10) * 0.84);
+            const x = Math.cos(a) * 46, y = -336 + Math.sin(a) * 40;
+            return <ellipse key={i} cx={x} cy={y} rx={i % 2 ? 9 : 11} ry={i % 2 ? 11 : 8} transform={`rotate(${(a * 180) / Math.PI - 90} ${x} ${y})`} fill={look.corrente} stroke={K} strokeWidth={3.5} />;
+          })}
+        </g>
+      ) : null}
       {look.social || look.gravataBorboleta ? (
         <g transform={`translate(${rig.faceTurn * 40},0)`}>
           <path d="M-40,-338 L-6,-300 L-26,-292 L-52,-326 Z M40,-338 L6,-300 L26,-292 L52,-326 Z" fill={PALETTE.branco} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
@@ -206,10 +228,19 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
         </g>
       );
     }
+    if (h === 'rabo_alto') return (
+      // rabo de cavalo ALTO (Dona Raiz): sai do alto da cabeça, do lado esquerdo da tela, e cai em "S" até a altura do
+      // ombro, com a ponta virada para dentro. No giro, o rabo vai para trás da cabeça.
+      <g transform={`translate(${sh * 1.6},0)`}>
+        <path d={`M${-R * 0.35},${-R * 0.92} C${-R - 40},${-R - 10} ${-R - 120},-40 ${-R - 70},70 C${-R - 50},120 ${-R - 70},${R + 40} ${-R - 20},${R + 46} C${-R + 10},${R + 50} ${-R + 14},${R + 18} ${-R - 6},${R + 12} C${-R - 30},${R} ${-R - 20},90 ${-R + 6},40 C${-R + 30},-10 ${-R * 0.4},${-R * 0.55} ${-R * 0.1},${-R * 0.7} Z`} fill={c} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+        <path d={`M${-R - 30},-30 C${-R - 70},20 ${-R - 50},80 ${-R - 40},${R}`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" opacity={0.3} />
+        <path d={`M${-R - 6},0 C${-R - 30},50 ${-R - 26},100 ${-R - 10},${R + 10}`} fill="none" stroke={shade(c, 0.35)} strokeWidth={8} strokeLinecap="round" opacity={0.5} />
+      </g>
+    );
     if (h === 'rabo') return (
       <g transform={`translate(${sh},0)`}>
         <path d={`M${R - 30},-70 C${R + 70},-60 ${R + 80},30 ${R + 40},${R + 40} C${R + 30},${R + 70} ${R + 6},${R + 60} ${R + 10},${R + 20} C${R + 30},30 ${R + 10},-20 ${R - 40},-30 Z`} fill={c} stroke={K} strokeWidth={W} strokeLinejoin="round" />
-        <ellipse cx={R - 6} cy={-48} rx={16} ry={22} transform={`rotate(-30 ${R - 6} -48)`} fill={PALETTE.vermelho} stroke={K} strokeWidth={4} />
+        <ellipse cx={R - 6} cy={-48} rx={16} ry={22} transform={`rotate(-30 ${R - 6} -48)`} fill={look.prendedor ?? PALETTE.vermelho} stroke={K} strokeWidth={4} />
       </g>
     );
     if (h === 'cacheado') {
@@ -267,6 +298,23 @@ const Hair: React.FC<{look: FiguranteLook; back?: boolean; turn?: number}> = ({l
   const fx = turn * 34;
   const hairline = `C${R - 16},-46 ${fx + 46},-78 ${fx},-80 C${fx - 46},-78 ${-R + 16},-46 ${xL},${yE}`;
   const cap = `M${xL},${yE} A${rr},${rr} 0 1 1 ${xR},${yE} ${hairline} Z`;
+  if (h === 'rabo_alto') {
+    // franja de lado (Dona Raiz): a risca fica à direita da tela e a franja varre a testa para a esquerda, descendo
+    // sobre a têmpora; prendedor no alto, onde nasce o rabo.
+    const capR = `M${xL},${yE} A${rr},${rr} 0 1 1 ${xR},${yE} C${R - 6},-60 ${fx + 70},-96 ${fx + 34},-104 C${fx - 10},-88 ${-R + 40},-70 ${xL + 6},${yE + 22} Z`;
+    return (
+      <g>
+        <path d={capR} fill={c2} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+        <path d={`M${fx + 30},-100 C${fx - 10},-84 ${-R + 50},-64 ${-R + 22},-26`} fill="none" stroke={K} strokeWidth={3} strokeLinecap="round" opacity={0.35} />
+        <path d={`M${fx + 40},-116 C${fx + 60},-130 ${fx + 70},-140 ${fx + 76},-150`} fill="none" stroke={K} strokeWidth={3} strokeLinecap="round" opacity={0.3} />
+        <path d={`M${-R + 30},-120 Q${-R + 60},-150 ${-10},-160`} fill="none" stroke={shade(c, 0.35)} strokeWidth={9} strokeLinecap="round" opacity={0.45} />
+        <g transform={`translate(${-R * 0.66 - turn * 40},${-R * 0.74}) rotate(-55)`}>
+          <ellipse rx={30} ry={17} fill={look.prendedor ?? PALETTE.amarelo} stroke={K} strokeWidth={W - 2} />
+          <path d="M-14,-6 Q0,2 14,-6" fill="none" stroke={K} strokeWidth={2.5} opacity={0.4} />
+        </g>
+      </g>
+    );
+  }
   if (h === 'cacheado') {
     // no giro 3/4 (caminhada), os cachos do lado do rosto recuam e encolhem para não cobrir a face
     const curls = Array.from({length: 11}).map((_, i) => {
@@ -451,10 +499,12 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           <g transform={`translate(${t2 * 30},0) ${at(-50, Math.max(0.05, 1 - 0.7 * t2))}`} opacity={Math.max(0, 1 - t2 * 1.6)}>
             <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} />
             <Eye type={face.eyes} cx={-50} s={-1} look={{x: lookX, y: lookY}} blink={blink} skin={look.pele} />
+            {look.cilios && !blink ? <path d="M-76,-12 l-13,-9 M-80,-1 l-14,-3" fill="none" stroke={K} strokeWidth={4.5} strokeLinecap="round" /> : null}
           </g>
           <g transform={`translate(${-t2 * 22},0) ${at(50, 1 - 0.3 * t2)}`}>
             <Brow s={1} inner={face.brows.inner} outer={face.brows.outer} />
             <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: lookY}} blink={blink} skin={look.pele} />
+            {look.cilios && !blink ? <path d="M76,-12 l13,-9 M80,-1 l14,-3" fill="none" stroke={K} strokeWidth={4.5} strokeLinecap="round" /> : null}
           </g>
           <Blush skin={look.pele} perfil={t2} />
           <g transform={`translate(${t2 * 30},0) ${at(0, 1 - 0.3 * t2)}`}>
@@ -495,7 +545,10 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           const tr = t1;
           const cx = d < 0 ? -(R - 4) + tr * R * 0.42 + t2 * (earX + R - 4 - R * 0.42) : R - 4;
           const op = d < 0 ? 1 : Math.max(0, 1 - tr * 3);
-          return op > 0 ? <circle key={d} cx={cx + lag.x * 0.7} cy={44 + Math.abs(lag.y) * 0.3} r={18} fill="none" stroke={look.brincos} strokeWidth={6} opacity={op} /> : null;
+          if (op <= 0) return null;
+          return look.brincoTipo === 'bolinha'
+            ? <circle key={d} cx={cx + lag.x * 0.2} cy={36} r={11} fill={look.brincos} stroke={K} strokeWidth={4} opacity={op} />
+            : <circle key={d} cx={cx + lag.x * 0.7} cy={44 + Math.abs(lag.y) * 0.3} r={18} fill="none" stroke={look.brincos} strokeWidth={6} opacity={op} />;
         }) : null}
         {look.cartola ? (
           // cartola apoiada no alto da cabeça (aba encaixada na curva do crânio), levemente inclinada
@@ -510,9 +563,20 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
         ) : null}
         {look.bone ? (
           <g>
-            <path d={`M${-R - 2},-30 C${-R - 6},${-R - 22} ${R + 6},${-R - 22} ${R + 2},-30 Q0,-52 ${-R - 2},-30 Z`} fill={look.bone} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+            {/* copa seguindo o crânio (arco de raio R+5): cobre todo o cabelo do topo */}
+            <path d={`M${-R - 5},-30 A${R + 5},${R + 5} 0 0 1 ${R + 5},-30 Q0,-52 ${-R - 5},-30 Z`} fill={look.bone} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
             <path d={`M${-R + 30},-44 Q${-R - 70},-70 ${-R - 96},-28 Q${-R - 40},-18 ${-R + 30},-28 Z`} fill={look.bone} stroke={K} strokeWidth={W} strokeLinejoin="round" />
-            <circle cx={0} cy={-R - 18} r={12} fill={look.bone} stroke={K} strokeWidth={W - 1} />
+            <circle cx={0} cy={-R - 10} r={12} fill={look.bone} stroke={K} strokeWidth={W - 1} />
+            {look.boneAbertura ? (
+              // boné virado: a abertura da tira aparece na testa, com o cabelo saindo por ela
+              <g transform={`translate(${t1 * 30},0)`}>
+                {/* abertura em arco logo acima da testa, com o topete saindo por ela */}
+                <path d="M-40,-40 Q-42,-88 0,-90 Q42,-88 40,-40 Q0,-50 -40,-40 Z" fill={look.cabelo ?? K} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+                <path d="M-30,-44 l6,-26 l9,20 l8,-30 l9,28 l9,-24 l8,30" fill={look.cabelo ?? K} stroke={K} strokeWidth={3} strokeLinejoin="round" />
+                <path d="M-48,-100 Q0,-114 48,-100 L46,-86 Q0,-100 -46,-86 Z" fill={shade(look.bone ?? '#D62828', -0.12)} stroke={K} strokeWidth={W - 3} strokeLinejoin="round" />
+                {[-27, -9, 9, 27].map((x) => <circle key={x} cx={x} cy={-97} r={3.5} fill={K} />)}
+              </g>
+            ) : null}
           </g>
         ) : null}
         {look.gorro ? <g transform="translate(0,-24)"><TocaNatal t={t} turn={t1} cor={look.gorro} /></g> : null}
