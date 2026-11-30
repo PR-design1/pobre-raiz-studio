@@ -6,6 +6,7 @@ import {SceneView, type SceneLayer} from '../../camera/Camera';
 import {firmaLayers, FIRMA} from '../../backgrounds/firma_confraternizacao/FirmaConfraternizacao';
 import {ZeRaiz} from '../../characters/ZeRaiz';
 import {Juninho} from '../../characters/Elenco/FamiliaRaiz';
+import {ColegasFirma} from '../../characters/Elenco/ColegasFirma';
 import {CartazAmigoSecreto, FilaParcelas, ParDeMeias, PoteSorteio, PresenteGigante} from '../../props/AmigoSecreto';
 
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -17,6 +18,7 @@ export const FirmaTeste: React.FC = () => {
     id: 'cena',
     node: (
       <g>
+        <ColegasFirma />
         <g transform="translate(830,990)"><PoteSorteio sorteio={interpolate(t, [0.3, 2], [0, 1], c)} nome="JUNINHO" s={0.45} /></g>
         <g transform="translate(1150,700)"><CartazAmigoSecreto s={0.8} /></g>
         <Juninho positionX={2380} positionY={FIRMA.characterY} scale={1} expression="excited" pose="hands_on_hips" seed={71} />
