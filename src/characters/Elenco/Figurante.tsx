@@ -53,6 +53,7 @@ export type FiguranteLook = {
   corrente?: string; // corrente grossa no pescoço (cor)
   sola?: string; // tênis: cor da sola e da biqueira (o sapato vira tênis com cadarço)
   tricornio?: string; // chapéu de três pontas (cor) — época
+  peruca?: string; // peruca de época: rolinhos dos lados + rabicho (cor, use com hair 'curto')
   chapeuAba?: string; // chapéu de aba larga (cor) — época
   boneAbertura?: boolean; // boné virado para trás mostrando a abertura da tira na testa, com o cabelo saindo
 };
@@ -581,11 +582,23 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
             ) : null}
           </g>
         ) : null}
+        {look.peruca ? (
+          <g>
+            {[-1, 1].map((d) => (
+              <g key={d}>
+                {[0, 1].map((k) => <ellipse key={k} cx={d * (R + 6 - t1 * (d > 0 ? 30 : 0))} cy={-6 + k * 52} rx={34} ry={26} fill={look.peruca} stroke={K} strokeWidth={W - 2} opacity={d > 0 ? 1 - Math.min(1, t2) : 1} />)}
+              </g>
+            ))}
+          </g>
+        ) : null}
         {look.tricornio ? (
-          <g transform="translate(0,-112)">
-            <path d="M-150,10 Q-120,-60 0,-70 Q120,-60 150,10 Q60,-12 0,30 Q-60,-12 -150,10 Z" fill={look.tricornio} stroke={K} strokeWidth={W} strokeLinejoin="round" />
-            <path d="M-120,-20 Q0,-130 120,-20" fill={look.tricornio} stroke={K} strokeWidth={W} />
-            <path d="M-140,6 Q0,-40 140,6" fill="none" stroke="#F2C14E" strokeWidth={6} />
+          <g transform="translate(0,-172)">
+            {/* copa */}
+            <path d="M-110,10 Q-100,-110 0,-118 Q100,-110 110,10 Z" fill={look.tricornio} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+            {/* aba dobrada em três pontas (vista de frente: ponta no meio, duas nas laterais) */}
+            <path d="M-200,-30 Q-120,40 0,24 Q120,40 200,-30 L170,40 Q80,70 0,90 Q-80,70 -170,40 Z" fill={look.tricornio} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+            <path d="M-170,40 Q-80,70 0,90 Q80,70 170,40" fill="none" stroke="#F2C14E" strokeWidth={8} />
+            <path d="M-60,-80 Q-40,-100 -10,-104" fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={0.2} strokeLinecap="round" />
           </g>
         ) : null}
         {look.chapeuAba ? (
