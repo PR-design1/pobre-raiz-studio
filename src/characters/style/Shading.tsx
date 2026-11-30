@@ -17,9 +17,9 @@ export const HeadShade: React.FC<{r: number; skin: string; turn?: number}> = ({r
   );
 };
 
-export const Blush: React.FC<{x?: number; y?: number; turn?: number; skin?: string}> = ({x = 84, y = 56, turn = 0, skin}) => {
+export const Blush: React.FC<{x?: number; y?: number; turn?: number; skin?: string; perfil?: number}> = ({x = 84, y = 56, turn = 0, skin, perfil = 0}) => {
   const b = skin ? blushFor(skin) : {color: '#F2828C', opacity: 0.42};
-  const t1 = Math.min(1, turn), t2 = Math.max(0, turn - 1); // turn até 2 (perfil)
+  const t1 = Math.min(1, turn), t2 = Math.max(0, turn - 1) + perfil; // turn até 2 (perfil); `perfil` = só a parte 3/4→perfil
   return (
   <g fill={b.color} opacity={b.opacity}>
     <ellipse cx={-x + t1 * 40 + t2 * 30} cy={y} rx={22 * (1 - t1 * 0.3)} ry={12} opacity={Math.max(0, 1 - t2 * 1.6)} />

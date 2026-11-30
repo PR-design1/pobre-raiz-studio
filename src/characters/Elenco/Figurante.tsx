@@ -61,7 +61,7 @@ export type FiguranteProps = {
   pose?: ZePose;
   previousPose?: ZePose;
   poseTransition?: number;
-  turn?: number; // giro 3/4 parado (0..1)
+  turn?: number; // giro parado: 0 frente, 1 = 3/4, 2 = perfil
   viseme?: Viseme; // formato da boca na fala (D13); com talking = abertura
   animation?: ZeAnimation;
   animationSpeed?: number;
@@ -148,7 +148,8 @@ const Estampa: React.FC<{torso: string; tipo: 'bolinhas' | 'listras' | 'flores';
   );
 };
 
-const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig, look}) => {
+const Body: React.FC<{rig: ZeRig; look: FiguranteLook}> = ({rig: rig0, look}) => {
+  const rig = {...rig0, faceTurn: Math.min(1, rig0.faceTurn)}; // o tronco já está de lado no 3/4
   const hem = ZE_DIM.hemY + rig.bodyY;
   return (
     <g transform={`translate(${rig.shakeX + rig.faceTurn * 12},${hem}) scale(${(1 + rig.chest * 0.04) * (1 - 0.14 * rig.faceTurn)},${1 + rig.breath * 0.012}) translate(0,${-ZE_DIM.hemY})`}>
@@ -405,7 +406,11 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
   const look = p.look;
   const s = placement.scale;
   const talk = p.talking ?? 0;
-  const lookX = face.look.x + (0.65 - face.look.x) * rig.faceTurn + rig.gaze.x;
+  const ft = rig.faceTurn, t1 = Math.min(1, ft), t2 = Math.max(0, ft - 1); // 0 frente → 1 (3/4) → 2 (perfil)
+  const lookX = face.look.x + (0.65 - face.look.x) * t1 + rig.gaze.x;
+  const at = (cx: number, sx: number) => `translate(${cx},0) scale(${sx},1) translate(${-cx},0)`;
+  const earX = -R + 6 + t2 * R * 0.72;
+  const clipId = `fig-rosto-${p.seed ?? 11}`;
   const lookY = face.look.y + rig.gaze.y;
   return (
     <g transform={`translate(${placement.x},${placement.y}) rotate(${placement.rotation}) scale(${s * placement.facing},${s})`} opacity={p.opacity ?? 1}>
@@ -417,7 +422,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       <Leg leg={rig.legs.left} s={-1} look={look} />
       <Leg leg={rig.legs.right} s={1} look={look} />
       <Pelvis rig={rig} layer="fill" width={68} color={look.saia ? look.calca : look.calca} />
-      <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}><g transform={`translate(${lag.x * 0.5},${lag.y * 0.6})`}><Hair look={look} back turn={rig.faceTurn} /></g></g>
+      <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}><g transform={`translate(${lag.x * 0.5},${lag.y * 0.6})`}><Hair look={look} back turn={t1 + t2 * 0.4} /></g></g>
       {look.capa ? (
         <g transform={`translate(${rig.shakeX},${ZE_DIM.hemY + rig.bodyY}) translate(0,${-ZE_DIM.hemY})`}>
           <path d="M-112,-332 Q0,-350 112,-332 L196,-30 Q0,0 -196,-30 Z" fill={look.capa} stroke={K} strokeWidth={W} strokeLinejoin="round" />
@@ -431,23 +436,52 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
       <Body rig={rig} look={look} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
         <circle r={R} fill={look.pele} stroke={K} strokeWidth={W + 2} />
-        <HeadShade r={R} skin={look.pele} turn={rig.faceTurn} />
+        <HeadShade r={R} skin={look.pele} turn={ft} />
         <circle r={R} fill="none" stroke={K} strokeWidth={W + 2} />
-        <g transform={`translate(${lookX * 10 + rig.faceTurn * 52},${face.look.y * 6}) scale(${1 - 0.2 * rig.faceTurn},1)`}>
-          <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} />
-          <Brow s={1} inner={face.brows.inner} outer={face.brows.outer} />
-          <Eye type={face.eyes} cx={-50} s={-1} look={{x: lookX, y: lookY}} blink={blink} skin={look.pele} />
-          <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: lookY}} blink={blink} skin={look.pele} />
-          <Blush skin={look.pele} />
+        {ft > 0.05 ? (
+          // orelha: no 3/4 aparece na borda de trás; no perfil vem para o meio da cabeça
+          <g opacity={Math.min(1, Math.max(0, ft - 0.35) * 2)} transform={`translate(${earX},18)`}>
+            <ellipse rx={20 + t2 * 6} ry={30 + t2 * 4} fill={look.pele} stroke={K} strokeWidth={W - 1} />
+            <path d="M-4,-14 Q8,0 -4,14" fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />
+          </g>
+        ) : null}
+        <clipPath id={clipId}><circle r={R - 2} /></clipPath>
+        <g clipPath={`url(#${clipId})`}>
+        <g transform={`translate(${lookX * 10 + t1 * 52 - t2 * 8},${face.look.y * 6}) scale(${1 - 0.2 * t1},1)`}>
+          <g transform={`translate(${t2 * 30},0) ${at(-50, Math.max(0.05, 1 - 0.7 * t2))}`} opacity={Math.max(0, 1 - t2 * 1.6)}>
+            <Brow s={-1} inner={face.brows.inner} outer={face.brows.outer} />
+            <Eye type={face.eyes} cx={-50} s={-1} look={{x: lookX, y: lookY}} blink={blink} skin={look.pele} />
+          </g>
+          <g transform={`translate(${-t2 * 22},0) ${at(50, 1 - 0.3 * t2)}`}>
+            <Brow s={1} inner={face.brows.inner} outer={face.brows.outer} />
+            <Eye type={face.eyes} cx={50} s={1} look={{x: lookX, y: lookY}} blink={blink} skin={look.pele} />
+          </g>
+          <Blush skin={look.pele} perfil={t2} />
+          <g transform={`translate(${t2 * 30},0) ${at(0, 1 - 0.3 * t2)}`}>
           {talk > 0.05 || (p.viseme && p.viseme !== 'rest') ? <BocaFala v={p.viseme ?? 'A'} amp={Math.max(talk, p.viseme && p.viseme !== 'rest' ? 0.5 : 0)} /> : <Mouth type={face.mouth} />}
           {look.bigode ? <path d="M0,50 Q-26,34 -54,46 Q-62,58 -48,64 Q-22,62 0,56 Q22,62 48,64 Q62,58 54,46 Q26,34 0,50 Z" fill={look.bigode} stroke={K} strokeWidth={4} strokeLinejoin="round" /> : null}
-          {look.oculos ? <g fill="none" stroke={K} strokeWidth={6}><circle cx={-50} cy={12} r={34} /><circle cx={50} cy={12} r={34} /><path d="M-16,10 L16,10" /></g> : null}
-          {look.oculosEscuros ? <g><path d="M-96,-10 Q-50,-16 -12,-8 Q-14,44 -54,44 Q-92,40 -96,-10 Z M96,-10 Q50,-16 12,-8 Q14,44 54,44 Q92,40 96,-10 Z" fill="#1B1B1B" stroke={K} strokeWidth={5} /><path d="M-12,-6 L12,-6" stroke={K} strokeWidth={6} /><path d="M-80,2 L-56,-4" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.6} /></g> : null}
+          </g>
+          {look.oculos ? (
+            <g fill="none" stroke={K} strokeWidth={6}>
+              <circle cx={-50 + t2 * 30} cy={12} r={34} transform={at(-50 + t2 * 30, Math.max(0.05, 1 - 0.7 * t2))} opacity={Math.max(0, 1 - t2 * 1.6)} />
+              <circle cx={50 - t2 * 22} cy={12} r={34 + t2 * 6} transform={at(50 - t2 * 22, 1 - 0.18 * t2)} />
+              <path d={`M${-16 + t2 * 20},10 L${16 - t2 * 22},10`} opacity={Math.max(0, 1 - t2 * 1.6)} />
+              {t2 > 0.3 ? <path d={`M${50 - t2 * 22 - (34 + t2 * 6) * (1 - 0.18 * t2)},8 L${earX + 10},14`} opacity={Math.min(1, (t2 - 0.3) * 2)} /> : null}
+            </g>
+          ) : null}
+          {look.oculosEscuros ? (
+            <g>
+              <path d="M-96,-10 Q-50,-16 -12,-8 Q-14,44 -54,44 Q-92,40 -96,-10 Z" transform={`translate(${t2 * 30},0) ${at(-50, Math.max(0.05, 1 - 0.7 * t2))}`} opacity={Math.max(0, 1 - t2 * 1.6)} fill="#1B1B1B" stroke={K} strokeWidth={5} />
+              <g transform={`translate(${-t2 * 22},0) ${at(50, 1 - 0.3 * t2)}`}><path d="M96,-10 Q50,-16 12,-8 Q14,44 54,44 Q92,40 96,-10 Z" fill="#1B1B1B" stroke={K} strokeWidth={5} /><path d="M30,2 L54,-4" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.6} /></g>
+              <path d="M-12,-6 L12,-6" stroke={K} strokeWidth={6} opacity={Math.max(0, 1 - t2 * 1.6)} />
+            </g>
+          ) : null}
         </g>
-        <Hair look={look} turn={rig.faceTurn} />
+        </g>
+        <Hair look={look} turn={t1 + t2 * 0.4} />
         {look.faixa ? (() => {
           // faixa acompanha o giro: a ponta do lado do rosto sobe e recua
-          const tr = rig.faceTurn;
+          const tr = t1;
           const d = `M${-R + 8 - tr * 10},${-62 - tr * 10} Q${-tr * 30},${-R - 40} ${(R - 8) * (1 - tr * 0.35)},${-62 - tr * 40}`;
           return (
             <g>
@@ -458,8 +492,8 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
         })() : null}
         {look.brincos ? [-1, 1].map((d) => {
           // no giro, o brinco da frente some atrás do rosto e o de trás vai para a orelha visível
-          const tr = rig.faceTurn;
-          const cx = d < 0 ? -(R - 4) + tr * R * 0.42 : R - 4;
+          const tr = t1;
+          const cx = d < 0 ? -(R - 4) + tr * R * 0.42 + t2 * (earX + R - 4 - R * 0.42) : R - 4;
           const op = d < 0 ? 1 : Math.max(0, 1 - tr * 3);
           return op > 0 ? <circle key={d} cx={cx + lag.x * 0.7} cy={44 + Math.abs(lag.y) * 0.3} r={18} fill="none" stroke={look.brincos} strokeWidth={6} opacity={op} /> : null;
         }) : null}
@@ -481,8 +515,8 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
             <circle cx={0} cy={-R - 18} r={12} fill={look.bone} stroke={K} strokeWidth={W - 1} />
           </g>
         ) : null}
-        {look.gorro ? <g transform="translate(0,-24)"><TocaNatal t={t} turn={rig.faceTurn} cor={look.gorro} /></g> : null}
-        <Effects effects={face.effects} t={t} />
+        {look.gorro ? <g transform="translate(0,-24)"><TocaNatal t={t} turn={t1} cor={look.gorro} /></g> : null}
+        <Effects effects={face.effects} t={t} turn={ft} />
       </g>
       {!rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
       {!rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} gripW={p.heldSize?.right} /> : null}
