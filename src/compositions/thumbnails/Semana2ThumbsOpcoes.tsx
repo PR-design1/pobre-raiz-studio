@@ -22,7 +22,7 @@ import {TAVINHO_CASUAL} from '../episodes/CAUSOS001';
 import {BETO, MensagemCombinado} from '../../props/DepoisEuTePago';
 import {BarraTeto, ListaPapel} from '../../props/ListaTeto';
 import {BulboCasa} from '../../props/Bolhas';
-import {LORDE_ASHBY} from '../tests/Historia02Teste';
+import {LORDE_ASHBY, NewtonCostas} from '../tests/Historia02Teste';
 import {CarroApp} from '../../props/CarroApp';
 import {Colchao} from '../../props/RendaVaria';
 import {ParDeMeias, PresenteGigante} from '../../props/AmigoSecreto';
@@ -279,8 +279,11 @@ export const HISTORIA02ThumbB: React.FC = () => {
       titulo={[{txt: 'ATÉ O GÊNIO'}, {txt: 'CAIU NESSA', cor: A, faixa: true}]}
       mundo={(
         <g>
-          <g transform={`translate(2480,${Y - 240})`}><LousaAcoes valor={150} subindo={false} s={0.85} /></g>
-          <Figurante look={LORDE_ASHBY} positionX={1950} positionY={Y + 60} scale={1.15} expression="scared" pose="hands_on_head" animation="none" seed={120} />
+          <g transform={`translate(2680,${Y - 240})`}><LousaAcoes valor={150} subindo={false} s={0.85} /></g>
+          {/* o "gênio" (Newton) de costas, sem rosto, olhando a lousa — com "?" para gerar curiosidade */}
+          <NewtonCostas x={2290} y={Y + 40} s={1.0} />
+          <text x={2290} y={Y - 640} textAnchor="middle" fontFamily={fontFamily(FONTS.titulo)} fontWeight={800} fontSize={200} fill={A} stroke={K} strokeWidth={14} paintOrder="stroke">?</text>
+          <Figurante look={LORDE_ASHBY} positionX={1830} positionY={Y + 60} scale={1.15} expression="scared" pose="hands_on_head" animation="none" seed={120} />
         </g>
       )} />
   );

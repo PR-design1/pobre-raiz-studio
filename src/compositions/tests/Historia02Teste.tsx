@@ -55,7 +55,7 @@ const ENTREGADOR: FiguranteLook = {pele: '#8D5A3B', camisa: '#C9B48F', calca: '#
 
 /** Newton: visto DE COSTAS (sem rosto — regra de pessoas reais): peruca longa cacheada, casaco de época com abas,
  *  meias brancas, sapatos de fivela e a luneta na mão; cores sóbrias com contorno, para ler como pessoa. */
-const NewtonCostas: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => {
+export const NewtonCostas: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => {
   const K2 = '#1E1E1E';
   return (
     <g transform={`translate(${x},${y}) scale(${s})`}>
