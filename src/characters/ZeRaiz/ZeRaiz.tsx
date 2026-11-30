@@ -119,10 +119,15 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
       <path d="M-22,12 Q-2,18 22,12" fill="none" stroke={K} strokeWidth={2.6} strokeLinecap="round" opacity={0.28} />
     </g>
   );
+  // polegar v5: deitado na DIAGONAL por cima dos dedos dobrados (da lateral de dentro até o meio da mão),
+  // com a unha na ponta — como um punho fechado visto de frente. Nada de "anel" solto.
   const fistThumb = (
-    <g transform="translate(-4,6) scale(1.25)">
-      <path d="M-25,-2 C-30,10 -24,20 -12,22 C-4,23 2,19 0,13 C-2,8 -10,8 -14,4 C-17,1 -19,-4 -25,-2 Z" fill={skin} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
-      <path d="M-6,14 Q-2,16 -2,19" fill="none" stroke={K} strokeWidth={2.4} strokeLinecap="round" opacity={0.45} />
+    <g transform="translate(-33,1) rotate(36)">
+      {/* base sem contorno, fundida na lateral da mão (músculo do polegar); só as bordas e a ponta têm traço */}
+      <path d="M-2,-8.5 L30,-8.5 A8.5,8.5 0 0 1 30,8.5 L-2,8.5 Z" fill={skin} />
+      <path d="M1,-8.5 L30,-8.5 A8.5,8.5 0 0 1 30,8.5 L4,8.5" fill="none" stroke={K} strokeWidth={W - 2} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4,4 Q16,7 26,5" fill="none" stroke={shadeSkin} strokeWidth={5} strokeLinecap="round" />
+      <path d="M25,-5 Q34,-4.5 34,0 Q34,4.5 25,5 Q23,0 25,-5 Z" fill="#FFFFFF" fillOpacity={0.45} stroke={K} strokeWidth={2.2} strokeOpacity={0.5} strokeLinejoin="round" />
     </g>
   );
   const fist = (angle: number) => <g transform={`rotate(${-angle})`}>{fistBody}{fistThumb}</g>;
