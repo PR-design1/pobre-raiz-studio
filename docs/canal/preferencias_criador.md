@@ -1,0 +1,60 @@
+# Preferências do criador — guia vivo (Pobre Raiz)
+
+> **Leitura obrigatória antes de criar ou mudar qualquer cenário, personagem, animação ou thumbnail.**
+> Aprendido com os pedidos e as correções do criador (atualizado em 30/11/2026). Sempre que o criador corrigir algo
+> novo, **acrescente a regra aqui** (com a data) e na Bíblia, se for uma decisão.
+
+## 1. Cenários
+| Regra | De onde veio |
+|---|---|
+| **Padrão v3 (D28)**: camadas de paralaxe (céu/fundo distante · bairro · plano médio · área principal · vida · primeiro plano), piso em **perspectiva com ponto de fuga**, **luz quente com direção definida**, **sombras suaves em marrom quente** (nunca preto puro), cores harmoniosas e um pouco mais vibrantes | pedido detalhado do criador para o churrasco (30/11) |
+| **Rico em detalhes característicos e brasileiros**, mas **sem excesso que dispute atenção** com os personagens. Na dúvida, um detalhe a menos | "melhore esse cenário" + "evite excesso de elementos" |
+| Lugares com gente **têm que parecer habitados**: festa, confraternização, mercado, rodoviária, ponto de ônibus → **figurantes variados** (tons de pele, cabelos, roupas, idades) no plano de trás, **menores** (profundidade) e **sem tampar** os principais | "preencha o cenário com mais gente" (EP008) |
+| Figurantes **não ficam todos parados**: alguns **andam em alguns momentos** (atravessam, param, conversam, voltam) e os parados têm vida (respiração, olhar, troca de peso) | "coloque alguns andando em alguns momentos" (EP008) |
+| Cenas **organizadas**: elementos bem posicionados, setores claros, nada amontoado (ex.: supermercado por setores) | supermercado do HISTORIA01 |
+| Móveis e objetos **detalhados e bonitos** (ex.: mesa da cozinha com toalha, cadeiras, louça) | "faça uma mesa mais bonita e detalhada" |
+| Trocar de cenário quando ele não serve para a história (ex.: EP009 foi para o ponto de ônibus) | "mude esse cenário do episódio 9" |
+| Conferir **os dois formatos** (16:9 e 9:16): nada importante cortado; no vertical, espaço livre embaixo para a legenda | revisões de enquadramento |
+| Elemento que não acha lugar sem cobrir personagem → **tirar** (não forçar) | cesta da loja, pipa do churrasco |
+
+## 2. Animações e objetos
+| Regra | De onde veio |
+|---|---|
+| **Elemento importante tem que se ver na hora**: grande, contrastando com o fundo (halo/brilho atrás se o fundo for carregado), contorno grosso, cores vivas, perto do personagem a que pertence | celular "meio apagado" do CAUSOS004 |
+| **Texto e números grandes e legíveis** no celular (balões, etiquetas, placas): número principal grande com contorno, poucos itens por vez | "os baloezinhos ficaram pequenos" (EP008) |
+| Chamadas de destaque (manhã/tarde, avisos) em **balão de destaque**, nunca texto apagado | HISTORIA01 |
+| Objeto não pode **cobrir o rosto/boca** do personagem (ex.: etiquetadora) | HISTORIA01 |
+| Representações claras e bem desenhadas (ex.: bola de neve rolando na ladeira, boleto real × falso com sinais visíveis) | HISTORIA01, EP009 |
+| Nada de piscar/estroboscópio; giros e viradas suaves | CAUSOS001, museu |
+| Quando o criador mandar uma **imagem de referência**, ela é só referência: adaptar ao estilo da série (ex.: carro de lado, não na diagonal) | carro do CAUSOS001 |
+
+## 3. Personagens
+| Regra | De onde veio |
+|---|---|
+| Estilo cartoon 2D, contorno escuro, formas simples, proporções caricatas; **nunca 3D nem textura realista**; nunca descaracterizar | pedido do criador (30/11) |
+| **Olhos**: sem tracinho diagonal ("afeminado") | correção dos olhos |
+| **Bochecha** em pele escura: tom que combina com a pele, nunca rosa | correção do garçom |
+| **Mãos v4 (D26)**: punho com anatomia; **polegar estilo "luva"** (só um vinco; nada de "salsicha" nem círculo) | correções das mãos |
+| **Gestos**: nunca um dedo único apontando para cima | regra permanente |
+| Cabelo e acessórios **não cobrem o rosto** ao andar/girar (brincos, cachos, rabo) | Dona Lurdes, neta |
+| Cabelos crespos/cacheados **bonitos e bem resolvidos** (puffs, coque, volume atrás) | personagem do 1:13, neta |
+| Chapéus/toucas **bem encaixados** na cabeça | toca de Natal, cartola |
+| Expressões **detalhadas e com acabamento** | "melhore as expressões" |
+| Juninho e outros "exagerados": humor **sem humilhar** | regra do canal |
+
+## 4. Vídeo e entrega
+| Regra | De onde veio |
+|---|---|
+| 60 qps + desfoque de movimento + motor v4 em tudo que for novo (D25) | "adotar 60" |
+| Mostrar **teste/folha** antes de aplicar mudança grande; o criador aprova ("Aprovado"/"OK"/"Segue") | fluxo do canal |
+| Mandar arquivos **direto na conversa** (o criador abre no celular); documentos em **PDF**, não .md | "não consegui abrir via link" / "publication.md" |
+| Thumbnails **vetoriais no estilo dos vídeos** (D23 revogada) e refeitas quando o desenho dos personagens muda | thumbnails da semana 1 |
+| Ao corrigir um detalhe, **conferir o resto da cena** e corrigir sozinho o que estiver errado (D18) | fluxo do canal |
+
+## 5. Checklist antes de mostrar um cenário novo
+1. Está no padrão v3 (camadas, perspectiva, luz quente, sombras quentes)?
+2. Se é um lugar com gente: tem figurantes variados no fundo, **alguns andando**?
+3. O objeto/elemento principal da cena **se vê de cara** no celular?
+4. Textos e números estão **grandes**?
+5. Nada cobre rosto de personagem? Nada cortado no 16:9 e no 9:16? Espaço para legenda no vertical?
+6. Sem excesso de elementos disputando atenção?
