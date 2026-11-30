@@ -202,7 +202,7 @@ export const HISTORIA02Thumbnail: React.FC = () => {
   return (
     <Thumb layers={holandaLayers({t: 1})}
       camH={{x: 1750, y: 1100, zoom: 0.6}} camV={{x: 2200, y: Y - 560, zoom: 1.1}}
-      titulo={[{txt: 'SÓ SOBE?', cor: PALETTE.amarelo, faixa: true}]}
+      titulo={[{txt: 'ACHOU QUE'}, {txt: 'NUNCA IA CAIR…', cor: PALETTE.amarelo, faixa: true}]}
       mundo={(
         <g>
           <g transform="translate(2230,1080)"><BolhaSabao cresce={1} t={0.5} r={380} rotulo="" /></g>

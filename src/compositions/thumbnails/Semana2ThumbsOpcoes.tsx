@@ -276,7 +276,7 @@ export const HISTORIA02ThumbB: React.FC = () => {
   const Y = 1700;
   return (
     <Thumb layers={londresLayers({t: 1})} camH={{x: 1950, y: 1150, zoom: 0.62}} camV={{x: 0, y: 0, zoom: 1}}
-      titulo={[{txt: 'ATÉ NEWTON'}, {txt: 'PERDEU', cor: A, faixa: true}]}
+      titulo={[{txt: 'ATÉ O GÊNIO'}, {txt: 'CAIU NESSA', cor: A, faixa: true}]}
       mundo={(
         <g>
           <g transform={`translate(2480,${Y - 240})`}><LousaAcoes valor={150} subindo={false} s={0.85} /></g>
@@ -287,7 +287,7 @@ export const HISTORIA02ThumbB: React.FC = () => {
 };
 export const HISTORIA02ThumbC: React.FC = () => (
   <Thumb layers={holandaLayers({t: 1})} camH={{x: 1750, y: 1150, zoom: 0.62}} camV={{x: 0, y: 0, zoom: 1}}
-    titulo={[{txt: '1 FLOR ='}, {txt: '1 CASA?!', cor: A, faixa: true}]}
+    titulo={[{txt: 'TROCARIA SUA'}, {txt: 'CASA NISSO?', cor: A, faixa: true}]}
     mundo={<g transform="translate(2000,1680) scale(0.9)"><BulboCasa cresce={1} /></g>} />
 );
 
