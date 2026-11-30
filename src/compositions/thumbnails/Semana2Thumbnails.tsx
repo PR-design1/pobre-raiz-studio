@@ -219,11 +219,13 @@ export const EP010Thumbnail: React.FC = () => {
   const Y = RUA.characterY;
   return (
     <Thumb layers={ruaBairroLayers({t: 1, lights: 0.4})}
-      camH={{x: 2900, y: Y - 330, zoom: 0.62}} camV={{x: 3180, y: Y - 120, zoom: 0.82}}
+      camH={{x: 2900, y: Y - 330, zoom: 0.62}} camV={{x: 3180, y: Y - 570, zoom: 0.82}}
       titulo={[{txt: 'MÊS BOM'}, {txt: '≠ TODO MÊS', cor: PALETTE.amarelo, faixa: true}]}
       mundo={<g transform={`translate(3150,${Y + 230})`}><CarroApp roll={0} t={0} s={1.25} expressao="worried" passageiro={false} /></g>}
       frente={(v) => (
-        <g transform={v ? 'translate(120,820) scale(1.3)' : 'translate(840,300)'}>
+        <g>
+        {v ? <CelularCorrida /> : null}
+        <g transform={v ? 'translate(90,1090) scale(1.3)' : 'translate(840,300)'}>
           {[{h: 230, c: PALETTE.verde, l: '900'}, {h: 80, c: '#F4A261', l: '300'}].map((b, i) => (
             <g key={i} transform={`translate(${i * 150},0)`}>
               <rect x={0} y={-b.h} width={110} height={b.h} rx={10} fill={b.c} stroke={K} strokeWidth={7} />
@@ -231,9 +233,41 @@ export const EP010Thumbnail: React.FC = () => {
             </g>
           ))}
         </g>
+        </g>
       )} />
   );
 };
+
+/** Celular do app de corridas (genérico, sem marca): mapa com rota, valor da corrida e botão ACEITAR. */
+const CelularCorrida: React.FC = () => (
+  <g transform="translate(800,770) rotate(6)">
+    <rect x={-215} y={-370} width={430} height={740} rx={50} fill="#1E1E22" stroke={K} strokeWidth={9} />
+    <rect x={-190} y={-335} width={380} height={670} rx={30} fill="#FFFFFF" />
+    <rect x={-50} y={-355} width={100} height={14} rx={7} fill="#3A3A3E" />
+    {/* topo do app */}
+    <path d="M-190,-305 Q-190,-335 -160,-335 L160,-335 Q190,-335 190,-305 L190,-250 L-190,-250 Z" fill="#1F8A5B" />
+    <g transform="translate(-140,-292)">
+      <path d="M-32,8 L-32,-4 Q-30,-10 -20,-11 L-10,-24 L14,-24 L26,-11 Q34,-9 34,-1 L34,8 Z" fill="#FFFFFF" />
+      <path d="M-6,-19 L-6,-11 L-15,-11 Z M0,-19 L12,-19 L19,-11 L0,-11 Z" fill="#1F8A5B" />
+      <circle cx={-16} cy={9} r={8} fill="#1F8A5B" stroke="#FFFFFF" strokeWidth={4} /><circle cx={18} cy={9} r={8} fill="#1F8A5B" stroke="#FFFFFF" strokeWidth={4} />
+    </g>
+    <text x={-95} y={-280} fontFamily={T} fontWeight={800} fontSize={34} fill="#FFFFFF">APP DE CORRIDA</text>
+    {/* mapa */}
+    <rect x={-190} y={-250} width={380} height={300} fill="#E8EFE4" />
+    <path d="M-190,-160 L190,-190 M-190,-40 L190,-10 M-90,-250 L-60,50 M70,-250 L110,50" stroke="#FFFFFF" strokeWidth={22} />
+    <rect x={-170} y={-130} width={70} height={60} rx={8} fill="#CFE3C4" /><rect x={120} y={-120} width={60} height={70} rx={8} fill="#CFE3C4" />
+    <path d="M-120,10 L-70,-35 L-62,-120 L95,-130 L100,-200" fill="none" stroke="#3A86FF" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx={-120} cy={10} r={16} fill="#1F8A5B" stroke={K} strokeWidth={5} />
+    <path d="M100,-200 q-30,-30 0,-56 q30,26 0,56 Z" fill="#E63946" stroke={K} strokeWidth={5} transform="translate(0,6)" />
+    <circle cx={100} cy={-226} r={9} fill="#FFFFFF" />
+    {/* cartão da corrida */}
+    <text x={-160} y={105} fontFamily={T} fontWeight={800} fontSize={34} fill="#5A5A60">Nova corrida</text>
+    <text x={-160} y={170} fontFamily={fontFamily(FONTS.numeros)} fontWeight={900} fontSize={66} fill={K}>R$ 18,50</text>
+    <text x={-160} y={210} fontFamily={T} fontWeight={800} fontSize={26} fill="#8A8A90">4,2 km · 12 min</text>
+    <rect x={-160} y={235} width={320} height={80} rx={40} fill="#1F8A5B" stroke={K} strokeWidth={6} />
+    <text y={290} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={42} fill="#FFFFFF">ACEITAR</text>
+  </g>
+);
 
 /* ───── EP008 · Amigo secreto de R$ 50… — "12x PRA IMPRESSIONAR" ───── */
 export const EP008Thumbnail: React.FC = () => {
