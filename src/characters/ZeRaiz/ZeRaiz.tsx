@@ -119,9 +119,10 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
       <path d="M-22,12 Q-2,18 22,12" fill="none" stroke={K} strokeWidth={2.6} strokeLinecap="round" opacity={0.28} />
     </g>
   );
-  // polegar: no punho visto de frente ele NÃO aparece (decisão do criador em 30/11/2026: "fica parecendo uma
-  // salsicha"). O punho é só dorso + nós e vincos dos dedos.
-  const fist = (angle: number) => <g transform={`rotate(${-angle})`}>{fistBody}</g>;
+  // polegar: estilo "luva" (escolha do criador em 30/11/2026, opção 2/B): no punho visto de frente o polegar
+  // não aparece como volume (ficava "salsicha"); só um vinco na lateral de dentro sugere o polegar.
+  const fistThumb = <path d="M-29,-4 Q-21,10 -27,26" fill="none" stroke={K} strokeWidth={3.2} strokeLinecap="round" opacity={0.55} />;
+  const fist = (angle: number) => <g transform={`rotate(${-angle})`}>{fistBody}{fistThumb}</g>;
   // TRAVA DE GESTOS (regra permanente): um dedo único apontando para CIMA pode ser lido como gesto
   // obsceno, qualquer que seja o desenho. Se o indicador ficaria para cima (±50°), vira mão aberta.
   const upward = Math.cos((angle * Math.PI) / 180) < -0.64;

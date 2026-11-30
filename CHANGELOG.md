@@ -2,7 +2,7 @@
 
 ## Pobre Raiz Studio (código)
 ### studio-0.17.0 — 30/11/2026 · Mãos v4 (pedido do criador: "aparece um círculo")
-- Punho redesenhado com anatomia: dorso mais largo que o pulso, 4 nós dos dedos, vincos dos dedos dobrados e sombra embaixo; gira junto com o antebraço (antes era um círculo fixo). Polegar escondido no punho visto de frente (decisão do criador: "fica parecendo uma salsicha").
+- Punho redesenhado com anatomia: dorso mais largo que o pulso, 4 nós dos dedos, vincos dos dedos dobrados e sombra embaixo; gira junto com o antebraço (antes era um círculo fixo). Polegar no estilo "luva" (opção 2 escolhida pelo criador): sem volume à mostra, só um vinco na lateral de dentro.
 - Mão aberta: palma maior, dedos longos e separados (médio maior, mindinho menor), polegar colado ao indicador (regra de gestos).
 - Encaixe no pulso sem "punho de camisa": o contorno da mão começa na linha do contorno do braço. Vale para Zé, elenco e Sr. Juros.
 - Testes `MaosTeste` e `MaosZoom`.
