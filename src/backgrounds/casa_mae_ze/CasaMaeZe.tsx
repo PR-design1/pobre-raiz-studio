@@ -34,28 +34,10 @@ const Ceu: React.FC<{t: number}> = ({t}) => (
   </g>
 );
 
-/** Morros ao longe + CASAS DOS VIZINHOS (bem reconhecíveis: telhado, porta com luz, janelas acesas, cerca,
- *  luzinhas de Natal no beiral). */
-const Vizinha: React.FC<{x: number; y: number; s: number; cor: string; t: number}> = ({x, y, s, cor, t}) => (
-  <g transform={`translate(${x},${y}) scale(${s})`}>
-    <rect x={-170} y={-200} width={340} height={200} fill={cor} stroke={K} strokeWidth={6} />
-    <path d="M-200,-200 L0,-320 L200,-200 Z" fill="#8E3A24" stroke={K} strokeWidth={6} strokeLinejoin="round" />
-    <rect x={-30} y={-110} width={60} height={110} fill="#FFD86B" stroke={K} strokeWidth={5} />
-    {[-110, 110].map((wx) => <g key={wx}><rect x={wx - 36} y={-160} width={72} height={60} fill="#FFD86B" stroke={K} strokeWidth={5} /><path d={`M${wx},-160 l0,60 M${wx - 36},-130 l72,0`} stroke={K} strokeWidth={3} /></g>)}
-    <path d="M-170,-196 Q0,-170 170,-196" fill="none" stroke={K} strokeWidth={3} />
-    {Array.from({length: 8}).map((_, i) => <circle key={i} cx={-150 + i * 43} cy={-188 + Math.sin((i / 7) * Math.PI) * 12} r={7} fill={['#E63946', '#F2C14E', '#2E8B57', '#3A86FF'][i % 4]} opacity={Math.floor(t * 2 + i) % 3 ? 1 : 0.4} />)}
-    <ellipse cx={0} cy={10} rx={150} ry={20} fill="#FFE9A8" opacity={0.25} />
-    {/* cerca */}
-    {Array.from({length: 9}).map((_, i) => <rect key={i} x={-220 + i * 55} y={-50} width={14} height={60} fill="#C8925A" stroke={K} strokeWidth={3} />)}
-    <path d="M-220,-30 L230,-30" stroke="#C8925A" strokeWidth={8} />
-  </g>
-);
-
-const Morros: React.FC<{t: number}> = ({t}) => (
+/** Morros ao longe (sem casas soltas: o criador achou estranho uma casa no meio do nada). */
+const Morros: React.FC = () => (
   <g>
     <path d="M-1200,800 Q-300,620 600,760 Q1500,600 2400,740 Q3300,620 4600,780 L4600,1400 L-1200,1400 Z" fill="#2E3A5E" stroke={K} strokeWidth={O - 2} />
-    <Vizinha x={-420} y={1010} s={0.85} cor="#E8C6D6" t={t} />
-    <Vizinha x={3450} y={1000} s={0.8} cor="#CFE3C2" t={t} />
   </g>
 );
 
@@ -186,7 +168,7 @@ export const casaMaeLayers = (p: {t?: number}): {background: SceneLayer[]; foreg
   return {
     background: [
       {id: 'cm-00-ceu', parallax: 0.25, node: <Ceu t={t} />},
-      {id: 'cm-01-morros', parallax: 0.45, node: <Morros t={t} />},
+      {id: 'cm-01-morros', parallax: 0.45, node: <Morros />},
       {id: 'cm-02-casa', parallax: 0.85, node: <Casa t={t} />},
       {id: 'cm-03-quintal', parallax: 1, node: <Quintal />},
     ],

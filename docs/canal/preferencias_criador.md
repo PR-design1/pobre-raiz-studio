@@ -18,8 +18,9 @@
 | Conferir **os dois formatos** (16:9 e 9:16): nada importante cortado; no vertical, espaço livre embaixo para a legenda | revisões de enquadramento |
 | Elemento que não acha lugar sem cobrir personagem → **tirar** (não forçar) | cesta da loja, pipa do churrasco |
 | Objeto de **primeiro plano só entra se aparecer inteiro e reconhecível** (nada de coisa cortada no canto que não se entende); elemento de fundo não pode "flutuar" (ex.: pás de moinho sem o moinho) | HISTORIA02 (30/11): hidrante/carroça cortados, moinho e canal confusos |
+| Planta **centralizada** no vaso | LONGO02 (30/11) |
 | Vasos de planta **caprichados** (vaso com borda, faixa, brilho; planta cheia) — usar `props/VasoPlanta` | LONGO02 (30/11) |
-| Elemento de fundo pequeno precisa **dizer o que é** (casa vizinha com porta, janelas acesas, cerca); se não der para entender, aumentar ou tirar | LONGO02 (30/11) |
+| Elemento de fundo pequeno precisa **dizer o que é** e fazer sentido no lugar (nada de casa sozinha "no meio do nada"); se não der para entender, tirar | LONGO02 (30/11) |
 | Água/canal precisa ser **reconhecível**: borda (mureta), reflexo, ondinhas e um barco à vista | canal da Holanda |
 | **Não usar cena vista de dentro do carro**; carro aparece **de lado, na rua**, com quem está dentro visível pela janela | EP010 (30/11): "essa ideia de interior do carro não vai ficar legal" |
 

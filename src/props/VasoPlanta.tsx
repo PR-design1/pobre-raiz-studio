@@ -20,7 +20,7 @@ export const VasoPlanta: React.FC<{tipo?: TipoPlanta; cor?: string; faixa?: stri
             ))}
           </g>
         )) : null}
-        {tipo === 'espada' ? <g transform="scale(1.9,1)">{[-34, -14, 6, 26, 44].map((dx, i) => (
+        {tipo === 'espada' ? <g transform="scale(1.9,1) translate(-16,0)">{[-34, -14, 6, 26, 44].map((dx, i) => (
           <g key={dx}>
             <path d={`M${dx},-150 Q${dx - 14 + i * 6},-340 ${dx + (i - 2) * 22},-420 Q${dx + 26},-300 ${dx + 22},-150 Z`} fill={i % 2 ? '#4CA457' : '#2E8B57'} stroke={K} strokeWidth={3.5} />
             <path d={`M${dx + 6},-170 L${dx + (i - 2) * 18 + 4},-380`} stroke="#E9E39A" strokeWidth={4} opacity={0.6} />
