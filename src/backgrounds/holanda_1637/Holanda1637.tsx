@@ -56,8 +56,7 @@ const Campo: React.FC<{t: number}> = ({t}) => {
       <path d="M-1200,900 Q600,820 1700,880 Q2800,820 4600,900 L4600,1400 L-1200,1400 Z" fill="#7CC07A" stroke={K} strokeWidth={O - 2} />
       {/* faixas de tulipas (plantação) */}
       {cores.map((c, i) => <path key={c} d={`M-1200,${930 + i * 46} Q1700,${900 + i * 46} 4600,${930 + i * 46}`} fill="none" stroke={c} strokeWidth={30} opacity={0.9} />)}
-      <Moinho t={t} x={600} y={930} s={0.85} />
-      <Moinho t={t + 1} x={3100} y={920} s={0.65} />
+      <Moinho t={t} x={1350} y={930} s={0.75} />
     </g>
   );
 };
@@ -88,12 +87,22 @@ const Canal: React.FC<{t: number}> = ({t}) => (
     <CasaEmpena x={-60} w={400} h={540} cor="#C97B4A" />
     <CasaEmpena x={360} w={360} h={600} cor="#8E4A33" />
     <CasaEmpena x={3300} w={420} h={580} cor="#A9573B" />
-    {/* canal com reflexo, ponte e barquinho */}
-    <rect x={-1200} y={1180} width={2100} height={200} fill="#4F86C6" stroke={K} strokeWidth={O - 2} />
-    {[0, 1, 2].map((i) => <path key={i} d={`M${-1100 + i * 600 + ((t * 40) % 200)},${1240 + i * 40} q40,-12 80,0 t80,0`} fill="none" stroke="#BFE3F2" strokeWidth={6} />)}
-    <g transform={`translate(${-500 + Math.sin(t * 0.6) * 40},1250) rotate(${Math.sin(t * 2) * 2})`}>
-      <path d="M-120,0 L120,0 L90,40 L-90,40 Z" fill="#7A4E2D" stroke={K} strokeWidth={6} strokeLinejoin="round" />
-      <path d="M0,0 L0,-160 L80,-20 Z" fill="#F3E7CC" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+    {/* canal: mureta de pedra na beira, água com reflexo das casas, ondinhas e barquinho à vela */}
+    <rect x={-1200} y={1170} width={2120} height={210} fill="#3F7FB8" stroke={K} strokeWidth={O - 2} />
+    {[[-900, 420, '#B5523B'], [-460, 380, '#7A3F2B'], [-60, 400, '#C97B4A'], [360, 360, '#8E4A33']].map(([x, w, c]) => (
+      <rect key={x as number} x={x as number} y={1200} width={w as number} height={150} fill={c as string} opacity={0.28} />
+    ))}
+    {Array.from({length: 7}).map((_, i) => <path key={i} d={`M${-1100 + i * 300 + ((t * 40) % 120)},${1230 + (i % 3) * 45} q30,-12 60,0 t60,0`} fill="none" stroke="#CFE8F5" strokeWidth={6} strokeLinecap="round" />)}
+    <rect x={-1200} y={1140} width={2120} height={40} fill="#A89F8E" stroke={K} strokeWidth={O - 2} />
+    {Array.from({length: 18}).map((_, i) => <path key={i} d={`M${-1180 + i * 118},1140 l0,40`} stroke="#8A8272" strokeWidth={4} />)}
+    <rect x={900} y={1140} width={40} height={240} fill="#A89F8E" stroke={K} strokeWidth={O - 2} />
+    <g transform={`translate(${200 + Math.sin(t * 0.6) * 60},1300) rotate(${Math.sin(t * 2) * 2})`}>
+      <path d="M-150,-10 L150,-10 L115,45 L-115,45 Z" fill="#7A4E2D" stroke={K} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M-150,-10 L150,-10" stroke="#C8925A" strokeWidth={8} />
+      <path d="M0,-10 L0,-210" stroke="#5A3A22" strokeWidth={10} />
+      <path d="M8,-200 L110,-30 L8,-30 Z" fill="#F3E7CC" stroke={K} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-8,-170 L-80,-40 L-8,-40 Z" fill="#E9DCC0" stroke={K} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M0,-210 l40,10 l-40,10 Z" fill={PALETTE.vermelho} stroke={K} strokeWidth={3} />
     </g>
   </g>
 );
@@ -216,12 +225,12 @@ const Rua: React.FC = () => {
 
 const PrimeiroPlano: React.FC = () => (
   <g>
-    <g transform="translate(-60,2020) scale(1.2)">
+    <g transform="translate(260,1850) scale(0.85)">
       <ellipse cx={30} cy={10} rx={150} ry={18} fill={SOMBRA} opacity={0.2} />
       <path d="M-110,0 Q-130,-140 -110,-280 L110,-280 Q130,-140 110,0 Z" fill="#9C6B3E" stroke={K} strokeWidth={O} />
       {[-240, -140, -40].map((y) => <path key={y} d={`M-120,${y} Q0,${y + 16} 120,${y}`} fill="none" stroke="#5A3A22" strokeWidth={10} />)}
     </g>
-    <g transform="translate(3460,2010) scale(1.1)">
+    <g transform="translate(3180,1850) scale(0.9)">
       <ellipse cx={30} cy={10} rx={170} ry={18} fill={SOMBRA} opacity={0.2} />
       <rect x={-150} y={-160} width={300} height={160} fill="#C8925A" stroke={K} strokeWidth={O} />
       {[-110, -60, -10, 40, 90].map((x) => <ellipse key={x} cx={x} cy={-170} rx={26} ry={22} fill="#B07A45" stroke={K} strokeWidth={4} />)}

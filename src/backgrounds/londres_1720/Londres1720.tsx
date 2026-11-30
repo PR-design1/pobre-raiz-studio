@@ -176,16 +176,6 @@ const Rua: React.FC = () => {
   );
 };
 
-const Carroca: React.FC = () => (
-  <g transform="translate(3420,2040) scale(1.05)">
-    <ellipse cx={40} cy={10} rx={260} ry={22} fill={SOMBRA} opacity={0.2} />
-    <rect x={-220} y={-200} width={400} height={120} fill="#8B5A2B" stroke={K} strokeWidth={O} />
-    {[-160, -40, 80].map((x) => <rect key={x} x={x} y={-280} width={100} height={80} fill="#C8925A" stroke={K} strokeWidth={5} />)}
-    <circle cx={-120} cy={-40} r={70} fill="none" stroke="#5A3A22" strokeWidth={18} />
-    {[0, 45, 90, 135].map((a) => <path key={a} d="M-120,-110 L-120,30" stroke="#5A3A22" strokeWidth={8} transform={`rotate(${a},-120,-40)`} />)}
-  </g>
-);
-
 export const londresLayers = (p: {t?: number}): {background: SceneLayer[]; foreground: SceneLayer[]} => {
   const t = p.t ?? 0;
   return {
@@ -197,7 +187,6 @@ export const londresLayers = (p: {t?: number}): {background: SceneLayer[]; foreg
     ],
     foreground: [
       {id: 'lo-07-papeis', parallax: 1.05, node: <PapeisVoando t={t} />},
-      {id: 'lo-08-frente', parallax: 1.12, node: <Carroca />},
       {id: 'lo-09-luz', parallax: 1, node: <rect x={-1200} y={-800} width={5800} height={3800} fill="#FFD58A" opacity={0.07} />},
     ],
   };

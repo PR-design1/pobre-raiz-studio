@@ -163,12 +163,6 @@ const PrimeiroPlano: React.FC = () => (
       <path d="M0,-1000 Q60,-1060 120,-1000" fill="none" stroke="#2B3A33" strokeWidth={20} />
       <path d="M90,-1000 L150,-1000 L140,-930 L100,-930 Z" fill="#FFE9A8" stroke={K} strokeWidth={6} />
     </g>
-    <g transform="translate(3480,2040) scale(1.2)">
-      <ellipse cx={20} cy={8} rx={100} ry={14} fill="#000" opacity={0.2} />
-      <rect x={-50} y={-150} width={100} height={150} rx={20} fill={PALETTE.vermelho} stroke={K} strokeWidth={O} />
-      <rect x={-70} y={-110} width={140} height={34} rx={14} fill={PALETTE.vermelho} stroke={K} strokeWidth={6} />
-      <path d="M-50,-150 Q0,-200 50,-150 Z" fill={PALETTE.vermelho} stroke={K} strokeWidth={6} />
-    </g>
   </g>
 );
 
