@@ -6,6 +6,7 @@ import React from 'react';
 import {AbsoluteFill, useVideoConfig} from 'remotion';
 import {SceneView, type SceneLayer} from '../../camera/Camera';
 import {FONTS, PALETTE, fontFamily} from '../../config/brand';
+import {ArvoreNatalLinda} from '../../props/ArvoreNatalLinda';
 import {ZeRaiz} from '../../characters/ZeRaiz';
 import {Figurante} from '../../characters/Elenco/Figurante';
 import {DonaRaiz, Juninho} from '../../characters/Elenco/FamiliaRaiz';
@@ -140,9 +141,9 @@ export const EP007Thumbnail: React.FC = () => {
       mundo={(
         <g>
           {/* lista acima das cabeças (antes cobria o rosto da Dona Raiz) */}
-          <g transform="translate(2230,560) rotate(4)"><ListaPapel abre={1} itens={1} s={0.8} /></g>
-          <ZeRaiz positionX={2465} positionY={Y + 190} scale={1.05} expression="surprised" pose="hands_on_head" animation="none" />
-          <DonaRaiz positionX={1890} positionY={Y + 200} scale={1.15} expression="happy" pose="presenting" animation="none" seed={51} />
+          <g transform="translate(2165,555) rotate(4)"><ListaPapel abre={1} itens={1} s={0.8} /></g>
+          <g transform={`translate(2410,${Y + 185}) scale(0.85)`}><ArvoreNatalLinda t={1} /></g>
+          <DonaRaiz positionX={1860} positionY={Y + 200} scale={1.15} expression="happy" pose="presenting" animation="none" seed={51} />
         </g>
       )} />
   );
