@@ -105,30 +105,55 @@ export const Leg: React.FC<{leg: LegRig; s: 1 | -1}> = ({leg, s}) => {
 // gripW: largura (px, espaço do personagem) do objeto segurado com a mão 'grip' — o objeto fica ao lado do punho.
 export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.ReactNode; gripW?: number; skin?: string}> = ({shape: requested, angle, held, gripW = 74, skin = C.pele}) => {
   let shape: HandShape = requested;
-  const fist = <circle r={31} fill={skin} stroke={K} strokeWidth={W - 1} />;
-  const thumb = (rot: number) => <path d="M-12,-6 Q-2,-14 10,-8" transform={`rotate(${rot})`} fill="none" stroke={K} strokeWidth={4} strokeLinecap="round" />;
+  // PUNHO v4 (anatomia): desenhado no eixo do antebraço (+y = para fora do pulso) e girado com ele. Dorso da mão
+  // um pouco mais largo que o pulso, 4 nós dos dedos dobrados formando a borda de baixo (gomos), vincos dos dedos
+  // dobrados e o polegar deitado por cima dos dedos, do lado de dentro. Sombra suave do lado de baixo.
+  const shadeSkin = 'rgba(80,40,20,0.14)';
+  const fistBody = (
+    <g>
+      {/* encaixe no pulso: o contorno da mão começa EXATAMENTE na linha do contorno do braço (±27,5), sem degrau */}
+      <path d="M-24,-30 L-24,-12 L-28,-12 C-32,0 -37,12 -36,25 Q-35,38 -24,40 Q-17,47 -8,43 Q0,49 8,43 Q17,47 24,40 Q36,38 36,24 C37,11 33,-1 28,-12 L24,-12 L24,-30 Z" fill={skin} />
+      <path d="M-28,-12 C-32,0 -37,12 -36,25 Q-35,38 -24,40 Q-17,47 -8,43 Q0,49 8,43 Q17,47 24,40 Q36,38 36,24 C37,11 33,-1 28,-12" fill="none" stroke={K} strokeWidth={W} strokeLinejoin="round" strokeLinecap="butt" />
+      <path d="M-36,25 Q-35,38 -24,40 Q-17,47 -8,43 Q0,49 8,43 Q17,47 24,40 Q36,38 36,24 Q18,34 0,33 Q-19,33 -36,25 Z" fill={shadeSkin} />
+      <path d="M-14,41 Q-15,33 -13,27 M0,43 Q-1,35 1,29 M14,41 Q14,33 16,27" fill="none" stroke={K} strokeWidth={3} strokeLinecap="round" opacity={0.6} />
+      <path d="M-22,12 Q-2,18 22,12" fill="none" stroke={K} strokeWidth={2.6} strokeLinecap="round" opacity={0.28} />
+    </g>
+  );
+  const fistThumb = (
+    <g transform="translate(-4,6) scale(1.25)">
+      <path d="M-25,-2 C-30,10 -24,20 -12,22 C-4,23 2,19 0,13 C-2,8 -10,8 -14,4 C-17,1 -19,-4 -25,-2 Z" fill={skin} stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
+      <path d="M-6,14 Q-2,16 -2,19" fill="none" stroke={K} strokeWidth={2.4} strokeLinecap="round" opacity={0.45} />
+    </g>
+  );
+  const fist = (angle: number) => <g transform={`rotate(${-angle})`}>{fistBody}{fistThumb}</g>;
   // TRAVA DE GESTOS (regra permanente): um dedo único apontando para CIMA pode ser lido como gesto
   // obsceno, qualquer que seja o desenho. Se o indicador ficaria para cima (±50°), vira mão aberta.
   const upward = Math.cos((angle * Math.PI) / 180) < -0.64;
   if (shape === 'point' && upward) shape = 'open';
   switch (shape) {
-    case 'open':
+    case 'open': {
+      // mão aberta v4 (anatomia): palma encaixada no braço (sem contorno em cima), 4 dedos longos e SEPARADOS
+      // (médio maior, mindinho menor), pontas arredondadas, polegar colado ao indicador (regra de gestos) e
+      // vincos da palma. Contorno único: passe preto grosso por baixo e recheio por cima.
+      const dedos: [number, number, number][] = [[-22, -15, 34], [-7.5, -5, 43], [7.5, 5, 42], [22, 15, 32]];
+      const forma = (topo: number) => (
+        <>
+          {dedos.map(([x, r, l]) => <rect key={x} transform={`translate(${x},10) rotate(${r})`} x={-7} y={0} width={14} height={l} rx={7} />)}
+          <rect transform="translate(-28,-2) rotate(24)" x={-8.5} y={-2} width={17} height={30} rx={8.5} />
+          <path d={`M-24,${topo} L-24,-12 L-28,-12 Q-34,8 -26,22 L26,22 Q34,8 28,-12 L24,-12 L24,${topo} Z`} />
+        </>
+      );
       return (
-        // mão aberta v3: palma + 4 dedos em leque + polegar, com UM contorno só (passe de contorno e depois o recheio)
         <g transform={`rotate(${-angle})`}>
-          {[true, false].map((outline) => (
-            <g key={String(outline)} fill={outline ? K : skin} stroke={outline ? K : 'none'} strokeWidth={outline ? (W - 2) * 2 : 0} strokeLinejoin="round">
-              {[[-15, -12, 32], [-5, -4, 37], [5, 4, 36], [15, 12, 30]].map(([x, r, l]) => (
-                <rect key={x} transform={`translate(${x},6) rotate(${r})`} x={-8} y={0} width={16} height={l} rx={8} />
-              ))}
-              {/* polegar colado aos dedos (regra de gestos: com o braço na horizontal, um polegar solto lia como "joinha para baixo") */}
-              <rect transform="translate(-20,0) rotate(20)" x={-8.5} y={-2} width={17} height={27} rx={8.5} />
-              <rect x={-23} y={-22} width={46} height={42} rx={18} />
-            </g>
-          ))}
-          <path d="M-10,22 L-11,34 M0,22 L0,36 M10,22 L11,33" stroke={K} strokeWidth={3} strokeLinecap="round" opacity={0.7} />
+          <clipPath id="mao-abaixo-pulso"><rect x={-80} y={-12} width={160} height={120} /></clipPath>
+          <g fill={K} stroke={K} strokeWidth={(W - 2) * 2} strokeLinejoin="round" clipPath="url(#mao-abaixo-pulso)">{forma(-12)}</g>
+          <g fill={skin}>{forma(-28)}</g>
+          {/* separação dos dedos (da ponta até a base) e vincos da palma */}
+          <path d="M-15,16 L-17,30 M0,16 L0,30 M15,16 L17,30" stroke={K} strokeWidth={3} strokeLinecap="round" />
+          <path d="M-18,6 Q-2,12 16,6 M-10,-6 Q-17,3 -15,12" fill="none" stroke={K} strokeWidth={2.2} strokeLinecap="round" opacity={0.3} />
         </g>
       );
+    }
     case 'point':
       // indicador inequívoco (regra de gestos, anexo da Bíblia): punho com os dedos dobrados à mostra,
       // o INDICADOR saindo da LATERAL do punho (nunca do centro) e o polegar visível do outro lado.
@@ -154,8 +179,7 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
       return (
         <g>
           {held}
-          {fist}
-          {thumb(-30)}
+          {fist(angle)}
         </g>
       );
     case 'grip':
@@ -183,9 +207,7 @@ export const Hand: React.FC<{shape: HandShape; angle: number; held?: React.React
       // punho v3: dedos dobrados aparecendo como gomos + polegar
       return (
         <g>
-          {fist}
-          <path d="M8,-20 Q20,-18 24,-8 M10,-4 Q24,-2 28,8 M8,12 Q20,14 22,22" fill="none" stroke={K} strokeWidth={3.5} strokeLinecap="round" opacity={0.75} />
-          {thumb(-35)}
+          {fist(angle)}
         </g>
       );
   }

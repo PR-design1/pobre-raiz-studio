@@ -1,6 +1,11 @@
 # CHANGELOG — Universo Pobre Raiz
 
 ## Pobre Raiz Studio (código)
+### studio-0.17.0 — 30/11/2026 · Mãos v4 (pedido do criador: "aparece um círculo")
+- Punho redesenhado com anatomia: dorso mais largo que o pulso, 4 nós dos dedos, vincos dos dedos dobrados, polegar deitado por cima e sombra embaixo; gira junto com o antebraço (antes era um círculo fixo).
+- Mão aberta: palma maior, dedos longos e separados (médio maior, mindinho menor), polegar colado ao indicador (regra de gestos).
+- Encaixe no pulso sem "punho de camisa": o contorno da mão começa na linha do contorno do braço. Vale para Zé, elenco e Sr. Juros.
+- Testes `MaosTeste` e `MaosZoom`.
 ### studio-0.16.0 — 30/11/2026 · D25: 60 qps + Zé de 3/4 e de perfil
 - `Episodio60`: envelope dos episódios novos (motor de movimento v4 + desfoque de movimento); `FPS_V4 = 60`.
 - Zé com giro contínuo de 0 (frente) a 1 (3/4) e 2 (perfil): olho e sobrancelha do lado de lá encolhem e somem, orelha vai para o meio da cabeça, boca e bochechas acompanham, e os efeitos do rosto (suor, lágrimas, pavor, rugas) seguem o giro.
