@@ -29,6 +29,7 @@ import {CAUSOS001Thumbnail} from './compositions/thumbnails/CAUSOS001Thumbnail';
 import {CAUSOS002Thumbnail} from './compositions/thumbnails/CAUSOS002Thumbnail';
 import {HISTORIA01Thumbnail} from './compositions/thumbnails/HISTORIA01Thumbnail';
 import {EP009Thumbnail} from './compositions/thumbnails/EP009Thumbnail';
+import {CAUSOS003ThumbB, CAUSOS003ThumbC, EP007ThumbB, EP007ThumbC, CAUSOS004ThumbB, CAUSOS004ThumbC, EP010ThumbB, EP010ThumbC, EP008ThumbB, EP008ThumbC, CAUSOS005ThumbB, CAUSOS005ThumbC, EP011ThumbB, EP011ThumbC, HISTORIA02ThumbB, HISTORIA02ThumbC, LONGO02ThumbB, LONGO02ThumbC} from './compositions/thumbnails/Semana2ThumbsOpcoes';
 import {CAUSOS003Thumbnail, EP007Thumbnail, CAUSOS004Thumbnail, HISTORIA02Thumbnail, EP010Thumbnail, EP008Thumbnail, CAUSOS005Thumbnail, LONGO02Thumbnail, EP011Thumbnail} from './compositions/thumbnails/Semana2Thumbnails';
 import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJurosTest';
 import {HandSheet} from './compositions/tests/HandSheet';
@@ -139,6 +140,24 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LONGO02ThumbnailVertical" component={LONGO02Thumbnail} durationInFrames={1} fps={FPS} width={1080} height={1920} />
       <Composition id="EP011Thumbnail" component={EP011Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP011ThumbnailVertical" component={EP011Thumbnail} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="CAUSOS003ThumbB" component={CAUSOS003ThumbB} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="CAUSOS003ThumbC" component={CAUSOS003ThumbC} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="EP007ThumbB" component={EP007ThumbB} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="EP007ThumbC" component={EP007ThumbC} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="CAUSOS004ThumbB" component={CAUSOS004ThumbB} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="CAUSOS004ThumbC" component={CAUSOS004ThumbC} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="EP010ThumbB" component={EP010ThumbB} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="EP010ThumbC" component={EP010ThumbC} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="EP008ThumbB" component={EP008ThumbB} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="EP008ThumbC" component={EP008ThumbC} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="CAUSOS005ThumbB" component={CAUSOS005ThumbB} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="CAUSOS005ThumbC" component={CAUSOS005ThumbC} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="EP011ThumbB" component={EP011ThumbB} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="EP011ThumbC" component={EP011ThumbC} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition id="HISTORIA02ThumbB" component={HISTORIA02ThumbB} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="HISTORIA02ThumbC" component={HISTORIA02ThumbC} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="LONGO02ThumbB" component={LONGO02ThumbB} durationInFrames={1} fps={FPS} width={1280} height={720} />
+      <Composition id="LONGO02ThumbC" component={LONGO02ThumbC} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP009Thumbnail" component={EP009Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />
       <Composition id="EP009ThumbnailVertical" component={EP009Thumbnail} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP005Thumbnail" component={EP005Thumbnail} durationInFrames={1} fps={FPS} width={1280} height={720} />

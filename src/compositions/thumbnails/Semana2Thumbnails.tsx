@@ -43,7 +43,7 @@ const TulipaGrande: React.FC = () => (
 const T = fontFamily(FONTS.titulo);
 
 /** Texto da thumbnail: linhas grossas com contorno e sombra; a linha de destaque em amarelo sobre faixa vermelha. */
-const Titulo: React.FC<{linhas: {txt: string; cor?: string; faixa?: boolean}[]; x: number; y: number; s: number; rot?: number}> = ({linhas, x, y, s, rot = -3}) => (
+export const Titulo: React.FC<{linhas: {txt: string; cor?: string; faixa?: boolean}[]; x: number; y: number; s: number; rot?: number}> = ({linhas, x, y, s, rot = -3}) => (
   <g transform={`translate(${x},${y}) scale(${s}) rotate(${rot})`}>
     {linhas.map((l, i) => {
       const yy = i * 128, size = 112;
@@ -60,7 +60,7 @@ const Titulo: React.FC<{linhas: {txt: string; cor?: string; faixa?: boolean}[]; 
 );
 
 /** Moldura comum: cenário (desfocado e um pouco escurecido à esquerda, onde fica o texto) + mundo + texto. */
-const Thumb: React.FC<{
+export const Thumb: React.FC<{
   layers: {background: SceneLayer[]; foreground: SceneLayer[]};
   mundo: React.ReactNode;
   camH: {x: number; y: number; zoom: number};
