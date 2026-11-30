@@ -52,6 +52,7 @@
 | Chapéus/toucas **bem encaixados** na cabeça | toca de Natal, cartola |
 | **Gorro de Papai Noel só em vídeo cujo assunto é o Natal** (e com moderação); nunca como enfeite em cena comum | LONGO02 (30/11) |
 | Expressões **detalhadas e com acabamento** | "melhore as expressões" |
+| Personagem **de costas**: roupa lisa (só costura do meio/pregas), **sem botões nem bolsos** que façam parecer a frente; nada na nuca que lembre rosto; braço erguido com ombro→cotovelo→punho claros e mão segurando o objeto | Newton, HISTORIA02 (30/11) |
 | Desconfiado/esperto = **😏** (olho meio fechado + sorriso de canto, `confident` olhando para o objeto); evitar repetir "assustado com mãos na cabeça" em toda capa | EP011 (30/11) |
 | Juninho e outros "exagerados": humor **sem humilhar** | regra do canal |
 

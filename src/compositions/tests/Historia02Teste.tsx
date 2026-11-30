@@ -93,25 +93,28 @@ export const NewtonCostas: React.FC<{x: number; y: number; s?: number}> = ({x, y
       <path d="M-104,-150 Q-116,-260 -84,-405 Q0,-438 84,-405 Q116,-260 104,-150 Q70,-128 30,-142 L0,-150 L-30,-142 Q-70,-128 -104,-150 Z" fill={CAS} stroke={K2} strokeWidth={8} strokeLinejoin="round" />
       <path d="M40,-400 Q70,-300 66,-150" fill="none" stroke={CAS_S} strokeWidth={14} opacity={0.7} />
       <path d="M-60,-395 Q-80,-300 -70,-160" fill="none" stroke={CAS_L} strokeWidth={8} opacity={0.6} />
-      {/* fenda e pregas das costas */}
-      <path d="M0,-150 L0,-262" stroke={K2} strokeWidth={6} />
-      <path d="M-34,-145 Q-28,-200 -18,-262 M34,-145 Q28,-200 18,-262" fill="none" stroke={CAS_S} strokeWidth={6} />
-      {[-200, -232].map((yy) => [-10, 10].map((dx) => <circle key={`${yy}${dx}`} cx={dx} cy={yy} r={6} fill={OURO} stroke={K2} strokeWidth={3} />))}
-      {[-22, 22].map((dx) => <circle key={dx} cx={dx} cy={-272} r={10} fill={OURO} stroke={K2} strokeWidth={4} />)}
-      {/* abas dos bolsos (laterais) */}
-      {[-1, 1].map((d) => <path key={d} transform={`scale(${d},1)`} d="M58,-250 L110,-255 L106,-222 Q84,-214 62,-222 Z" fill={CAS_L} stroke={K2} strokeWidth={6} strokeLinejoin="round" />)}
-      {/* braço direito erguendo a luneta */}
-      <path d="M82,-385 Q150,-386 172,-446" fill="none" stroke={K2} strokeWidth={54} strokeLinecap="round" />
-      <path d="M82,-385 Q150,-386 172,-446" fill="none" stroke={CAS} strokeWidth={40} strokeLinecap="round" />
-      <g transform="translate(170,-440) rotate(-30)">
-        <rect x={-34} y={-24} width={66} height={46} rx={10} fill={CAS_L} stroke={K2} strokeWidth={6} />
-        <path d="M30,-20 q14,8 0,14 q14,8 0,14 q14,8 0,14" fill="#FFFFFF" stroke={K2} strokeWidth={4} />
+      {/* costas lisas: só a costura do meio e as pregas da saia (sem botões, para não parecer a frente) */}
+      <path d="M0,-330 L0,-150" stroke={CAS_S} strokeWidth={5} opacity={0.8} />
+      <path d="M-40,-205 Q-36,-170 -30,-142 M40,-205 Q36,-170 30,-142" fill="none" stroke={CAS_S} strokeWidth={6} strokeLinecap="round" />
+      {/* braço direito erguendo a luneta: ombro → cotovelo para o lado → antebraço para cima, punho largo com renda */}
+      <path d="M70,-392 L168,-398 L214,-476" fill="none" stroke={K2} strokeWidth={56} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M70,-392 L168,-398 L214,-476" fill="none" stroke={CAS} strokeWidth={42} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M96,-380 L160,-384" stroke={CAS_S} strokeWidth={10} strokeLinecap="round" opacity={0.8} />
+      <path d="M158,-412 Q172,-404 176,-390" fill="none" stroke={CAS_S} strokeWidth={6} strokeLinecap="round" />
+      {/* luneta (atrás da mão) apontando para cima e para a frente */}
+      <g transform="translate(226,-500) rotate(-58)">
+        <rect x={-30} y={-15} width={70} height={30} rx={6} fill="#8E6136" stroke={K2} strokeWidth={6} />
+        <rect x={34} y={-19} width={96} height={38} rx={6} fill={OURO} stroke={K2} strokeWidth={6} />
+        <rect x={124} y={-23} width={64} height={46} rx={6} fill={OURO} stroke={K2} strokeWidth={6} />
+        <rect x={182} y={-27} width={20} height={54} rx={5} fill="#A8862A" stroke={K2} strokeWidth={5} />
+        <path d="M44,-10 L120,-10" stroke="#FFF3B0" strokeWidth={6} strokeLinecap="round" opacity={0.8} />
       </g>
-      <g transform="translate(190,-466) rotate(-35)">
-        <rect x={-24} y={-16} width={168} height={32} rx={8} fill={OURO} stroke={K2} strokeWidth={6} />
-        <rect x={40} y={-19} width={8} height={38} fill="#A8862A" />
-        <rect x={130} y={-22} width={46} height={44} rx={8} fill="#8E6136" stroke={K2} strokeWidth={6} />
-        <ellipse cx={0} cy={6} rx={22} ry={20} fill={PELE} stroke={K2} strokeWidth={5} />
+      {/* punho virado + renda + mão segurando */}
+      <g transform="translate(212,-474) rotate(-58)">
+        <rect x={-30} y={-30} width={42} height={60} rx={10} fill={CAS_L} stroke={K2} strokeWidth={6} />
+        <path d="M12,-24 q12,6 0,12 q12,6 0,12 q12,6 0,12 q12,6 0,12" fill="#FFFFFF" stroke={K2} strokeWidth={4} strokeLinejoin="round" />
+        <path d="M18,-22 Q50,-26 52,0 Q50,26 18,22 Z" fill={PELE} stroke={K2} strokeWidth={5} strokeLinejoin="round" />
+        <path d="M30,-20 L30,20" stroke="#C99A72" strokeWidth={4} strokeLinecap="round" />
       </g>
       {/* gola branca (gravata) aparecendo dos lados */}
       <path d="M-58,-410 Q0,-394 58,-410 L52,-392 Q0,-380 -52,-392 Z" fill="#FFFFFF" stroke={K2} strokeWidth={5} />
