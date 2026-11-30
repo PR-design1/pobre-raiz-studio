@@ -52,6 +52,8 @@ export type FiguranteLook = {
   cilios?: boolean; // dois cílios curtos no canto de fora de cada olho
   corrente?: string; // corrente grossa no pescoço (cor)
   sola?: string; // tênis: cor da sola e da biqueira (o sapato vira tênis com cadarço)
+  tricornio?: string; // chapéu de três pontas (cor) — época
+  chapeuAba?: string; // chapéu de aba larga (cor) — época
   boneAbertura?: boolean; // boné virado para trás mostrando a abertura da tira na testa, com o cabelo saindo
 };
 
@@ -577,6 +579,20 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
                 {[-27, -9, 9, 27].map((x) => <circle key={x} cx={x} cy={-97} r={3.5} fill={K} />)}
               </g>
             ) : null}
+          </g>
+        ) : null}
+        {look.tricornio ? (
+          <g transform="translate(0,-112)">
+            <path d="M-150,10 Q-120,-60 0,-70 Q120,-60 150,10 Q60,-12 0,30 Q-60,-12 -150,10 Z" fill={look.tricornio} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+            <path d="M-120,-20 Q0,-130 120,-20" fill={look.tricornio} stroke={K} strokeWidth={W} />
+            <path d="M-140,6 Q0,-40 140,6" fill="none" stroke="#F2C14E" strokeWidth={6} />
+          </g>
+        ) : null}
+        {look.chapeuAba ? (
+          <g transform="translate(0,-120)">
+            <ellipse cx={0} cy={20} rx={170} ry={30} fill={look.chapeuAba} stroke={K} strokeWidth={W} />
+            <path d="M-90,22 L-80,-100 Q0,-120 80,-100 L90,22 Z" fill={look.chapeuAba} stroke={K} strokeWidth={W} strokeLinejoin="round" />
+            <path d="M-86,-6 L86,-6" stroke="#2B2B2E" strokeWidth={16} />
           </g>
         ) : null}
         {look.gorro ? <g transform="translate(0,-24)"><TocaNatal t={t} turn={t1} cor={look.gorro} /></g> : null}
