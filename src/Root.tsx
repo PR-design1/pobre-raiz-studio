@@ -33,7 +33,7 @@ import {SrJurosExpressionSheet, SrJurosPoseSheet} from './compositions/tests/SrJ
 import {HandSheet} from './compositions/tests/HandSheet';
 import {MaosTeste} from './compositions/tests/MaosTeste';
 import {MaosZoom} from './compositions/tests/MaosZoom';
-import {CarroDiaTeste, CarroNoiteTeste, RendaPropsTeste} from './compositions/tests/CarroIntTeste';
+import {CarroAppTeste, RendaPropsTeste} from './compositions/tests/CarroAppTeste';
 import {FirmaTeste} from './compositions/tests/FirmaTeste';
 import {BetoTeste} from './compositions/tests/BetoTeste';
 import {ListaTetoTeste} from './compositions/tests/ListaTetoTeste';
@@ -181,9 +181,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BetoTeste" component={BetoTeste} durationInFrames={300} fps={60} width={1920} height={1080} />
       <Composition id="FirmaTeste" component={FirmaTeste} durationInFrames={600} fps={60} width={1920} height={1080} />
       <Composition id="FirmaTesteVertical" component={FirmaTeste} durationInFrames={300} fps={60} width={1080} height={1920} />
-      <Composition id="CarroDiaTeste" component={CarroDiaTeste} durationInFrames={300} fps={60} width={1920} height={1080} />
-      <Composition id="CarroNoiteTeste" component={CarroNoiteTeste} durationInFrames={300} fps={60} width={1920} height={1080} />
-      <Composition id="CarroDiaVertical" component={CarroDiaTeste} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="CarroAppTeste" component={CarroAppTeste} durationInFrames={360} fps={60} width={1920} height={1080} defaultProps={{noite: false}} />
+      <Composition id="CarroAppNoite" component={CarroAppTeste} durationInFrames={360} fps={60} width={1920} height={1080} defaultProps={{noite: true}} />
+      <Composition id="CarroAppVertical" component={CarroAppTeste} durationInFrames={360} fps={60} width={1080} height={1920} defaultProps={{noite: false}} />
       <Composition id="RendaPropsTeste" component={RendaPropsTeste} durationInFrames={330} fps={60} width={1920} height={1080} />
       <Composition id="MaosZoom" component={MaosZoom} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="MaosTeste" component={MaosTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />

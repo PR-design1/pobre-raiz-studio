@@ -16,6 +16,7 @@
 | Trocar de cenário quando ele não serve para a história (ex.: EP009 foi para o ponto de ônibus) | "mude esse cenário do episódio 9" |
 | Conferir **os dois formatos** (16:9 e 9:16): nada importante cortado; no vertical, espaço livre embaixo para a legenda | revisões de enquadramento |
 | Elemento que não acha lugar sem cobrir personagem → **tirar** (não forçar) | cesta da loja, pipa do churrasco |
+| **Não usar cena vista de dentro do carro**; carro aparece **de lado, na rua**, com quem está dentro visível pela janela | EP010 (30/11): "essa ideia de interior do carro não vai ficar legal" |
 
 ## 2. Animações e objetos
 | Regra | De onde veio |
