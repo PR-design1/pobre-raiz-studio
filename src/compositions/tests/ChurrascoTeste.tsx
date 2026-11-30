@@ -39,7 +39,7 @@ export const ChurrascoTeste: React.FC = () => {
   const l = churrascoLayers({t});
   return (
     <AbsoluteFill>
-      <SceneView camera={vertical ? {x: 1640, y: 1180, zoom: 0.8} : {x: 1700, y: 1150, zoom: 0.62}} base={{x: 1700, y: 1150}} layers={[...l.background, world, ...l.foreground]} />
+      <SceneView camera={vertical ? {x: 1640, y: 1180, zoom: 0.8} : {x: 1860 + Math.min(1, t / 4) * 260, y: 1110, zoom: 0.57 + Math.min(1, t / 4) * 0.03}} base={{x: 1700, y: 1150}} layers={[...l.background, world, ...l.foreground]} />
     </AbsoluteFill>
   );
 };

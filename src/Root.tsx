@@ -168,7 +168,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BochechaTeste" component={BochechaTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="FamiliaRaizTeste" component={FamiliaRaizTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="ChurrascoTeste" component={ChurrascoTeste} durationInFrames={120} fps={60} width={1080} height={1920} />
-      <Composition id="ChurrascoTeste16x9" component={ChurrascoTeste} durationInFrames={1} fps={60} width={1920} height={1080} />
+      <Composition id="ChurrascoTeste16x9" component={ChurrascoTeste} durationInFrames={240} fps={60} width={1920} height={1080} />
       <Composition id="PrimoPropsTeste" component={PrimoPropsTeste} durationInFrames={1} fps={60} width={1920} height={1080} />
       <Composition id="MaosZoom" component={MaosZoom} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="MaosTeste" component={MaosTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
