@@ -46,7 +46,7 @@
 | **Bochecha** em pele escura: tom que combina com a pele, nunca rosa | correção do garçom |
 | **Mãos v4 (D26)**: punho com anatomia; **polegar estilo "luva"** (só um vinco; nada de "salsicha" nem círculo) | correções das mãos |
 | **Gestos**: nunca um dedo único apontando para cima | regra permanente |
-| Ao mostrar a **tela do celular**: **só UMA mão com o indicador apontando** (mão inteira, bem desenhada); **sem braços**, sem segunda mão segurando, nunca dedo solto | CAUSOS003 (01/12) |
+| Para apontar algo na **tela do celular**: usar uma **SETA** (vermelha, contorno grosso, quicando de leve); **nada de mão, braço ou dedo** desenhado na tela | CAUSOS003 (01/12) |
 | **Braço de trás nunca fica preto**: com manga comprida, o contorno da manga do braço de trás vai antes do braço (corrigido no rig) | CAUSOS003 (01/12) |
 | **Braços cruzados/dobrados**: o antebraço passa **na frente** da manga, nunca a manga por cima do antebraço (corrigido no rig) | CAUSOS004 (30/11) |
 | Cabelo e acessórios **não cobrem o rosto** ao andar/girar (brincos, cachos, rabo) | Dona Lurdes, neta |

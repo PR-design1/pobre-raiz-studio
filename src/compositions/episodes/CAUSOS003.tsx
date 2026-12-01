@@ -217,28 +217,11 @@ const Quintal: React.FC<{offset: number}> = ({offset}) => {
   return <SceneView camera={cam} base={{x: cam.x, y: cam.y}} layers={[...l.background, world, ...l.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
-// mão do Tavinho na tela do celular: SÓ a mão, com o indicador apontando (sem braço, sem dedo solto) — pedido do criador 01/12.
-// Ponta do indicador em (0,-210). Polegar estilo luva (só um vinco), dedos dobrados à direita.
-const PELE_T = '#D9A07A', PELE_S = '#B27B57', PELE_L = '#E9BC98';
-const MaoAponta: React.FC = () => (
+// seta apontando o botão da tela do celular (pedido do criador 01/12: seta, sem mão)
+const SetaAponta: React.FC = () => (
   <g>
-    {/* pulso (termina arredondado) */}
-    <path d="M-6,190 L-2,262 Q50,290 104,262 L112,190 Z" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
-    {/* dorso da mão */}
-    <path d="M-38,10 L-38,130 Q-38,206 52,208 Q142,206 146,128 L146,46 Q146,10 112,8 L-6,8 Z" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
-    {/* dedos dobrados (médio, anelar, mínimo) */}
-    {[0, 1, 2].map((k) => (
-      <rect key={k} x={30} y={14 + k * 50} width={128} height={52} rx={26} fill={PELE_T} stroke={K} strokeWidth={8} />
-    ))}
-    {[0, 1, 2].map((k) => <path key={`v${k}`} d={`M120,${26 + k * 50} Q128,${40 + k * 50} 120,${54 + k * 50}`} fill="none" stroke={PELE_S} strokeWidth={5} strokeLinecap="round" />)}
-    {/* polegar "luva" por cima dos dedos dobrados */}
-    <path d="M-36,150 Q-30,96 30,92 Q86,92 92,122 Q94,150 60,156 Q10,160 -20,184 Z" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
-    <path d="M40,112 Q58,118 64,132" fill="none" stroke={PELE_S} strokeWidth={5} strokeLinecap="round" />
-    {/* indicador esticado */}
-    <rect x={-38} y={-210} width={66} height={240} rx={33} fill={PELE_T} stroke={K} strokeWidth={9} />
-    <path d="M-22,-188 Q-5,-200 12,-188 L12,-160 Q-5,-152 -22,-160 Z" fill={PELE_L} stroke={PELE_S} strokeWidth={3} />
-    <path d="M-24,-104 Q-5,-96 14,-104 M-24,-34 Q-5,-26 14,-34" fill="none" stroke={PELE_S} strokeWidth={5} strokeLinecap="round" />
-    <path d="M-28,-150 L-28,-60" stroke={PELE_L} strokeWidth={6} strokeLinecap="round" opacity={0.8} />
+    <path d="M0,0 L-70,-80 L-30,-80 L-30,-190 L30,-190 L30,-80 L70,-80 Z" transform="rotate(180)" fill={PALETTE.vermelho} stroke={K} strokeWidth={10} strokeLinejoin="round" />
+    <path d="M-12,40 L-12,150" stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.5} />
   </g>
 );
 
@@ -287,8 +270,8 @@ const Quitinete: React.FC<{offset: number}> = ({offset}) => {
           </g>
         )}
       </PhoneCloseUp>
-      {/* mão: indicador pairando sobre "QUERO ENTRAR" (não aperta) */}
-      {!convite ? <g transform={`translate(${50},${lerp(1050, 700, dedo)}) rotate(-6) scale(1.5)`}><MaoAponta /></g> : null}
+      {/* seta vermelha apontando "QUERO ENTRAR" (quica de leve) */}
+      {!convite ? <g transform={`translate(0,${372 + 18 * Math.abs(Math.sin(t * 5))}) scale(${1.6 * dedo})`}><SetaAponta /></g> : null}
     </g>
   );
   return <SceneView camera={{x: 1780, y: 1180, zoom: lerp(1.0, 1.08, kk(t, 15.0, 20.6, Easing.linear))}} base={{x: 1780, y: 1180}} layers={[...q.background, world, ...q.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
