@@ -10,7 +10,7 @@ for (const id of fs.readdirSync(src)) {
   const dir = path.join(src, id);
   if (!fs.statSync(dir).isDirectory()) continue;
   for (const f of fs.readdirSync(dir)) {
-    if (/_narracao_.*\.(wav|mp3)$/i.test(f)) {
+    if (/_(narracao|fala\d)_.*\.(wav|mp3)$/i.test(f)) {
       const outDir = path.join(root, 'assets', 'episodes', id);
       fs.mkdirSync(outDir, {recursive: true});
       fs.copyFileSync(path.join(dir, f), path.join(outDir, f));
