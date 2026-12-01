@@ -1,0 +1,722 @@
+[
+ {
+  "w": "Toda",
+  "start": 0.0,
+  "end": 0.38
+ },
+ {
+  "w": "a",
+  "start": 0.38,
+  "end": 0.5
+ },
+ {
+  "w": "família",
+  "start": 0.5,
+  "end": 0.72
+ },
+ {
+  "w": "tem",
+  "start": 0.72,
+  "end": 0.96
+ },
+ {
+  "w": "um,",
+  "start": 0.96,
+  "end": 1.12
+ },
+ {
+  "w": "o",
+  "start": 1.38,
+  "end": 1.74
+ },
+ {
+  "w": "primo",
+  "start": 1.74,
+  "end": 1.9
+ },
+ {
+  "w": "que",
+  "start": 1.9,
+  "end": 2.14
+ },
+ {
+  "w": "em",
+  "start": 2.14,
+  "end": 2.44
+ },
+ {
+  "w": "todo",
+  "start": 2.44,
+  "end": 2.66
+ },
+ {
+  "w": "churrasco",
+  "start": 2.66,
+  "end": 3.2
+ },
+ {
+  "w": "aparece",
+  "start": 3.2,
+  "end": 3.6
+ },
+ {
+  "w": "com",
+  "start": 3.6,
+  "end": 3.78
+ },
+ {
+  "w": "um",
+  "start": 3.78,
+  "end": 3.88
+ },
+ {
+  "w": "negócio",
+  "start": 3.88,
+  "end": 4.16
+ },
+ {
+  "w": "novo.",
+  "start": 4.16,
+  "end": 4.5
+ },
+ {
+  "w": "No",
+  "start": 4.88,
+  "end": 4.98
+ },
+ {
+  "w": "ano",
+  "start": 4.98,
+  "end": 5.14
+ },
+ {
+  "w": "passado",
+  "start": 5.14,
+  "end": 5.52
+ },
+ {
+  "w": "era",
+  "start": 5.52,
+  "end": 5.72
+ },
+ {
+  "w": "perfume,",
+  "start": 5.72,
+  "end": 6.22
+ },
+ {
+  "w": "depois",
+  "start": 6.52,
+  "end": 7.08
+ },
+ {
+  "w": "um",
+  "start": 7.08,
+  "end": 7.46
+ },
+ {
+  "w": "curso",
+  "start": 7.46,
+  "end": 7.68
+ },
+ {
+  "w": "pra",
+  "start": 7.68,
+  "end": 7.9
+ },
+ {
+  "w": "ficar",
+  "start": 7.9,
+  "end": 8.12
+ },
+ {
+  "w": "rico,",
+  "start": 8.12,
+  "end": 8.44
+ },
+ {
+  "w": "agora",
+  "start": 8.92,
+  "end": 9.12
+ },
+ {
+  "w": "é",
+  "start": 9.12,
+  "end": 9.28
+ },
+ {
+  "w": "uma",
+  "start": 9.28,
+  "end": 9.44
+ },
+ {
+  "w": "tal",
+  "start": 9.44,
+  "end": 9.56
+ },
+ {
+  "w": "de",
+  "start": 9.56,
+  "end": 9.8
+ },
+ {
+  "w": "moeda",
+  "start": 9.8,
+  "end": 10.04
+ },
+ {
+  "w": "que",
+  "start": 10.04,
+  "end": 10.22
+ },
+ {
+  "w": "só",
+  "start": 10.22,
+  "end": 10.46
+ },
+ {
+  "w": "sobe.",
+  "start": 10.46,
+  "end": 11.08
+ },
+ {
+  "w": "O",
+  "start": 11.24,
+  "end": 11.42
+ },
+ {
+  "w": "Tavinho",
+  "start": 11.42,
+  "end": 11.74
+ },
+ {
+  "w": "quase",
+  "start": 11.74,
+  "end": 12.08
+ },
+ {
+  "w": "entrou,",
+  "start": 12.08,
+  "end": 12.66
+ },
+ {
+  "w": "mas",
+  "start": 12.78,
+  "end": 12.96
+ },
+ {
+  "w": "tinha",
+  "start": 12.96,
+  "end": 13.1
+ },
+ {
+  "w": "um",
+  "start": 13.1,
+  "end": 13.28
+ },
+ {
+  "w": "detalhe,",
+  "start": 13.28,
+  "end": 13.78
+ },
+ {
+  "w": "pra",
+  "start": 13.86,
+  "end": 14.02
+ },
+ {
+  "w": "ganhar",
+  "start": 14.02,
+  "end": 14.32
+ },
+ {
+  "w": "mais",
+  "start": 14.32,
+  "end": 14.8
+ },
+ {
+  "w": "era",
+  "start": 14.8,
+  "end": 15.08
+ },
+ {
+  "w": "só",
+  "start": 15.08,
+  "end": 15.38
+ },
+ {
+  "w": "chamar",
+  "start": 15.38,
+  "end": 15.7
+ },
+ {
+  "w": "mais",
+  "start": 15.7,
+  "end": 15.92
+ },
+ {
+  "w": "gente",
+  "start": 15.92,
+  "end": 16.18
+ },
+ {
+  "w": "pra",
+  "start": 16.18,
+  "end": 16.4
+ },
+ {
+  "w": "entrar,",
+  "start": 16.4,
+  "end": 16.68
+ },
+ {
+  "w": "e",
+  "start": 16.92,
+  "end": 17.04
+ },
+ {
+  "w": "quem",
+  "start": 17.04,
+  "end": 17.34
+ },
+ {
+  "w": "entrava",
+  "start": 17.34,
+  "end": 17.8
+ },
+ {
+  "w": "pagava",
+  "start": 17.8,
+  "end": 18.22
+ },
+ {
+  "w": "quem",
+  "start": 18.22,
+  "end": 18.38
+ },
+ {
+  "w": "já",
+  "start": 18.38,
+  "end": 18.66
+ },
+ {
+  "w": "estava",
+  "start": 18.66,
+  "end": 18.82
+ },
+ {
+  "w": "dentro.",
+  "start": 18.82,
+  "end": 19.18
+ },
+ {
+  "w": "Isso",
+  "start": 19.48,
+  "end": 19.66
+ },
+ {
+  "w": "tem",
+  "start": 19.66,
+  "end": 19.82
+ },
+ {
+  "w": "nome,",
+  "start": 19.82,
+  "end": 20.2
+ },
+ {
+  "w": "pirâmide,",
+  "start": 20.46,
+  "end": 21.1
+ },
+ {
+  "w": "funciona",
+  "start": 21.34,
+  "end": 21.72
+ },
+ {
+  "w": "enquanto",
+  "start": 21.72,
+  "end": 22.08
+ },
+ {
+  "w": "entra",
+  "start": 22.08,
+  "end": 22.36
+ },
+ {
+  "w": "gente",
+  "start": 22.36,
+  "end": 22.64
+ },
+ {
+  "w": "nova,",
+  "start": 22.64,
+  "end": 22.98
+ },
+ {
+  "w": "quando",
+  "start": 23.22,
+  "end": 23.46
+ },
+ {
+  "w": "para",
+  "start": 23.46,
+  "end": 23.72
+ },
+ {
+  "w": "de",
+  "start": 23.72,
+  "end": 24.04
+ },
+ {
+  "w": "entrar",
+  "start": 24.04,
+  "end": 24.34
+ },
+ {
+  "w": "desmorona,",
+  "start": 24.34,
+  "end": 25.08
+ },
+ {
+  "w": "e",
+  "start": 25.26,
+  "end": 25.4
+ },
+ {
+  "w": "quem",
+  "start": 25.4,
+  "end": 25.56
+ },
+ {
+  "w": "chegou",
+  "start": 25.56,
+  "end": 25.8
+ },
+ {
+  "w": "por",
+  "start": 25.8,
+  "end": 26.08
+ },
+ {
+  "w": "último",
+  "start": 26.08,
+  "end": 26.36
+ },
+ {
+  "w": "fica",
+  "start": 26.36,
+  "end": 26.66
+ },
+ {
+  "w": "com",
+  "start": 26.66,
+  "end": 26.9
+ },
+ {
+  "w": "prejuízo.",
+  "start": 26.9,
+  "end": 27.46
+ },
+ {
+  "w": "3",
+  "start": 27.46,
+  "end": 27.9
+ },
+ {
+  "w": "alertas,",
+  "start": 27.9,
+  "end": 28.66
+ },
+ {
+  "w": "lucro",
+  "start": 28.86,
+  "end": 29.24
+ },
+ {
+  "w": "alto",
+  "start": 29.24,
+  "end": 29.46
+ },
+ {
+  "w": "garantido,",
+  "start": 29.46,
+  "end": 30.14
+ },
+ {
+  "w": "pressa",
+  "start": 30.48,
+  "end": 30.7
+ },
+ {
+  "w": "pra",
+  "start": 30.7,
+  "end": 30.88
+ },
+ {
+  "w": "você",
+  "start": 30.88,
+  "end": 31.12
+ },
+ {
+  "w": "entrar",
+  "start": 31.12,
+  "end": 31.36
+ },
+ {
+  "w": "logo,",
+  "start": 31.36,
+  "end": 31.72
+ },
+ {
+  "w": "e",
+  "start": 32.04,
+  "end": 32.22
+ },
+ {
+  "w": "ganho",
+  "start": 32.22,
+  "end": 32.4
+ },
+ {
+  "w": "por",
+  "start": 32.4,
+  "end": 32.58
+ },
+ {
+  "w": "trazer",
+  "start": 32.58,
+  "end": 32.92
+ },
+ {
+  "w": "outras",
+  "start": 32.92,
+  "end": 33.26
+ },
+ {
+  "w": "pessoas.",
+  "start": 33.26,
+  "end": 33.9
+ },
+ {
+  "w": "Viu",
+  "start": 34.26,
+  "end": 34.38
+ },
+ {
+  "w": "um?",
+  "start": 34.38,
+  "end": 34.74
+ },
+ {
+  "w": "Desconfia.",
+  "start": 35.08,
+  "end": 35.62
+ },
+ {
+  "w": "Viu",
+  "start": 35.9,
+  "end": 36.02
+ },
+ {
+  "w": "os",
+  "start": 36.02,
+  "end": 36.26
+ },
+ {
+  "w": "três?",
+  "start": 36.26,
+  "end": 36.54
+ },
+ {
+  "w": "Corre.",
+  "start": 36.84,
+  "end": 37.38
+ },
+ {
+  "w": "Moral",
+  "start": 37.6,
+  "end": 37.8
+ },
+ {
+  "w": "do",
+  "start": 37.8,
+  "end": 37.98
+ },
+ {
+  "w": "caos,",
+  "start": 37.98,
+  "end": 38.26
+ },
+ {
+  "w": "quando",
+  "start": 38.56,
+  "end": 38.72
+ },
+ {
+  "w": "a",
+  "start": 38.72,
+  "end": 38.88
+ },
+ {
+  "w": "esmola",
+  "start": 38.88,
+  "end": 39.12
+ },
+ {
+  "w": "é",
+  "start": 39.12,
+  "end": 39.28
+ },
+ {
+  "w": "demais,",
+  "start": 39.28,
+  "end": 39.68
+ },
+ {
+  "w": "o",
+  "start": 40.0,
+  "end": 40.12
+ },
+ {
+  "w": "santo",
+  "start": 40.12,
+  "end": 40.34
+ },
+ {
+  "w": "desconfia.",
+  "start": 40.34,
+  "end": 40.98
+ },
+ {
+  "w": "E",
+  "start": 41.26,
+  "end": 41.38
+ },
+ {
+  "w": "você,",
+  "start": 41.38,
+  "end": 41.74
+ },
+ {
+  "w": "tem",
+  "start": 41.92,
+  "end": 42.02
+ },
+ {
+  "w": "um",
+  "start": 42.02,
+  "end": 42.2
+ },
+ {
+  "w": "primo",
+  "start": 42.2,
+  "end": 42.3
+ },
+ {
+  "w": "assim?",
+  "start": 42.3,
+  "end": 42.62
+ },
+ {
+  "w": "Marca",
+  "start": 42.94,
+  "end": 43.18
+ },
+ {
+  "w": "ele",
+  "start": 43.18,
+  "end": 43.3
+ },
+ {
+  "w": "aqui,",
+  "start": 43.3,
+  "end": 43.74
+ },
+ {
+  "w": "brincadeira.",
+  "start": 44.1,
+  "end": 44.66
+ },
+ {
+  "w": "Ou",
+  "start": 44.9,
+  "end": 44.94
+ },
+ {
+  "w": "não?",
+  "start": 44.94,
+  "end": 45.26
+ },
+ {
+  "w": "Pobre",
+  "start": 45.54,
+  "end": 45.8
+ },
+ {
+  "w": "raiz,",
+  "start": 45.8,
+  "end": 46.22
+ },
+ {
+  "w": "finança",
+  "start": 46.56,
+  "end": 46.96
+ },
+ {
+  "w": "sem",
+  "start": 46.96,
+  "end": 47.24
+ },
+ {
+  "w": "frescura,",
+  "start": 47.24,
+  "end": 47.76
+ },
+ {
+  "w": "curte,",
+  "start": 48.12,
+  "end": 48.36
+ },
+ {
+  "w": "compartilha",
+  "start": 48.6,
+  "end": 49.0
+ },
+ {
+  "w": "com",
+  "start": 49.0,
+  "end": 49.16
+ },
+ {
+  "w": "quem",
+  "start": 49.16,
+  "end": 49.36
+ },
+ {
+  "w": "precisa",
+  "start": 49.36,
+  "end": 49.78
+ },
+ {
+  "w": "e",
+  "start": 49.78,
+  "end": 50.1
+ },
+ {
+  "w": "segue",
+  "start": 50.1,
+  "end": 50.34
+ },
+ {
+  "w": "o",
+  "start": 50.34,
+  "end": 50.5
+ },
+ {
+  "w": "canal.",
+  "start": 50.5,
+  "end": 50.74
+ }
+]

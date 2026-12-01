@@ -1,0 +1,14 @@
+{
+  "episodeId": "CAUSOS003",
+  "title": "Todo mundo tem um primo assim",
+  "series": "Causos do Dinheiro · Comédia",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 60,
+  "duration": 62.4,
+  "narrationFile": "episodes/CAUSOS003/CAUSOS003_narracao_v01.mp3",
+  "wordTimestamps": "CAUSOS003_words.json",
+  "timeline": "timeline.json",
+  "characters": ["primo_nando", "tavinho", "dona_cida", "parentes (figurantes)"],
+  "backgrounds": ["churrasco_familia", "quitinete"],
+  "voices": {"narrador": "EXCLUSIVA (s50 sim75 v4)", "primo_nando": "Beto Lorota", "dona_cida": "Mariana – Bright and expressive"},
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {"caos,": "causo:", "3": "Três"}}
+}
