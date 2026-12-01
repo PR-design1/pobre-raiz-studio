@@ -217,33 +217,28 @@ const Quintal: React.FC<{offset: number}> = ({offset}) => {
   return <SceneView camera={cam} base={{x: cam.x, y: cam.y}} layers={[...l.background, world, ...l.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
-// mãos do Tavinho na tela do celular (pele + manga azul; mão inteira, nunca dedo solto — pedido do criador 01/12)
-const PELE_T = '#D9A07A', PELE_S = '#B27B57', MANGA_T = '#4F86C6';
-const MaoSegura: React.FC = () => (
-  <g>
-    <path d="M-150,640 L-90,2600 L190,2600 L170,640 Z" fill={MANGA_T} stroke={K} strokeWidth={10} strokeLinejoin="round" />
-    <path d="M-120,600 Q-170,700 -130,720 L150,720 Q190,700 150,600 Z" fill={PELE_T} stroke={K} strokeWidth={10} strokeLinejoin="round" />
-    {/* dedos envolvendo a borda de baixo */}
-    {[-90, -20, 50].map((x) => <rect key={x} x={x} y={520} width={62} height={110} rx={30} fill={PELE_T} stroke={K} strokeWidth={9} />)}
-    {/* polegar "luva" por cima da borda esquerda */}
-    <g transform="translate(130,-90)">
-      <path d="M-330,470 Q-380,520 -350,600 Q-300,640 -250,600 L-250,500 Q-280,450 -330,470 Z" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
-      <path d="M-318,540 Q-296,556 -276,548" fill="none" stroke={PELE_S} strokeWidth={6} strokeLinecap="round" />
-    </g>
-  </g>
-);
+// mão do Tavinho na tela do celular: SÓ a mão, com o indicador apontando (sem braço, sem dedo solto) — pedido do criador 01/12.
+// Ponta do indicador em (0,-210). Polegar estilo luva (só um vinco), dedos dobrados à direita.
+const PELE_T = '#D9A07A', PELE_S = '#B27B57', PELE_L = '#E9BC98';
 const MaoAponta: React.FC = () => (
   <g>
-    <path d="M-70,250 L-40,2600 L180,2600 L110,250 Z" fill={MANGA_T} stroke={K} strokeWidth={10} strokeLinejoin="round" />
-    {/* punho fechado */}
-    <rect x={-90} y={60} width={200} height={200} rx={70} fill={PELE_T} stroke={K} strokeWidth={10} />
-    {[100, 150, 200].map((y) => <path key={y} d={`M-60,${y} Q0,${y + 10} 60,${y}`} fill="none" stroke={PELE_S} strokeWidth={6} strokeLinecap="round" />)}
-    {/* polegar dobrado (luva, só um vinco) */}
-    <path d="M-90,120 Q-140,150 -110,210 Q-70,230 -40,190" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
+    {/* pulso (termina arredondado) */}
+    <path d="M-6,190 L-2,262 Q50,290 104,262 L112,190 Z" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
+    {/* dorso da mão */}
+    <path d="M-38,10 L-38,130 Q-38,206 52,208 Q142,206 146,128 L146,46 Q146,10 112,8 L-6,8 Z" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
+    {/* dedos dobrados (médio, anelar, mínimo) */}
+    {[0, 1, 2].map((k) => (
+      <rect key={k} x={30} y={14 + k * 50} width={128} height={52} rx={26} fill={PELE_T} stroke={K} strokeWidth={8} />
+    ))}
+    {[0, 1, 2].map((k) => <path key={`v${k}`} d={`M120,${26 + k * 50} Q128,${40 + k * 50} 120,${54 + k * 50}`} fill="none" stroke={PELE_S} strokeWidth={5} strokeLinecap="round" />)}
+    {/* polegar "luva" por cima dos dedos dobrados */}
+    <path d="M-36,150 Q-30,96 30,92 Q86,92 92,122 Q94,150 60,156 Q10,160 -20,184 Z" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
+    <path d="M40,112 Q58,118 64,132" fill="none" stroke={PELE_S} strokeWidth={5} strokeLinecap="round" />
     {/* indicador esticado */}
-    <rect x={-40} y={-120} width={70} height={210} rx={35} fill={PELE_T} stroke={K} strokeWidth={10} />
-    <path d="M-22,-98 Q-5,-110 12,-98" fill="none" stroke={PELE_S} strokeWidth={6} strokeLinecap="round" />
-    <path d="M-28,-20 L18,-20" stroke={PELE_S} strokeWidth={5} strokeLinecap="round" />
+    <rect x={-38} y={-210} width={66} height={240} rx={33} fill={PELE_T} stroke={K} strokeWidth={9} />
+    <path d="M-22,-188 Q-5,-200 12,-188 L12,-160 Q-5,-152 -22,-160 Z" fill={PELE_L} stroke={PELE_S} strokeWidth={3} />
+    <path d="M-24,-104 Q-5,-96 14,-104 M-24,-34 Q-5,-26 14,-34" fill="none" stroke={PELE_S} strokeWidth={5} strokeLinecap="round" />
+    <path d="M-28,-150 L-28,-60" stroke={PELE_L} strokeWidth={6} strokeLinecap="round" opacity={0.8} />
   </g>
 );
 
@@ -292,10 +287,8 @@ const Quitinete: React.FC<{offset: number}> = ({offset}) => {
           </g>
         )}
       </PhoneCloseUp>
-      {/* mão segurando o celular por baixo (polegar estilo luva por cima da borda) */}
-      <g transform="translate(-40,560) scale(1.45) translate(0,-560)"><MaoSegura /></g>
-      {/* outra mão: indicador pairando sobre "QUERO ENTRAR" (não aperta) */}
-      {!convite ? <g transform={`translate(${110},${lerp(820, 470, dedo)}) rotate(-8) scale(1.35)`}><MaoAponta /></g> : null}
+      {/* mão: indicador pairando sobre "QUERO ENTRAR" (não aperta) */}
+      {!convite ? <g transform={`translate(${50},${lerp(1050, 700, dedo)}) rotate(-6) scale(1.5)`}><MaoAponta /></g> : null}
     </g>
   );
   return <SceneView camera={{x: 1780, y: 1180, zoom: lerp(1.0, 1.08, kk(t, 15.0, 20.6, Easing.linear))}} base={{x: 1780, y: 1180}} layers={[...q.background, world, ...q.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
