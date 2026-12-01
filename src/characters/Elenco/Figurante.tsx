@@ -468,6 +468,9 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
     <g transform={`translate(${placement.x},${placement.y}) rotate(${placement.rotation}) scale(${s * placement.facing},${s})`} opacity={p.opacity ?? 1}>
       {p.shadow !== false ? <ellipse cx={0} cy={2} rx={120} ry={17} fill={K} opacity={0.18} /> : null}
       <g transform={rig.lean ? `rotate(${rig.lean})` : undefined}>
+      {/* braço de trás: contorno da manga ANTES do braço (senão a manga comprida cobre o braço de preto) */}
+      {rig.arms.left.behind ? <SleeveOutline arm={rig.arms.left} long={look.social} /> : null}
+      {rig.arms.right.behind ? <SleeveOutline arm={rig.arms.right} long={look.social} /> : null}
       {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} look={look} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
       {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} look={look} held={p.held?.right} gripW={p.heldSize?.right} /> : null}
       <Pelvis rig={rig} layer="outline" width={68} />
@@ -483,8 +486,8 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           <path d="M-62,-336 L-118,-396 L-30,-344 Z M62,-336 L118,-396 L30,-344 Z" fill="#C0392B" stroke={K} strokeWidth={W - 2} strokeLinejoin="round" />
         </g>
       ) : null}
-      <SleeveOutline arm={rig.arms.left} long={look.social} />
-      <SleeveOutline arm={rig.arms.right} long={look.social} />
+      {!rig.arms.left.behind ? <SleeveOutline arm={rig.arms.left} long={look.social} /> : null}
+      {!rig.arms.right.behind ? <SleeveOutline arm={rig.arms.right} long={look.social} /> : null}
       <Body rig={rig} look={look} facing={placement.facing} />
       <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${R})`}>
         <circle r={R} fill={look.pele} stroke={K} strokeWidth={W + 2} />

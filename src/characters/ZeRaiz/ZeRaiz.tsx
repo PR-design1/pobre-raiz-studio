@@ -262,14 +262,16 @@ export const ZeRaiz: React.FC<ZeRaizProps> = (p) => {
     <g transform={`translate(${placement.x},${placement.y}) rotate(${placement.rotation}) scale(${s * placement.facing},${s})`} opacity={p.opacity ?? 1}>
       {p.shadow !== false ? <ellipse cx={0} cy={2} rx={128} ry={18} fill={K} opacity={0.18} /> : null}
       <g transform={rig.lean ? `rotate(${rig.lean})` : undefined}>
+        {rig.arms.left.behind ? <SleeveOutline arm={rig.arms.left} /> : null}
+        {rig.arms.right.behind ? <SleeveOutline arm={rig.arms.right} /> : null}
         {rig.arms.left.behind ? <Arm arm={rig.arms.left} s={-1} held={p.held?.left} gripW={p.heldSize?.left} /> : null}
         {rig.arms.right.behind ? <Arm arm={rig.arms.right} s={1} held={p.held?.right} gripW={p.heldSize?.right} /> : null}
         <Pelvis rig={rig} layer="outline" />
         <Leg leg={rig.legs.left} s={-1} />
         <Leg leg={rig.legs.right} s={1} />
         <Pelvis rig={rig} layer="fill" />
-        <SleeveOutline arm={rig.arms.left} />
-        <SleeveOutline arm={rig.arms.right} />
+        {!rig.arms.left.behind ? <SleeveOutline arm={rig.arms.left} /> : null}
+        {!rig.arms.right.behind ? <SleeveOutline arm={rig.arms.right} /> : null}
         <Body rig={rig} />
         <g transform={`translate(${rig.headCenter.x},${rig.headCenter.y}) rotate(${rig.headTilt + face.headTilt},0,${ZE_DIM.headR})`}>
           <ZeHead face={face} blink={blink} glasses={glasses} cap={p.accessoryState?.cap !== false} hat={p.accessoryState?.hat} t={t} turn={rig.faceTurn} lag={lag} lookOverride={p.look ?? {x: face.look.x + (0.65 - face.look.x) * rig.faceTurn + rig.gaze.x, y: face.look.y + rig.gaze.y}} />

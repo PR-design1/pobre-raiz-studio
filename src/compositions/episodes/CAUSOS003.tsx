@@ -155,11 +155,13 @@ const Quintal: React.FC<{offset: number}> = ({offset}) => {
     node: (
       <g>
         <Parentes t={t} olhando={t > 2.0 && t < 4.6} />
+        {/* chegada: passa POR TRÁS do Tavinho (faixa do fundo) e só depois vem para a frente */}
+        {t >= 1.2 && t < 3.6 ? <Primo t={t} x={px} y={lerp(Y - 50, Y + 70, Math.min(1, Math.max(0, (1900 - px) / 250)))} facing={pFacing} anda={pAnda} expression={primoExpr} /> : null}
         {t >= 45.1 && t < 48.2 ? <Primo t={t} x={px} y={Y - 60} s={0.95} facing={pFacing} negocio="bichos" anda={pAnda} expression={primoExpr} talking={mouth(t, 'primo')} /> : null}
         <Figurante look={DONA_CIDA} positionX={1120} positionY={Y} scale={0.95} facing={1} expression={cidaExpr} pose={t >= 31.45 && t < 35.1 ? 'arms_crossed' : 'standing'} talking={mouth(t, 'cida')} seed={61} />
         <Figurante look={TAVINHO_CASUAL} positionX={tavX} positionY={Y + 40} scale={0.95} facing={-1} expression={tavExpr} pose={tavPose}
           held={tavPose === 'holding_phone' ? {right: <Phone />} : undefined} seed={21} />
-        {t >= 1.2 && !(t >= 45.1 && t < 48.2) ? <Primo t={t} x={px} facing={pFacing} negocio={temCartaz ? neg.n : undefined} flip={neg.flip} anda={pAnda} expression={primoExpr} talking={mouth(t, 'primo')} /> : null}
+        {t >= 3.6 && !(t >= 45.1 && t < 48.2) ? <Primo t={t} x={px} facing={pFacing} negocio={temCartaz ? neg.n : undefined} flip={neg.flip} anda={pAnda} expression={primoExpr} talking={mouth(t, 'primo')} /> : null}
         {alertas ? PLACAS.map((p) => (
           <g key={p.texto} transform={`translate(${p.x},${Y + 150}) scale(0.95)`}><PlacaAlerta texto={p.texto} p={kk(t, p.at, p.at + 0.7, Easing.linear)} cor={p.cor} /></g>
         )) : null}
@@ -215,6 +217,36 @@ const Quintal: React.FC<{offset: number}> = ({offset}) => {
   return <SceneView camera={cam} base={{x: cam.x, y: cam.y}} layers={[...l.background, world, ...l.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
 };
 
+// mãos do Tavinho na tela do celular (pele + manga azul; mão inteira, nunca dedo solto — pedido do criador 01/12)
+const PELE_T = '#D9A07A', PELE_S = '#B27B57', MANGA_T = '#4F86C6';
+const MaoSegura: React.FC = () => (
+  <g>
+    <path d="M-150,640 L-90,2600 L190,2600 L170,640 Z" fill={MANGA_T} stroke={K} strokeWidth={10} strokeLinejoin="round" />
+    <path d="M-120,600 Q-170,700 -130,720 L150,720 Q190,700 150,600 Z" fill={PELE_T} stroke={K} strokeWidth={10} strokeLinejoin="round" />
+    {/* dedos envolvendo a borda de baixo */}
+    {[-90, -20, 50].map((x) => <rect key={x} x={x} y={520} width={62} height={110} rx={30} fill={PELE_T} stroke={K} strokeWidth={9} />)}
+    {/* polegar "luva" por cima da borda esquerda */}
+    <g transform="translate(130,-90)">
+      <path d="M-330,470 Q-380,520 -350,600 Q-300,640 -250,600 L-250,500 Q-280,450 -330,470 Z" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
+      <path d="M-318,540 Q-296,556 -276,548" fill="none" stroke={PELE_S} strokeWidth={6} strokeLinecap="round" />
+    </g>
+  </g>
+);
+const MaoAponta: React.FC = () => (
+  <g>
+    <path d="M-70,250 L-40,2600 L180,2600 L110,250 Z" fill={MANGA_T} stroke={K} strokeWidth={10} strokeLinejoin="round" />
+    {/* punho fechado */}
+    <rect x={-90} y={60} width={200} height={200} rx={70} fill={PELE_T} stroke={K} strokeWidth={10} />
+    {[100, 150, 200].map((y) => <path key={y} d={`M-60,${y} Q0,${y + 10} 60,${y}`} fill="none" stroke={PELE_S} strokeWidth={6} strokeLinecap="round" />)}
+    {/* polegar dobrado (luva, só um vinco) */}
+    <path d="M-90,120 Q-140,150 -110,210 Q-70,230 -40,190" fill={PELE_T} stroke={K} strokeWidth={9} strokeLinejoin="round" />
+    {/* indicador esticado */}
+    <rect x={-40} y={-120} width={70} height={210} rx={35} fill={PELE_T} stroke={K} strokeWidth={10} />
+    <path d="M-22,-98 Q-5,-110 12,-98" fill="none" stroke={PELE_S} strokeWidth={6} strokeLinecap="round" />
+    <path d="M-28,-20 L18,-20" stroke={PELE_S} strokeWidth={5} strokeLinecap="round" />
+  </g>
+);
+
 // ================= QUITINETE: o Tavinho quase entrou =================
 const QY = QUITINETE.characterY;
 const Quitinete: React.FC<{offset: number}> = ({offset}) => {
@@ -260,8 +292,10 @@ const Quitinete: React.FC<{offset: number}> = ({offset}) => {
           </g>
         )}
       </PhoneCloseUp>
-      {/* dedo pairando sobre "QUERO ENTRAR" (não aperta) */}
-      {!convite ? <g transform={`translate(${60},${lerp(620, 380, dedo)}) rotate(-10)`}><path d="M-34,0 Q-34,-90 0,-96 Q34,-90 34,0 L34,160 L-34,160 Z" fill="#D9A07A" stroke={K} strokeWidth={8} /><path d="M-14,-74 Q0,-82 14,-74" fill="none" stroke="#B27B57" strokeWidth={5} /></g> : null}
+      {/* mão segurando o celular por baixo (polegar estilo luva por cima da borda) */}
+      <g transform="translate(-40,560) scale(1.45) translate(0,-560)"><MaoSegura /></g>
+      {/* outra mão: indicador pairando sobre "QUERO ENTRAR" (não aperta) */}
+      {!convite ? <g transform={`translate(${110},${lerp(820, 470, dedo)}) rotate(-8) scale(1.35)`}><MaoAponta /></g> : null}
     </g>
   );
   return <SceneView camera={{x: 1780, y: 1180, zoom: lerp(1.0, 1.08, kk(t, 15.0, 20.6, Easing.linear))}} base={{x: 1780, y: 1180}} layers={[...q.background, world, ...q.foreground, {id: 'info', screenSpace: true, node: ov}]} />;
