@@ -20,7 +20,7 @@
 - **Vozes:** narrador EXCLUSIVA (s50 · sim75 · v4) · Primo Nando "Beto Lorota" · Dona Cida "Mariana – Bright and expressive"
 - **Arquivo final (D25):** `renders/CAUSOS003/CAUSOS003_final_vertical_60fps.mp4` (60 qps com desfoque de movimento; 1080×1920; 62,4 s; −14 LUFS)
 - **Reserva (30 qps):** `renders/CAUSOS003/CAUSOS003_final_vertical.mp4`
-- **Correções do criador aplicadas (01/12):** braço de trás do Primo não fica mais preto; tela do celular mostrada com a mão inteira (sem dedo solto)
+- **Correções do criador aplicadas (01/12):** braço de trás do Primo não fica mais preto; na tela do celular, uma seta vermelha aponta o botão (sem mão nem dedo). Aprovado em 01/12
 
 ## Desempenho, a preencher
 | Indicador | 48 h | 7 dias |
