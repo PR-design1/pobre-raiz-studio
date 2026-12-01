@@ -187,10 +187,10 @@ const Loja: React.FC<{offset: number}> = ({offset}) => {
   const saindo = t >= 43.2;
   const sai = kk(t, 43.3, 50.5, Easing.linear);
   const devolve = kk(t, 41.2, 42.4, Easing.inOut(Easing.quad));
-  const zeX = saindo ? lerp(1900, 2600, sai) : 1900;
-  const drX = saindo ? lerp(1500, 2200, sai) : 1450;
+  const zeX = saindo ? lerp(2080, 2700, sai) : 2080;
+  const drX = saindo ? lerp(1720, 2340, sai) : 1720;
   const andam = saindo && t < 50.5;
-  const pilhaX = 2300;
+  const pilhaX = 2400;
   const world: SceneLayer = {
     id: 'cena',
     node: (
@@ -200,25 +200,25 @@ const Loja: React.FC<{offset: number}> = ({offset}) => {
           <g key={i} transform={`translate(${pilhaX + (i % 2) * 40 - 20},${LY - 60 - i * 70}) scale(${pop(t, p.at)})`}><Presente w={150} h={66} cor={p.cor} /></g>
         )) : null}
         {/* o item extra: na mão do Zé, volta pra prateleira */}
-        {t >= 39.9 && !saindo ? <g transform={`translate(${lerp(zeX + 150, 2900, devolve)},${lerp(LY - 520, LY - 780, devolve)}) scale(${1 - 0.3 * devolve})`}><Presente w={130} h={110} cor="#F4A261" etiqueta="+R$ 60" /></g> : null}
+        {t >= 39.9 && !saindo ? <g transform={`translate(${lerp(zeX + 150, 2900, devolve)},${lerp(LY - 520, LY - 780, devolve)}) scale(${1 - 0.3 * devolve})`}><Presente w={130} h={110} cor="#F4A261" /><g transform="translate(95,-70) rotate(10)"><rect x={-70} y={-30} width={140} height={56} rx={12} fill={PALETTE.branco} stroke={PALETTE.vermelho} strokeWidth={6} /><text y={12} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={34} fill={PALETTE.vermelho}>+R$ 60</text></g></g> : null}
         <DonaRaiz positionX={drX} positionY={LY + 10} scale={1.0} facing={1} expression={t >= 40.4 && t < 43.2 ? 'confident' : 'happy'} pose={saindo ? 'standing' : t >= 40.4 ? 'hands_on_hips' : 'standing'}
-          animation={andam ? 'walk' : 'idle'} walkDistance={andam ? (drX - 1500) : undefined}
+          animation={andam ? 'walk' : 'idle'} walkDistance={andam ? (drX - 1720) : undefined}
           armOverride={saindo ? {right: {raise: 12, bend: 6, hand: 'hold'}} : undefined} held={saindo ? {right: <g transform="translate(0,90)"><Sacola cor="#E63946" s={0.8} /></g>} : undefined} heldSize={{right: 30}} seed={51} />
         <ZeRaiz positionX={zeX} positionY={LY + 20} scale={1.05} facing={1}
           expression={saindo ? 'happy' : t < 38.6 ? 'excited' : t < 41.0 ? 'surprised' : 'relieved'}
           pose={saindo ? 'standing' : t >= 39.9 && t < 41.2 ? 'standing' : 'standing'}
-          animation={andam ? 'walk' : 'idle'} walkDistance={andam ? (zeX - 1900) : undefined}
+          animation={andam ? 'walk' : 'idle'} walkDistance={andam ? (zeX - 2080) : undefined}
           armOverride={saindo ? {left: {raise: 12, bend: 6, hand: 'hold'}} : t >= 39.9 && t < 41.3 ? {right: {raise: 120, bend: 20, hand: 'hold'}} : undefined}
           held={saindo ? {left: <g transform="translate(0,90)"><Sacola cor="#3A86FF" s={0.8} /></g>} : undefined} heldSize={{left: 30}} />
       </g>
     ),
   };
   const cam: CameraState = saindo
-    ? {x: lerp(1900, 2350, sai), y: 1240, zoom: 0.9}
-    : {x: lerp(1950, 2050, kk(t, 33.3, 43.2, Easing.linear)), y: 1200, zoom: lerp(0.95, 1.02, kk(t, 33.3, 43.2, Easing.linear))};
+    ? {x: lerp(1950, 2500, sai), y: 1240, zoom: 0.9}
+    : {x: lerp(2000, 2080, kk(t, 33.3, 43.2, Easing.linear)), y: 1200, zoom: lerp(0.95, 1.02, kk(t, 33.3, 43.2, Easing.linear))};
   const ov = (
     <g>
-      {!saindo && t >= 35.9 ? <g transform={`translate(${170},${980}) scale(${0.95 * pop(t, 35.9)})`}><BarraTeto valor={valor} /></g> : null}
+      {!saindo && t >= 35.9 ? <g transform={`translate(${120},${760}) scale(${0.72 * pop(t, 35.9)})`}><BarraTeto valor={valor} /></g> : null}
       {t >= 41.2 && t < 43.2 ? <g transform={`translate(${cx + 120},300)`}><Badge text="o resto volta pra prateleira" tone="neutro" appear={pop(t, 41.25)} size={42} /></g> : null}
       {saindo && t < 51.0 ? (
         <g transform={`translate(${cx},360) scale(${pop(t, 43.3)})`}>
