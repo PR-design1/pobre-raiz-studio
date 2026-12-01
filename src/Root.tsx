@@ -13,6 +13,7 @@ import {CAUSOS001, CAUSOS001_FRAMES} from './compositions/episodes/CAUSOS001';
 import {CAUSOS002, CAUSOS002_FRAMES} from './compositions/episodes/CAUSOS002';
 import {CAUSOS003, CAUSOS003_FRAMES} from './compositions/episodes/CAUSOS003';
 import {EP007, EP007_FRAMES} from './compositions/episodes/EP007';
+import {EP010, EP010_FRAMES} from './compositions/episodes/EP010';
 import {HISTORIA01, HISTORIA01_FRAMES} from './compositions/episodes/HISTORIA01';
 import {EP009, EP009_FRAMES} from './compositions/episodes/EP009';
 import {BOASVINDAS, BOASVINDAS_FRAMES} from './compositions/episodes/BOASVINDAS';
@@ -87,6 +88,7 @@ const CAUSOS001_S60 = sub60(CAUSOS001);
 const CAUSOS002_S60 = sub60(CAUSOS002);
 const CAUSOS003_S60 = sub60(CAUSOS003);
 const EP007_S60 = sub60(EP007);
+const EP010_S60 = sub60(EP010);
 const HISTORIA01_S60 = sub60(HISTORIA01);
 const BOASVINDAS_S60 = sub60(BOASVINDAS);
 
@@ -105,6 +107,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="CAUSOS003S60" component={CAUSOS003_S60} durationInFrames={CAUSOS003_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
       <Composition id="EP007" component={EP007} durationInFrames={EP007_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP007S60" component={EP007_S60} durationInFrames={EP007_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
+      <Composition id="EP010" component={EP010} durationInFrames={EP010_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
+      <Composition id="EP010S60" component={EP010_S60} durationInFrames={EP010_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
       <Composition id="HISTORIA01" component={HISTORIA01} durationInFrames={HISTORIA01_FRAMES} fps={FPS} width={1920} height={1080} />
       <Composition id="EP009" component={EP009} durationInFrames={EP009_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP006" component={EP006} durationInFrames={EP006_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />

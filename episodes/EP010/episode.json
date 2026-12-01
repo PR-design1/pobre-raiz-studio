@@ -1,0 +1,13 @@
+{
+  "episodeId": "EP010",
+  "title": "Quando a renda muda todo mês",
+  "series": "Universo Pobre Raiz",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 60,
+  "duration": 62.8,
+  "narrationFile": "episodes/EP010/EP010_narracao_v01.mp3",
+  "wordTimestamps": "EP010_words.json",
+  "characters": ["ze_raiz", "passageira", "pedestres (figurantes)"],
+  "backgrounds": ["rua_bairro", "casa_raiz_sala"],
+  "voices": {"narrador": "EXCLUSIVA (s50 sim75 v4)"},
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {"3": "três", "raiz": "Raiz,"}}
+}
