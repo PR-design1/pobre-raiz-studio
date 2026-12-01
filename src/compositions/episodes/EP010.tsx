@@ -169,7 +169,7 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
       )) : null}
       {t >= 34.5 && t < 36.1 ? <g transform={`translate(${cx},${1660})`}><Badge text="cabe no pior mês ✓" tone="progresso" appear={pop(t, 34.6)} size={44} /></g> : null}
       {t >= 39.8 && t < 42.9 ? <g transform={`translate(${cx},${1560})`}><Badge text="não é pra gastar: é pros meses fracos" tone="atencao" appear={pop(t, 39.85)} size={38} /></g> : null}
-      {cai && quica > 0.3 ? <g transform={`translate(${cx},${300})`}><Badge text="mês fraco? tira do colchão e segue" tone="progresso" appear={pop(t, 44.3)} size={42} /></g> : null}
+      {cai && quica > 0.3 ? <g transform={`translate(${cx},${1640})`}><Badge text="mês fraco? tira do colchão e segue" tone="progresso" appear={pop(t, 44.3)} size={42} /></g> : null}
       {cai && quica > 0.2 ? <g transform={`translate(${cx},${1000})`}><SparkleBurst progress={kk(t, 44.2, 45.2, Easing.linear)} radius={220} /></g> : null}
       {/* lição */}
       {licao && t < 52.7 ? (
