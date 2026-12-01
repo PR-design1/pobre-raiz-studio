@@ -9,5 +9,5 @@
   "characters": ["ze_raiz", "dona_raiz"],
   "backgrounds": ["casa_raiz_sala", "loja_natal"],
   "voices": {"narrador": "EXCLUSIVA (s50 sim75 v4)"},
-  "subtitles": {"style": "palavra_por_palavra", "corrections": {"para": "pra"}}
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {}}
 }

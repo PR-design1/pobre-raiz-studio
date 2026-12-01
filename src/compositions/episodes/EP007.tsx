@@ -27,7 +27,7 @@ const F = (s: number) => Math.round(s * FPS);
 const END_CARD_AT = 55.15;
 export const EP007_FRAMES = F(62.0);
 export const EP007_TOKENS = buildCaptionTokens(rawWords as WordStamp[], {
-  corrections: {para: 'pra'},
+  corrections: {},
   keywords: ['Dezembro', 'cabeça.', 'problema.', 'mais', 'fatura.', 'Dona', 'Raiz', 'lista', 'teto,', 'teto', 'total,', 'parcelar.', '400.', 'valor,', 'empolgou', 'barra', '400,', 'acabou.', 'prateleira.', 'antes', 'bolso,', 'paz.', 'valor?'],
 });
 
