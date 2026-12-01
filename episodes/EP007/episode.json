@@ -1,0 +1,13 @@
+{
+  "episodeId": "EP007",
+  "title": "A lista que salvou o Natal do Zé",
+  "series": "Universo Pobre Raiz",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 60,
+  "duration": 62.0,
+  "narrationFile": "episodes/EP007/EP007_narracao_v01.mp3",
+  "wordTimestamps": "EP007_words.json",
+  "characters": ["ze_raiz", "dona_raiz"],
+  "backgrounds": ["casa_raiz_sala", "loja_natal"],
+  "voices": {"narrador": "EXCLUSIVA (s50 sim75 v4)"},
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {"para": "pra"}}
+}
