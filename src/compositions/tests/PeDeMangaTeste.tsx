@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {SceneView, type SceneLayer} from '../../camera/Camera';
-import {churrascoLayers, CHURRASCO} from '../../backgrounds/churrasco_familia/ChurrascoFamilia';
+import {fazendaLayers, FAZENDA} from '../../backgrounds/fazenda/Fazenda';
 import {ZeRaiz} from '../../characters/ZeRaiz';
 import {Figurante, type FiguranteLook} from '../../characters/Elenco/Figurante';
 import {MudaVaso, MangueiraCresce, FatiaPizza, BaldeMangas, CofrinhoBrota} from '../../props/PeDeManga';
@@ -29,19 +29,19 @@ export const PeDeMangaPropsTeste: React.FC = () => {
 export const PeDeMangaTeste: React.FC = () => {
   const {fps} = useVideoConfig();
   const t = useCurrentFrame() / fps;
-  const Y = CHURRASCO.characterY;
+  const Y = FAZENDA.characterY;
   const k = interpolate(t, [1, 5], [0, 1], c);
   const world: SceneLayer = {
     id: 'cena',
     node: (
       <g>
-        <g transform={`translate(2330,${Y - 40})`}><MangueiraCresce k={k} mangas={interpolate(t, [4.5, 5.8], [0, 1], c)} t={t} s={0.85} /></g>
-        <Figurante look={VIZINHO_MANGA} positionX={1400} positionY={Y + 20} scale={0.95} facing={1} expression="excited" pose="standing"
+        <g transform={`translate(${FAZENDA.canteiro.x},${FAZENDA.canteiro.y})`}><MangueiraCresce k={k} mangas={interpolate(t, [4.5, 5.8], [0, 1], c)} t={t} s={0.72} /></g>
+        <Figurante look={VIZINHO_MANGA} positionX={1460} positionY={Y + 20} scale={0.95} facing={1} expression="excited" pose="standing"
           armOverride={{right: {raise: 60, bend: 60, hand: 'hold'}}} held={{right: <g transform="translate(0,95)"><MudaVaso s={1.35} /></g>}} heldSize={{right: 110}} seed={71} />
         <ZeRaiz positionX={1880} positionY={Y + 40} scale={1.0} facing={1} expression="happy" pose="presenting" />
       </g>
     ),
   };
-  const l = churrascoLayers({t});
-  return <AbsoluteFill><SceneView camera={{x: 1850, y: 1180, zoom: 0.8}} base={{x: 1850, y: 1180}} layers={[...l.background, world, ...l.foreground]} /></AbsoluteFill>;
+  const l = fazendaLayers({t});
+  return <AbsoluteFill><SceneView camera={{x: 1900, y: 1180, zoom: 0.8}} base={{x: 1900, y: 1180}} layers={[...l.background, world, ...l.foreground]} /></AbsoluteFill>;
 };
