@@ -15,6 +15,7 @@ import {CAUSOS003, CAUSOS003_FRAMES} from './compositions/episodes/CAUSOS003';
 import {EP007, EP007_FRAMES} from './compositions/episodes/EP007';
 import {EP010, EP010_FRAMES} from './compositions/episodes/EP010';
 import {HISTORIA02, HISTORIA02_FRAMES} from './compositions/episodes/HISTORIA02';
+import {PeDeMangaTeste, PeDeMangaPropsTeste} from './compositions/tests/PeDeMangaTeste';
 import {HISTORIA01, HISTORIA01_FRAMES} from './compositions/episodes/HISTORIA01';
 import {EP009, EP009_FRAMES} from './compositions/episodes/EP009';
 import {BOASVINDAS, BOASVINDAS_FRAMES} from './compositions/episodes/BOASVINDAS';
@@ -256,6 +257,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="CeiaTeste" component={CeiaTeste} durationInFrames={360} fps={60} width={1920} height={1080} />
       <Composition id="RodoviariaTeste" component={RodoviariaTeste} durationInFrames={360} fps={60} width={1920} height={1080} />
       <Composition id="MaosZoom" component={MaosZoom} durationInFrames={1} fps={FPS} width={1920} height={1080} />
+      <Composition id="PeDeMangaPropsTeste" component={PeDeMangaPropsTeste} durationInFrames={300} fps={60} width={1920} height={1080} />
+      <Composition id="PeDeMangaTeste" component={PeDeMangaTeste} durationInFrames={360} fps={60} width={1080} height={1920} />
       <Composition id="MaosTeste" component={MaosTeste} durationInFrames={1} fps={FPS} width={1920} height={1080} />
       <Composition id="HandSheet" component={HandSheet} durationInFrames={1} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="NarrativeKitTest" component={NarrativeKitTest} durationInFrames={KIT_DURATION} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
