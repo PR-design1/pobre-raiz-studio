@@ -105,16 +105,40 @@ export const CofrinhoBrota: React.FC<{k: number; t: number; s?: number}> = ({k, 
         {[-140, -40, 40, 140].map((x, i) => <Moeda key={`b${i}`} x={x} y={-380} r={30} on={ger(1)} cor="#FFD54F" />)}
         {[-190, -100, 0, 100, 190].map((x, i) => <Moeda key={`c${i}`} x={x} y={-510} r={30} on={ger(2)} cor="#FFE082" />)}
       </g>
-      {/* porquinho */}
-      <ellipse cx={20} cy={12} rx={220} ry={20} fill={SOMBRA} opacity={0.18} />
-      {[-110, -40, 50, 120].map((x) => <rect key={x} x={x - 22} y={-40} width={44} height={50} rx={12} fill="#F4A6B7" stroke={K} strokeWidth={6} />)}
-      <ellipse cx={0} cy={-130} rx={190} ry={120} fill="#F4A6B7" stroke={K} strokeWidth={8} />
-      <ellipse cx={190} cy={-130} rx={40} ry={46} fill="#F7BFCB" stroke={K} strokeWidth={6} />
-      <circle cx={180} cy={-140} r={7} fill={K} /><circle cx={202} cy={-140} r={7} fill={K} />
-      <path d="M110,-240 L140,-290 L160,-226 Z" fill="#F4A6B7" stroke={K} strokeWidth={6} strokeLinejoin="round" />
-      <circle cx={120} cy={-170} r={9} fill={K} />
-      <rect x={-50} y={-252} width={100} height={18} rx={9} fill={K} />
-      <path d="M-190,-130 q-40,-10 -30,-40 q20,10 0,30" fill="none" stroke={K} strokeWidth={6} strokeLinecap="round" />
+      {/* porquinho (cofre de cerâmica): corpo com volume, sombra, brilho, focinho, orelhas, olho com brilho, bochecha, rabinho */}
+      <ellipse cx={30} cy={14} rx={240} ry={22} fill={SOMBRA} opacity={0.2} />
+      {/* pernas de trás (mais escuras) */}
+      {[-120, 70].map((x) => <path key={x} d={`M${x - 26},-50 L${x - 22},6 Q${x},16 ${x + 22},6 L${x + 26},-50 Z`} fill="#E58FA3" stroke={K} strokeWidth={6} strokeLinejoin="round" />)}
+      {/* corpo */}
+      <path d="M-200,-130 C-200,-240 -90,-280 10,-276 C140,-272 210,-210 214,-130 C218,-50 140,-10 10,-10 C-120,-10 -200,-40 -200,-130 Z" fill="#F7A8BA" stroke={K} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M40,-20 C150,-26 206,-80 210,-140 C200,-90 140,-50 60,-44 Z" fill="#D9798F" opacity={0.55} />
+      <path d="M-150,-200 C-120,-245 -60,-262 0,-262" fill="none" stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" opacity={0.6} />
+      <ellipse cx={-120} cy={-140} rx={30} ry={18} fill="#FFFFFF" opacity={0.25} />
+      {/* pernas da frente */}
+      {[-80, 110].map((x) => <path key={x} d={`M${x - 28},-46 L${x - 24},10 Q${x},22 ${x + 24},10 L${x + 28},-46 Z`} fill="#F7A8BA" stroke={K} strokeWidth={6} strokeLinejoin="round" />)}
+      {[-80, 110].map((x) => <path key={`c${x}`} d={`M${x - 22},6 Q${x},18 ${x + 22},6`} fill="none" stroke="#B5576C" strokeWidth={5} />)}
+      {/* orelhas */}
+      <path d="M70,-250 Q80,-320 140,-300 Q130,-250 110,-232 Z" fill="#F7A8BA" stroke={K} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M86,-256 Q94,-300 128,-290" fill="none" stroke="#E58FA3" strokeWidth={10} strokeLinecap="round" />
+      <path d="M150,-232 Q190,-290 230,-250 Q206,-222 176,-210 Z" fill="#E58FA3" stroke={K} strokeWidth={6} strokeLinejoin="round" />
+      {/* focinho */}
+      <ellipse cx={214} cy={-150} rx={48} ry={56} fill="#F7BFCB" stroke={K} strokeWidth={7} />
+      <ellipse cx={206} cy={-168} rx={9} ry={14} fill="#8E3B4E" />
+      <ellipse cx={230} cy={-166} rx={9} ry={14} fill="#8E3B4E" />
+      <path d="M196,-122 Q214,-108 232,-122" fill="none" stroke={K} strokeWidth={5} strokeLinecap="round" />
+      {/* olho e bochecha */}
+      <ellipse cx={128} cy={-188} rx={14} ry={18} fill={K} />
+      <circle cx={133} cy={-195} r={5} fill="#FFFFFF" />
+      <path d="M108,-214 Q126,-226 146,-216" fill="none" stroke={K} strokeWidth={5} strokeLinecap="round" />
+      <ellipse cx={140} cy={-136} rx={26} ry={16} fill="#F27A96" opacity={0.6} />
+      {/* fenda da moeda */}
+      <rect x={-70} y={-282} width={110} height={22} rx={11} fill="#5A2E3A" stroke={K} strokeWidth={5} />
+      {/* rabinho enrolado */}
+      <path d="M-198,-150 q-50,-6 -44,-44 q6,-30 32,-16 q18,14 -2,28" fill="none" stroke={K} strokeWidth={8} strokeLinecap="round" />
+      <path d="M-198,-150 q-50,-6 -44,-44 q6,-30 32,-16 q18,14 -2,28" fill="none" stroke="#F7A8BA" strokeWidth={3} strokeLinecap="round" />
+      {/* coraçãozinho pintado na lateral */}
+      <path d="M-40,-140 q-24,-30 -48,-8 q-12,22 48,52 q60,-30 48,-52 q-24,-22 -48,8 Z" fill="#FFFFFF" opacity={0.85} stroke="#D9798F" strokeWidth={4} />
+      <text x={-40} y={-104} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={34} fill="#D94A6A">R$</text>
     </g>
   );
 };

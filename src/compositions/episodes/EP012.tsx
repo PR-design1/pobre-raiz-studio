@@ -37,8 +37,8 @@ const useGlobalFrame = (offset: number) => useCurrentFrame() + offset;
 const T = fontFamily(FONTS.titulo);
 const K = PALETTE.preto;
 const Y = FAZENDA.characterY;
-const C1 = {x: FAZENDA.canteiro.x + 100, y: FAZENDA.canteiro.y}; // 1ª mangueira
-const C2 = {x: FAZENDA.canteiro.x - 160, y: FAZENDA.canteiro.y + 10}; // 2ª mangueira
+const C1 = {x: FAZENDA.canteiro.x + 180, y: FAZENDA.canteiro.y}; // 1ª mangueira
+const C2 = {x: FAZENDA.canteiro.x - 190, y: FAZENDA.canteiro.y + 20}; // 2ª mangueira
 
 /** regador com gotas */
 const Regador: React.FC<{k: number; t: number}> = ({k, t}) => k <= 0 ? null : (
@@ -67,21 +67,21 @@ const Fazenda: React.FC<{offset: number}> = ({offset}) => {
   const m2 = fim ? 1 : kk(t, 37.6, 38.6, Easing.linear);
   const balde = fim ? 1 : kk(t, 27.6, 29.0, Easing.linear);
   // Zé: segura a muda até plantar
-  const zeX = t < 17.0 ? 2020 : 1800;
+  const zeX = t < 17.0 ? 2020 : fim ? 1820 : 1720;
   const zeExpr = fim ? 'excited' : t < 5.3 ? 'thinking' : t < 17.0 ? 'happy' : t < 23.0 ? (t >= 20.2 ? 'worried' : 'happy') : t < 31.6 ? 'excited' : 'confident';
   const zePose = fim ? (t < 58.1 ? 'thumbs_up' : 'celebrating') : t < 5.3 ? 'thinking' : t < 17.0 ? 'standing' : t < 23.0 ? 'standing' : t < 31.6 ? 'celebrating' : 'presenting';
   const world: SceneLayer = {
     id: 'cena',
     node: (
       <g>
-        {plantada ? <g transform={`translate(${C1.x},${C1.y})`}><MangueiraCresce k={k1} mangas={m1} t={t} s={0.56} /></g> : null}
-        {t >= 35.1 ? <g transform={`translate(${C2.x},${C2.y})`}><MangueiraCresce k={k2} mangas={m2} t={t} s={0.48} /></g> : null}
-        {t >= 27.5 ? <g transform={`translate(${C1.x + 230},${C1.y + 70}) scale(${0.6 * pop(t, 27.6)})`}><BaldeMangas cheio={balde} /></g> : null}
-        <Figurante look={VIZINHO_MANGA} positionX={1460} positionY={Y + 20} scale={0.95} facing={1}
+        {plantada ? <g transform={`translate(${C1.x},${C1.y})`}><MangueiraCresce k={k1} mangas={m1} t={t} s={1.0} /></g> : null}
+        {t >= 35.1 ? <g transform={`translate(${C2.x},${C2.y})`}><MangueiraCresce k={k2} mangas={m2} t={t} s={0.85} /></g> : null}
+        {t >= 27.5 ? <g transform={`translate(${C1.x + 260},${C1.y + 90}) scale(${0.6 * pop(t, 27.6)})`}><BaldeMangas cheio={balde} /></g> : null}
+        {t < 17.0 || fim ? <Figurante look={VIZINHO_MANGA} positionX={t < 17.0 ? 1460 : 1570} positionY={Y + 20} scale={0.95} facing={1}
           expression={fim ? 'surprised' : pizza ? 'happy' : t >= 8.8 ? 'excited' : 'happy'} pose="standing"
           armOverride={!vendeu ? {right: {raise: 40, bend: 95, hand: 'hold'}} : {right: {raise: 40, bend: 95, hand: 'hold'}}}
           held={{right: !vendeu ? <g transform="translate(-8,-24)"><MudaVaso s={1.2} /></g> : !pizza ? <g transform="translate(0,-60)"><Banknote width={210} value="R$ 50" /></g> : <g transform="translate(0,-90) rotate(180)"><FatiaPizza s={0.95} /></g>}}
-          heldSize={{right: 110}} seed={71} />
+          heldSize={{right: 110}} seed={71} /> : null}
         <ZeRaiz positionX={zeX} positionY={Y + 40} scale={1.0} facing={1} expression={zeExpr} pose={zePose} accessoryState={{hat: 'palha'}}
           armOverride={t < 17.0 ? {left: {raise: 40, bend: 95, hand: 'hold'}} : undefined}
           held={t < 17.0 ? {left: <g transform="translate(8,-24)"><MudaVaso s={1.2} /></g>} : undefined} heldSize={{left: 110}} />
@@ -93,7 +93,8 @@ const Fazenda: React.FC<{offset: number}> = ({offset}) => {
   let cam: CameraState;
   if (t < 5.3) cam = {x: lerp(1600, 1700, kk(t, 0, 5, Easing.linear)), y: 1290, zoom: 0.9};
   else if (t < 17.0) cam = {x: lerp(1700, 1720, kk(t, 8.8, 9.6)), y: lerp(1290, 1320, kk(t, 8.8, 9.6)), zoom: lerp(0.9, 1.0, kk(t, 8.8, 9.6))};
-  else cam = {x: lerp(1720, 1960, kk(t, 17.0, 17.8)), y: lerp(1320, 1250, kk(t, 17.0, 17.8)), zoom: lerp(1.0, 0.82, kk(t, 17.0, 17.8))};
+  else if (!fim) cam = {x: lerp(1720, 2200, kk(t, 17.0, 17.8)), y: lerp(1320, 1180, kk(t, 17.0, 17.8)), zoom: lerp(1.0, 0.78, kk(t, 17.0, 17.8))};
+  else cam = {x: 2200, y: 1160, zoom: 0.7};
   const anos = t >= 29.0 && t < 31.6 ? 2027 + Math.min(3, Math.floor((t - 29.0) / 0.6)) : null;
   const ov = (
     <g>
