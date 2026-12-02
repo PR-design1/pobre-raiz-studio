@@ -15,7 +15,7 @@
 - **Comentário fixado:** "E você: vende a muda ou planta? 🥭 Conta aqui 👇"
 - **Hashtags:** #PobreRaiz #JurosCompostos #EducaçãoFinanceira #Shorts
 - **Playlist:** Universo Pobre Raiz
-- **Capa:** `EP012_thumbnail_vertical.png` (1080×1920) · "1 PÉ DE MANGA EXPLICA 🥭" com o Zé de chapéu de palha e a mangueira carregada
+- **Capa:** `EP012_thumbnail_vertical.png` (1080×1920) · título completo ("Por que tem gente que trabalha a vida toda e não sai do lugar? 1 pé de manga explica 🥭") com o Zé de chapéu de palha e a mangueira carregada
 - **Legendas:** `subtitles.srt`
 - **Voz:** narrador EXCLUSIVA (s50 · sim75 · v4) · ninguém fala (Universo)
 - **Arquivo final (D25):** `renders/EP012/EP012_final_vertical_60fps.mp4` (60 qps com desfoque de movimento; 1080×1920; 68,7 s; −14 LUFS)

@@ -33,6 +33,7 @@
 | Objeto não pode **cobrir o rosto/boca** do personagem (ex.: etiquetadora) | HISTORIA01 |
 | Representações claras e bem desenhadas (ex.: bola de neve rolando na ladeira, boleto real × falso com sinais visíveis) | HISTORIA01, EP009 |
 | Nada de piscar/estroboscópio; giros e viradas suaves | CAUSOS001, museu |
+| **O título do vídeo aparece na capa** (por inteiro, legível) — a pergunta em cima e o gancho em destaque na faixa | EP012 (02/12) |
 | Títulos das capas dos **vídeos longos**: frases que **geram curiosidade** (pergunta ou mistério: "ATÉ O GÊNIO CAIU NESSA", "TROCARIA SUA CASA NISSO?"), sem prometer o que o vídeo não mostra | HISTORIA02 (30/11) |
 | Thumbnail: **elementos chamativos e detalhados** contando a história (ex.: nota com asinhas fugindo, folhas de semanas riscadas); brancos por cima do filtro de luz do cenário para não ficarem cinza | CAUSOS004 (30/11) |
 | Thumbnail: **placa/texto inteiro dentro da capa e legível**; poste ou haste de objeto nunca pode parecer sair da cabeça de personagem (prefira placa pendurada) | CAUSOS003 A (30/11) |
