@@ -1,0 +1,14 @@
+{
+  "episodeId": "HISTORIA02",
+  "title": "Tulipas, 1720 e 1929: as bolhas que quebraram até gente rica",
+  "series": "Causos: Dinheiro na História",
+  "format": "horizontal", "width": 1920, "height": 1080, "fps": 60,
+  "duration": 317.6,
+  "narrationFile": "episodes/HISTORIA02/HISTORIA02_narracao_v01.mp3",
+  "wordTimestamps": "HISTORIA02_words.json",
+  "timeline": "timeline.json",
+  "characters": ["pieter", "lorde_ashby", "newton (de costas, sem rosto)", "joe", "figurantes de época"],
+  "backgrounds": ["holanda_1637", "londres_1720", "nova_york_1929", "varanda"],
+  "voices": {"narrador": "EXCLUSIVA (s50 sim75 v4)", "pieter": "Paul – Australian Professional Presenter", "lorde_ashby": "Rafe – Deep, Intimate, Magnetic", "joe": "Jack John – Conversational and Upbeat"},
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {"caos": "causo:", "harlem": "Haarlem,", "raiz": "Raiz"}}
+}
