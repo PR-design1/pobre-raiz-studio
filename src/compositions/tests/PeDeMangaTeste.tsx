@@ -37,7 +37,7 @@ export const PeDeMangaTeste: React.FC = () => {
       <g>
         <g transform={`translate(${FAZENDA.canteiro.x},${FAZENDA.canteiro.y})`}><MangueiraCresce k={k} mangas={interpolate(t, [4.5, 5.8], [0, 1], c)} t={t} s={0.72} /></g>
         <Figurante look={VIZINHO_MANGA} positionX={1460} positionY={Y + 20} scale={0.95} facing={1} expression="excited" pose="standing"
-          armOverride={{right: {raise: 60, bend: 60, hand: 'hold'}}} held={{right: <g transform="translate(0,95)"><MudaVaso s={1.35} /></g>}} heldSize={{right: 110}} seed={71} />
+          armOverride={{right: {raise: 40, bend: 95, hand: "hold"}}} held={{right: <g transform="translate(-8,-24)"><MudaVaso s={1.2} /></g>}} heldSize={{right: 110}} seed={71} />
         <ZeRaiz positionX={1880} positionY={Y + 40} scale={1.0} facing={1} expression="happy" pose="presenting" accessoryState={{hat: 'palha'}} />
       </g>
     ),
