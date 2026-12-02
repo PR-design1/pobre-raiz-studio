@@ -1,0 +1,13 @@
+{
+  "episodeId": "EP012",
+  "title": "Por que tem gente que trabalha a vida toda e não sai do lugar? 1 pé de manga explica",
+  "series": "Universo Pobre Raiz",
+  "format": "vertical", "width": 1080, "height": 1920, "fps": 60,
+  "duration": 68.6,
+  "narrationFile": "episodes/EP012/EP012_narracao_v01.mp3",
+  "wordTimestamps": "EP012_words.json",
+  "characters": ["ze_raiz (chapéu de palha)", "vizinho (figurante, chapéu de palha)"],
+  "backgrounds": ["fazenda"],
+  "voices": {"narrador": "EXCLUSIVA (s50 sim75 v4)"},
+  "subtitles": {"style": "palavra_por_palavra", "corrections": {"cole": "colhe.", "raiz": "Raiz."}}
+}
