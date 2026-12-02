@@ -590,7 +590,8 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
           <g>
             {[-1, 1].map((d) => (
               <g key={d}>
-                {[0, 1].map((k) => <ellipse key={k} cx={d * (R + 6 - t1 * (d > 0 ? 30 : 0))} cy={-6 + k * 52} rx={34} ry={26} fill={look.peruca} stroke={K} strokeWidth={W - 2} opacity={d > 0 ? 1 - Math.min(1, t2) : 1} />)}
+                {/* ao virar (3/4 e perfil) os rolinhos do lado do rosto somem atrás da cabeça, sem cobrir os olhos (correção do criador 02/12) */}
+                {[0, 1].map((k) => <ellipse key={k} cx={d * (R + 6)} cy={-6 + k * 52} rx={34} ry={26} fill={look.peruca} stroke={K} strokeWidth={W - 2} opacity={d > 0 ? Math.max(0, 1 - t1 * 2.5) : 1} />)}
               </g>
             ))}
           </g>

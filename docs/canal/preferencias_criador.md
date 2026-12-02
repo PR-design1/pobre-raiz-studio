@@ -50,6 +50,7 @@
 | **Braço de trás nunca fica preto**: com manga comprida, o contorno da manga do braço de trás vai antes do braço (corrigido no rig) | CAUSOS003 (01/12) |
 | **Braços cruzados/dobrados**: o antebraço passa **na frente** da manga, nunca a manga por cima do antebraço (corrigido no rig) | CAUSOS004 (30/11) |
 | Cabelo e acessórios **não cobrem o rosto** ao andar/girar (brincos, cachos, rabo) | Dona Lurdes, neta |
+| **Peruca de época** (rolinhos): ao virar, os rolinhos do lado do rosto somem atrás da cabeça, nunca na frente dos olhos (corrigido no rig) | HISTORIA02, londrino de azul (02/12) |
 | Cabelos crespos/cacheados **bonitos e bem resolvidos** (puffs, coque, volume atrás) | personagem do 1:13, neta |
 | Chapéus/toucas **bem encaixados** na cabeça | toca de Natal, cartola |
 | **Gorro de Papai Noel só em vídeo cujo assunto é o Natal** (e com moderação); nunca como enfeite em cena comum | LONGO02 (30/11) |
