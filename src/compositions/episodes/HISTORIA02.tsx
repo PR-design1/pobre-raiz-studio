@@ -40,7 +40,7 @@ const toVideo = (t: number) => {
 };
 const WORDS: WordStamp[] = (rawWords as WordStamp[]).map((w) => ({...w, start: toVideo(w.start), end: toVideo(w.end)}));
 export const HISTORIA02_TOKENS = buildCaptionTokens(WORDS, {
-  corrections: {caos: 'causo:', harlem: 'Haarlem,', raiz: 'Raiz,', causos: 'Causos:'},
+  corrections: {caos: 'causo:', harlem: 'Haarlem,', raiz: 'Raiz,', causos: 'Causos:', varia: 'valia'},
   keywords: ['bolhas', 'bolha?', 'subindo,', 'Holanda,', 'tulipa.', 'casa', 'Amsterdã.', 'ninguém', 'despencaram.', 'lenda', 'Londres,', 'mil.', 'Newton.', 'topo.', '150', 'fortuna.', 'York,', 'emprestado.', 'engraxates', 'cair.', 'neve,', '90%.', '1954.', 'depressão.', 'sinal,', 'diferente.', 'emprestado', 'fora.', 'emergência.', 'sobe.', 'euforia', 'cautela'],
 });
 
