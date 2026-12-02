@@ -34,7 +34,7 @@ export type ZeRaizProps = {
   animationSpeed?: number;
   animationIntensity?: number;
   visible?: boolean;
-  accessoryState?: {glasses?: number | boolean; cap?: boolean; hat?: 'natal'}; // hat 'natal' = touca de Natal no lugar do boné
+  accessoryState?: {glasses?: number | boolean; cap?: boolean; hat?: 'natal' | 'palha'}; // hat 'natal' = touca de Natal no lugar do boné
   look?: {x: number; y: number};
   armOverride?: {left?: Partial<ArmPose>; right?: Partial<ArmPose>};
   held?: {left?: React.ReactNode; right?: React.ReactNode}; // objeto desenhado sob os dedos (13.15)

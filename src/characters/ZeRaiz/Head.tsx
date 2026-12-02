@@ -291,7 +291,28 @@ export const TocaNatal: React.FC<{t: number; turn?: number; cor?: string}> = ({t
   );
 };
 
-export type HeadProps = {face: FaceDef; blink: boolean; glasses: number; cap: boolean; t: number; lookOverride?: {x: number; y: number}; turn?: number; hat?: 'natal'; lag?: {x: number; y: number}};
+/** Chapéu de palha (cenas de fazenda/roça): aba larga, copa arredondada, faixa e textura trançada. Origem = centro da cabeça. */
+export const ChapeuPalha: React.FC<{turn?: number; faixa?: string}> = ({turn = 0, faixa = '#B5482B'}) => {
+  const PALHA = '#E9C46A', PALHA_E = '#C99A3E';
+  const dx = turn * 18;
+  return (
+    <g>
+      {/* aba */}
+      <ellipse cx={dx * 0.4} cy={-62} rx={214} ry={40} fill={PALHA} stroke={K} strokeWidth={W + 1} />
+      <ellipse cx={dx * 0.4} cy={-58} rx={180} ry={26} fill="none" stroke={PALHA_E} strokeWidth={5} opacity={0.8} />
+      {/* copa */}
+      <path d={`M${-112 + dx},-70 C${-118 + dx},-160 ${-70 + dx},-204 ${dx},-204 C${70 + dx},-204 ${118 + dx},-160 ${112 + dx},-70 Z`} fill={PALHA} stroke={K} strokeWidth={W + 1} strokeLinejoin="round" />
+      {/* trançado */}
+      {[-150, -125, -100].map((y) => <path key={y} d={`M${-100 + dx},${y} Q${dx},${y - 14} ${100 + dx},${y}`} fill="none" stroke={PALHA_E} strokeWidth={4} opacity={0.8} />)}
+      {[-60, -20, 20, 60].map((x) => <path key={x} d={`M${x + dx},-196 L${x * 1.3 + dx},-90`} stroke={PALHA_E} strokeWidth={3} opacity={0.6} />)}
+      {/* faixa */}
+      <path d={`M${-112 + dx},-92 Q${dx},-112 ${112 + dx},-92 L${112 + dx},-70 Q${dx},-90 ${-112 + dx},-70 Z`} fill={faixa} stroke={K} strokeWidth={W - 1} strokeLinejoin="round" />
+      <path d={`M${-70 + dx},-186 Q${-40 + dx},-200 ${-10 + dx},-200`} fill="none" stroke="#FFF3C4" strokeWidth={10} strokeLinecap="round" opacity={0.6} />
+    </g>
+  );
+};
+
+export type HeadProps = {face: FaceDef; blink: boolean; glasses: number; cap: boolean; t: number; lookOverride?: {x: number; y: number}; turn?: number; hat?: 'natal' | 'palha'; lag?: {x: number; y: number}};
 
 export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookOverride, turn = 0, hat, lag = {x: 0, y: 0}}) => {
   const aba = Math.max(-9, Math.min(9, lag.y * 0.45 + lag.x * 0.15)); // a aba do boné balança atrasada
@@ -344,7 +365,7 @@ export const ZeHead: React.FC<HeadProps> = ({face, blink, glasses, cap, t, lookO
           </g>
         );
       })()}
-      {hat === 'natal' ? <TocaNatal t={t} turn={turn} /> : cap ? (
+      {hat === 'palha' ? <ChapeuPalha turn={turn} /> : hat === 'natal' ? <TocaNatal t={t} turn={turn} /> : cap ? (
         <g>
           <path d="M-146,-30 C-150,-122 -92,-174 0,-174 C92,-174 150,-122 146,-30 Q0,-52 -146,-30 Z" fill={C.bone} stroke={K} strokeWidth={W + 2} strokeLinejoin="round" />
           <g transform={`translate(${turn * 40},0) scale(${1 - 0.25 * turn},1)`}><path d="M-48,-170 Q-66,-100 -58,-42 M48,-170 Q66,-100 58,-42" fill="none" stroke={CAP_SEAM} strokeWidth={4} /></g>

@@ -8,7 +8,7 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {isBlinking} from '../../animations/cycles';
 import {OUTLINE, PALETTE} from '../../config/brand';
 import {add, dir, toWorld, type Placement} from '../../utils/geometry';
-import {Brow, Effects, Eye, Mouth, TocaNatal} from '../ZeRaiz/Head';
+import {Brow, Effects, Eye, Mouth, TocaNatal, ChapeuPalha} from '../ZeRaiz/Head';
 import {Hand, Pelvis} from '../ZeRaiz/ZeRaiz';
 import {HeadShade, Blush, BodyShade} from '../style/Shading';
 import {shade} from '../../utils/color';
@@ -55,6 +55,7 @@ export type FiguranteLook = {
   tricornio?: string; // chapéu de três pontas (cor) — época
   peruca?: string; // peruca de época: rolinhos dos lados + rabicho (cor, use com hair 'curto')
   chapeuAba?: string; // chapéu de aba larga (cor) — época
+  chapeuPalha?: boolean; // chapéu de palha (fazenda/roça)
   boneAbertura?: boolean; // boné virado para trás mostrando a abertura da tira na testa, com o cabelo saindo
 };
 
@@ -613,6 +614,7 @@ export const Figurante: React.FC<FiguranteProps> = (p) => {
             <path d="M-86,-6 L86,-6" stroke="#2B2B2E" strokeWidth={16} />
           </g>
         ) : null}
+        {look.chapeuPalha ? <ChapeuPalha turn={t1} /> : null}
         {look.gorro ? <g transform="translate(0,-24)"><TocaNatal t={t} turn={t1} cor={look.gorro} /></g> : null}
         <Effects effects={face.effects} t={t} turn={ft} />
       </g>

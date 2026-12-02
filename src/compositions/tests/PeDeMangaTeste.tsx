@@ -9,7 +9,7 @@ import {MudaVaso, MangueiraCresce, FatiaPizza, BaldeMangas, CofrinhoBrota} from 
 import {PALETTE} from '../../config/brand';
 
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-export const VIZINHO_MANGA: FiguranteLook = {pele: '#C98B5E', camisa: '#E76F51', calca: '#2C3E50', cabelo: '#161616', hair: 'curto', bone: '#3A86FF', sapato: '#2B1B12', sola: '#FFFFFF'};
+export const VIZINHO_MANGA: FiguranteLook = {pele: '#C98B5E', camisa: '#E76F51', calca: '#2C3E50', cabelo: '#161616', hair: 'curto', chapeuPalha: true, sapato: '#2B1B12', sola: '#FFFFFF'};
 
 export const PeDeMangaPropsTeste: React.FC = () => {
   const t = useCurrentFrame() / useVideoConfig().fps;
@@ -38,7 +38,7 @@ export const PeDeMangaTeste: React.FC = () => {
         <g transform={`translate(${FAZENDA.canteiro.x},${FAZENDA.canteiro.y})`}><MangueiraCresce k={k} mangas={interpolate(t, [4.5, 5.8], [0, 1], c)} t={t} s={0.72} /></g>
         <Figurante look={VIZINHO_MANGA} positionX={1460} positionY={Y + 20} scale={0.95} facing={1} expression="excited" pose="standing"
           armOverride={{right: {raise: 60, bend: 60, hand: 'hold'}}} held={{right: <g transform="translate(0,95)"><MudaVaso s={1.35} /></g>}} heldSize={{right: 110}} seed={71} />
-        <ZeRaiz positionX={1880} positionY={Y + 40} scale={1.0} facing={1} expression="happy" pose="presenting" />
+        <ZeRaiz positionX={1880} positionY={Y + 40} scale={1.0} facing={1} expression="happy" pose="presenting" accessoryState={{hat: 'palha'}} />
       </g>
     ),
   };
