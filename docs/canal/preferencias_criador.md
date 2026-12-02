@@ -63,6 +63,7 @@
 |---|---|
 | 60 qps + desfoque de movimento + motor v4 em tudo que for novo (D25) | "adotar 60" |
 | Mostrar **teste/folha** antes de aplicar mudança grande; o criador aprova ("Aprovado"/"OK"/"Segue") | fluxo do canal |
+| **Nada de duplo sentido maldoso** nos textos (ex.: "time do ovo", "come o ovo"): reler perguntas, morais e capas pensando em gíria/malícia | CAUSOS006 (02/12) |
 | **Roteiros e propostas de texto: escrever direto na conversa** (não só em PDF), para o criador ler e aprovar ali | roteiros EP012/EP013/CAUSOS006 (02/12) |
 | Mandar arquivos **direto na conversa** (o criador abre no celular); documentos em **PDF**, não .md | "não consegui abrir via link" / "publication.md" |
 | Thumbnails **vetoriais no estilo dos vídeos** (D23 revogada) e refeitas quando o desenho dos personagens muda | thumbnails da semana 1 |
