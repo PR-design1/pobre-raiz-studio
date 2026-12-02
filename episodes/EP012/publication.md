@@ -1,6 +1,6 @@
 # EP012 — Pacote de publicação
 
-- **Data:** **vídeo EXTRA** (fora da grade fixa de D21) · publicar quando o criador quiser · YouTube Shorts + TikTok
+- **Data:** **vídeo EXTRA** (fora da grade fixa de D21) · lançamento: **hoje, 02/12/2026** · YouTube Shorts + TikTok
 - **Linha:** Universo Pobre Raiz
 - **Título:** Por que tem gente que trabalha a vida toda e não sai do lugar? 1 pé de manga explica 🥭
 - **Alternativos:** "Vender a muda ou plantar? 🥭" · "O pé de manga do Zé"
