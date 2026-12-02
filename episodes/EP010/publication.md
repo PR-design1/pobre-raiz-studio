@@ -20,7 +20,7 @@
 - **Voz:** narrador EXCLUSIVA (s50 · sim75 · v4) · ninguém fala (Universo)
 - **Arquivo final (D25):** `renders/EP010/EP010_final_vertical_60fps.mp4` (60 qps com desfoque de movimento; 1080×1920; 62,9 s; −14 LUFS)
 - **Reserva (30 qps):** `renders/EP010/EP010_final_vertical.mp4`
-- **Prévia aprovada pelo criador em 01/12** (ajuste: aviso do colchão movido para não cobrir o gráfico)
+- **Aprovado pelo criador em 02/12** (ajustes: aviso do colchão fora do gráfico, bomba de combustível maior, Dona Raiz na sala a partir da regra 2)
 
 ## Desempenho, a preencher
 | Indicador | 48 h | 7 dias |

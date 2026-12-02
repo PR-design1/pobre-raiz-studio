@@ -12,6 +12,7 @@ import {casaRaizSalaLayers, SALA} from '../../backgrounds/casa_raiz_sala/CasaRai
 import {Notification} from '../../backgrounds/ambiente_digital/BankApp';
 import {ZeRaiz} from '../../characters/ZeRaiz';
 import {Figurante} from '../../characters/Elenco/Figurante';
+import {DonaRaiz} from '../../characters/Elenco/FamiliaRaiz';
 import {CarroApp} from '../../props/CarroApp';
 import {BarrasSemana, BombaCombustivel, Colchao} from '../../props/RendaVaria';
 import {Badge} from '../../graphics/Financial';
@@ -136,7 +137,11 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
     node: (
       <g>
         {colchaoOn ? <g transform={`translate(${1620},${SY + 40}) scale(${0.75 * pop(t, 36.1)})`}><Colchao moedas={moedas} quica={cai ? quica : 0} t={t} /></g> : null}
-        <ZeRaiz positionX={cai ? 1620 : 2120} positionY={zeY} scale={1.0} facing={-1}
+        {/* Dona Raiz chega na regra 2 e acompanha (sem fala) */}
+        {t >= 28.4 ? <DonaRaiz positionX={lerp(2700, 2250, kk(t, 28.4, 29.6, Easing.out(Easing.quad)))} positionY={SY + 10} scale={0.95} facing={-1}
+          expression={cai ? 'laughing' : licao ? 'happy' : t < 36.1 ? 'confident' : 'happy'} pose={t < 29.6 ? 'standing' : licao || cai ? 'celebrating' : t < 36.1 ? 'hands_on_hips' : 'presenting'}
+          animation={t < 29.6 ? 'walk' : 'idle'} walkDistance={t < 29.6 ? (2700 - lerp(2700, 2250, kk(t, 28.4, 29.6, Easing.out(Easing.quad)))) / 0.95 : undefined} seed={51} /> : null}
+        <ZeRaiz positionX={cai ? 1620 : t >= 28.4 ? 1900 : 2120} positionY={zeY} scale={1.0} facing={-1}
           expression={cai ? (quica > 0.4 ? 'relieved' : 'surprised') : licao ? 'excited' : t < 18.4 ? 'worried' : t < 28.6 ? 'thinking' : 'confident'}
           pose={cai ? (quica > 0.4 ? 'celebrating' : 'hands_on_head') : licao ? 'celebrating' : t < 18.4 ? 'thinking' : 'presenting'}
           animation="none" />
@@ -161,8 +166,8 @@ const Sala: React.FC<{offset: number}> = ({offset}) => {
       ) : null) : null}
       {t >= 18.5 && t < 20.8 ? <g transform={`translate(${cx},${120})`}><Badge text="3 regras do Zé" tone="atencao" appear={pop(t, 18.55)} size={58} /></g> : null}
       {/* regra 1: bomba bebe a parte do carro */}
-      {t >= 23.3 && t < 28.6 ? <g transform={`translate(${930},${1080}) scale(${0.5 * pop(t, 23.35)})`}><BombaCombustivel bebendo={bebe} t={t} /></g> : null}
-      {t >= 26.4 && t < 28.6 ? <g transform={`translate(${cx - 60},${1560}) rotate(-5)`}><Badge text="isso é do CARRO, não é lucro" tone="alerta" appear={pop(t, 26.45)} size={46} /></g> : null}
+      {t >= 23.3 && t < 28.6 ? <g transform={`translate(${250},${1420}) scale(${0.85 * pop(t, 23.35)})`}><BombaCombustivel bebendo={bebe} t={t} /></g> : null}
+      {t >= 26.4 && t < 28.6 ? <g transform={`translate(${cx + 60},${1740}) rotate(-5)`}><Badge text="isso é do CARRO, não é lucro" tone="alerta" appear={pop(t, 26.45)} size={46} /></g> : null}
       {/* regra 2: contas fixas cabem no pior mês */}
       {t >= 33.0 && t < 36.1 ? ['aluguel', 'luz', 'mercado'].map((c, i) => (
         <g key={c} transform={`translate(${cx - 300 + i * 300},${1560})`}><Badge text={c} tone="neutro" appear={pop(t, 33.2 + i * 0.35)} size={46} /></g>

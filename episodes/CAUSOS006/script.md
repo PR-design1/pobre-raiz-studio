@@ -1,7 +1,7 @@
 # CAUSOS 006 — Roteiro (proposta)
 
 > Versão 1 · 02/12/2026 · Causos do Dinheiro · playlist **Causos: Comédia** · formato de monetização: **61–75 s**
-> Status: **📝 proposta → aguardando aprovação do criador** · Inspiração: fórmula "pergunta + 1 objeto simples explica" (referência enviada pelo criador em 02/12; história própria, com o elenco dos Causos)
+> Status: **❌ cancelado pelo criador (02/12)** · Inspiração: fórmula "pergunta + 1 objeto simples explica" (referência enviada pelo criador em 02/12; história própria, com o elenco dos Causos)
 
 ## IDENTIFICAÇÃO
 
