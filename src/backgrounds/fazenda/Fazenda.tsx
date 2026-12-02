@@ -89,24 +89,78 @@ const Sede: React.FC = () => (
       {[120, 380, 620].map((x) => <g key={`j${x}`}><rect x={x - 78} y={850} width={18} height={110} fill="#2E8B57" stroke={K} strokeWidth={3} /><rect x={x + 60} y={850} width={18} height={110} fill="#2E8B57" stroke={K} strokeWidth={3} /></g>)}
       <rect x={-40} y={960} width={840} height={40} fill="#C9A47A" stroke={K} strokeWidth={4} />
     </g>
-    {/* celeiro vermelho (centro do enquadramento vertical) */}
+    {/* celeiro vermelho (centro do enquadramento vertical): tábuas, acabamento branco, telhado de telhas, palheiro com roldana */}
     <g transform="translate(1760,0)">
-      <rect x={0} y={640} width={520} height={360} fill="#C0392B" stroke={K} strokeWidth={O - 1} />
-      <rect x={420} y={640} width={100} height={360} fill={SOMBRA} opacity={0.14} />
-      <path d="M-40,650 L260,470 L560,650 Z" fill="#8E2A20" stroke={K} strokeWidth={O - 1} strokeLinejoin="round" />
-      <rect x={170} y={780} width={180} height={220} fill="#F3E3C3" stroke={K} strokeWidth={6} />
-      <path d="M170,780 L350,1000 M350,780 L170,1000" stroke="#C0392B" strokeWidth={14} />
-      <path d="M170,780 L350,1000 M350,780 L170,1000" stroke={K} strokeWidth={3} opacity={0.3} />
-      <rect x={225} y={660} width={70} height={70} fill="#F3E3C3" stroke={K} strokeWidth={5} />
+      <ellipse cx={300} cy={1004} rx={340} ry={20} fill={SOMBRA} opacity={0.14} />
+      {/* base de pedra */}
+      <rect x={-8} y={960} width={536} height={44} fill="#A89F94" stroke={K} strokeWidth={5} />
+      {Array.from({length: 9}).map((_, i) => <path key={i} d={`M${i * 60 + 20},962 L${i * 60 + 20},1002`} stroke="#7F776D" strokeWidth={3} />)}
+      {/* parede de tábuas */}
+      <rect x={0} y={640} width={520} height={322} fill="#C0392B" stroke={K} strokeWidth={O - 1} />
+      {Array.from({length: 12}).map((_, i) => <path key={i} d={`M${20 + i * 42},648 L${20 + i * 42},958`} stroke="#9E2C21" strokeWidth={4} />)}
+      <rect x={420} y={640} width={100} height={320} fill={SOMBRA} opacity={0.16} />
+      {/* acabamento branco nas quinas e no beiral */}
+      <rect x={0} y={640} width={18} height={322} fill="#F7F1E6" stroke={K} strokeWidth={3} />
+      <rect x={502} y={640} width={18} height={322} fill="#F7F1E6" stroke={K} strokeWidth={3} />
+      {/* telhado: duas águas com telhas e beiral branco */}
+      <path d="M-50,656 L260,452 L570,656 Z" fill="#8E2A20" stroke={K} strokeWidth={O - 1} strokeLinejoin="round" />
+      {[0, 1, 2, 3, 4].map((k) => { const y = 500 + k * 32; const w = ((y - 452) / 204) * 310 - 14; return <path key={k} d={`M${260 - w},${y} L${260 + w},${y}`} stroke="#6E1F17" strokeWidth={4} />; })}
+      <path d="M260,452 L570,656 L380,656 Z" fill={SOMBRA} opacity={0.16} />
+      <path d="M-50,656 L260,452 L570,656" fill="none" stroke="#F7F1E6" strokeWidth={12} strokeLinejoin="round" />
+      <path d="M-50,656 L260,452 L570,656" fill="none" stroke={K} strokeWidth={3} strokeLinejoin="round" opacity={0.5} />
+      {/* palheiro: portinhola com feno e viga com roldana */}
+      <rect x={215} y={560} width={90} height={80} fill="#F7F1E6" stroke={K} strokeWidth={5} />
+      <rect x={225} y={570} width={70} height={62} fill="#5A3A22" />
+      <path d="M230,632 q10,-24 20,-6 q10,-20 20,-2 q10,-18 20,0 L290,632 Z" fill="#E9C46A" stroke={K} strokeWidth={3} />
+      <path d="M260,500 L260,540" stroke="#5A3A22" strokeWidth={10} />
+      <circle cx={260} cy={546} r={9} fill="#9AA3AD" stroke={K} strokeWidth={3} />
+      <path d="M260,555 L260,600" stroke="#C9A47A" strokeWidth={3} />
+      {/* portão grande de correr com X e trilho */}
+      <path d="M140,770 L380,770" stroke="#5A5A60" strokeWidth={8} />
+      <rect x={160} y={776} width={200} height={184} fill="#F3E3C3" stroke={K} strokeWidth={6} />
+      <rect x={160} y={776} width={200} height={184} fill="none" stroke="#F7F1E6" strokeWidth={14} />
+      <rect x={160} y={776} width={200} height={184} fill="none" stroke={K} strokeWidth={4} />
+      <path d="M172,788 L348,948 M348,788 L172,948" stroke="#C0392B" strokeWidth={14} />
+      <path d="M260,780 L260,956" stroke={K} strokeWidth={3} />
+      {/* janelinha lateral e lampião */}
+      <rect x={52} y={700} width={66} height={66} fill="#CFEAF6" stroke="#F7F1E6" strokeWidth={8} />
+      <rect x={52} y={700} width={66} height={66} fill="none" stroke={K} strokeWidth={3} />
+      <path d="M85,700 L85,766 M52,733 L118,733" stroke="#F7F1E6" strokeWidth={6} />
+      <path d="M440,700 L460,700 L460,716" fill="none" stroke={K} strokeWidth={4} />
+      <path d="M446,716 L474,716 L470,744 L450,744 Z" fill="#FFE08A" stroke={K} strokeWidth={4} />
       {/* fardos de feno */}
-      {[[-90, 960], [-30, 960], [-60, 910]].map(([x, y], i) => <rect key={i} x={x - 40} y={y - 20} width={80} height={44} rx={8} fill="#E9C46A" stroke={K} strokeWidth={4} />)}
+      {[[-90, 960], [-30, 960], [-60, 910]].map(([x, y], i) => (
+        <g key={i}>
+          <rect x={x - 40} y={y - 20} width={80} height={44} rx={8} fill="#E9C46A" stroke={K} strokeWidth={4} />
+          <path d={`M${x - 14},${y - 20} L${x - 14},${y + 24} M${x + 14},${y - 20} L${x + 14},${y + 24}`} stroke="#B8862F" strokeWidth={4} />
+        </g>
+      ))}
     </g>
-    {/* caixa d'água na torre */}
+    {/* caixa d'água: torre de madeira com travamento em X, escada, plataforma e cano */}
     <g transform="translate(1440,0)">
-      {[-60, 60].map((x) => <path key={x} d={`M${x},1000 L${x * 0.5},640`} stroke="#7A4E2D" strokeWidth={14} />)}
-      <path d="M-60,820 L60,820" stroke="#7A4E2D" strokeWidth={8} />
-      <path d="M-90,560 L90,560 L80,650 L-80,650 Z" fill="#3E8EF7" stroke={K} strokeWidth={6} strokeLinejoin="round" />
-      <ellipse cx={0} cy={560} rx={92} ry={18} fill="#6AA8FA" stroke={K} strokeWidth={5} />
+      <ellipse cx={20} cy={1004} rx={120} ry={14} fill={SOMBRA} opacity={0.14} />
+      {/* pernas inclinadas */}
+      {[[-80, -46], [80, 46]].map(([b, t2], i) => <path key={i} d={`M${b},1002 L${t2},660`} stroke={K} strokeWidth={20} strokeLinecap="round" />)}
+      {[[-80, -46], [80, 46]].map(([b, t2], i) => <path key={`f${i}`} d={`M${b},1002 L${t2},660`} stroke="#8B5A2B" strokeWidth={12} strokeLinecap="round" />)}
+      {/* travessas e X */}
+      {[[900, -73, 73], [780, -64, 64]].map(([y, a, b2]) => <path key={y} d={`M${a},${y} L${b2},${y}`} stroke="#6B4228" strokeWidth={8} />)}
+      <path d="M-73,900 L64,780 M73,900 L-64,780 M-64,780 L54,690 M64,780 L-54,690" stroke="#6B4228" strokeWidth={6} />
+      {/* escada */}
+      <path d="M34,1002 L22,660 M58,1002 L46,660" stroke="#5A3A22" strokeWidth={5} />
+      {Array.from({length: 9}).map((_, i) => <path key={i} d={`M${33 - i * 1.2},${980 - i * 38} L${57 - i * 1.2},${980 - i * 38}`} stroke="#5A3A22" strokeWidth={4} />)}
+      {/* plataforma com guarda-corpo */}
+      <rect x={-86} y={648} width={172} height={16} fill="#8B5A2B" stroke={K} strokeWidth={5} />
+      {/* tanque azul com cintas */}
+      <path d="M-82,560 L82,560 L76,648 L-76,648 Z" fill="#3E8EF7" stroke={K} strokeWidth={6} strokeLinejoin="round" />
+      {[586, 618].map((y) => <path key={y} d={`M-80,${y} L80,${y}`} stroke="#2A6CC4" strokeWidth={6} />)}
+      <path d="M50,566 L46,644" stroke="#FFFFFF" strokeWidth={8} opacity={0.35} strokeLinecap="round" />
+      <path d="M-82,560 L82,560 L76,648 L40,648 L48,560 Z" fill={SOMBRA} opacity={0.12} />
+      {/* tampa */}
+      <ellipse cx={0} cy={560} rx={84} ry={18} fill="#6AA8FA" stroke={K} strokeWidth={5} />
+      <path d="M-40,552 Q0,520 40,552" fill="#6AA8FA" stroke={K} strokeWidth={4} />
+      {/* cano descendo */}
+      <path d="M-60,648 L-60,700 Q-60,720 -40,720 L-30,720 L-30,1000" fill="none" stroke={K} strokeWidth={14} />
+      <path d="M-60,648 L-60,700 Q-60,720 -40,720 L-30,720 L-30,1000" fill="none" stroke="#9AA3AD" strokeWidth={8} />
     </g>
   </g>
 );
