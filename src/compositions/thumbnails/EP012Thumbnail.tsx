@@ -18,9 +18,7 @@ const TituloCompleto: React.FC = () => {
   );
   return (
     <g>
-      {L('POR QUE TEM GENTE QUE', 150, 70)}
-      {L('TRABALHA A VIDA TODA', 236, 70)}
-      {L('E NÃO SAI DO LUGAR?', 322, 70, PALETTE.amarelo)}
+      {L('POR QUE TEM GENTE…', 270, 92)}
       <g transform="translate(540,450) rotate(-3)">
         <path d="M-400,-70 L400,-78 L410,150 L-390,158 Z" fill={PALETTE.vermelho} stroke={K} strokeWidth={8} strokeLinejoin="round" />
         <text y={6} textAnchor="middle" fontFamily={T} fontWeight={800} fontSize={84} fill="#FFFFFF" stroke={K} strokeWidth={14} strokeLinejoin="round" paintOrder="stroke">1 PÉ DE MANGA</text>
