@@ -16,6 +16,7 @@ import {EP007, EP007_FRAMES} from './compositions/episodes/EP007';
 import {EP010, EP010_FRAMES} from './compositions/episodes/EP010';
 import {HISTORIA02, HISTORIA02_FRAMES} from './compositions/episodes/HISTORIA02';
 import {EP012, EP012_FRAMES} from './compositions/episodes/EP012';
+import {EP012Thumbnail} from './compositions/thumbnails/EP012Thumbnail';
 import {PeDeMangaTeste, PeDeMangaPropsTeste} from './compositions/tests/PeDeMangaTeste';
 import {HISTORIA01, HISTORIA01_FRAMES} from './compositions/episodes/HISTORIA01';
 import {EP009, EP009_FRAMES} from './compositions/episodes/EP009';
@@ -118,6 +119,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HISTORIA02S60" component={HISTORIA02_S60} durationInFrames={HISTORIA02_FRAMES} fps={FPS} width={1920} height={1080} defaultProps={{off: 0}} />
       <Composition id="EP012" component={EP012} durationInFrames={EP012_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP012S60" component={EP012_S60} durationInFrames={EP012_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} defaultProps={{off: 0}} />
+      <Composition id="EP012ThumbnailVertical" component={EP012Thumbnail} durationInFrames={1} fps={FPS} width={1080} height={1920} />
       <Composition id="HISTORIA01" component={HISTORIA01} durationInFrames={HISTORIA01_FRAMES} fps={FPS} width={1920} height={1080} />
       <Composition id="EP009" component={EP009} durationInFrames={EP009_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
       <Composition id="EP006" component={EP006} durationInFrames={EP006_FRAMES} fps={FPS} width={FORMATS.vertical.width} height={FORMATS.vertical.height} />
