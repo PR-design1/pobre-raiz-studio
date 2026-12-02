@@ -136,9 +136,6 @@ export const CofrinhoBrota: React.FC<{k: number; t: number; s?: number}> = ({k, 
       {/* rabinho enrolado */}
       <path d="M-198,-150 q-50,-6 -44,-44 q6,-30 32,-16 q18,14 -2,28" fill="none" stroke={K} strokeWidth={8} strokeLinecap="round" />
       <path d="M-198,-150 q-50,-6 -44,-44 q6,-30 32,-16 q18,14 -2,28" fill="none" stroke="#F7A8BA" strokeWidth={3} strokeLinecap="round" />
-      {/* coraçãozinho pintado na lateral */}
-      <path d="M-40,-140 q-24,-30 -48,-8 q-12,22 48,52 q60,-30 48,-52 q-24,-22 -48,8 Z" fill="#FFFFFF" opacity={0.85} stroke="#D9798F" strokeWidth={4} />
-      <text x={-40} y={-104} textAnchor="middle" fontFamily={N} fontWeight={900} fontSize={34} fill="#D94A6A">R$</text>
     </g>
   );
 };
