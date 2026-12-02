@@ -1,7 +1,7 @@
 # EP013 — Roteiro (proposta)
 
 > Versão 1 · 02/12/2026 · Universo Pobre Raiz · formato de monetização: **61–75 s**
-> Status: **📝 proposta → aguardando aprovação do criador** · Inspiração: fórmula "pergunta + 1 objeto simples explica" (referência enviada pelo criador em 02/12; ideia e história próprias)
+> Status: **✅ aprovado (criador gravou a narração em 02/12) → montagem** · Inspiração: fórmula "pergunta + 1 objeto simples explica" (referência enviada pelo criador em 02/12; ideia e história próprias)
 
 ## IDENTIFICAÇÃO
 
